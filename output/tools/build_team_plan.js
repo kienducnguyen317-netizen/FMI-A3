@@ -825,7 +825,10 @@ body.push(...bullets([
   "\"Check my Fibonacci drawing\" with a TradingView screenshot. Claude checks the anchors, the quote direction and whether a second tool agrees.",
   "\"Review my open positions.\" Claude compares each open trade with its stop, target and zone and gives Hold, Add, Trim, Take profit, Move stop to entry or Close, with a trade note for every action.",
 ]));
-body.push(p("Claude never places trades and never writes trade-log rows for you; it prepares the text for you to check and add. Its verdicts apply the team's rules to the data, and the decision stays with the team."));
+body.push(...bullets([
+  "\"Log this trade\" with the platform confirmation (screenshot or the typed fill). Claude writes the trade-log row next to the trade note, adds it to your file once you say yes, runs the checker, and pushes your files to your branch (D.5). It gives you the pull-request link; you open it.",
+]));
+body.push(p("Claude never places trades and never logs a trade from memory: it records only the fill the platform shows, after you confirm the row, and only in your own file and branch. Its verdicts apply the team's rules to the data, and the decision stays with the team."));
 
 body.push(h2("D.5 Saving and sharing your work (Git)"));
 body.push(p("What to write is set out in Appendix B: a platform trade note and a trade-log row for every transaction, saying the same thing. This section covers where those files go. Your computer is only where you edit; teammates and Claude sessions see your work only after it reaches `main` on GitHub. Each member has a branch: `kien/trading`, `tung/trading`, `nam/trading` and `phuong/trading`."));

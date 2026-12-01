@@ -5,7 +5,7 @@ description: Use for ASM3 FX trading: card-led macro check, buy and sell zones f
 
 # FX zone analysis (ASM3 trading: macro first, technical zones second)
 
-Four-phase workflow for the BAFI3182 ASM3 team repository (Practical case 3, Corporation 3). It follows the team plan (`docs/ASM2_ASM3_team_plan.docx`, sections 5.2 and 6, Appendices C and D) and the tools in `trading/`:
+Five-phase workflow for the BAFI3182 ASM3 team repository (Practical case 3, Corporation 3). It follows the team plan (`docs/ASM2_ASM3_team_plan.docx`, sections 5.2 and 6, Appendices C and D) and the tools in `trading/`:
 
 - `trading/fx_ta/fx_ta.py`: the zone engine (Claude runs this; `--fred` downloads the pair's FRED series first).
 - `trading/app/`: the RStudio Shiny app with the same rules, for members (parity tested by `trading/app/tests_parity.R`).
@@ -33,7 +33,8 @@ Every reply that runs a phase ends with **Today's verdict**: a holdings table th
 - "Analyse <pair>", a FRED file, or a TradingView screenshot → Phase 0, then Phase 3 if the member has open positions, then Phases 1 and 2, in one reply.
 - A TradingView screenshot with a Fibonacci drawing → check the anchors (low to high for an up-leg, high to low for a down-leg, on completed swing points, not the current bar), the quote direction, and whether a second tool agrees inside 38.2 to 61.8%.
 - "Review my positions" or news about a pair held → Phase 0 and Phase 3 for those pairs.
-- "I bought / sold ..." → do not write a trade-log row. Prepare the row text (including the `technical_zone` field) for the member to check and add to their own file, as `CLAUDE.md` requires.
+- "I bought / sold ...", "log this trade" or a platform confirmation screenshot → Phase 4 (record and push).
+- "Push", "save my work" or the end of a session → Phase 4, step 4 only.
 - "What's the verdict?" with no new file → answer from the latest rows of `trading/analysis/ta_log_<initials>.csv` and say how old the data is.
 - First ask which member is running the session (if not stated) and touch only that member's files.
 
@@ -162,7 +163,7 @@ Verdict words (only these): **Enter: buy X** or **Enter: sell X** (add "half siz
 ---
 
 ## Trade note (every transaction)
-Give the note as a short block the member pastes into the platform's trade note field, then the matching `trade-log/<initials>.csv` row for them to check and add (never written by Claude). The note follows decision D6 in the plan, shortened to four lines (author decision, 1 December 2026); the trade-log row still carries the full D6 fields. For a `Wait` or `Stay out` verdict give no note; give a one-line "watch" instead (the level and event to wait for).
+Give the note as a short block the member pastes into the platform's trade note field, then the matching `trade-log/<initials>.csv` row, which Phase 4 appends once the member confirms it. The note follows decision D6 in the plan, shortened to four lines (author decision, 1 December 2026); the trade-log row still carries the full D6 fields. For a `Wait` or `Stay out` verdict give no note; give a one-line "watch" instead (the level and event to wait for).
 
 **Entry (keep it to four lines: the trade, why, the entry, the exit levels):**
 ```
@@ -186,7 +187,16 @@ Rules for every note: written at the time of the trade, never reconstructed late
 ## Log (memory between sessions)
 After each analysed pair, append one row to `trading/analysis/ta_log_<initials>.csv` (create it from `trading/analysis/ta_log_template.csv` if missing; append only; one writer per file):
 `date_ict,time_ict,member,pair,card_id,view,data_file,last_bar,last_close,trend,atr14,rsi14,zone_low,zone_high,tools,entry,stop,target,rr,verdict,report_file,note`
-Leave a field empty rather than guess. Commit with `<initials>: TA <PAIR> <date>` and push, then remind the member to open a pull request (see `docs/TEAM_SYNC.md`).
+Leave a field empty rather than guess. Commit with `<initials>: TA <PAIR> <date>` and push to the member's branch as in Phase 4, step 4.
+
+## Phase 4 - Record and push (after every transaction)
+The member places the order on the platform; Claude never trades. Claude records only what the platform shows, never from memory or from the plan.
+1. **Get the fill.** Ask for the platform confirmation (screenshot or the typed fill: date and time ICT, side, currency, amount, executed price, USD value, fee, order number). Missing fields are asked for, never guessed. The platform's yuan is CNH.
+2. **Write the row.** Build the `trade-log/<initials>.csv` row (columns in `trade-log/README.md`; `side` refers to `deal_ccy`; the next unused id, for example KN-007; card ID, driver, trigger, zone, stop and target from the card and the plan; `closes_id` for an exit). Show the row and the platform trade note side by side and ask "Add this row?". Append it only after the member says yes; append only, never edit an earlier row, and only to the member's own file. If the note was already placed with different wording, the row follows the note and the difference goes in `note`.
+3. **Check.** Run `python3 output/tools/tradelog_check.py` and report errors, deal-limit breaks, the speculative count and primary-task progress. Ask for the screenshot to be saved as `data/screenshots/<initials>_<yyyymmdd_hhmm>_<what>.png` (Claude saves it there if the member uploaded it to the session).
+4. **Push to the member's branch.** Branches: `kien/trading`, `tung/trading`, `nam/trading`, `phuong/trading` (`docs/TEAM_SYNC.md`). Run `git fetch origin && git checkout <name>/trading && git merge origin/main`, stage only the member's own files (their trade-log file, card, screenshots, `trading/analysis/` files), commit as `<initials>: <tag> <pair> <date time>`, then `git push origin <name>/trading`. Never push to `main`, never force-push, never stage another member's file. On a conflict, stop and tell the member.
+5. **Pull request.** Give the link `https://github.com/kienducnguyen317-netizen/FMI-A3/compare/main...<name>/trading` and remind the member to open it at least daily and after every class; the integrator merges. Open it with `gh pr create` only if the session's tools allow it.
+End with one line: what was logged, the checker result, the branch and commit pushed.
 
 ## For the report (after trading)
 The log, the reports and the trade log let the team test the zones against its own fills: compare each fill with the price when the card was written, and count how many stops and targets came from zones that held. Present the zones as an execution and risk tool, not a forecast; evidence on technical rules in FX is mixed, and the window is about seven trading days (team plan 6.5; fetch list row 25). FRED data are official (Federal Reserve) and can back rate figures, each with an evidence-log row.
