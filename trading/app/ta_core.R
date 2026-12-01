@@ -127,6 +127,8 @@ latest_leg <- function(ph, pl, closes, a, base_up, window = 40, min_atr = 1.5) {
     j <- if (base_up) which.min(cand$p) else which.max(cand$p)
     s_i <- cand$i[j]; s_p <- cand$p[j]
     if (abs(e_p - s_p) < min_atr * a || (base_up && s_p >= e_p) || (!base_up && s_p <= e_p)) next
+    btw <- ends$p[ends$i > s_i & ends$i < e_i]
+    if ((base_up && any(btw > e_p)) || (!base_up && any(btw < e_p))) next
     later <- if (e_i < length(closes)) closes[(e_i + 1):length(closes)] else numeric()
     if ((base_up && any(later < s_p)) || (!base_up && any(later > s_p))) next
     return(list(start_i = s_i, start = s_p, end_i = e_i, end = e_p))

@@ -207,6 +207,10 @@ def latest_leg(ph, pl, closes, a, base_up, window=40, min_atr=1.5):
         s_i, s_p = (min if base_up else max)(cand, key=lambda t: t[1])
         if abs(e_p - s_p) < min_atr * a or (base_up and s_p >= e_p) or (not base_up and s_p <= e_p):
             continue
+        # the end must be the extreme of the leg: no higher high (up) or lower low (down) between start and end
+        between = [p for i, p in ends if s_i < i < e_i]
+        if (base_up and any(p > e_p for p in between)) or ((not base_up) and any(p < e_p for p in between)):
+            continue
         later = closes[e_i + 1:]
         if (base_up and any(x < s_p for x in later)) or (not base_up and any(x > s_p for x in later)):
             continue
