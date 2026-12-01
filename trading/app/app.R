@@ -24,7 +24,28 @@ quote_title <- function(pair) {
 }
 
 ui <- fluidPage(
-  tags$head(tags$style(HTML("
+  tags$head(tags$script(HTML("
+    function copyFigures(btn) {
+      var el = document.getElementById('figures'); var t = el.innerText;
+      function done(msg) { btn.innerText = msg; setTimeout(function () { btn.innerText = 'Copy block for Claude'; }, 4000); }
+      function selectForManual() {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        done('Selected: press Ctrl+C');
+      }
+      function fallback() {
+        var ta = document.createElement('textarea'); ta.value = t;
+        ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) done('Copied'); else selectForManual();
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(t).then(function () { done('Copied'); }, fallback);
+      } else { fallback(); }
+    }")),
+    tags$style(HTML("
     .verdict{font-size:22px;font-weight:bold;padding:10px 14px;border-radius:6px;margin-bottom:10px}
     .v-enter{background:#E2EFDA;color:#375623}.v-wait{background:#FFF2CC;color:#7F6000}
     .warn{color:#9C0006}.small{font-size:12px;color:#555}
@@ -83,8 +104,7 @@ ui <- fluidPage(
         tabPanel("Report", br(),
                  fluidRow(column(8, h4("1. Copy this block and paste it into Claude"),
                                  p(class = "small", "The fx-ta-analysis skill reads it and explains every figure, gives the verdict, the holdings actions and the trade note. It includes your position if you filled in the Positions tab.")),
-                          column(4, br(), tags$button(id = "copybtn", class = "btn btn-primary", "Copy block for Claude",
-                                                      onclick = "navigator.clipboard.writeText(document.getElementById('figures').innerText); this.innerText='Copied';"),
+                          column(4, br(), tags$button(id = "copybtn", class = "btn btn-primary", "Copy block for Claude", onclick = "copyFigures(this)"),
                                  downloadButton("dl_md", "Download full report (.md)"))),
                  verbatimTextOutput("figures"),
                  h4("2. Paste into the trade-log column technical_zone"), verbatimTextOutput("logfield"),

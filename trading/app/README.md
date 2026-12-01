@@ -11,6 +11,8 @@ Finds buy and sell zones, stops and targets for one pair, in the direction the m
 2. Open `trading/app/app.R` and click **Run App** (or `shiny::runApp("trading/app")`).
 3. Load a CSV, pick the pair, choose what the card says. Read the verdict, then the Plan tab.
 
+**Copy button:** RStudio's viewer window can block the clipboard. The button then selects the whole block and shows "Selected: press Ctrl+C"; press Ctrl+C (Cmd+C on a Mac). For one-click copying, click **Open in Browser** at the top of the app window.
+
 ## Getting data (free: FRED)
 FRED is the only free download available to the team (TradingView export needs a paid plan; chart-scan extensions need payment).
 
