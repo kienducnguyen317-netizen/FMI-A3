@@ -8,3 +8,14 @@ Data files: keep the original download untouched (`data/` is read-only once adde
 
 | ID | Number or claim | Value | Source (primary, with file path) | Retrieved / as at | Status | Used in |
 |---|---|---|---|---|---|---|
+| E01 | EUR/USD, AUD/USD, GBP/USD, USD/JPY, USD/CNY, 23 Nov 2026 | 1.0894; 0.6621; 1.3023; 159.28; 6.6643 | Federal Reserve H.10 (rank A), via research assistant; see docs/ASM3_research_return.md FED-H10 | 23 Nov 2026 | REPORTED | Context; fee table; Section 1 |
+| E02 | Same pairs, 1 Sep 2026 | 1.1593; 0.7161; about 1.353; 160.03; 6.7202 | H.10 and CNBC/ECB cross (A/D); source column ambiguous, confirm date | 1 Sep 2026 | REPORTED | Context |
+| E03 | DXY, 1 Sep and about 30 Nov 2026 | 99.57; 104.08 to 104.44 (+4.5% to +4.9%) | CNBC, Reuters relay, Babypips (rank D) | 30 Nov 2026 | REPORTED | Executive Summary chain (context) |
+| E04 | Policy rates | US 3.75 to 4.00%; euro deposit 2.50%; Japan about 1.25%; China overnight 1.25%, 1-yr LPR 3.00%; UK 4.00%; Australia 4.85% | Official statements (BoE, RBA, ECB account) and press (rank A/D); see ES.Q2 | As at 1 Dec 2026 | REPORTED | Section 1; chain |
+| E05 | Latest inflation | US 3.7% (Sep); euro area 4.0% (Oct); Japan 2.3% (Oct); China 0.7% (Oct); UK 3.5% (MPC) or 3.6% (BoE page); Australia not retrieved | BLS, Eurostat, Statistics Bureau of Japan, NBS, BoE (rank A) | As at 1 Dec 2026 | REPORTED; UK conflict open | Section 1 |
+| E06 | CNY fixing 27 Nov 2026 against sell-side estimate | 6.7075 against 6.6604 | Newsquawk, Nikkei via Matrix News (rank D) | 27 Nov 2026 | REPORTED | Chain: local factor (CNY) |
+| E07 | Scheduled events (ICT): US jobs 4 Dec 20:30; RBA 8 Dec 10:30; FOMC 10 Dec 02:00; US CPI 10 Dec 20:30; PBoC fix about 08:15 daily | As listed | BLS, RBA Media Release 2025-02 (A); FOMC time from secondary calendars (D) | 1 Dec 2026 | REPORTED; FOMC, NBS, ECB, BoJ unconfirmed | Event choice (D5) |
+| E08 | Global OTC FX turnover April 2025; USD share of trades | USD 9.6 trillion a day; 89.2% | BIS Triennial Survey (rank A), extract | 30 Sep 2025 | REPORTED | Section 1 (primary task) |
+| E09 | Yen carry positions before 5 Aug 2024 | About JPY 40 trillion (USD 250 billion), likely biased down | BIS Bulletin No. 90 (rank A/C), extract | 27 Aug 2024 | REPORTED | Section 1 or 2 (carry risk), with the BIS hedge |
+| E10 | Fee as a share of ticket (USD 10 assumed) | AUD min 0.15%; EUR min 0.09%; GBP min 0.08%; CNY min 0.07%; JPY min 0.03%; max tickets 0.011% to 0.018% | DERIVED from E01 and case limits; fee rule unconfirmed (Q17) | 23 Nov 2026 rates | DERIVED | Risk rules (D4); Section 1 |
+| E11 | Minimum primary tickets at 23 Nov rates | JPY 4, EUR 2, CNY 4 = 10; about USD 100 of fees | DERIVED from E01 and case limits | 23 Nov 2026 rates | DERIVED | Table 1.1.1; D2 |

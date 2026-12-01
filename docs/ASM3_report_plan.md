@@ -1,11 +1,12 @@
 # ASM3 report plan
 
-Version 1, 1 December 2026 (planning stage). Lock each answer once the team agrees; change a locked answer only on new evidence, and record why in `docs/decisions_log.md`.
+Version 1.1, 1 December 2026 (planning stage; updated after research run 1, section 12). Lock each answer once the team agrees; change a locked answer only on new evidence, and record why in `docs/decisions_log.md`.
 
 ## 0. Status and strength of this plan
 
 - **Benchmark: rubric-derived.** No peer sample for ASM3 and no marked past assignments were supplied, and the team's ASM2 report is not in the repository. The benchmark therefore comes from the top-band descriptors of the A3a rubric and the report-instructions rules. The author's personal watchlist (section 5) comes from `report-instructions` (the audit of past reports); it is a confirmed list for referencing and evidence habits, not a read of any ASM3 draft.
 - **Structure is locked; values are not.** The report describes live trading that starts at the platform reset and ends at the team's Week 7 class. Every number, pair, event and lesson is therefore marked `[ANSWER NEEDED: ...]` with the file it will come from. Nothing in this plan states a market view or a result.
+- **Research run 1 is in** (`docs/ASM3_research_return.md`): context to 30 November, mostly rank D and extracts. No source is read in full yet, so every figure is a lead (REPORTED in the evidence log).
 - **Blocking inputs:** (1) the team's ASM2 conclusions for the pairs traded; (2) the lecturer's answers to Q1, Q2, Q15 to Q18 (`docs/decisions_log.md`); (3) the team's pre-trading decisions D1 to D8 (section 9).
 - **Lean (R35): official-led.** The report needs dated facts (central bank decisions, data releases, rates); research supplies mechanisms and theory. Preferred source window 2021 to 2026; ceiling 2016 for research and findings; older only as a recorded base-knowledge exception.
 
@@ -159,12 +160,15 @@ Lean official-led. Window: 2021 to 2026 preferred; ceiling 2016 for research and
 - Counted words: headings, prose, the peer review statement; tables and captions counted both ways.
 - Voice: third person ("the team"), no contractions, no em-dashes, plain formal vocabulary, comparators named (R34), no reflexive hedging; dry and dense where the word limit binds.
 
-## 8. Genre model (exemplar review, R31)
+## 8. Genre model (exemplar review, R31): PARTIAL
 
-Pending, the next step in the pipeline. Match exemplars to this outline: a post-trade performance attribution, a transaction-cost analysis of execution, and a central bank or intergovernmental analysis of market reaction to a policy announcement. Record the exemplars, what changes in this plan and why, then re-check section 1 and the budget.
+Only genre (c), analysis of market reaction to a policy announcement, has exemplars (research run 1, read from extracts). Genres (a) post-trade performance attribution, (b) transaction-cost analysis and (d) corporate treasury note on hedging a known payment found none; they are on the fetch list (row 20). Re-run the review once the author supplies them.
 
-- Exemplars used:
-- Changes to the plan and why:
+**Genre model from the exemplars found (half a page).** A strong market-reaction analysis states its answer and the decision against expectations in the first sentence or in key-takeaway bullets; then orders the body as trigger, mechanism or amplifier, size, implication, each section ending by setting up the next; quantifies the reaction and ties it to a specific change of wording or data; gives every price level a timestamp; carries the source's own hedge with each estimate; and titles each graph with its takeaway and shades the event time.
+
+- Exemplars used (extracts only): BIS Bulletin No. 90 on the August 2024 carry unwind; BoE Monetary Policy Summary (5 November 2026) and RBA Media Release 2026-30 (3 November 2026) as statement models; Western Australian Treasury Corporation, RBA Update November 2026; Westpac IQ note on the RBA decision.
+- Faults not to copy: quoting a headline estimate without its hedge (BIS); qualitative wording with no number in the same sentence (BoE, RBA); intraday levels without a timestamp (WATC); presenting a market-maker's own call as neutral (Westpac).
+- Changes to the plan and why: (1) every price level and event time in Section 2 carries its ICT timestamp; (2) any estimate keeps its source's hedge (for example the carry-position figure); (3) bank views in the Executive Summary are labelled as interested views of market-makers; (4) Figure 2.1.1 gets a takeaway title with the event time marked. Section 1 checklist and the word budget still pass.
 
 ## 9. Pre-trading decisions (time-critical: before the first trade after the reset)
 
@@ -173,10 +177,10 @@ The report can only be written from what the team records while trading. Settle 
 | # | Decision | Recommended default | Why it matters to the report |
 |---|---|---|---|
 | D1 | Speculative pairs and number of theses | Two or three theses, each from a named ASM2 view; the 15 transactions are entries, adds and exits within those theses, not 15 separate ideas | BQ3, BQ5; FAQ Q2 discourages trades made to reach the count |
-| D2 | Primary-task method | Use the fewest deals the limits allow (about 10 at the expectations brief's illustrative rates: CNY 4, JPY 4, EUR 2; recompute at platform rates), direct USD legs, each tagged PRIMARY with the reason for its timing; nothing bought beyond the requirement | BQ6; "lowest possible cost" |
+| D2 | Primary-task method | Use the fewest deals the limits allow (10 at 23 November H.10 rates: CNY 4, JPY 4, EUR 2; recompute at platform rates), direct USD legs, each tagged PRIMARY with the reason for its timing; nothing bought beyond the requirement. The first PBoC fixing after the reset is about 08:15 ICT, so note the fixing time in any CNY ticket | BQ6; "lowest possible cost" |
 | D3 | Cost measure and benchmark | Total USD paid including fees, the average rate per currency, compared with buying everything at the first available ask after the reset; state the assumption about the USD 10 fee | BQ6; Q17 unanswered |
-| D4 | Risk rules | Maximum share of the account at risk per thesis, a stop and a target in every note, a cap on net exposure per currency, awareness that USD pairs share one factor | BQ5 |
-| D5 | Event selection rule | The one event after the reset and before the end of the team's Week 7 class with the largest price move in a traded pair or the largest P&L change, and with a dated expectation available | BQ8; shortlist from the expectations brief to verify against official calendars: US employment report (Fri 4 Dec, 8:30 p.m. ICT), RBA (Tue 8 Dec, about 10:30 a.m. ICT, AUD only), FOMC (decision about 2:00 a.m. Thu 10 Dec ICT), US CPI (Thu 10 Dec, 8:30 p.m. ICT), the daily PBoC fixing; ECB, BoE and BoJ decisions fall after the window |
+| D4 | Risk rules | Maximum share of the account at risk per thesis, a stop and a target in every note, a cap on net exposure per currency, awareness that USD pairs share one factor. Fee drag (USD 10 assumed, 23 Nov rates): 0.15% of a minimum AUD ticket against 0.011% of a maximum JPY ticket, so size each ticket with the fee table in the research return (E10) | BQ5 |
+| D5 | Event selection rule | The one event after the reset and before the end of the team's Week 7 class with the largest price move in a traded pair or the largest P&L change, and with a dated expectation available | BQ8; shortlist (research run 1, S2.Q1): US employment report (Fri 4 Dec, 20:30 ICT), RBA (Tue 8 Dec, 10:30 ICT, confirmed by RBA Media Release 2025-02, AUD only), FOMC (about 02:00 Thu 10 Dec ICT, from secondary calendars), US CPI (Thu 10 Dec, 20:30 ICT), the daily PBoC fixing (about 08:15 ICT); ECB (17 Dec), BoE (17 Dec) and BoJ (18 Dec) fall after the window. A class ending before Thursday night cannot use the FOMC or CPI |
 | D6 | Trade note template | Fields: tag (PRIMARY or SPEC n of 15), pair, direction, size, date and time (ICT), ASM2 link, driver, dated trigger and source, expectation priced, stop, target, size as share of account | Every claim about a trade traces to a note |
 | D7 | Who trades what on the one account | One member per thesis; a short log of any conflicting orders | FAQ Q7; peer review; interview |
 | D8 | Evidence capture | Export Trade Notes and Transaction history daily to `data/`; screenshot prices and the event window with time visible; record any fault with time (FAQ Q8) | Guards against loss at the reset; supports Figure 2.1.1 |
@@ -197,3 +201,13 @@ The report can only be written from what the team records while trading. Settle 
 2. The cost measure, the USD 10 fee and the count of transactions are unconfirmed (Q15 to Q18).
 3. The event is unknown until trading ends; the selection rule (D5) keeps the choice honest.
 4. Report words are tight: the primary-task table and the lessons are the first places to compress, never the mechanism or the expectation-versus-outcome comparison (R07).
+
+## 12. Changes from research run 1 (1 December 2026)
+
+1. **Candidate chain for the Executive Summary [PROVISIONAL, context only, rank D mostly].** A hawkish US path (hike on 16 September, December hike priced near-certain) lifted the dollar index about 4.5% to 4.9% between 1 September and 30 November, yet transmission was uneven: EUR/USD fell about 6.0%, AUD/USD about 7.5% and GBP/USD about 3.8%, while USD/JPY stayed near 159 to 160 (BoJ hikes and the 160 intervention line) and USD/CNY fell about 0.8% (PBoC fixings set weaker than model estimates, a 1.25% overnight policy rate, exporter conversion). That is a ready global, national and local chain with two local exceptions. It becomes the report's chain only if it still describes what the team's trades experienced in the window; otherwise the summary uses the window's own chain.
+2. **Primary-task evidence is stronger than expected:** the case limits force 10 primary tickets at 23 November rates (about USD 100 of fees), and the fee share table (E10) supports a ticket-size rule.
+3. **Theory critique is ready for Section 1:** a 2019 out-of-sample study finds no model consistently beats a random walk, with short horizons hardest (extract); carry evidence adds skew and drawdown risk. Both are older than five years, so write "a 2019 study" and say no newer source was found measuring the claim, unless retrieval finds one (S1.Q2, S1.Q3).
+4. **Source quality:** most 2026 figures are rank D press relays or extracts, and several web pages were auto-generated and wrong. The sources to open first are the Fed H.10, the BIS Triennial Survey and Bulletin 90, the BoE and RBA statements, and the two papers (fetch list row 21). Bank views should be cited "as reported by" or replaced by primary notes.
+5. **Gaps that block a full plan:** ES.Q5 (transmission paper), S2.Q6 (surprise study), S2.Q7 (behavioural source), S1.Q7 (tranching evidence). The plan still stands without them, but Sections 1 and 2 each need one evaluated research source (R32), so these are priority retrievals.
+6. **Interlinkage research source:** Rey (2015) is older than the 2016 ceiling; the preferred replacement is Miranda-Agrippino and Rey (2020) (fetch list row 9).
+
