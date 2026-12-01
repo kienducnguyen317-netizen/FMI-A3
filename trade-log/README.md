@@ -22,7 +22,7 @@ The platform's Trade Notes and Transaction history exports are the authority for
 | expectation_priced | What the market already priced at entry (SPEC: required) |
 | stop, target | Exit levels (SPEC: required) |
 | size_pct_account | Share of the USD 5,000,000 account |
-| technical_timing_note | Only if a chart level was used, for timing after the macro view |
+| technical_zone | The buy or sell zone, the tools that agree (S/R, Fibonacci, EMA), ATR and the chart screenshot file (SPEC: expected; see team plan section 6.5) |
 | status | OPEN or CLOSED |
 | closes_id | The id of the trade this order closes, if any |
 | platform_ref | The platform's confirmation or order number |

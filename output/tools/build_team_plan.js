@@ -237,7 +237,7 @@ body.push(p("The brief excludes only the cover page, contents, abbreviations, ap
 
 body.push(h2("5.2 Trading rules we will hold ourselves to"));
 body.push(...bullets([
-  "**Macro first.** Every trade starts from a written macro view on a card. Charts are used only to time an entry after that view exists. This follows the lecturer's guidance and the Trading FAQ.",
+  "**Macro sets the direction, technical analysis sets the zones.** Every trade starts from a written macro view on a card, which decides the pair and the direction. Technical analysis then marks the buy and sell zones, stops and targets (section 6.5). No trade is taken against the card's direction, whatever the chart shows.",
   "**Two or three theses, not fifteen ideas (D1).** The 15 speculative transactions are entries, additions and exits within two or three theses. No trade exists only to reach the count; the FAQ names that as a mistake.",
   "**Every trade has a note** with the fields in appendix B, including the macro driver and the card it comes from.",
   "**Trade across the whole window.** Positions are managed throughout, not only in class. Do not leave trades to the last hours of the last class: rates move fast and heavy traffic can block orders.",
@@ -295,7 +295,7 @@ body.push(table(
   [1700, 2600, 1600, 1000, 2738],
 ));
 body.push(spacer(40));
-body.push(p("The deal limits cap each ticket at roughly USD 55,000 to 95,000, so no single order can move the account by much. Speculative size is controlled by the **number of tickets** and by the risk rules in section 6.6, not by one large order. A cap of about one fifth of the account in speculation keeps the attention on reasoning, which is what is marked."));
+body.push(p("The deal limits cap each ticket at roughly USD 55,000 to 95,000, so no single order can move the account by much. Speculative size is controlled by the **number of tickets** and by the risk rules in section 6.7, not by one large order. A cap of about one fifth of the account in speculation keeps the attention on reasoning, which is what is marked."));
 
 body.push(h2("6.4 The theses"));
 body.push(table(
@@ -311,7 +311,31 @@ body.push(table(
 body.push(spacer(40));
 body.push(p("**Fit with our members' ASM2 pairs.** The default set uses CNY (the author's ASM2 pair) and the three case currencies plus AUD, because AUD has the only central bank decision inside the window. If a member's ASM2 pair is GBP/USD or another pair, that member's card replaces the closest thesis here. Two to three theses are enough; four is the maximum."));
 
-body.push(h2("6.5 Primary task execution (hedging block)"));
+body.push(h2("6.5 Technical layer: buy and sell zones"));
+body.push(p("The lecturer discourages trading on technical analysis alone; it is not banned. In this plan the macro view decides **which pair and which direction**, and technical analysis decides **where to buy and where to sell**. This keeps the strategy macro-led, as the rubric and the Trading FAQ expect, while giving every entry, stop and target a level the team can name and defend."));
+body.push(table(
+  ["Tool", "What it gives", "Proposed setting"],
+  [
+    ["Trend filter", "Whether the chart agrees with the macro direction", "50-period EMA on the 4-hour chart and 20-day EMA on the daily chart. If the chart disagrees with the card, trade half size or wait"],
+    ["Support and resistance zones", "Where buyers or sellers have stepped in before", "Swing highs and lows of the last 20 trading days on the daily and 4-hour charts, drawn as zones about 0.25 ATR wide, not single lines"],
+    ["Fibonacci retracement and extension", "Pullback zone inside the trend, and targets", "Latest swing in the macro direction: 38.2% to 61.8% retracement is the buy zone (long) or sell zone (short); 127.2% and 161.8% extensions are targets"],
+    ["ATR (14, daily)", "Stop distance and position size", "Stop 0.5 ATR beyond the far edge of the zone; number of tickets set so a stop-out stays within the thesis loss limit (section 6.7)"],
+    ["RSI (14, 4-hour), optional", "Avoids buying at an extreme", "No new long above 70 and no new short below 30; never used as a signal on its own"],
+  ],
+  [2100, 3000, 4538],
+));
+body.push(spacer(40));
+body.push(...bullets([
+  "**A zone needs confluence.** A buy or sell zone counts only where at least two tools agree (for example a support zone inside the 38.2% to 61.8% retracement).",
+  "**Entry.** Enter in tickets inside the zone, in the card's direction only. Scale in: the first ticket at the zone's near edge, further tickets deeper in the zone.",
+  "**Stop and target.** Stop 0.5 ATR beyond the zone; first target at the next opposing zone or the 127.2% extension; reward to risk at least 1.5 to 1, or no trade. Take part of the position at the first target and move the stop to the entry price.",
+  "**Events come first.** Zones are redrawn after every scheduled release. No zone entry in the 30 minutes before a release; after a surprise, the new swing defines the new zones.",
+  "**CNY is different.** USD/CNY is managed around the daily fixing, so its zones are set by the distance from the fixing (and the trading band) rather than by Fibonacci levels.",
+  "**Record.** Each note gives the zone, the tools that agreed and the stop and target levels; a chart screenshot with the zones and the time visible is saved as `data/screenshots/<initials>_<yyyymmdd_hhmm>_<pair>.png`. Charts come from one named source (for example the platform or TradingView), the same for the whole team.",
+]));
+body.push(spacer(40));
+body.push(p("**Report use and critique.** The Trading Strategy section gives the technical layer one or two sentences: macro chose the direction, zones chose the price. Performance Evaluation tests it with our own data: compare each fill with the price at the time the card was written, and count how many stops and targets came from zones that held. The evidence that technical rules make money in currency markets is mixed and unstable, and the window is about seven trading days, so the report treats the zones as an execution and risk tool, not as a forecast. A peer-reviewed source on technical analysis in FX is added to the fetch list (row 25) for that critique."));
+body.push(h2("6.6 Primary task execution (hedging block)"));
 body.push(p("The case requires at least 5% of the USD to CNY (about USD 250,000), JPY 50,000,000 for a Japanese supplier and EUR 100,000 for lease payments in France, all at the lowest possible cost. The deal limits force several tickets per currency."));
 body.push(table(
   ["Currency", "Need", "Deal limit per ticket", "Minimum tickets", "USD cost at 20 Nov rates (illustration)"],
@@ -335,13 +359,13 @@ body.push(...bullets([
 body.push(spacer(40));
 body.push(p("**Proposed timing (for D2).** The ten tickets are the minimum the limits allow, so spreading them over several days adds no fees. The proposal is to finish the hedging block by Friday 4 December, before the Week 7 event cluster, in this order:", { keepNext: true }));
 body.push(...bullets([
-  "**JPY first (Wed 2 to Thu 3 Dec, 4 tickets).** USD/JPY is near the 159 to 160 level it has held for months, so the JPY is cheap in USD terms, and the T2 view expects yen strength. Waiting would be a bet against our own view. The JPY bought here is also a long-JPY position, so it counts towards the JPY exposure cap in section 6.6.",
+  "**JPY first (Wed 2 to Thu 3 Dec, 4 tickets).** USD/JPY is near the 159 to 160 level it has held for months, so the JPY is cheap in USD terms, and the T2 view expects yen strength. Waiting would be a bet against our own view. The JPY bought here is also a long-JPY position, so it counts towards the JPY exposure cap in section 6.7.",
   "**CNY across the first fixings (Wed 2 to Fri 4 Dec, 4 tickets).** CNY is low-volatility and managed, so spreading the tickets over several fixings lowers the risk of buying at one bad print at no extra cost.",
   "**EUR in two tickets (one early, one by Fri 4 Dec).** One ticket fixes half the cost at once; the second is placed after the US jobs report (Fri 4 Dec, 20:30), so the team can say how the release affected the price paid.",
   "**Every ticket** is tagged PRIMARY with its timing reason and compared with the D3 benchmark. Use direct USD legs, not crosses, and if the platform spread changes during the day, trade when it is narrowest.",
 ]));
 
-body.push(h2("6.6 Risk rules (proposed values for D4)"));
+body.push(h2("6.7 Risk rules (proposed values for D4)"));
 body.push(table(
   ["Rule", "Proposed value", "Reason"],
   [
@@ -355,7 +379,7 @@ body.push(table(
   [2300, 4200, 3138],
 ));
 
-body.push(h2("6.7 How the transactions add up"));
+body.push(h2("6.8 How the transactions add up"));
 body.push(table(
   ["Block", "Planned orders", "Count"],
   [
@@ -371,10 +395,10 @@ body.push(table(
 body.push(spacer(40));
 body.push(p("Whether exits count towards the 15 is unconfirmed (Q16). Until the lecturer answers, the team aims for at least 15 speculative **entries** across the window, each with its own reason, rather than relying on exits. No order is placed only to reach the count."));
 
-body.push(h2("6.8 Why this should score well, and its weak points"));
+body.push(h2("6.9 Why this should score well, and its weak points"));
 body.push(...bullets([
   "**Criterion 1 (interlinkages):** each thesis runs from a global driver (the US rate path and the strong dollar, the energy shock) through a national policy response (BoJ, ECB, RBA, PBoC) to a local result (Corporation 3's cost of CNY, JPY and EUR).",
-  "**Criterion 2 (strategy):** every position names its ASM2 evidence, its theory, the expectation priced at entry and its risk rule, and states where the theory may fail.",
+  "**Criterion 2 (strategy):** every position names its ASM2 evidence, its theory, the expectation priced at entry and its risk rule, and states where the theory may fail. The technical zones make the risk rules concrete and can be tested against our own fills.",
   "**Criterion 3 (performance):** the event rule (D5) and the separate hedging and speculative blocks make the event's P&L effect measurable from the exports.",
   "**Weak points to discuss:** the window is about seven trading days, so most moves will be noise against a three-month view (random-walk evidence, Cheung et al. 2019); the JPY thesis fights positive carry; the CNY thesis depends on reported fixing behaviour that is not yet verified; and the default set may not match our ASM2 pairs.",
 ]));
@@ -387,9 +411,9 @@ body.push(table(
   ["ID", "Decision", "Default proposed"],
   [
     ["D1", "Pairs and number of theses", "Two or three theses, each built on a named macro analysis from a member's ASM2; transactions are entries, additions and exits within them"],
-    ["D2", "Primary-task method", "Fewest tickets the limits allow (10 at 20 November rates), direct USD legs, each tagged PRIMARY with the timing reason; timing proposed in section 6.5"],
+    ["D2", "Primary-task method", "Fewest tickets the limits allow (10 at 20 November rates), direct USD legs, each tagged PRIMARY with the timing reason; timing proposed in section 6.6"],
     ["D3", "Cost measure and benchmark", "Total USD paid including fees and average rate per currency, against buying everything at the first ask after the reset; state the fee assumption"],
-    ["D4", "Risk rules", "Values proposed in section 6.6: loss limits per thesis and in total, exposure caps per currency and for net USD, stops and targets in every note"],
+    ["D4", "Risk rules", "Values proposed in section 6.7: loss limits per thesis and in total, exposure caps per currency and for net USD, stops and targets in every note"],
     ["D5", "Event selection rule", "The one event inside our window with the largest price move in a traded pair or the largest P&L change, and with a dated expectation available"],
     ["D6", "Trade note template", "The fields in appendix B"],
     ["D7", "Who trades what", "One member per thesis; a short log of any conflicting orders"],
@@ -537,7 +561,7 @@ body.push(table(
     ["4 Catalysts", "Event, date and time (ICT), expected outcome, why it matters"],
     ["5 Theory", "Which theory supports the view and one condition under which it fails"],
     ["6 Priced expectation", "What the market already expects"],
-    ["7 Trade rule", "Pair and direction, size per ticket, entry, stop, target, maximum share of the account at risk"],
+    ["7 Trade rule", "Pair and direction, size per ticket, buy or sell zone and the tools that agree, stop, target, reward to risk, maximum share of the account at risk"],
     ["8 Invalidation", "What would prove the view wrong"],
     ["9 Change log", "Dated changes of view and the reason, append only"],
   ],
@@ -558,7 +582,7 @@ body.push(table(
     ["Expectation priced", "What the market already expected"],
     ["Stop and target", "Both stated before the trade"],
     ["Size as share of account", "For the risk rule"],
-    ["Technical level", "Only if used, and only for entry timing"],
+    ["Zone and chart", "Buy or sell zone, the tools that agree, ATR used, chart screenshot file name"],
   ],
   [2600, 7038],
 ));
