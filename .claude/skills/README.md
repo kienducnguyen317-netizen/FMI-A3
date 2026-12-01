@@ -10,6 +10,7 @@ Nguyen Duc Kien's own report skills, copied from his claude.ai account so that e
 | cite-audit | Stage 4: check every source and citation (verifies only; fixes go to refine) |
 | refine | Stage 5: Phase A critique loop, Phase B trim and compliance check, build |
 | report-to-presentation | Only if a presentation is needed |
+| fx-ta-analysis | Trading: card check, zones from FRED and TradingView, trade plan and risk check, position review (master copy in `trading/skill/`) |
 | humanize | Only when asked by name; never chained automatically |
 | assignment-repo-package | How this repository was built (scaffold, tools) |
 | course-notebook | How `brief/BAFI3182_notebook` and the expectations brief were built |

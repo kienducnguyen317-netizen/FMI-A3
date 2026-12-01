@@ -1,7 +1,7 @@
 # FX zone finder: RStudio Shiny app for the ASM3 team (team plan section 6.5, Appendix C).
-# Open this file in RStudio and click "Run App" (or run shiny::runApp("output/tools/fx_ta_app")).
+# Open this file in RStudio and click "Run App" (or run shiny::runApp("trading/app")).
 # Needs: install.packages(c("shiny", "plotly", "DT"))
-# The rules live in ta_core.R (same rules as output/tools/fx_ta/fx_ta.py).
+# The rules live in ta_core.R (same rules as trading/fx_ta/fx_ta.py).
 
 library(shiny); library(plotly); library(DT)
 app_dir <- tryCatch(dirname(sys.frame(1)$ofile), error = function(e) ".")
@@ -27,7 +27,7 @@ ui <- fluidPage(
   sidebarLayout(
     sidebarPanel(width = 3,
       actionButton("fred", "1. Download the pair's daily rates from FRED (free)", class = "btn-primary"),
-      p(class = "small", "Fed H.10 noon rates, one per day, updated weekly. Needs internet; the file is also saved to data/charts/ if the app runs inside the repository."),
+      p(class = "small", "Fed H.10 noon rates, one per day, updated weekly. Needs internet; the file is also saved to trading/charts/ if the app runs inside the repository."),
       fileInput("csv", "...or load a CSV you saved", accept = ".csv"),
       if (length(demo_files)) selectInput("demo", "...or a demo file (synthetic, not market data)",
                                           c("(none)" = "", setNames(demo_files, basename(demo_files)))),
@@ -60,7 +60,7 @@ ui <- fluidPage(
         tabPanel("Help", br(), helpText(HTML("
           <b>How to get a CSV.</b> TradingView: open the pair on the daily chart, then the chart menu, <i>Export chart data</i>.
           Investing.com: the pair's <i>Historical Data</i> page, daily, <i>Download</i>. Any file with a date or time column and
-          high, low and close (or price) columns works. Save it to <code>data/charts/</code> with the pair and date in the name.<br><br>
+          high, low and close (or price) columns works. Save it to <code>trading/charts/</code> with the pair and date in the name.<br><br>
           <b>How to read the result.</b> The view card decides the direction; this app only says <i>where</i> to trade.
           <b>Enter</b> means the price is inside a zone where at least two tools agree, reward to risk is at least 1.5 and RSI is not stretched.
           <b>Wait for zone</b> means the setup is fine but the price is not there yet. <b>Wait</b> means no valid setup.<br><br>
@@ -81,11 +81,11 @@ server <- function(input, output, session) {
     pair <- input$pair; dest <- tempfile(fileext = ".csv")
     ok <- tryCatch({ utils::download.file(fred_url(pair), dest, quiet = TRUE, mode = "wb"); TRUE }, error = function(e) FALSE)
     if (!ok) { showNotification("FRED download failed (no internet?). Download the CSV from fred.stlouisfed.org and load it instead.", type = "error", duration = 10); return() }
-    charts <- file.path(app_dir, "..", "..", "..", "data", "charts")
+    charts <- file.path(app_dir, "..", "charts")
     if (dir.exists(charts)) {
       keep <- file.path(charts, sprintf("%s_FRED-%s_daily_%s.csv", pair, FRED[[pair]], format(Sys.Date(), "%Y%m%d")))
       if (!file.exists(keep)) file.copy(dest, keep)
-      showNotification(paste("Saved", basename(keep), "to data/charts/ (add a line to its README)"), duration = 8)
+      showNotification(paste("Saved", basename(keep), "to trading/charts/ (add a line to its README)"), duration = 8)
     }
     fred_path(dest)
   })

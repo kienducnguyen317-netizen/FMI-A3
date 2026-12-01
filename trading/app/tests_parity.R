@@ -1,4 +1,4 @@
-# Run from output/tools/fx_ta_app: Rscript tests_parity.R
+# Run from trading/app: Rscript tests_parity.R
 # Checks that ta_core.R and ../fx_ta/fx_ta.py give identical numbers on the demo files.
 py <- function(csv, pair, view, out) system2("python3", c("../fx_ta/fx_ta.py", "--csv", csv, "--pair", pair, "--view", view, "--json"), stdout = out)
 py("demo/DEMO_SYNTHETIC_USDJPY_daily.csv", "USDJPY", "foreign_up", "/tmp/py_up.json")

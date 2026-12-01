@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """FX technical analysis: buy and sell zones under a macro view (ASM3 team plan, section 6.5).
 
-Python twin of the RStudio app (`output/tools/fx_ta_app/`); both implement the same rules, so a
+Python twin of the RStudio app (`trading/app/`); both implement the same rules, so a
 Claude session (no R) and a member in RStudio get the same levels from the same file.
 
 Usage
-  python3 output/tools/fx_ta/fx_ta.py --csv data/charts/USDJPY_daily.csv --pair USDJPY \
+  python3 trading/fx_ta/fx_ta.py --csv trading/charts/USDJPY_daily.csv --pair USDJPY \
       --view foreign_up [--entry 158.0] [--fixing 6.70] [--out analysis/] [--png]
 
 --view is the card's direction for the NON-USD currency:
@@ -438,8 +438,8 @@ def main():
     if a.fred:
         import urllib.request
         sid = FRED[a.pair.upper().replace("/", "")]
-        os.makedirs("data/charts", exist_ok=True)
-        a.csv = a.csv or f"data/charts/{a.pair.upper()}_FRED-{sid}_daily_{datetime.now():%Y%m%d}.csv"
+        os.makedirs("trading/charts", exist_ok=True)
+        a.csv = a.csv or f"trading/charts/{a.pair.upper()}_FRED-{sid}_daily_{datetime.now():%Y%m%d}.csv"
         urllib.request.urlretrieve(FRED_URL.format(sid), a.csv)
         print(f"Downloaded FRED {sid} to {a.csv}", file=sys.stderr)
     if not a.csv:

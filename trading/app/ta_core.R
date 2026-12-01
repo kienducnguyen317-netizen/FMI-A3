@@ -1,5 +1,5 @@
 # ta_core.R: FX technical analysis rules (team plan section 6.5).
-# R twin of output/tools/fx_ta/fx_ta.py. Same rules, same numbers: change both together.
+# R twin of trading/fx_ta/fx_ta.py. Same rules, same numbers: change both together.
 # Base R only, so the app needs just shiny, plotly and DT.
 
 PAIRS <- list(

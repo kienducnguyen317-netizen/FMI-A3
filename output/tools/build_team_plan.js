@@ -153,7 +153,7 @@ body.push(h1("1. The plan in one page"));
 body.push(...bullets([
   "**Two assignments, one deadline.** ASM2 (individual report on each member's assigned pair) and ASM3 (team trading report plus an individual interview) are both due **Friday 18 December 2026, 11:59 PM ICT**, each at 20% of the course and 1,000 words.",
   "**One analysis, used twice.** Each member writes a one-page **view card** for their pair before trading starts. The card is the core of that member's ASM2 forecast, the written macro view the lecturer expects before any trade, and the source of every trade note. ASM2 text itself stays in each member's own repository.",
-  "**New to trading? Read Appendix C first.** It explains currency pairs, buying and selling, profit and loss, stops and targets, and the chart tools, with worked examples and a step-by-step checklist for placing one trade.",
+  "**New to trading? Read Appendix C first, then follow Appendix D.** Appendix C explains currency pairs, buying and selling, profit and loss, stops and targets, and the chart tools, with worked examples. Appendix D is the step-by-step guide from view card to logged trade, including setting up R, the app and TradingView.",
   "**A proposed strategy is ready to discuss.** Section 6 pitches a hedging block for the three required purchases (about 13.5% of the account), two to four macro theses (CNY, JPY, EUR, and an AUD event trade) capped at about a fifth of the account, and USD cash for the rest, with loss limits and exposure caps.",
   "**Marks reward process, not profit.** The lecturer's Trading FAQ says marks go to research quality, justified decisions, a consistent strategy and critical reflection. A weak result with a documented, sound strategy can still score well.",
   "**The trading window is short and fixed.** Official performance starts at the platform reset (8 a.m. Wednesday 2 December in the lecturer's example, **to confirm**) and ends at the end of our own Week 7 class. The significant event we analyse must fall inside that window.",
@@ -362,7 +362,7 @@ body.push(...bullets([
   "**Stop and target.** Stop 0.5 ATR beyond the zone; first target at the next opposing zone or the 127.2% extension; reward to risk at least 1.5 to 1, or no trade. Take part of the position at the first target and move the stop to the entry price.",
   "**Events come first.** Zones are redrawn after every scheduled release. No zone entry in the 30 minutes before a release; after a surprise, the new swing defines the new zones.",
   "**CNY is different.** USD/CNY is managed around the daily fixing, so its zones are set by the distance from the fixing (and the trading band) rather than by Fibonacci levels.",
-  "**Record.** Each note gives the zone, the tools that agreed and the stop and target levels; a chart screenshot with the zones and the time visible is saved as `data/screenshots/<initials>_<yyyymmdd_hhmm>_<pair>.png`. Zones are drawn on **TradingView's free charts** (Fibonacci retracement tool, horizontal lines, EMA, RSI and ATR indicators; the free plan limits how many indicators fit on one chart), and the screenshot comes from its camera button. **Data:** the only free download available to the team is FRED (the Federal Reserve's daily H.10 rates: one rate per day, updated weekly). The team's zone finder app (`output/tools/fx_ta_app/`) downloads it with one button and gives a first set of zones, an ATR and the money per ticket; because it has no daily highs and lows, its stop buffer is 1.0 ATR instead of 0.5. The final levels are drawn on TradingView's free live chart, which also shows today's price.",
+  "**Record.** Each note gives the zone, the tools that agreed and the stop and target levels; a chart screenshot with the zones and the time visible is saved as `data/screenshots/<initials>_<yyyymmdd_hhmm>_<pair>.png`. Zones are drawn on **TradingView's free charts** (Fibonacci retracement tool, horizontal lines, EMA, RSI and ATR indicators; the free plan limits how many indicators fit on one chart), and the screenshot comes from its camera button. **Data:** the only free download available to the team is FRED (the Federal Reserve's daily H.10 rates: one rate per day, updated weekly). The team's zone finder app (`trading/app/`) downloads it with one button and gives a first set of zones, an ATR and the money per ticket; because it has no daily highs and lows, its stop buffer is 1.0 ATR instead of 0.5. The final levels are drawn on TradingView's free live chart, which also shows today's price.",
 ]));
 body.push(spacer(40));
 body.push(p("**Report use and critique.** The Trading Strategy section gives the technical layer one or two sentences: macro chose the direction, zones chose the price. Performance Evaluation tests it with our own data: compare each fill with the price at the time the card was written, and count how many stops and targets came from zones that held. The evidence that technical rules make money in currency markets is mixed and unstable, and the window is about seven trading days, so the report treats the zones as an execution and risk tool, not as a forecast. A peer-reviewed source on technical analysis in FX is added to the fetch list (row 25) for that critique."));
@@ -767,6 +767,49 @@ body.push(table(
   [2600, 7038],
 ));
 }
+
+
+// ---------- Appendix D: step-by-step guide ----------
+body.push(spacer(80));
+body.push(h1("Appendix D. Step-by-step guide: from view card to logged trade"));
+body.push(p("Everything here is free. The tools are in the team repository's `trading/` folder (GitHub: kienducnguyen317-netizen/FMI-A3). The words in bold are the names of buttons or menus."));
+body.push(h2("D.1 One-time setup (each member, about 30 minutes, before the reset)"));
+body.push(...numbered([
+  "**Get the repository.** Accept the GitHub invitation, then use **GitHub Desktop** (Clone repository) or the green **Code** button, **Download ZIP**. Working rules are in `docs/TEAM_SYNC.md`.",
+  "**Install R and RStudio** (both free) from posit.co, then in the RStudio **Console** type `install.packages(c(\"shiny\", \"plotly\", \"DT\"))` and press Enter.",
+  "**Test the app.** In RStudio open `trading/app/app.R` and click **Run App**. Pick a demo file (synthetic data, practice only) and look at the Chart and Plan tabs.",
+  "**Set up TradingView** (free account). Open each pair you trade (USDJPY, EURUSD, GBPUSD, AUDUSD, and USDCNY for the yuan), choose **D** (daily) at the top, and add from **Indicators**: EMA with length 20, EMA with length 50, and RSI (14). Add ATR (14) if the free plan allows; otherwise read ATR from the app. Save the layout.",
+  "**Check the platform's quotes.** On StockTrak, open the order screen for each currency and write down how it is quoted (for example USD/JPY 158.4, or CNH/USD 0.1497) and which button buys the foreign currency. Put this in your card. The TradingView chart StockTrak links to for the yuan is CNH/USD, where number up means the yuan is stronger.",
+  "**Create your files.** Copy `cards/_template.md` to `cards/<initials>_<PAIR>.md` and `trade-log/_template.csv` to `trade-log/<initials>.csv`. Write your card before the reset.",
+]));
+body.push(h2("D.2 Before every trade (about 10 minutes)"));
+body.push(...numbered([
+  "**Read your card:** the direction, the level that proves it wrong, and the next scheduled events. If a release is due in the next 30 minutes, stop and wait.",
+  "**Run the app:** choose the pair, click **Download the pair's daily rates from FRED**, choose what your card says. Note the verdict, the zone, the ATR, the stop, the target and the money per ticket. Check the date of the last bar: FRED updates weekly, so it can be several days old.",
+  "**Draw the zone on TradingView's live chart:** pick the drawing toolbar's **Fib Retracement** tool, click the start of the last clear move and then its end (for a move up: the low, then the high; for a move down: the high, then the low). Use completed swing points, never the candle still forming. The zone is between the 0.382 and 0.618 lines.",
+  "**Look for a second tool inside the zone:** an earlier turning point (support or resistance) or the EMA 20 or 50 line. One tool alone is not enough.",
+  "**Check the numbers** in the app's **Plan** tab, box **Check your own levels**: enter your entry, stop and target from TradingView. Go ahead only if the target is in the card's direction, reward to risk is at least 1.5, and the loss at the stop is within the USD 10,000 thesis limit.",
+  "**Take the screenshot:** TradingView camera icon, saved as `data/screenshots/<initials>_<yyyymmdd_hhmm>_<pair>.png` with the time visible.",
+  "**Tell the team:** post the pair, direction, size and levels in the team chat, and check **Order History** on StockTrak so nobody places the same order.",
+  "**Place the order on StockTrak:** buy or sell the currency against USD (there are no cross trades), within the deal limit. Check the fill price and amount once it appears.",
+  "**Record it straight away:** write the platform trade note (card, macro driver, zone, stop, target) and add a row to `trade-log/<initials>.csv`. Copy the `technical_zone` text from the app's **Report** tab.",
+  "**Agree who watches the stop and target,** and until when. If the platform has no automatic stop order, that person closes the trade by hand.",
+  "**Save your work to GitHub:** commit your trade-log, card and screenshot in GitHub Desktop, push, and open a pull request.",
+]));
+body.push(h2("D.3 Every day during the window"));
+body.push(...bullets([
+  "Check each open position against its stop and target, and against new events; close or keep it according to the card, never by moving the stop further away.",
+  "The data and evidence owner exports Trade Notes and Transaction history from StockTrak into `data/`.",
+  "If the view changes, add a dated line to the card's change log with the reason before trading on the new view.",
+]));
+body.push(h2("D.4 Asking Claude to help"));
+body.push(p("Each member can open a Claude session on the repository and use the bundled `fx-ta-analysis` skill. Start with: \"Read CLAUDE.md and STATUS.md. Fetch and merge origin/main first. I am member <initials>.\" Then, for example:"));
+body.push(...bullets([
+  "\"Analyse USDJPY with my card.\" Claude checks the card and calendar, runs the zone tool on FRED data, explains the result in plain words and gives a verdict.",
+  "\"Check my Fibonacci drawing\" with a TradingView screenshot. Claude checks the anchors, the quote direction and whether a second tool agrees.",
+  "\"Review my open positions.\" Claude compares each open trade with its stop and target and gives Hold, Take profit, Move stop to entry or Close.",
+]));
+body.push(p("Claude never places trades and never writes trade-log rows for you; it prepares the text for you to check and add. Its verdicts apply the team's rules to the data, and the decision stays with the team."));
 
 // ---------- document ----------
 const doc = new Document({

@@ -8,15 +8,15 @@ Finds buy and sell zones, stops and targets for one pair, in the direction the m
 
 ## Run it
 1. Install once in RStudio: `install.packages(c("shiny", "plotly", "DT"))`
-2. Open `output/tools/fx_ta_app/app.R` and click **Run App** (or `shiny::runApp("output/tools/fx_ta_app")`).
+2. Open `trading/app/app.R` and click **Run App** (or `shiny::runApp("trading/app")`).
 3. Load a CSV, pick the pair, choose what the card says. Read the verdict, then the Plan tab.
 
 ## Getting data (free: FRED)
 FRED is the only free download available to the team (TradingView export needs a paid plan; chart-scan extensions need payment).
 
-- **In the app:** pick the pair, click **Download the pair's daily rates from FRED**. The file is saved to `data/charts/` when the app runs inside the repository; add a line to `data/charts/README.md`.
+- **In the app:** pick the pair, click **Download the pair's daily rates from FRED**. The file is saved to `trading/charts/` when the app runs inside the repository; add a line to `trading/charts/README.md`.
 - **By hand:** fred.stlouisfed.org, search the series, *Download*, CSV. Series: USD/CNY `DEXCHUS`, USD/JPY `DEXJPUS`, EUR/USD `DEXUSEU`, GBP/USD `DEXUSUK`, AUD/USD `DEXUSAL` (all already quoted the way the app expects).
-- **Command line:** `python3 output/tools/fx_ta/fx_ta.py --fred --pair USDJPY --view foreign_up`
+- **Command line:** `python3 trading/fx_ta/fx_ta.py --fred --pair USDJPY --view foreign_up`
 
 **Limits of FRED data, and how the tools handle them**
 - One rate per day (noon New York), no high or low: the app runs in close-only mode, so ATR is the average daily close-to-close move, swings use closes, and the stop buffer is 1.0 ATR instead of 0.5.
@@ -39,7 +39,7 @@ Chart (save a PNG with the camera icon for the trade note), Plan (levels, money 
 | File | Role |
 |---|---|
 | `app.R` | The app |
-| `ta_core.R` | The rules (base R). Same rules as `output/tools/fx_ta/fx_ta.py`: change both together |
+| `ta_core.R` | The rules (base R). Same rules as `trading/fx_ta/fx_ta.py`: change both together |
 | `tests_parity.R` | Checks that R and Python give identical numbers on the demo files |
 | `demo/` | **Synthetic** price files for practice only. Never cite or trade from them |
 
