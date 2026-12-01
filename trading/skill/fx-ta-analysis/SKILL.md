@@ -142,7 +142,9 @@ Size: 1 ticket, about 1.5% of account; thesis risk about USD 200 (fees assumed U
 PRIMARY 1/4 (CNY reserve) | BUY CNY 500,000 vs USD | <date, time> | fill <rate>
 Reason for timing: card expects CNY strength, so buying early fixes the USD cost; benchmark: first ask after the reset
 ```
-**Exit (Take profit or Close):** the tag of the trade it closes (`closes SPEC n`), fill, P&L as shown by the platform, and the reason (target reached, stop reached, card invalidated, event risk). A closing order is a transaction and needs its own note whether or not it counts towards the 15 (open question Q16).
+**Exit (Take profit, Trim or Close):** the tag of the trade it closes (`closes SPEC n`), how many tickets, fill, P&L as shown by the platform, the reason (target reached, RSI stretched at 1R or more, stop reached, card invalidated, event risk) and the new stop on any tickets left.
+
+**Add:** a new SPEC entry note that names the position it adds to (`adds to SPEC n`), the zone it was placed in, and the thesis loss at the unchanged stop. A closing order is a transaction and needs its own note whether or not it counts towards the 15 (open question Q16).
 
 Rules for every note: written at the time of the trade, never reconstructed later; fill and time from the platform; every claim the report will make about the trade must be traceable to this note.
 
