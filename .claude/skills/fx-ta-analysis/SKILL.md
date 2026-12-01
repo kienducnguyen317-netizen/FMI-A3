@@ -162,17 +162,16 @@ Verdict words (only these): **Enter: buy X** or **Enter: sell X** (add "half siz
 ---
 
 ## Trade note (every transaction)
-Give the note as a short block the member pastes into the platform's trade note field, then the matching `trade-log/<initials>.csv` row for them to check and add (never written by Claude). Fields follow decision D6 in the plan. For a `Wait` or `Stay out` verdict give no note; give a one-line "watch" instead (the level and event to wait for).
+Give the note as a short block the member pastes into the platform's trade note field, then the matching `trade-log/<initials>.csv` row for them to check and add (never written by Claude). The note follows decision D6 in the plan, shortened to four lines (author decision, 1 December 2026); the trade-log row still carries the full D6 fields. For a `Wait` or `Stay out` verdict give no note; give a one-line "watch" instead (the level and event to wait for).
 
-**Entry (SPEC):**
+**Entry (keep it to four lines: the trade, why, the entry, the exit levels):**
 ```
-SPEC n/15 | BUY CNY 500,000 vs USD | 2026-12-02 09:40 ICT | fill 0.14924 (CNH/USD; USD/CNH 6.701)
-Card kn-USDCNY-v1 (ASM2 USD/CNY forecast, s.3: managed appreciation)
-Macro driver: <driver and dated source>
-Trigger: pullback into zone after <event, date, source>; expectation priced: <what the market expected>
-Zone 0.14903-0.14945 (Fib 61.8% + 20 Nov low) | stop 0.14888 | target 0.15013 | RR 2.5
-Size: 1 ticket, about 1.5% of account; thesis risk about USD 200 (fees assumed USD 10 each way)
+BUY CNY 500,000 vs USD | 2026-12-02 09:40 ICT | fill 6.6820
+Why: kn-USDCNY-v1: CNY expected to strengthen (managed appreciation)
+Entry: pullback into 6.67275-6.68805 (Fibonacci + EMA50)
+Stop 6.69280 | Target 6.64800 | Reward to risk 2.6 | Risk about USD 159
 ```
+Fill and time come from the platform; the card ID and one-line driver come from the member's card. Levels are given in the pair's market convention (USD/CNY here); add the CNH/USD conversion only if the member asks. If the brief or the plan's decision D6 requires the trigger event, add one line: `Trigger: <event, date>`.
 **Required purchase (PRIMARY):**
 ```
 PRIMARY 1/4 (CNY reserve) | BUY CNY 500,000 vs USD | <date, time> | fill <rate>
