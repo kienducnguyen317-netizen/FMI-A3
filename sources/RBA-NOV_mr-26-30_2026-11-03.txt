@@ -1,0 +1,23 @@
+Source key: RBA-NOV
+Citation: Reserve Bank of Australia (2026) Statement by the Monetary Policy Board: Monetary Policy Decision, Media Release 2026-30, 3 November 2026.
+URL: https://www.rba.gov.au/media-releases/2026/mr-26-30.html
+Accessed: 1 December 2026 (WebFetch)
+Form: model-processed extract of the page text. Not a verbatim copy; not yet read in full by the author. Time of release, next meeting date, minutes, media conference and Statement on Monetary Policy are not in the extract.
+Rank: A (official)
+
+DECISION
+- Cash rate target increased by 25 basis points to 4.85% (from 4.60%). Vote: 6 for the increase; 3 for leaving the target unchanged.
+
+OUTLOOK
+- Inflation expected to remain above 3% for the coming year and elevated through much of 2027; not expected to reach the top of the 2 to 3% target range until late 2027, about three quarters later than previously forecast.
+- Unemployment projected to rise by more than the August forecasts; growth to slow further over the coming year.
+
+REASONS
+- Underlying inflation broadly based; capacity pressures a little tighter than estimated; higher fuel prices, linked to the Middle East conflict, passed through to other goods and services; firms report cost pressures and plan price rises; upside risk to inflation expectations; rapid price growth for technology-related goods linked to AI investment.
+- Earlier increases have tightened financial conditions (housing prices down significantly, unemployment up); business investment, including data centres, forecast stronger near term.
+
+GUIDANCE
+- The Board will keep doing what it considers necessary to return inflation sustainably to target, stay attentive to data, and sees policy as well placed to respond.
+
+NOTE
+- The release gives no current inflation rate. The 7 to 8 December meeting date comes from RBA Media Release 2025-02 (not fetched here; see the fetch list). The dropped "increasing the cash rate target further if needed" wording is attributed to this release by WATC (see WATC source), not shown in this extract.

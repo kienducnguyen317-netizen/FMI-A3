@@ -1,0 +1,13 @@
+Source key: BLS-CPI
+Citation: U.S. Bureau of Labor Statistics (2026) Consumer Price Index news release, October 2026 (USDL-26-1685), embargoed until 8:30 a.m. ET, Tuesday 10 November 2026.
+URL: https://www.bls.gov/news.release/cpi.htm
+Accessed: 1 December 2026 (WebFetch, characters 0 to 100,000 of 218,830)
+Form: model-processed extract. Not a verbatim copy; not yet read in full by the author. Truncated partway through Table 2.
+Rank: A (official)
+
+- All items, month on month: +0.4% seasonally adjusted in October, after +0.6% in September; unadjusted +0.2% (Table 1).
+- All items, 12-month change: not published for October 2026.
+- Core (less food and energy): +0.3% seasonally adjusted, the same as September and August; no core 12-month change published.
+- Missing data: BLS did not collect October 2025 survey data because of a lapse in appropriations, and most CPI series have no October 2025 index, so October 2026 12-month changes cannot be published for those indexes. The page refers to an online guide on approximating missing data.
+- Next release: November 2026 CPI on Thursday 10 December 2026 at 8:30 a.m. ET (8:30 p.m. in Vietnam).
+- Not in this extract: the September 12-month figure (3.7%, reported by the research run from BLS Table 4), which is unverified here.

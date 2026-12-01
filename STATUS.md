@@ -13,7 +13,7 @@ As at 1 December 2026. Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interv
 
 ## Author to do now
 1. Supply the team facts listed at the end of `docs/decisions_log.md` (team name, members, campus, tutorial lecturer, class day and time, who writes which section).
-2. Open the sources listed in fetch list row 21 and save them to `sources/`; the research figures are leads until you do.
+2. `sources/` now holds 10 extracts (index in `sources/_index.md`), made by Claude with WebFetch and not verbatim. Open each original, save the PDF or a screenshot beside it (fetch list row 21), and retrieve the Eurostat, BLS, Japan and China inflation releases (row 22). The research figures stay leads until you do. Verification pass 1 corrected the H.10 values (the "23 Nov" set is withdrawn; 20 Nov values are used) and flagged two unverified claims.
 3. Ask the lecturer the open questions in `docs/decisions_log.md`, at least Q1, Q2, Q15 to Q18 (trading end, word count, case limits, fee and cost measure).
 4. Each member copies `trade-log/_template.csv` to `trade-log/<initials>.csv` and logs every transaction as it happens (PRIMARY or SPEC, with the running count); run the checker daily. Set up the shared repository as in `docs/TEAM_SYNC.md`.
 5. When trading ends, export Trade Notes and Transaction history (Excel) into `data/` untouched.

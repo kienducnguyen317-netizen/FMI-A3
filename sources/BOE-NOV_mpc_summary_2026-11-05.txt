@@ -1,0 +1,27 @@
+Source key: BOE-NOV
+Citation: Bank of England (2026) Bank Rate increased to 4%: Monetary Policy Summary and Minutes, November 2026, Monetary Policy Committee, published 5 November 2026 (meeting ended 4 November 2026).
+URL: https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026
+Accessed: 1 December 2026 (WebFetch)
+Form: model-processed extract of the page text (minutes paragraphs 1 to 25 and member statements appear complete). Not a verbatim copy; not yet read in full by the author. The November Monetary Policy Report and its boxes are not included.
+Rank: A (official)
+
+DECISION AND VOTE
+- Bank Rate raised by 0.25 points to 4% (from 3.75% set in September 2026). Vote 8 to 1: eight for +0.25; Catherine Mann for +0.5 to 4.25%.
+
+INFLATION
+- UK CPI 3.5% in September 2026; direct energy effects contributed about 1 percentage point.
+- Staff projections: headline CPI about 4.5% in 2027 Q1 and about 5% in 2027 Q2 (about 1.25 points above the July 2026 Report for Q1); falling later as energy effects fade and policy bears down. Budget measures expected to lower CPI by 0.25 points by 2027 Q2.
+- Energy: Brent and UK gas futures averaged USD 108 a barrel and 216 pence per therm over the 15 working days to 27 October (38% and 81% above the July Report). The Middle East conflict was in its ninth month.
+
+REASONS
+- Energy prices have built pipeline inflationary pressure; activity data stronger than expected; evidence of second-round effects limited but the risk has risen since September. Many members judged policy still restrictive, though sensitive to the measure used.
+
+GUIDANCE
+- Policy is not on a pre-set path; the MPC will assess evidence meeting by meeting and adjust Bank Rate as needed to return CPI to 2% in the medium term. Members differed: Bailey, Lombardelli, Greene and Pill signalled further rises possible or likely; Taylor said this was not the start of a hiking cycle.
+- Market expectations (per the minutes): median expected Bank Rate 4% in November and 4.25% in February 2027, below the market short-term rate curve.
+
+NEXT MEETING
+- Next Bank Rate decision 17 December 2026. (The page also refers to minutes of a "16 December meeting" published 17 December; treat the date detail as unresolved.)
+
+NOTE
+- This page gives UK CPI 3.5% for September. A BoE rates page reported by the research run showed 3.6%; unresolved.

@@ -1,0 +1,20 @@
+Source key: FED-H10
+Citation: Board of Governors of the Federal Reserve System (2026) Foreign Exchange Rates, H.10 (weekly release dated 23 November 2026), noon buying rates in New York.
+URLs: https://www.federalreserve.gov/releases/h10/current/ (table) and https://www.federalreserve.gov/releases/h10/hist/ (country data index; "Last Update: November 23, 2026", links only, no values)
+Accessed: 1 December 2026 (WebFetch)
+Form: model-processed extract of the page tables. Not a verbatim copy; not yet read in full by the author. The page headers show month and day only; 2026 is taken from the release date. Save a screenshot or the data download beside this file.
+Rank: A (official)
+
+TABLE (release of 23 November 2026; values for 16 to 20 November)
+Unit: euro, Australian dollar and pound are USD per currency unit; yen and yuan are currency units per USD.
+
+| Currency | 16 Nov | 17 Nov | 18 Nov | 19 Nov | 20 Nov |
+| EUR (USD per EUR) | 1.1004 | 1.1016 | 1.0968 | 1.0981 | 1.0981 |
+| AUD (USD per AUD) | 0.6749 | 0.6741 | 0.6714 | 0.6672 | 0.6639 |
+| GBP (USD per GBP) | 1.3185 | 1.3217 | 1.3151 | 1.3114 | 1.3104 |
+| JPY (JPY per USD) | 159.6500 | 159.2700 | 159.2500 | 159.7600 | 158.7600 |
+| CNY (CNY per USD) | 6.6642 | 6.6659 | 6.6676 | 6.6665 | 6.6770 |
+
+IMPORTANT NOTE
+- This verified table ends on 20 November 2026. The research run reported "23 November" values (EUR/USD 1.0894, AUD/USD 0.6621, GBP/USD 1.3023, USD/JPY 159.28, USD/CNY 6.6643) that are NOT in this table; their source and date are unverified. Use the 20 November values above until the 23 November daily values are found in the H.10 data download.
+- The page also carries a memo section of dollar indexes (Broad, AFE, EME), not extracted here.

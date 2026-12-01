@@ -1,0 +1,24 @@
+Source key: ECB-ACC
+Citation: European Central Bank (2026) Account of the monetary policy meeting of 28-29 October 2026, Frankfurt am Main, published 26 November 2026.
+URL: https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html
+Accessed: 1 December 2026 (WebFetch, two passes: characters 0 to 100,000 and the remainder)
+Form: model-processed extract. Not a verbatim copy; not yet read in full by the author. The join between the two passes cuts a sentence on inflation risks.
+Rank: A (official)
+
+DECISION AND RATES
+- All members agreed to keep the three key ECB rates unchanged. Deposit facility rate 2.50%, after hikes in June and September 2026. Previous meeting 9 to 10 September.
+- Some members said they could have supported a hike now: the deposit rate remained within staff estimates of neutral and waiting carried small option value.
+
+ECONOMY AND INFLATION
+- Headline HICP 3.8% in September (3.2% in August), above expectations; energy inflation 18.9% (14.3%); core 2.5% (2.4%); services 3.2%; goods 1.1%.
+- Composite PMI 51.9 (October); unemployment 6.4% (August); negotiated wage growth tracked at 2.5 to 2.8% for the rest of 2026 and averaging 2.6% in the first three quarters of 2027; medium- to longer-term inflation expectations anchored near 2%.
+- Risks to inflation skewed to the upside (Middle East conflict; Russia's war against Ukraine); risks to growth to the downside. Downside inflation risks include conflict resolution, weaker second-round effects, higher long rates, and an AI-related equity or credit repricing.
+
+WAS TIGHTENING SUFFICIENT?
+- The question was raised and left open. SOME members argued the tightening so far was not enough to return inflation to target given the size and persistence of the shock; OTHERS argued tighter financial conditions and weaker loan demand were already dampening demand.
+
+MARKET PRICING (as described in the account)
+- OIS briefly priced more than four further 25 bp hikes over 12 months after the September meeting, later just under three; term-premia-adjusted pricing pointed to a peak deposit rate near 3%; the Survey of Monetary Analysts median expected one more hike. Brent up 13% to USD 115 a barrel; gas up 22% to EUR 97/MWh since the previous meeting.
+
+GUIDANCE
+- No pre-commitment to a path; data-dependent, meeting by meeting. Communication to say another hike would likely be necessary unless the inflation outlook improved significantly. The December meeting, with projections to 2029, is a reasonable point to reassess; markets expected a hike then.

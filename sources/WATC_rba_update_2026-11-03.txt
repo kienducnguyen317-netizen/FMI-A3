@@ -1,0 +1,12 @@
+Source key: WATC
+Citation: Western Australian Treasury Corporation (2026) RBA Update November 2026, Market Updates, 3 November 2026.
+URL: https://www.watc.wa.gov.au/media/b3sff5ni/rba-update-november-2026.pdf
+Accessed: 1 December 2026 (WebFetch)
+Form: model-processed extract. Not a verbatim copy; not yet read in full by the author.
+Rank: A/C (state treasury; market commentary; the "Comment" section is the author's opinion)
+
+- Decision: RBA raised the cash rate by 25 basis points to 4.85%, an 18-year high; matched market expectations (not a surprise); vote 6 to 3, with three preferring no change.
+- Guidance change: the post-meeting statement dropped its reference to raising the cash rate further if needed; the Board will keep monitoring and respond if necessary; the Governor declined to rule out future hikes.
+- Market reaction (no clock times given; "at the time of writing", shortly after the decision): 3-year Commonwealth bond yield 4.86% to 4.77% (down 9 bp); 10-year 5.14% to 5.08% (down 6 bp); AUD/USD 0.7001 to 0.6976 (down about 0.36%, described as slight); ASX 200 closed up 0.3%.
+- The page attributes the easing in hike expectations to the split vote together with signs of a likely pause.
+- Gap: no timestamps, so the reaction levels cannot be reproduced exactly.

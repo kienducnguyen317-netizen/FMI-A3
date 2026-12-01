@@ -1,0 +1,38 @@
+Source key: BIS-TRI
+Citation: Bank for International Settlements (2025) OTC foreign exchange turnover in April 2025, BIS Triennial Central Bank Survey, 30 September 2025.
+URL: https://www.bis.org/statistics/rpfx25_fx.htm
+Accessed: 1 December 2026 (WebFetch)
+Form: model-processed extract of the page text. Numbers as returned; narrative paraphrased. Not a verbatim copy; not yet read in full by the author. Save the PDF beside this file.
+Rank: A (official, intergovernmental)
+
+BASIS
+2025 BIS Triennial Central Bank Survey, conducted in April 2025 across 52 jurisdictions and more than 1,100 banks and dealers. Figures are preliminary; final data due in the December 2025 BIS Quarterly Review.
+
+GLOBAL TURNOVER
+- Global OTC FX turnover: USD 9.6 trillion per day in April 2025 (net-net basis, all instruments); USD 7.5 trillion in 2022; up 28%.
+- Activity spiked after early-April 2025 trade policy announcements.
+
+BY INSTRUMENT (2025; share 2025 vs 2022)
+- FX spot: USD 3 trillion; 31% vs 28%; turnover 42% higher than 2022.
+- Outright forwards: USD 1.8 trillion; 19% vs 15%; up 60%.
+- FX swaps: USD 4 trillion; 42% vs 51%; up 5%; lowest share since 2010.
+- FX options: 7% vs 4%; turnover more than doubled.
+- Currency swaps: about 2%.
+
+CURRENCY SHARES (share of trades with the currency on one side; 2025, 2022)
+- USD 89.2% (88.4%); EUR 28.9% (30.6%); JPY 16.8% (about unchanged); GBP 10.2% (12.9%); CNY 8.5% (rising since 2013); CHF 6.4%; AUD about 6% (stable); CAD about 6%; SGD about 2%; HKD 3.8% (2.6%).
+
+PAIRS
+- All top 10 pairs include the USD. USD/CNY turnover up 59%, share 8.1% (6.6% in 2022); USD/CHF up 60%, 4.9%; USD/HKD up 95%, 3.6%.
+- Shares for the other top-10 pairs are not given in the text.
+
+COUNTERPARTIES AND GEOGRAPHY
+- Inter-dealer USD 4.4 trillion (46%); other financial institutions USD 4.8 trillion (50%); non-financial customers 5%.
+- UK about 38%; US about 19%; Singapore 11.8%; Hong Kong 7.0%; top four about 75% (net-gross basis).
+
+GAPS AND CAVEATS
+- Tables 1 to 6, Graphs 1 to 3 and the annex are not reproduced here.
+- Headline USD 9.6 trillion is net-net; the 75% location share is net-gross: not directly comparable.
+- The page's Singapore 2022 share is inconsistent internally (9.5% vs 9%).
+- Notional turnover measures how much trades, not what it costs to trade; April 2025 was unusually volatile.
+- The CNY share in the BIS Quarterly Review (December 2025), reported by the research run as 8.8%, was not checked here; this page gives 8.5% (preliminary).

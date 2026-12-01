@@ -1,0 +1,25 @@
+Source key: CHEUNG19
+Citation: Cheung Y-W, Chinn MD, Garcia Pascual A and Zhang Y (2019) 'Exchange rate prediction redux: new models, new data, new currencies', Journal of International Money and Finance, 95:332-362. Online 21 March 2018. doi:10.1016/j.jimonfin.2018.03.010
+URL (author-posted version): https://users.ssc.wisc.edu/~mchinn/Cheung_Chinn_GarciaPascual_Zhang_JIMF2019.pdf
+Accessed: 1 December 2026 (WebFetch, characters 0 to 100,000 of 117,644)
+Form: model-processed extract. Not a verbatim copy; not yet read in full by the author. Appendix C (partial) and D and the reference list are not in the extract. Save the PDF beside this file.
+Rank: B (peer-reviewed). Age: published 2019, older than five years: say so in the text, and cite as the best measure found unless a newer one is retrieved.
+
+DESIGN
+- Extends Meese and Rogoff (1983). Eight model families plus a driftless random walk benchmark: uncovered interest parity; relative PPP (error-correction and first-difference); sticky-price monetary; behavioural equilibrium (BEER); Taylor-rule fundamentals; real interest differential with shadow rates; sticky-price monetary augmented with VIX and TED spread; yield-curve slope.
+- Horizons: 1, 4 and 20 quarters. Metrics: mean squared error, direction of change, cointegration-based consistency.
+- Data: quarterly, 1973Q2 to 2014Q4, for the US against CAD, GBP, JPY, CHF and EUR (euro from 1999). Out-of-sample periods I (1983Q1 to 2014Q4), II (2001Q1 to 2014Q4), III (2007Q4 to 2014Q4). Rolling-window estimation.
+- NOT covered: AUD and CNY.
+
+FINDINGS
+- MSE: no model consistently beats the random walk at short horizons. Of 462 MSE ratios, 196 significant at 10%: 124 favour the random walk, 72 the structural model (about 16.2%).
+- PPP in error-correction form does best at long horizons (beats the random walk in 28 of 39 cases by MSE; 21 of 26 at one- and five-year horizons).
+- Direction of change: structural models significantly better in 134 of 462 cases (about 29%), 27 significantly worse; success clusters at the 20-quarter horizon (62 of 134).
+- Interest rate parity works only occasionally, mainly at long horizons and in the later periods.
+- Consistency: 275 of 462 forecasts (59.5%) cointegrated with spot rates; unit elasticity rejected in almost all cases.
+- New models (Taylor rule, real rate, augmented sticky-price, yield curve) did poorly overall: 20 significant successes against 65 significant underperformances on MSE; yield curve works in periods I and II but breaks down in III.
+- Results are sensitive to currency, period and metric; no consistent winner.
+
+LIMITATIONS STATED
+- Identifies models with empirical content, not the best forecaster; ex post setup favours first-difference models; linear OLS only; homogeneous Taylor coefficients; short euro sample.
+- The shortest horizon (one quarter) is longer than the two-week trading window.

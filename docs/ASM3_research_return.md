@@ -1,6 +1,6 @@
 # ASM3 research return
 
-Access status key: **open**; **retrieved** (full text supplied by the author and read); **extract** (verified from an abstract or search extract only; re-check before citing). **Via assistant** means a delegated search agent opened the page; the author has not seen it. Under the source rules in `report-instructions`, nothing is cited or evaluated until read in full, so every row below is a lead until the author or cite-audit opens the source. Figures are tagged REPORTED in `docs/ASM3_evidence_log.md` for the same reason.
+Access status key: **open**; **retrieved** (full text supplied by the author and read); **extract** (verified from an abstract or search extract only; re-check before citing); **extract read** (a WebFetch extract of the page was read by Claude on 1 December 2026 and saved in `sources/`; still not a verbatim copy, so the author opens the original before citing). **Via assistant** means a delegated search agent opened the page; the author has not seen it. Under the source rules in `report-instructions`, nothing is cited or evaluated until read in full, so every row below is a lead until the author or cite-audit opens the source. Figures are tagged REPORTED in `docs/ASM3_evidence_log.md` for the same reason.
 
 Source ranks: **A** official primary (central bank, statistics office, BIS); **B** peer-reviewed research; **C** professional analysis; **D** quality press or aggregator, a pointer only; **E** auto-generated or low-quality page, never used for facts.
 
@@ -8,6 +8,7 @@ Source ranks: **A** official primary (central bank, statistics office, BIS); **B
 | Date | Version | Change |
 |---|---|---|
 | 1 December 2026 | v1 | First research run (extended research, about 11:00 ICT) against `docs/ASM3_research_map.md`. Scope: facts to 1 December 2026; nothing from inside the trading window. No source read in full by the author. |
+| 1 December 2026 | v1.1 | Verification pass 1: ten sources re-fetched and saved as extracts in `sources/` (see "Verification pass 1" below). Corrects the H.10 values, the Daniel, Hodrick and Lu initials, the BIS CNY vintage and the Cheung currency set; flags two claims as unverified. |
 
 **Data-quality warning.** Several 2026 web pages are auto-generated and contradict official releases (one gave the BoJ rate as 0.25% against an official 1.25%; one gave Japan's CPI as 2.4% against an official 2.3%; one news service's automated commentary reads the PBoC fixing in the wrong direction). Use official or named-institution figures only. Cite figures, not that commentary.
 
@@ -39,14 +40,16 @@ Source ranks: **A** official primary (central bank, statistics office, BIS); **B
 ## Verified findings (all REPORTED until opened by the author)
 
 ### ES.Q1: global factors, 1 September to about 30 November 2026
-| Pair or index | 1 Sep | 23 Nov (Fed H.10) | About 30 Nov (press, rank D) | Change | USD direction |
+| Pair or index | 1 Sep (unverified, E02) | 20 Nov (Fed H.10, verified in extract) | About 30 Nov (press, rank D) | Change 1 Sep to 20 Nov | USD direction |
 |---|---|---|---|---|---|
-| DXY | 99.57 | n/a | 104.08 to 104.44 | +4.5% to +4.9% | Stronger |
-| EUR/USD | 1.1593 | 1.0894 | 1.0886 to 1.0901 | about -6.0% | Stronger |
-| AUD/USD | 0.7161 | 0.6621 | about 0.6648 | about -7.5% | Stronger |
-| GBP/USD | about 1.353 | 1.3023 | n/a | about -3.8% | Stronger |
-| USD/JPY | 160.03 | 159.28 | 159.44 | about -0.5% | Flat |
-| USD/CNY | 6.7202 | 6.6643 | 6.6523 | about -0.8% | Slightly weaker |
+| DXY | 99.57 | n/a | 104.08 to 104.44 | +4.5% to +4.9% to about 30 Nov | Stronger |
+| EUR/USD | 1.1593 | 1.0981 | 1.0886 to 1.0901 | about -5.3% | Stronger |
+| AUD/USD | 0.7161 | 0.6639 | about 0.6648 | about -7.3% | Stronger |
+| GBP/USD | about 1.353 | 1.3104 | n/a | about -3.1% | Stronger |
+| USD/JPY | 160.03 | 158.76 | 159.44 | about -0.8% | Flat |
+| USD/CNY | 6.7202 | 6.6770 | 6.6523 | about -0.6% | Slightly weaker |
+
+Correction (verification pass 1): the run reported "23 Nov" values (EUR/USD 1.0894, AUD/USD 0.6621, GBP/USD 1.3023, USD/JPY 159.28, USD/CNY 6.6643). The fetched H.10 weekly table ends on 20 November, and those values are not in it; their source is unknown. The 20 November column above is from the fetched table (`sources/FED-H10_weekly_release_2026-11-23.txt`). The 1 September values and the press levels are still unverified.
 
 - Fed broad trade-weighted dollar index: monthly average 119.2152 (September), 121.4781 (October), 123.9881 on 27 November 2026 (G.5/H.10). Consistent with the DXY rise; different basket.
 - FOMC raised the target range by 25 bp to 3.75 to 4.00% on 16 September; held on 28 October by 10 to 2 (Hammack and Cook dissented for a hike). A 25 bp hike on 9 December is priced as near-certain (CME FedWatch via a Reuters relay, rank D).
@@ -58,16 +61,16 @@ Source ranks: **A** official primary (central bank, statistics office, BIS); **B
 | Economy | Policy rate (last decision) | Latest inflation (release) |
 |---|---|---|
 | United States | 3.75 to 4.00% (held 28 Oct; +25 bp 16 Sep) | CPI 3.7% y/y Sep; Oct +0.4% m/m |
-| Euro area | Deposit rate 2.50% (held 29 Oct; +25 bp effective 16 Sep) | HICP 4.0% y/y Oct (final 18 Nov); November flash due 1 Dec, 11:00 CET |
+| Euro area | Deposit rate 2.50% (held 29 Oct; +25 bp effective 16 Sep) | HICP 3.8% y/y Sep (ECB account, read); 4.0% Oct per the run is unverified; November flash due 1 Dec |
 | Japan | About 1.25% (held 30 Oct, 8 to 1; hikes 16 Jun and 18 Sep) | CPI 2.3% y/y Oct (20 Nov); ex-fresh food 2.2% |
 | China | Overnight reverse repo 1.25% from 2 Nov; 1-year LPR 3.00% (unchanged 20 Nov) | CPI 0.7% y/y Oct (9 Nov); PPI +5.7% |
 | United Kingdom | 4.00% (raised 5 Nov, 8 to 1) | CPI 3.5% Sep per MPC; BoE page shows 3.6% (unresolved) |
 | Australia | 4.85% (raised 3 Nov, 6 to 3) | Not retrieved |
 
-- ECB account (26 November): tightening "so far was not sufficient" to return inflation to target; market pricing points to a peak deposit rate near 3%.
+- ECB account (26 November): the Council was split on whether tightening so far is sufficient (some members said not; others said tighter financial conditions are already dampening demand); no pre-commitment, and the December meeting is the point to reassess. Term-premia-adjusted market pricing pointed to a peak deposit rate near 3%.
 - PBoC: from 2 November daily overnight reverse repos at 1.25%, 15 bp below the old 7-day anchor; read by analysts as a de facto easing.
 - BoJ: held 30 October (Takata dissented for 1.5%); guidance, as quoted by secondary sources, is to keep raising rates.
-- BoE: "not on a pre-set path". RBA: inflation "broadly based"; dropped the explicit tightening bias on 3 November.
+- BoE: "not on a pre-set path" (read in the extract). RBA: inflation "broadly based" (read); the dropped tightening bias is attributed to the 3 November statement by WATC.
 - US-over-others rate spreads described by J.P. Morgan as the widest since the 1980s (via a press relay, rank D).
 
 ### ES.Q3: dated institutional views
@@ -92,20 +95,22 @@ Source ranks: **A** official primary (central bank, statistics office, BIS); **B
 
 ### S1: strategy evidence
 - **Rates and inflation (context, not a forecast).** Ten-day interest accruals are small: AUD versus JPY 3.60 points a year is about 0.10%; USD versus JPY about 0.07%; GBP versus EUR about 0.04%. AUD/USD's three-month fall of about 7.5% is about 0.12% per trading day, so price moves dominate. Whether the platform credits interest is unknown.
-- **Theory against a random walk (Cheung et al. 2019, JIMF 95:332-362, rank B, extract).** Eight model families (UIP, relative PPP, sticky-price monetary, Taylor-rule, yield-curve, behavioural equilibrium) against a driftless random walk at one quarter to five years: "no model consistently outperforms a random walk", short horizons hardest; some models do better on direction of change; PPP and error-correction models do best at long horizons. The shortest horizon (one quarter) is longer than the trading window, so results at days are inferred to be weaker. Meese and Rogoff (1983) is base knowledge only.
-- **Carry (Daniel, Hodrick and Lu 2017, Critical Finance Review 6(2):211-262, rank B, extract).** Dollar-neutral G10 carry has positive average returns but is highly negatively skewed, with drawdowns above 10% for some trades; time-varying dollar exposure is central. BIS Bulletin No. 90: small steady returns in calm markets, sharp losses when volatility spikes; yen-funded trades hit hardest in August 2024.
+- **Theory against a random walk (Cheung et al. 2019, JIMF 95:332-362, rank B, extract read; covers CAD, GBP, JPY, CHF and EUR against the USD only, so it says nothing directly about AUD or CNY).** Eight model families (UIP, relative PPP, sticky-price monetary, Taylor-rule, yield-curve, behavioural equilibrium) against a driftless random walk at one quarter to five years: "no model consistently outperforms a random walk", short horizons hardest; some models do better on direction of change; PPP and error-correction models do best at long horizons. The shortest horizon (one quarter) is longer than the trading window, so results at days are inferred to be weaker. Meese and Rogoff (1983) is base knowledge only.
+- **Carry (Daniel, Hodrick and Lu 2017, Critical Finance Review 6(2):211-262, rank B, extract read to Section 7).** Dollar-neutral G10 carry has positive average returns but is highly negatively skewed and exposed to considerable downside risk; the dollar component is central (about 60% of the equal-weighted premium, per the authors). The earlier claim of drawdowns above 10% for some trades is UNVERIFIED: the drawdown section was cut off in the extract. BIS Bulletin No. 90: small steady returns in calm markets, sharp losses when volatility spikes; yen-funded trades hit hardest in August 2024.
 - **CNY management.** The PBoC publishes a daily USD/CNY midpoint at about 09:15 Beijing time (about 08:15 ICT); spot may trade within 2% of it (secondary report; official rule text not opened). The first fixing after the platform reset is about 15 minutes after it. Counter-cyclical factor: no official text retrieved.
-- **Dealer-market liquidity (BIS Triennial Survey 2025, April 2025 data, rank A, partial).** Global OTC FX turnover averaged USD 9.6 trillion a day (up 28% from USD 7.5 trillion in 2022); USD on one side of 89.2% of trades; spot 31%, outright forwards 19%; USD/CNY turnover up 59%; AUD the seventh most traded currency, AUD/USD the sixth most traded pair (RBA). Notional turnover is not a spread, and April 2025 was unusually volatile.
-- **Tranching.** No study opened. Two labelled inferences: near-random-walk prices mean splitting does not lower the expected average cost, only its dispersion; and each ticket carries a fixed fee (USD 10 assumed). At 23 November rates the limits force at least 10 primary tickets (JPY 4, EUR 2, CNY 4), about USD 100 in fees.
-- **Fee as a share of ticket value (USD 10 fee, 23 Nov H.10 rates; DERIVED).**
+- **Dealer-market liquidity (BIS Triennial Survey 2025, April 2025 data, rank A, partial).** Global OTC FX turnover averaged USD 9.6 trillion a day (up 28% from USD 7.5 trillion in 2022); USD on one side of 89.2% of trades; spot 31%, outright forwards 19%; USD/CNY turnover up 59% and CNY on one side of 8.5% of trades in the preliminary release (the run's 8.8% is from a later BIS vintage not seen here); AUD the seventh most traded currency, AUD/USD the sixth most traded pair (RBA). Notional turnover is not a spread, and April 2025 was unusually volatile.
+- **Tranching.** No study opened. Two labelled inferences: near-random-walk prices mean splitting does not lower the expected average cost, only its dispersion; and each ticket carries a fixed fee (USD 10 assumed). At 20 November rates the limits force at least 10 primary tickets (JPY 4, EUR 2, CNY 4), about USD 100 in fees.
+- **Fee as a share of ticket value (USD 10 fee, 20 Nov H.10 rates; DERIVED).**
 
 | Currency | Minimum ticket (USD value) | Fee share | Maximum ticket (USD value) | Fee share |
 |---|---|---|---|---|
-| AUD | 10,000 (6,621) | 0.15% | 100,000 (66,210) | 0.015% |
-| EUR | 10,000 (10,894) | 0.09% | 50,000 (54,470) | 0.018% |
-| GBP | 10,000 (13,023) | 0.08% | 50,000 (65,115) | 0.015% |
-| CNY | 100,000 (15,005) | 0.07% | 500,000 (75,027) | 0.013% |
-| JPY | 5,000,000 (31,391) | 0.03% | 15,000,000 (94,174) | 0.011% |
+| AUD | 10,000 (6,639) | 0.15% | 100,000 (66,390) | 0.015% |
+| EUR | 10,000 (10,981) | 0.09% | 50,000 (54,905) | 0.018% |
+| GBP | 10,000 (13,104) | 0.08% | 50,000 (65,520) | 0.015% |
+| CNY | 100,000 (14,977) | 0.07% | 500,000 (74,884) | 0.013% |
+| JPY | 5,000,000 (31,494) | 0.03% | 15,000,000 (94,482) | 0.011% |
+
+The minimum primary ticket counts are unchanged at 20 November rates: JPY 50,000,000 needs 4 tickets (3.33 at the JPY 15m maximum); EUR 100,000 needs 2; the CNY reserve of USD 250,000 (about CNY 1,669,000) needs 4 (3.34 at the CNY 500,000 maximum), so 10 in all and about USD 100 of fees. Recompute at the platform's own quotes.
 
 ### S2: event groundwork
 Times in ICT (UTC+7). US Eastern is 12 hours behind; Sydney is 4 hours ahead.
@@ -128,33 +133,53 @@ Times in ICT (UTC+7). US Eastern is 12 hours behind; Sydney is 4 hours ahead.
 ## Sources evaluated
 | Key | Source | Rank | Status | Used for | Evidence | Limits for this report |
 |---|---|---|---|---|---|---|
-| FED-H10 | Federal Reserve Board (2026) H.10 Foreign Exchange Rates and G.5, releases of 8 Sep and 23 Nov | A | Via assistant | ES.Q1, fee table | Noon New York buying rates | Ends 23 Nov; next release 7 Dec |
-| BLS-CPI | US Bureau of Labor Statistics (2026) CPI news release, October 2026 (10 Nov) and Table 4 | A | Extract | ES.Q1, S1.Q1 | Headline and core CPI | No October 12-month change |
+| FED-H10 | Federal Reserve Board (2026) H.10 Foreign Exchange Rates, weekly release of 23 Nov 2026 | A | Extract read | ES.Q1, fee table | Noon New York buying rates, 16 to 20 Nov | Table ends 20 Nov; the run's 23 Nov values are not in it; next release 7 Dec |
+| BLS-CPI | US Bureau of Labor Statistics (2026) CPI news release, October 2026 (10 Nov) and Table 4 | A | Extract read (October release; September 3.7% in Table 4 not seen) | ES.Q1, S1.Q1 | Headline and core CPI | No October 12-month change |
 | BLS-ES | BLS (2026) Employment Situation, October 2026 and release schedule | A | Extract | ES.Q1, S2.Q1 | Payrolls, unemployment, dates | |
-| ECB-ACC | European Central Bank (2026) Account of the monetary policy meeting of 28 to 29 October 2026 (26 Nov) | A | Extract | ES.Q2, S2.Q8 | Council's assessment | Qualitative |
-| EUROSTAT | Eurostat (2026) euro indicators, HICP, 18 Nov | A | Extract | ES.Q2 | 4.0% y/y October | November flash due 1 Dec |
+| ECB-ACC | European Central Bank (2026) Account of the monetary policy meeting of 28 to 29 October 2026 (26 Nov) | A | Extract read | ES.Q2, S2.Q8 | Council's assessment | Qualitative |
+| EUROSTAT | Eurostat (2026) euro indicators, HICP, 18 Nov | A | Not re-fetched (server redirected); 4.0% UNVERIFIED | ES.Q2 | 4.0% y/y October | November flash due 1 Dec; the ECB account gives 3.8% for September, so confirm |
 | JP-STAT | Statistics Bureau of Japan (2026) CPI October 2026 (20 Nov) | A | Via assistant | ES.Q2 | 2.3% headline | |
 | NBS | National Bureau of Statistics of China (2026) CPI October 2026 | A | Extract | ES.Q2 | 0.7% y/y | |
-| BOE-NOV | Bank of England (2026) Monetary Policy Summary and Minutes, November 2026 (5 Nov) | A | Retrieved (per assistant) | ES.Q2, S2.Q8, exemplar | Decision, vote, guidance | CPI figure differs from BoE rates page |
-| RBA-NOV | Reserve Bank of Australia (2026) Media Release 2026-30, 3 Nov | A | Retrieved (per assistant) | ES.Q2, S2.Q8, exemplar | Decision, vote, guidance | |
-| WATC | Western Australian Treasury Corporation (2026) RBA Update November 2026 | A/C | Extract | S1.Q1, exemplar | Market reaction to the RBA | No timestamps |
-| BIS-TRI | Bank for International Settlements (2025) OTC foreign exchange turnover in April 2025 (30 Sep) | A | Extract | S1.Q6 | Triennial Survey headline figures | Turnover, not spreads |
-| BIS-B90 | Aquilina, Lombardi, Schrimpf and Sushko (2024) The market turbulence and carry trade unwind of August 2024, BIS Bulletin No. 90 | A/C | Extract | ES.Q4, S1.Q3, S2.Q6, exemplar | Event study of one episode | One episode; estimate biased down by data gaps |
-| CHEUNG19 | Cheung, Chinn, Garcia Pascual and Zhang (2019) Exchange rate prediction redux, JIMF 95:332-362 | B | Extract | S1.Q1, S1.Q2, S1.Q7 | Out-of-sample, rolling regressions, 1983 to 2014 data | Horizon starts at one quarter; 2019 is older than five years, so say so in the text |
-| DANIEL17 | Daniel, Hodrick and Lu (2017) The carry trade: risks and drawdowns, Critical Finance Review 6(2):211-262 | B | Extract | S1.Q3, ES.Q5 | G10 carry returns and drawdowns | Months-long portfolios; 2017 is older than five years |
+| BOE-NOV | Bank of England (2026) Monetary Policy Summary and Minutes, November 2026 (5 Nov) | A | Extract read | ES.Q2, S2.Q8, exemplar | Decision, vote, guidance | Page gives CPI 3.5% (Sep); the BoE rates page 3.6% is unresolved |
+| RBA-NOV | Reserve Bank of Australia (2026) Media Release 2026-30, 3 Nov | A | Extract read | ES.Q2, S2.Q8, exemplar | Decision, vote, guidance | No inflation figure on the page; no meeting date |
+| WATC | Western Australian Treasury Corporation (2026) RBA Update November 2026 | A/C | Extract read | S1.Q1, exemplar | Market reaction to the RBA | No timestamps |
+| BIS-TRI | Bank for International Settlements (2025) OTC foreign exchange turnover in April 2025 (30 Sep) | A | Extract read | S1.Q6 | Triennial Survey headline figures | Turnover, not spreads; preliminary data; tables not seen |
+| BIS-B90 | Aquilina, Lombardi, Schrimpf and Sushko (2024) The market turbulence and carry trade unwind of August 2024, BIS Bulletin No. 90 | A/C | Extract read (full PDF text) | ES.Q4, S1.Q3, S2.Q6, exemplar | Event study of one episode | One episode; estimate biased down; JPY 40 trillion appears both as headline and as the yen-loan figure |
+| CHEUNG19 | Cheung, Chinn, Garcia Pascual and Zhang (2019) Exchange rate prediction redux, JIMF 95:332-362 | B | Extract read (to Appendix C) | S1.Q1, S1.Q2, S1.Q7 | Out-of-sample, rolling regressions, 1983 to 2014 data | Horizon starts at one quarter; no AUD or CNY; 2019 is older than five years, so say so in the text |
+| DANIEL17 | Daniel, Hodrick and Lu (2017) The carry trade: risks and drawdowns, Critical Finance Review 6(2):211-262 | B | Extract read (to Section 7) | S1.Q3, ES.Q5 | G10 carry returns and drawdowns | Months-long portfolios; 2017 is older than five years |
 | WESTPAC | Westpac (2026) Market Outlook, November 2026 | C | Via assistant | ES.Q3 | AUD forecast path | Market-maker; interested view |
 | PRESS | Goldman Sachs, J.P. Morgan, Deutsche Bank and Commerzbank views via exchangerates.org.uk, Pound Sterling Live, FX Tribune, FXStreet; CNBC and Reuters; Babypips; Trading Economics; Newsquawk; Nikkei via Matrix News; WiseVoter; Caixin; Bloomberg | C/D | Extract or via assistant | Pointers and rank D figures | | Cite only as "reported by"; replace with primary where obtained |
+
+## Verification pass 1 (1 December 2026)
+Ten sources were re-fetched with WebFetch and saved in `sources/` (index: `sources/_index.md`). Each is a model-processed extract, not a verbatim copy. Results against the first run:
+
+| Claim in the first run | Result |
+|---|---|
+| Fed H.10 "23 Nov" values | **Not in the fetched table** (ends 20 Nov). Replaced by 20 Nov values; E01, E10, E11 revised |
+| Daniel et al.: drawdowns above 10% for some trades | **Unverified** (drawdown section not in the extract) |
+| Daniel et al. third author "Lu Y" | **Corrected** to Lu Z (Zhongjin Lu) |
+| Cheung et al. currencies | **Narrower**: CAD, GBP, JPY, CHF, EUR only; no AUD or CNY; one-quarter minimum horizon confirmed |
+| BIS CNY share 8.8% | Extract gives **8.5% (preliminary)**; vintages differ; USD/CNY pair share 8.1% |
+| BIS yen carry about JPY 40 trillion | Confirmed as the headline estimate, biased down; the same number is also the yen-loan figure; components overlap |
+| BoE: Bank Rate 4%, vote 8 to 1, CPI 3.5% | Confirmed; the 3.6% on the BoE rates page remains unresolved |
+| RBA: 4.85%, vote 6 to 3, dropped tightening bias | Decision and vote confirmed from the release; the dropped wording is from WATC, not shown in the release extract |
+| WATC: 3-year yield 4.86% to 4.77%; AUD/USD 0.7001 to 0.6976 | Confirmed in the WATC extract; no timestamps |
+| ECB: deposit rate 2.50%, September HICP 3.8%, "not sufficient" | Rate and HICP confirmed. The account says **some** members judged tightening not sufficient and **others** the opposite; the run's one-sided quote is corrected in ES.Q2 below |
+| BLS October CPI +0.4% m/m, no 12-month figure | Confirmed. September 3.7% not seen |
+| Eurostat October HICP 4.0% | **Unverified** (redirect); the ECB account's September 3.8% is the only euro-area figure confirmed |
+
+Still to retrieve by the author: Eurostat, BLS Employment Situation, Statistics Bureau of Japan, NBS, official event calendars, and the full PDFs of the ten sources above (`docs/fetch_list.md`).
 
 ## Reference list (RMIT Harvard, provisional)
 Not final: nothing here is cited in the report until the author or cite-audit has opened the source in full. Initials and access dates are to be confirmed on retrieval; none is filled in from memory.
 
-- Aquilina M, Lombardi M, Schrimpf A and Sushko V (2024) 'The market turbulence and carry trade unwind of August 2024', *BIS Bulletin* No. 90, Bank for International Settlements, 27 August. [initials, URL and access date to be confirmed]
+- Aquilina M, Lombardi M, Schrimpf A and Sushko V (2024) 'The market turbulence and carry trade unwind of August 2024', *BIS Bulletin* No. 90, Bank for International Settlements, 27 August. [URL https://www.bis.org/publications/bulletin-90-market-turbulence-and-carry-trade-unwind-august-2024.pdf; access date to be confirmed on opening the original]
 - Bank for International Settlements (2025) *OTC foreign exchange turnover in April 2025*, BIS Triennial Central Bank Survey, 30 September. [URL https://www.bis.org/statistics/rpfx25_fx.htm; access date to be confirmed]
-- Bank of England (2026) *Monetary Policy Summary and Minutes, November 2026*, 5 November. [URL and access date to be confirmed]
-- Cheung Y-W, Chinn MD, Garcia Pascual A and Zhang Y (2019) 'Exchange rate prediction redux: new models, new data, new currencies', *Journal of International Money and Finance*, 95:332-362. [initials to be confirmed; DOI to be confirmed]
-- Daniel K, Hodrick RJ and Lu Y (2017) 'The carry trade: risks and drawdowns', *Critical Finance Review*, 6(2):211-262, doi:10.1561/104.00000051. [initials to be confirmed]
-- European Central Bank (2026) *Account of the monetary policy meeting of 28-29 October 2026*, 26 November. [URL and access date to be confirmed]
-- Reserve Bank of Australia (2026) *Media Release 2026-30*, 3 November. [title, URL and access date to be confirmed]
+- Bank of England (2026) *Monetary Policy Summary and Minutes, November 2026*, 5 November. [URL https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026; access date to be confirmed on opening the original]
+- Cheung Y-W, Chinn MD, Garcia Pascual A and Zhang Y (2019) 'Exchange rate prediction redux: new models, new data, new currencies', *Journal of International Money and Finance*, 95:332-362. [doi:10.1016/j.jimonfin.2018.03.010 per the fetched paper; confirm on the original]
+- Daniel K, Hodrick RJ and Lu Z (2017) 'The carry trade: risks and drawdowns', *Critical Finance Review*, 6(2):211-262, doi:10.1561/104.00000051. [initials per the fetched paper (Kent Daniel, Robert J. Hodrick, Zhongjin Lu); confirm on the original]
+- European Central Bank (2026) *Account of the monetary policy meeting of 28-29 October 2026*, 26 November. [URL https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html; access date to be confirmed on opening the original]
+- Reserve Bank of Australia (2026) *Statement by the Monetary Policy Board: Monetary Policy Decision*, Media Release 2026-30, 3 November. [URL https://www.rba.gov.au/media-releases/2026/mr-26-30.html; access date to be confirmed on opening the original]
 
 ## Base-knowledge exceptions (concept only; recorded per the age rule)
 Meese and Rogoff (1983) on the random-walk benchmark; Andersen, Bollerslev, Diebold and Vega (2003) on announcement surprises; Barber and Odean (2000) on over-trading. None has been opened. Use only after the author retrieves it and only for the concept, with a current source for any claim about present conditions.
