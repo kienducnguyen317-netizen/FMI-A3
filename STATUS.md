@@ -5,7 +5,7 @@ As at 1 December 2026. Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interv
 | Area | State |
 |---|---|
 | Brief, rubric, notes | In `brief/` (brief, rubric A3a, Practical case 3, expectations brief, course notebook); facts and word rule recorded in CLAUDE.md |
-| Plan | v1 written, 1 December 2026 (`docs/ASM3_report_plan.md`): structure and answer sheet locked; values pending. Research map in `docs/ASM3_research_map.md`. Exemplar review (R31) not yet run |
+| Plan | v1.1, 1 December 2026 (`docs/ASM3_report_plan.md`): structure and answer sheet locked; values pending; section 12 records the changes from research. Research map in `docs/ASM3_research_map.md`. Exemplar review (R31) partial |
 | Research | Run 1 done (1 December): findings in `docs/ASM3_research_return.md`, figures in the evidence log (E01 to E11, all REPORTED). No source read in full; 14 retrieval items on `docs/fetch_list.md` (rows 9 to 21). Exemplar review partial |
 | Numbers | Not started (`docs/ASM3_evidence_log.md`) |
 | Draft | None yet. Current version and word count go here once v1 exists (detail in `draft/ASM3_notes.md`) |
