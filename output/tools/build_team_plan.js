@@ -1,0 +1,610 @@
+const fs = require("fs");
+const {
+  Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType,
+  AlignmentType, LevelFormat, HeadingLevel, BorderStyle, Footer, PageNumber, TableLayoutType,
+} = require("docx");
+
+const W = 9638; // content width in DXA (A4, 1134 margins)
+const FONT = "Arial";
+const NAVY = "1F3864";
+const GREY = "BFBFBF";
+const HEAD_FILL = "DCE6F2";
+const NOTE_FILL = "FFF2CC";
+
+// ---------- helpers ----------
+function runs(text, base = {}) {
+  // **bold** and `code` markup
+  const out = [];
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter((s) => s !== "");
+  for (const part of parts) {
+    if (part.startsWith("**")) out.push(new TextRun({ text: part.slice(2, -2), bold: true, font: FONT, ...base }));
+    else if (part.startsWith("`")) out.push(new TextRun({ text: part.slice(1, -1), font: "Consolas", ...base, size: (base.size || 21) - 2 }));
+    else out.push(new TextRun({ text: part, font: FONT, ...base }));
+  }
+  return out;
+}
+function p(text, opts = {}) {
+  return new Paragraph({
+    spacing: { before: opts.before ?? 0, after: opts.after ?? 100, line: 276 },
+    alignment: opts.align,
+    keepNext: opts.keepNext,
+    children: runs(text, opts.run || {}),
+  });
+}
+function h1(text) { return new Paragraph({ heading: HeadingLevel.HEADING_1, children: [new TextRun({ text, font: FONT })] }); }
+function h2(text) { return new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text, font: FONT })] }); }
+function bullets(items, ref = "bullets") {
+  return items.map((t) => new Paragraph({
+    numbering: { reference: ref, level: 0 },
+    spacing: { before: 0, after: 60, line: 264 },
+    children: runs(t),
+  }));
+}
+const border = { style: BorderStyle.SINGLE, size: 4, color: GREY };
+const borders = { top: border, bottom: border, left: border, right: border };
+
+function cell(text, width, o = {}) {
+  const lines = Array.isArray(text) ? text : String(text).split("\n");
+  return new TableCell({
+    width: { size: width, type: WidthType.DXA },
+    borders,
+    shading: o.fill ? { fill: o.fill, type: ShadingType.CLEAR, color: "auto" } : undefined,
+    margins: { top: 60, bottom: 60, left: 100, right: 100 },
+    children: lines.map((l) => new Paragraph({
+      spacing: { before: 0, after: 40, line: 252 },
+      children: runs(l, { size: o.size || 18, bold: o.bold }),
+    })),
+  });
+}
+function table(headers, rows, widths, o = {}) {
+  const total = widths.reduce((a, b) => a + b, 0);
+  const trs = [];
+  if (headers) {
+    trs.push(new TableRow({
+      tableHeader: true,
+      cantSplit: true,
+      children: headers.map((h, i) => cell(h, widths[i], { fill: HEAD_FILL, bold: true })),
+    }));
+  }
+  for (const r of rows) {
+    trs.push(new TableRow({
+      cantSplit: true,
+      children: r.map((c, i) => cell(c, widths[i], { fill: o.firstColFill && i === 0 ? "F2F2F2" : undefined, bold: o.firstColBold && i === 0 })),
+    }));
+  }
+  return new Table({
+    width: { size: total, type: WidthType.DXA },
+    columnWidths: widths,
+    layout: TableLayoutType.FIXED,
+    rows: trs,
+  });
+}
+function spacer(after = 120) { return new Paragraph({ spacing: { before: 0, after }, children: [] }); }
+function note(lines) {
+  // single-cell shaded box
+  return new Table({
+    width: { size: W, type: WidthType.DXA },
+    columnWidths: [W],
+    layout: TableLayoutType.FIXED,
+    rows: [new TableRow({
+      cantSplit: true,
+      children: [new TableCell({
+        width: { size: W, type: WidthType.DXA },
+        borders,
+        shading: { fill: NOTE_FILL, type: ShadingType.CLEAR, color: "auto" },
+        margins: { top: 80, bottom: 80, left: 140, right: 140 },
+        children: lines.map((l) => new Paragraph({ spacing: { before: 0, after: 50, line: 252 }, children: runs(l, { size: 19 }) })),
+      })],
+    })],
+  });
+}
+
+// ---------- numbers for the primary task (20 Nov H.10 noon rates, REPORTED, illustrative) ----------
+const R = { USDCNY: 6.6770, USDJPY: 158.76, EURUSD: 1.0981, AUDUSD: 0.6639 };
+const cnyUsd = 250000;
+const cnyCny = cnyUsd * R.USDCNY; // 1,669,250
+const cnyTickets = Math.ceil(cnyCny / 500000);
+const jpyUsd = 50000000 / R.USDJPY;
+const jpyTickets = Math.ceil(50000000 / 15000000);
+const eurUsd = 100000 * R.EURUSD;
+const eurTickets = Math.ceil(100000 / 50000);
+const totalUsd = cnyUsd + jpyUsd + eurUsd;
+const tickets = cnyTickets + jpyTickets + eurTickets;
+const f0 = (n) => Math.round(n).toLocaleString("en-US");
+const sens = jpyUsd * 0.01;
+const dragAud = (10 / (10000 * R.AUDUSD)) * 100;
+const dragJpy = (10 / (15000000 / R.USDJPY)) * 100;
+console.log({ cnyCny, cnyTickets, jpyUsd, jpyTickets, eurUsd, eurTickets, totalUsd, tickets, share: totalUsd / 5e6, sens, dragAud, dragJpy });
+
+// ---------- content ----------
+const body = [];
+
+// Title block
+body.push(new Paragraph({
+  spacing: { before: 0, after: 60 },
+  children: [new TextRun({ text: "BAFI3182 ASM2 and ASM3", font: FONT, size: 20, color: "595959", bold: true })],
+}));
+body.push(new Paragraph({
+  spacing: { before: 0, after: 80 },
+  children: [new TextRun({ text: "Plan and timeline for team discussion", font: FONT, size: 40, bold: true, color: NAVY })],
+}));
+body.push(p("Practical case 3, Corporation 3 (China), USD 5 million. Prepared on Tuesday 1 December 2026 (ICT) as a discussion draft. Items marked **to confirm** are not settled and are listed in section 2.", { run: { size: 20, color: "595959" }, after: 160 }));
+
+// 1 Summary
+body.push(h1("1. The plan in one page"));
+body.push(...bullets([
+  "**Two assignments, one deadline.** ASM2 (individual report on each member's assigned pair) and ASM3 (team trading report plus an individual interview) are both due **Friday 18 December 2026, 11:59 PM ICT**, each at 20% of the course and 1,000 words.",
+  "**One analysis, used twice.** Each member writes a one-page **view card** for their pair before trading starts. The card is the core of that member's ASM2 forecast, the written macro view the lecturer expects before any trade, and the source of every trade note. ASM2 text itself stays in each member's own repository.",
+  "**A proposed strategy is ready to discuss.** Section 6 pitches a hedging block for the three required purchases (about 13.5% of the account), two to four macro theses (CNY, JPY, EUR, and an AUD event trade) capped at about a fifth of the account, and USD cash for the rest, with loss limits and exposure caps.",
+  "**Marks reward process, not profit.** The lecturer's Trading FAQ says marks go to research quality, justified decisions, a consistent strategy and critical reflection. A weak result with a documented, sound strategy can still score well.",
+  "**The trading window is short and fixed.** Official performance starts at the platform reset (8 a.m. Wednesday 2 December in the lecturer's example, **to confirm**) and ends at the end of our own Week 7 class. The significant event we analyse must fall inside that window.",
+  "**Submission target: Thursday 17 December**, one day before the deadline. ASM3 needs three files: the report, the Trade Notes export and the Transaction history export. A missing export costs 20% of the total score.",
+]));
+body.push(spacer(60));
+body.push(h2("What we need to decide tonight"));
+body.push(table(
+  ["#", "Decision", "Why it cannot wait"],
+  [
+    ["1", "Each member's pair, and who writes which card tonight", "Cards must exist before the first official trade"],
+    ["2", "Platform reset time for our group; who creates the team account (only the team lead can)", "Performance counts from the reset; one account is allowed for the whole team"],
+    ["3", "Roles: integrator, data and evidence owner, referencing owner (section 9)", "One writer per file keeps the repository clean"],
+    ["4", "Accept or change the strategy and allocation pitch (section 6), then settle D1 to D8 (section 7)", "They must be fixed before the first official trade"],
+    ["5", "Questions to send the lecturer (section 7)", "Several answers change the word count, the fee arithmetic and the trade count"],
+    ["6", "Our Week 7 class day and time", "It decides which scheduled events fall inside our window"],
+  ],
+  [500, 5000, 4138],
+));
+
+// 2 Assumptions
+body.push(spacer(120));
+body.push(h1("2. Facts not yet confirmed"));
+body.push(note([
+  "**Reset time and group.** The lecturer's example was 8 a.m. Wednesday 2 December; the time zone and whether it applies to every tutorial group are unconfirmed.",
+  "**The USD 10 fee.** The \"How to trade\" deck says USD 10 per transaction; whether it applies to this case is unconfirmed. This plan assumes it applies and says so wherever a cost appears.",
+  "**Case versus deck.** The case sets 15 speculative transactions and the deal limits used here (CNY 500,000 and JPY 15 million maximum). The deck says 5 transactions, CNY 200,000 and JPY 20 million. We follow the case until the lecturer says otherwise.",
+  "**Event calendar.** Dates and times in section 8 are inferred from secondary calendars and converted to ICT. Check each against the official calendar before relying on it.",
+  "**Referencing style.** The brief says only \"the required referencing style\". RMIT Harvard is assumed.",
+  "**Rates in section 6.** They are 20 November Federal Reserve H.10 noon rates taken from an extract that has not yet been read in full. They are illustrations, not platform quotes.",
+]));
+
+// 3 The assignments
+body.push(spacer(120));
+body.push(h1("3. The two assignments side by side"));
+body.push(table(
+  ["", "ASM2: FX market analysis", "ASM3: Group trading report"],
+  [
+    ["Type", "Individual report on the member's assigned pair", "Group report (team of 3 to 4) plus an individual interview in the Week 7 class"],
+    ["Due", "Friday 18 December 2026, 11:59 PM ICT, Word file via Turnitin", "Friday 18 December 2026, 11:59 PM ICT, three files via Turnitin"],
+    ["Length", "1,000 words (+10%); the AI evidence appendix is not counted", "1,000 words (+10%, ceiling 1,100); 5% of the mark is deducted for every extra 100 words beyond 1,100"],
+    ["What it asks", "Task 1: at least two years of history, with the three most significant movements each explained using determinants and data.\nTask 2: a three-month forecast built with at least two generative AI tools, tested against theory and current data, plus an individual reflection journal.", "Executive Summary (one paragraph), Trading Strategy, Trading Performance Evaluation (one significant event during the trading period), Conclusion, References. It builds on ASM2 but must not repeat the detailed forecast."],
+    ["Marking", "100 points: historical data analysis 30; AI insights (#AoL4) 25; reflection on human-AI collaboration 25; structure, clarity and rigour 20. No criterion rewards forecast accuracy.", "80 marks, four criteria of 20: interlinkages of local, national and global dynamics (linked to the Executive Summary); trading strategy; performance analysis; written expression. The interview is a further 20% of ASM3."],
+    ["Evidence", "Prompts, transcripts and screenshots of the AI work (appendix)", "Trade Notes and Transaction history exports from the platform; trade-log; screenshots of the event window"],
+    ["Where it lives", "Each member's own ASM2 repository", "The team repository (this one)"],
+  ],
+  [1300, 4169, 4169],
+  { firstColFill: true, firstColBold: true },
+));
+body.push(spacer(60));
+body.push(p("The ASM2 brief says the analysis may be reused for ASM3 trading, so ASM2 has to be ready before trading starts, not after. That is the reason the plan front-loads the forecast."));
+
+// 4 View cards
+body.push(h1("4. How the two connect: the view card"));
+body.push(p("A view card is one page per member and pair, written before the reset and kept as a dated record. The template is in `cards/_template.md`. It holds:"));
+body.push(...bullets([
+  "the **view** (direction, confidence) and the **macro drivers**, each with a dated source: policy rate path, inflation, growth and employment, risk sentiment or intervention;",
+  "a one-line **local, national and global chain**;",
+  "the **dated catalysts** inside the window and what the market already expects, so a surprise can be told from an anticipated move;",
+  "the **FX theory** used (interest differentials, PPP, carry, intervention) and one condition under which it would fail;",
+  "the **trade rule**: size inside the deal limit, entry, stop, target, maximum share of the account at risk, and what would prove the view wrong;",
+  "an append-only **change log**: any change of view is a new dated entry with its reason.",
+]));
+body.push(spacer(40));
+body.push(table(
+  ["Card section", "Use in ASM2 (own repository)", "Use in ASM3 (team report)"],
+  [
+    ["View and drivers", "The forecast and its test against theory and current data", "The expectations that shaped the strategy: named, not repeated"],
+    ["Local, national, global chain", "Determinants behind past movements and the forecast", "The Executive Summary (criterion 1)"],
+    ["Dated catalysts and priced expectation", "The current-data check", "Trading calendar; event selection rule (D5); expectation against outcome"],
+    ["Trade rule", "Not needed", "Risk management; the stop, target and size fields in each trade note"],
+    ["Change log", "Evidence for how the forecast was refined", "Significant adjustments and why; lessons"],
+  ],
+  [2300, 3669, 3669],
+));
+body.push(spacer(60));
+body.push(note([
+  "**Integrity rules.** ASM2 is assessed individually and both assignments go through Turnitin. Members share conclusions through the cards, not ASM2 text. ASM3 names the ASM2 evidence behind each position and cites it as the member's own earlier assessment (RMIT Easy Cite covers this); it does not paste it. Every AI use goes in the ledger (`docs/ai_use_ledger.md`) and on each cover page."
+]));
+
+// 5 A3 detail
+body.push(spacer(120));
+body.push(h1("5. ASM3: report plan and strategy rules"));
+body.push(h2("5.1 Structure and word budget (plan v1, target 970 of 1,000)"));
+body.push(table(
+  ["Section", "Words", "What it must do", "Marking criterion"],
+  [
+    ["Peer review statement (counted, assumed)", "25", "Say which parts each member completed", "Written expression"],
+    ["Executive Summary (one paragraph)", "190", "Return and key outcomes; the chain from a global driver to a national response to a local result; why some views were weighted more than others; written last", "1 and 4"],
+    ["1 Trading Strategy", "320", "Pairs and rationale; expectations by reference to ASM2; theory to decision to risk rules, including where a theory failed; the primary task (80 words); adjustments and why", "2, 1, 4"],
+    ["2 Trading Performance Evaluation", "350", "One event: date and time, what was expected, what happened; the effect on the pairs and on our P&L; lessons backed by our own trade data", "3 and 4"],
+    ["3 Conclusion", "70", "Answer the questions in order; say how robust each answer is", "4"],
+    ["Headings (counted)", "15", "", ""],
+    ["Total", "970", "", ""],
+  ],
+  [2700, 800, 4938, 1200],
+));
+body.push(spacer(60));
+body.push(p("The brief excludes only the cover page, contents, abbreviations, appendices and references from the count. It does not name the Executive Summary or the peer review statement. The author decided the Executive Summary is not counted, but until the lecturer confirms (question Q2), every draft is counted both ways and kept under 1,000 with the Executive Summary included."));
+
+body.push(h2("5.2 Trading rules we will hold ourselves to"));
+body.push(...bullets([
+  "**Macro first.** Every trade starts from a written macro view on a card. Charts are used only to time an entry after that view exists. This follows the lecturer's guidance and the Trading FAQ.",
+  "**Two or three theses, not fifteen ideas (D1).** The 15 speculative transactions are entries, additions and exits within two or three theses. No trade exists only to reach the count; the FAQ names that as a mistake.",
+  "**Every trade has a note** with the fields in appendix B, including the macro driver and the card it comes from.",
+  "**Trade across the whole window.** Positions are managed throughout, not only in class. Do not leave trades to the last hours of the last class: rates move fast and heavy traffic can block orders.",
+  "**One account, one voice.** Before placing an order, post the pair and thesis in the team chat, then check Order History, because a fill can take minutes to appear. Log the trade in your own file straight after the fill.",
+  "**Evidence daily.** Export Trade Notes and Transaction history to `data/` every day, and screenshot prices around any large move with the time visible. Record any platform fault with its time and tell the lecturer at once.",
+  "**Honest accounting.** P&L, return and costs come only from the exports, computed by script. A number with no source row does not enter the report.",
+]));
+
+// 6 Strategy and allocation pitch
+const T = { CNY: 500000 / R.USDCNY, JPY: 15000000 / R.USDJPY, EUR: 50000 * R.EURUSD, GBP: 50000 * 1.3104, AUD: 100000 * R.AUDUSD };
+const alloc = {
+  T2: 4 * T.JPY, T3: 6 * T.EUR, T4: 3 * T.AUD, T1: 2 * T.CNY, RES: 250000,
+};
+const specGross = alloc.T2 + alloc.T3 + alloc.T4 + alloc.T1;
+const pc = (n) => (n / 5e6 * 100).toFixed(1) + "%";
+const usdCash = 5e6 - totalUsd - specGross - alloc.RES;
+console.log({ T, alloc, specGross, usdCash });
+
+body.push(spacer(80));
+body.push(h1("6. Proposed strategy and portfolio allocation (pitch for discussion)"));
+body.push(note([
+  "**Status of this section.** This is a starting proposal, not a decision. Each thesis must be replaced or confirmed by the pair owner's own ASM2 forecast and card tonight. The macro figures are research leads (tagged REPORTED in `docs/ASM3_evidence_log.md`) until a member reads the source; the rates are 20 November H.10 values, not platform quotes. Levels for stops and targets are set from live platform prices, not from this document.",
+]));
+body.push(spacer(80));
+body.push(h2("6.1 The idea in three sentences"));
+body.push(p("Corporation 3 is a Chinese company that must buy CNY, JPY and EUR, so the portfolio has two parts that are judged differently: a **hedging block** that buys the required currencies at the lowest cost, and a small **speculative block** of two to four macro theses, each traded in several capped tickets. Most of the account stays in USD, which is the base currency and therefore carries no exchange risk in the account's own terms. Every speculative position comes from a written view on a card, is sized so that a wrong view costs little, and is closed or reviewed around a dated catalyst inside the window."));
+body.push(h2("6.2 Macro snapshot as at 1 December 2026 (leads, to be verified)"));
+body.push(table(
+  ["Economy", "Policy rate and next step", "Inflation", "Pair level, 1 Sep to 20 Nov"],
+  [
+    ["United States", "3.75 to 4.00% after a September hike; a 25 bp hike on 9 December is priced as near-certain", "CPI 3.7% (September)", "DXY up about 4.5 to 4.9% since 1 September"],
+    ["Euro area", "Deposit rate 2.50%; Council split on whether tightening is enough; December hike widely expected (17 Dec, after the window)", "HICP 4.0% (October, Eurostat)", "EUR/USD 1.1593 to 1.0981"],
+    ["Japan", "About 1.25%; BoJ guiding to further hikes; next meeting 17 to 18 Dec (after the window)", "CPI 2.3% (October)", "USD/JPY 160.03 to 158.76; press describes 160 as the intervention line"],
+    ["China", "Overnight 1.25%, one-year LPR 3.00%; no scheduled meeting; daily fixing", "CPI 0.7% (October, NBS)", "USD/CNY 6.7202 to 6.6770; the 27 Nov fixing was reported weaker than estimates"],
+    ["Australia", "4.85% after a November hike (vote 6 to 3); a December pause is expected by one bank; decision 8 Dec, inside the window", "Not retrieved", "AUD/USD 0.7161 to 0.6639"],
+    ["United Kingdom", "4.00% after a November hike (vote 8 to 1); next decision 17 Dec (after the window)", "CPI 3.5%", "GBP/USD about 1.353 to 1.3104"],
+  ],
+  [1500, 3700, 1800, 2638],
+));
+body.push(spacer(40));
+body.push(p("The common shock named by the BoE and the RBA is a Middle East conflict that has pushed up energy prices. The US dollar has strengthened against every currency in the case since September, and the US hike on 9 December is already priced, so a further move in the dollar inside the window needs a **surprise**, not the decision itself."));
+
+body.push(h2("6.3 Proposed allocation of the USD 5,000,000 account"));
+body.push(table(
+  ["Block", "Purpose", "Maximum gross notional", "Share of account", "How it is built"],
+  [
+    ["Hedging block (primary task)", "Buy the CNY reserve, the JPY payment and the EUR lease money at the lowest cost; held to the end of the window", `USD ${f0(totalUsd)}`, pc(totalUsd), `${tickets} tickets: CNY ${cnyTickets}, JPY ${jpyTickets}, EUR ${eurTickets}`],
+    ["T1 CNY (author's ASM2 pair)", "Small tactical view around the PBoC fixing", `USD ${f0(alloc.T1)}`, pc(alloc.T1), `Up to 2 tickets of CNY 500,000 (about USD ${f0(T.CNY)} each)`],
+    ["T2 JPY", "Main directional thesis: yen strength from a stretched level", `USD ${f0(alloc.T2)}`, pc(alloc.T2), `Up to 4 tickets of JPY 15 million (about USD ${f0(T.JPY)} each), scaled in`],
+    ["T3 EUR", "Event-driven around US data and the ECB expectation", `USD ${f0(alloc.T3)}`, pc(alloc.T3), `Up to 6 tickets of EUR 50,000 (about USD ${f0(T.EUR)} each)`],
+    ["T4 AUD", "One event trade on the RBA decision (8 Dec)", `USD ${f0(alloc.T4)}`, pc(alloc.T4), `Up to 3 tickets of AUD 100,000 (about USD ${f0(T.AUD)} each)`],
+    ["Reserve for adjustments", "A new thesis only after new information (for example GBP)", `USD ${f0(alloc.RES)}`, pc(alloc.RES), "Released by team agreement, recorded in the decisions log"],
+    ["USD cash", "Base currency; no exchange risk in account terms", `at least USD ${f0(usdCash)}`, pc(usdCash), "Remainder"],
+  ],
+  [1700, 2600, 1600, 1000, 2738],
+));
+body.push(spacer(40));
+body.push(p("The deal limits cap each ticket at roughly USD 55,000 to 95,000, so no single order can move the account by much. Speculative size is controlled by the **number of tickets** and by the risk rules in section 6.6, not by one large order. A cap of about one fifth of the account in speculation keeps the attention on reasoning, which is what is marked."));
+
+body.push(h2("6.4 The theses"));
+body.push(table(
+  ["Thesis", "View and macro case", "Theory, and where it may fail", "Catalysts in the window", "Trade plan"],
+  [
+    ["T1 CNY (USD/CNY)", "CNY has firmed since September, but the PBoC appears to lean against further strength through the fixing; Chinese inflation is low (0.7%) and the rate gap with the US favours the dollar. Expect a narrow, managed range rather than a trend.", "Managed exchange rate and intervention. Fails if the PBoC changes its tolerance (a sharp move in the fixing or the counter-cyclical factor).", "Daily fixing about 08:15 ICT", "Small: fade moves far from the fixing, close within days. Its main use is timing the CNY primary tickets."],
+    ["T2 JPY (USD/JPY lower)", "USD/JPY sits near 159 to 160, a level the press calls the intervention line; the BoJ is guiding to more hikes while the US hike is priced. Upside for USD/JPY looks limited and the downside is abrupt (intervention, carry unwind as in August 2024).", "Interest differentials and carry favour USD/JPY higher, which is the risk to this view; carry is negatively skewed (Daniel, Hodrick and Lu 2017; BIS Bulletin No. 90). Fails if US data surprise strongly upward.", "US jobs (4 Dec), FOMC (10 Dec), US CPI (10 Dec), official comments on the yen", "Scale in over two to four tickets on strength in USD/JPY; one stop for the whole thesis; take profit in steps on a sharp fall."],
+    ["T3 EUR (EUR/USD)", "Euro inflation (4.0%) is above US inflation (3.7%) and an ECB hike is widely expected for 17 December, after a 5% fall in EUR/USD. Lean modestly long EUR, but trade mainly the US data surprises.", "Relative interest rates and expectations: a hike that is already priced should not move the rate. Fails if the US surprises hawkishly or euro-area fiscal risk returns.", "US jobs (4 Dec), US CPI (10 Dec), ECB speakers and the November flash HICP", "Small starting position; add or cut after each US release according to surprise against consensus; close event positions within a day or two."],
+    ["T4 AUD (AUD/USD)", "The RBA hiked in November but dropped its tightening bias; a pause is expected in December.", "Expectations and surprise: only the gap between the decision or guidance and what was priced moves the rate.", "RBA, Tue 8 Dec, 10:30 ICT (only if our class ends after it)", "No position before the decision; trade the surprise afterwards with up to three tickets; exit within the window."],
+  ],
+  [1200, 2700, 2200, 1500, 2038],
+));
+body.push(spacer(40));
+body.push(p("**Fit with our members' ASM2 pairs.** The default set uses CNY (the author's ASM2 pair) and the three case currencies plus AUD, because AUD has the only central bank decision inside the window. If a member's ASM2 pair is GBP/USD or another pair, that member's card replaces the closest thesis here. Two to three theses are enough; four is the maximum."));
+
+body.push(h2("6.5 Primary task execution (hedging block)"));
+body.push(p("The case requires at least 5% of the USD to CNY (about USD 250,000), JPY 50,000,000 for a Japanese supplier and EUR 100,000 for lease payments in France, all at the lowest possible cost. The deal limits force several tickets per currency."));
+body.push(table(
+  ["Currency", "Need", "Deal limit per ticket", "Minimum tickets", "USD cost at 20 Nov rates (illustration)"],
+  [
+    ["CNY", `USD 250,000 = CNY ${f0(cnyCny)} at ${R.USDCNY}`, "CNY 100,000 to 500,000", String(cnyTickets), `USD ${f0(cnyUsd)}`],
+    ["JPY", "JPY 50,000,000", "JPY 5 million to 15 million", String(jpyTickets), `USD ${f0(jpyUsd)} at ${R.USDJPY}`],
+    ["EUR", "EUR 100,000", "EUR 10,000 to 50,000", String(eurTickets), `USD ${f0(eurUsd)} at ${R.EURUSD}`],
+    ["Total", "", "", String(tickets), `USD ${f0(totalUsd)} (${(totalUsd / 5e6 * 100).toFixed(1)}% of the account)`],
+  ],
+  [1200, 2700, 2000, 1200, 2538],
+));
+body.push(spacer(60));
+body.push(...bullets([
+  `**Fees.** If USD 10 applies to each ticket, the primary task costs at least USD ${tickets * 10} in fees. Timing matters far more: a 1% move in USD/JPY changes the USD cost of the JPY leg by about USD ${f0(sens)}.`,
+  `**Fee drag by ticket size.** USD 10 is ${dragAud.toFixed(2)}% of a minimum AUD ticket (AUD 10,000 at ${R.AUDUSD}) but ${dragJpy.toFixed(3)}% of a maximum JPY ticket. Size each speculative ticket with that in mind.`,
+  "**Method (D2).** Use the fewest tickets the limits allow, direct USD legs, and tag each ticket PRIMARY with the reason for its timing. For CNY, note the time against the first PBoC fixing, about 08:15 ICT (inferred).",
+  "**Benchmark (D3).** Total USD paid including fees and the average rate per currency, compared with buying everything at the first available ask after the reset.",
+  "**Why timing is a decision.** A known payment is an exposure. Buying now fixes the USD cost; waiting is a speculative stance even though the purchase is required. The report separates this scenario block from speculation when it evaluates performance.",
+  "**Not stated in the case:** payment dates, a measure of \"lowest possible cost\", whether currency bought for payment counts in the account value, and whether primary deals count towards the 15. These are lecturer questions.",
+]));
+body.push(spacer(40));
+body.push(p("**Proposed timing (for D2).** The ten tickets are the minimum the limits allow, so spreading them over several days adds no fees. The proposal is to finish the hedging block by Friday 4 December, before the Week 7 event cluster, in this order:", { keepNext: true }));
+body.push(...bullets([
+  "**JPY first (Wed 2 to Thu 3 Dec, 4 tickets).** USD/JPY is near the 159 to 160 level it has held for months, so the JPY is cheap in USD terms, and the T2 view expects yen strength. Waiting would be a bet against our own view. The JPY bought here is also a long-JPY position, so it counts towards the JPY exposure cap in section 6.6.",
+  "**CNY across the first fixings (Wed 2 to Fri 4 Dec, 4 tickets).** CNY is low-volatility and managed, so spreading the tickets over several fixings lowers the risk of buying at one bad print at no extra cost.",
+  "**EUR in two tickets (one early, one by Fri 4 Dec).** One ticket fixes half the cost at once; the second is placed after the US jobs report (Fri 4 Dec, 20:30), so the team can say how the release affected the price paid.",
+  "**Every ticket** is tagged PRIMARY with its timing reason and compared with the D3 benchmark. Use direct USD legs, not crosses, and if the platform spread changes during the day, trade when it is narrowest.",
+]));
+
+body.push(h2("6.6 Risk rules (proposed values for D4)"));
+body.push(table(
+  ["Rule", "Proposed value", "Reason"],
+  [
+    ["Loss limit per thesis", "USD 10,000 (0.2% of the account); the stop is placed so the whole thesis cannot lose more", "A wrong view should cost little; the marks reward the process"],
+    ["Loss limit for all speculation", "USD 25,000 (0.5% of the account); if reached, stop new trades and review as a team", "Prevents chasing losses and emotional trades (FAQ common mistakes)"],
+    ["Exposure cap per currency", "JPY at most 15% of the account including the primary purchase; any other currency at most 10%", "The JPY payment and the T2 view point the same way"],
+    ["Net USD short cap", "At most 15% of the account across all theses", "T2 and T3 both sell USD, so they are partly one bet on the dollar"],
+    ["Event rule", "No new position in the 30 minutes before a scheduled release unless the card says why", "The expectation priced at entry must be known"],
+    ["Stop and target", "Written in the trade note before the order", "Rubric 2 asks for sound risk management"],
+  ],
+  [2300, 4200, 3138],
+));
+
+body.push(h2("6.7 How the transactions add up"));
+body.push(table(
+  ["Block", "Planned orders", "Count"],
+  [
+    ["Hedging block", "CNY 4, JPY 4, EUR 2", `${tickets} (tagged PRIMARY)`],
+    ["T1 CNY", "1 to 2 entries, 1 to 2 exits", "2 to 4"],
+    ["T2 JPY", "2 to 4 entries, 1 to 2 exits", "3 to 6"],
+    ["T3 EUR", "Two or three event trades, each with an entry and an exit", "4 to 6"],
+    ["T4 AUD", "Entry and exit after the RBA decision", "2 to 3"],
+    ["Speculative total", "Before any reserve trades", "11 to 19; the target is at least 18, for a margin above 15"],
+  ],
+  [2300, 4800, 2538],
+));
+body.push(spacer(40));
+body.push(p("Whether exits count towards the 15 is unconfirmed (Q16). Until the lecturer answers, the team aims for at least 15 speculative **entries** across the window, each with its own reason, rather than relying on exits. No order is placed only to reach the count."));
+
+body.push(h2("6.8 Why this should score well, and its weak points"));
+body.push(...bullets([
+  "**Criterion 1 (interlinkages):** each thesis runs from a global driver (the US rate path and the strong dollar, the energy shock) through a national policy response (BoJ, ECB, RBA, PBoC) to a local result (Corporation 3's cost of CNY, JPY and EUR).",
+  "**Criterion 2 (strategy):** every position names its ASM2 evidence, its theory, the expectation priced at entry and its risk rule, and states where the theory may fail.",
+  "**Criterion 3 (performance):** the event rule (D5) and the separate hedging and speculative blocks make the event's P&L effect measurable from the exports.",
+  "**Weak points to discuss:** the window is about seven trading days, so most moves will be noise against a three-month view (random-walk evidence, Cheung et al. 2019); the JPY thesis fights positive carry; the CNY thesis depends on reported fixing behaviour that is not yet verified; and the default set may not match our ASM2 pairs.",
+]));
+
+// 7 Decisions and questions
+body.push(spacer(80));
+body.push(h1("7. Decisions and questions"));
+body.push(h2("7.1 Pre-trading decisions D1 to D8 (defaults from the plan)"));
+body.push(table(
+  ["ID", "Decision", "Default proposed"],
+  [
+    ["D1", "Pairs and number of theses", "Two or three theses, each built on a named macro analysis from a member's ASM2; transactions are entries, additions and exits within them"],
+    ["D2", "Primary-task method", "Fewest tickets the limits allow (10 at 20 November rates), direct USD legs, each tagged PRIMARY with the timing reason; timing proposed in section 6.5"],
+    ["D3", "Cost measure and benchmark", "Total USD paid including fees and average rate per currency, against buying everything at the first ask after the reset; state the fee assumption"],
+    ["D4", "Risk rules", "Values proposed in section 6.6: loss limits per thesis and in total, exposure caps per currency and for net USD, stops and targets in every note"],
+    ["D5", "Event selection rule", "The one event inside our window with the largest price move in a traded pair or the largest P&L change, and with a dated expectation available"],
+    ["D6", "Trade note template", "The fields in appendix B"],
+    ["D7", "Who trades what", "One member per thesis; a short log of any conflicting orders"],
+    ["D8", "Evidence capture", "Daily exports to `data/`; time-stamped screenshots of the event window; any fault recorded with its time"],
+  ],
+  [600, 2600, 6438],
+));
+body.push(spacer(60));
+body.push(h2("7.2 Questions for the lecturer (send tonight)"));
+body.push(table(
+  ["Q", "Question", "What it changes"],
+  [
+    ["Q1", "Does trading end at the end of our own Week 7 class or on Friday of Week 7? Must positions be closed?", "The length of the window and the event choice"],
+    ["Q2", "Do the Executive Summary, the peer review statement and compact tables count in the 1,000 words?", "The whole word budget"],
+    ["Q5", "Is there a separate interview rubric (the rubric file is labelled A3a)?", "Interview preparation"],
+    ["Q6", "Which referencing style is required?", "Every citation"],
+    ["Q10", "Does the 8 a.m. Wednesday reset apply to our tutorial group, and in which time zone?", "When official performance starts"],
+    ["Q15", "Do the case limits and the 15-transaction minimum apply, or the deck's?", "Ticket sizes and trade count"],
+    ["Q16", "What counts as one speculative transaction? Do closing orders and primary deals count towards the 15?", "Trade count"],
+    ["Q17", "Does the USD 10 fee apply, and how is \"lowest possible cost\" assessed?", "The primary-task arithmetic and benchmark"],
+    ["Q18", "Is the primary task assessed, and under which criterion?", "Where to spend words"],
+  ],
+  [600, 5600, 3438],
+));
+
+// 8 Timeline
+body.push(spacer(80));
+body.push(h1("8. Timeline"));
+body.push(p("All times are ICT. Week 6 started on Monday 30 November, Week 7 runs 7 to 11 December and Week 8 runs 14 to 18 December."));
+body.push(table(
+  ["When", "Phase", "What happens", "Output and check"],
+  [
+    ["Tue 1 Dec, evening", "Prepare", "Each member writes the ASM2 Task 2 forecast for their pair (two AI tools, evidence saved) and a view card. Team lead creates the platform account. Sync call: pairs, theses, D1 to D8, roles, lecturer questions, repository access, trade-log setup. Practice trades test execution and the fee arithmetic only.", "Cards in `cards/`; D1 to D8 recorded; questions sent"],
+    ["Wed 2 Dec, 08:00 (to confirm)", "Reset", "Account returns to USD 5,000,000 and official performance starts. First PBoC fixing about 08:15. Primary tickets placed according to D2.", "First exports taken; trades logged and noted"],
+    ["Wed 2 to Fri 4 Dec (Week 6)", "Trade and log", "Trade from the cards. Daily: pull main, log trades, run the log checker, export to `data/`. Fri 4 Dec 20:30: US Employment Situation (November). Any change of view goes in the card's change log. Fit ASM2 Task 1 (chart, three movements) into gaps.", "Daily export; log matches platform"],
+    ["Sat 5 to Sun 6 Dec", "Review", "Check whether the platform accepts weekend orders. Review the week: P&L by script, what changed, what the cards now say. Draft ASM2 Task 1 and journal entries.", "Cards updated; Week 7 plan agreed"],
+    ["Mon 7 to Fri 11 Dec (Week 7)", "Trade and interview", "Tue 8 Dec 10:30: RBA decision. About 02:00 Thu 10 Dec: FOMC statement (Wed 9 Dec, 2 p.m. ET). Thu 10 Dec 20:30: US CPI (November). Trading ends at the end of our Week 7 class, where the individual interviews also take place.", "Positions managed throughout; evidence kept"],
+    ["Right after the class ends", "Lock the evidence", "The data owner exports Trade Notes and Transaction history untouched to `data/` and saves screenshots of the event window. P&L, return and costs are computed by script. Apply D5 to choose the event.", "Both exports saved; evidence-log rows for every number"],
+    ["Sat 12 to Sun 13 Dec", "Draft", "Members supply their strategy and event inputs. The integrator drafts Trading Strategy and Performance Evaluation, then the Executive Summary and Conclusion. Nothing is cited until the source is read.", "Draft v1 with word count both ways"],
+    ["Mon 14 to Tue 15 Dec", "Edit", "One-voice edit by the whole team; two-way citation check; word count. Each member finalises ASM2: refresh data, state an as-at date, keep the original forecast as v1 and show later changes as dated revisions.", "Report within 1,000 words; ASM2 drafts complete"],
+    ["Wed 16 Dec", "Assemble", "Cover page (word count, page count, AI statement), table of abbreviations, peer review form completed and signed by all members, build the .docx and confirm the word count in the built file.", "Built .docx; cover and form complete"],
+    ["Thu 17 Dec", "Submit (target)", "ASM3: upload the report, Trade Notes and Transaction history via Turnitin. ASM2: each member uploads their own report. Confirm receipts.", "Submission receipts saved"],
+    ["Fri 18 Dec, 23:59", "Deadline", "Buffer only. The plan does not use it.", ""],
+  ],
+  [1500, 1100, 5038, 2000],
+));
+body.push(spacer(80));
+body.push(h2("Scheduled events and the class-day effect (inferred; verify with official calendars)"));
+body.push(table(
+  ["Event", "Date and time (ICT)", "Inside the window?"],
+  [
+    ["US Employment Situation (November)", "Fri 4 Dec, 20:30", "Yes, Week 6"],
+    ["RBA decision", "Tue 8 Dec, 10:30", "Yes, AUD pairs only"],
+    ["FOMC statement (with projections)", "About 02:00 Thu 10 Dec", "Only if our class ends after it"],
+    ["US CPI (November)", "Thu 10 Dec, 20:30", "Only if our class ends after it"],
+    ["PBoC daily fixing", "About 08:15 daily", "Daily, CNY leg"],
+    ["ECB and BoE (17 Dec), BoJ (17 to 18 Dec)", "After the window", "No, but expectations for them move EUR, GBP and JPY inside it"],
+  ],
+  [3600, 2800, 3238],
+));
+body.push(spacer(40));
+body.push(p("A Tuesday daytime class can use the US jobs report and, if it ends after 10:30, the RBA decision. A Wednesday daytime class adds nothing. A Thursday daytime class can use the FOMC but not CPI. A Friday class can use all four. Our class day therefore shapes which event we can analyse, and we should pick our theses with that in mind."));
+
+// 9 Roles
+body.push(spacer(80));
+body.push(h1("9. Roles"));
+body.push(p("Names are to be filled in tonight. A member may hold more than one role, and every member must be able to explain every part in the interview."));
+body.push(table(
+  ["Role", "Responsibility", "Name"],
+  [
+    ["Team lead and account owner", "Creates the platform account; shares the one login; first contact for platform faults", ""],
+    ["Integrator", "Owns `main` on GitHub; merges pull requests; keeps STATUS and the draft versions; builds the .docx", ""],
+    ["Pair owners (one per thesis)", "Write the card; place and note the trades for their thesis (D7); supply their strategy and event inputs", ""],
+    ["Data and evidence owner", "Daily exports and screenshots; the P&L script; the evidence-log rows", ""],
+    ["Referencing and compliance owner", "References and two-way citation check; word counts; cover page; peer review form; AI ledger", ""],
+    ["Interview lead", "Runs a mock interview before Week 7 using the five areas in section 11", ""],
+  ],
+  [2600, 5638, 1400],
+));
+body.push(spacer(40));
+body.push(p("Working rules for the repository are in `docs/TEAM_SYNC.md`: one writer per file, pull `main` before you start, merge your trade log at least once a day and at the end of every class, and never edit another member's trade-log file."));
+
+// 10 Risks
+body.push(spacer(80));
+body.push(h1("10. Risks and what we do about them"));
+body.push(table(
+  ["Risk", "What we do"],
+  [
+    ["An export is missing or lost at the reset (20% deduction of the total score)", "Export daily; screenshot the platform; take the final exports straight after the class ends and keep them untouched"],
+    ["ASM2 and ASM3 text overlaps, or ASM2 text is shared", "Separate repositories; cards carry conclusions only; ASM3 names and cites the ASM2 evidence and does not repeat it"],
+    ["Both reports fall due on the same day", "Front-load the cards; ASM2 Task 1 during trading gaps; both submitted on Thursday 17 December"],
+    ["The significant event is unknown until trading ends", "Apply the D5 rule; screenshot every large move with the time visible"],
+    ["Trades made only on the last day, or made to reach the count", "No trade without a card line and a trade note; spread decisions across the window"],
+    ["Conflicting orders on one account", "Post pair and thesis before ordering; check Order History; log straight after each fill"],
+    ["Word limit: 1,100 ceiling, 5% off per extra 100 words", "Plan to 970; keep the primary-task table compact; count after every edit, both ways"],
+    ["Unconfirmed rules: fee, cost measure, what counts towards 15", "Send the questions tonight; state each assumption in the report; keep a margin above 15 speculative transactions"],
+    ["Unread sources or unchecked AI claims", "Nothing is cited until a member has read the source; AI claims are re-checked; every AI use is in the ledger"],
+    ["Peer review form incomplete", "Each member writes the parts they completed; the form is signed by all (omission may mean no marks)"],
+  ],
+  [4200, 5438],
+));
+
+// 11 Interview
+body.push(spacer(80));
+body.push(h1("11. Interview preparation (Week 7, face to face, no notes)"));
+body.push(p("Each member must be able to explain the following without notes. The report may only say what every member can defend."));
+body.push(...bullets([
+  "**Contribution:** the parts they completed (as on the peer review form) and one concrete decision they made.",
+  "**Strategy and decisions:** why these pairs, the market view, entry, stop and target rules, and one adjustment with its reason.",
+  "**Macro and currency factors:** two or three live drivers per pair, and the local, national and global chain.",
+  "**Outcomes:** P&L and return in USD, best and worst trade, costs, and a risk-adjusted view.",
+  "**Course concepts:** bid and ask, price maker and taker, spot and forward, hedging versus speculation, PPP, real versus nominal rates, carry trade.",
+]));
+
+// 12 Checklist
+body.push(spacer(80));
+body.push(h1("12. Submission checklist"));
+body.push(h2("ASM3 (team)"));
+body.push(...bullets([
+  "Three files: report (.docx), Trade Notes export, Transaction history export, both exports exactly as exported.",
+  "Cover page: word count, page count, AI statement naming each tool and its purpose.",
+  "Peer review form completed, listing each member's parts, signed by all.",
+  "At least 15 speculative transactions, each with a note; one account used by the whole team.",
+  "One significant event analysed in depth, inside the trading period.",
+  "Every number traceable to the exports or a dated source; every in-text citation in the reference list and the reverse.",
+]));
+body.push(h2("ASM2 (each member)"));
+body.push(...bullets([
+  "Task 1: at least two years of history, three most significant movements each explained.",
+  "Task 2: three-month forecast with at least two AI tools; tested against theory and current data; final forecast stated with an as-at date.",
+  "Reflection journal; AI evidence appendix (prompts, transcripts, screenshots); word count on the cover page; all AI use referenced.",
+]));
+
+// Appendices
+body.push(spacer(80));
+body.push(h1("Appendix A. View card fields"));
+body.push(p("Template: `cards/_template.md`. File name `cards/<initials>_<PAIR>.md`; one writer per file."));
+body.push(table(
+  ["Field", "Content"],
+  [
+    ["Header", "Card ID, written date and time (ICT), data as at, horizon, link to the member's own ASM2 section (no pasted text), AI tools used"],
+    ["1 View", "Direction and confidence in one sentence"],
+    ["2 Macro drivers", "Policy rate path, inflation, growth and employment, risk or intervention, each with a dated source"],
+    ["3 Chain", "Local, national and global, one line each"],
+    ["4 Catalysts", "Event, date and time (ICT), expected outcome, why it matters"],
+    ["5 Theory", "Which theory supports the view and one condition under which it fails"],
+    ["6 Priced expectation", "What the market already expects"],
+    ["7 Trade rule", "Pair and direction, size per ticket, entry, stop, target, maximum share of the account at risk"],
+    ["8 Invalidation", "What would prove the view wrong"],
+    ["9 Change log", "Dated changes of view and the reason, append only"],
+  ],
+  [2200, 7438],
+));
+body.push(spacer(80));
+body.push(h1("Appendix B. Trade note and trade-log fields (D6)"));
+body.push(p("Every transaction is logged in `trade-log/<initials>.csv` at the time of trading (append only) and noted on the platform. The platform exports remain the authority for fills and P&L."));
+body.push(table(
+  ["Field", "Content"],
+  [
+    ["Tag", "PRIMARY, or SPEC n of 15"],
+    ["Pair, direction, size", "As placed, within the deal limit"],
+    ["Date and time (ICT)", "Of the order"],
+    ["ASM2 link", "Which card and which ASM2 conclusion"],
+    ["Macro driver", "The driver that justifies the trade"],
+    ["Dated trigger and source", "The event or data point, with its source"],
+    ["Expectation priced", "What the market already expected"],
+    ["Stop and target", "Both stated before the trade"],
+    ["Size as share of account", "For the risk rule"],
+    ["Technical level", "Only if used, and only for entry timing"],
+  ],
+  [2600, 7038],
+));
+
+// ---------- document ----------
+const doc = new Document({
+  creator: "Team",
+  title: "BAFI3182 ASM2 and ASM3: plan and timeline",
+  styles: {
+    default: { document: { run: { font: FONT, size: 21 } } },
+    paragraphStyles: [
+      { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true,
+        run: { font: FONT, size: 28, bold: true, color: NAVY },
+        paragraph: { spacing: { before: 240, after: 120 }, keepNext: true, outlineLevel: 0 } },
+      { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true,
+        run: { font: FONT, size: 23, bold: true, color: "2F5496" },
+        paragraph: { spacing: { before: 160, after: 80 }, keepNext: true, outlineLevel: 1 } },
+    ],
+  },
+  numbering: {
+    config: [{
+      reference: "bullets",
+      levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
+        style: { paragraph: { indent: { left: 540, hanging: 270 } } } }],
+    }],
+  },
+  sections: [{
+    properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, right: 1134, bottom: 1134, left: 1134 } } },
+    footers: {
+      default: new Footer({
+        children: [new Paragraph({
+          alignment: AlignmentType.CENTER,
+          children: [
+            new TextRun({ text: "ASM2 and ASM3 plan and timeline, 1 December 2026 (discussion draft)   |   Page ", font: FONT, size: 16, color: "7F7F7F" }),
+            new TextRun({ children: [PageNumber.CURRENT], font: FONT, size: 16, color: "7F7F7F" }),
+            new TextRun({ text: " of ", font: FONT, size: 16, color: "7F7F7F" }),
+            new TextRun({ children: [PageNumber.TOTAL_PAGES], font: FONT, size: 16, color: "7F7F7F" }),
+          ],
+        })],
+      }),
+    },
+    children: body,
+  }],
+});
+
+Packer.toBuffer(doc).then((buf) => {
+  fs.writeFileSync("/home/claude/build_plan/ASM2_ASM3_team_plan.docx", buf);
+  console.log("written");
+});
