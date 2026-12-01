@@ -26,7 +26,9 @@ ui <- fluidPage(
   titlePanel("FX zone finder (ASM3)"),
   sidebarLayout(
     sidebarPanel(width = 3,
-      fileInput("csv", "1. Load a price export (CSV)", accept = ".csv"),
+      actionButton("fred", "1. Download the pair's daily rates from FRED (free)", class = "btn-primary"),
+      p(class = "small", "Fed H.10 noon rates, one per day, updated weekly. Needs internet; the file is also saved to data/charts/ if the app runs inside the repository."),
+      fileInput("csv", "...or load a CSV you saved", accept = ".csv"),
       if (length(demo_files)) selectInput("demo", "...or a demo file (synthetic, not market data)",
                                           c("(none)" = "", setNames(demo_files, basename(demo_files)))),
       selectInput("pair", "2. Pair", names(PAIRS), selected = "USDJPY"),
@@ -74,8 +76,22 @@ ui <- fluidPage(
 server <- function(input, output, session) {
   observeEvent(input$pair, updateRadioButtons(session, "view", choices = view_label(input$pair),
                                               selected = isolate(input$view)), ignoreInit = TRUE)
+  fred_path <- reactiveVal(NULL)
+  observeEvent(input$fred, {
+    pair <- input$pair; dest <- tempfile(fileext = ".csv")
+    ok <- tryCatch({ utils::download.file(fred_url(pair), dest, quiet = TRUE, mode = "wb"); TRUE }, error = function(e) FALSE)
+    if (!ok) { showNotification("FRED download failed (no internet?). Download the CSV from fred.stlouisfed.org and load it instead.", type = "error", duration = 10); return() }
+    charts <- file.path(app_dir, "..", "..", "..", "data", "charts")
+    if (dir.exists(charts)) {
+      keep <- file.path(charts, sprintf("%s_FRED-%s_daily_%s.csv", pair, FRED[[pair]], format(Sys.Date(), "%Y%m%d")))
+      if (!file.exists(keep)) file.copy(dest, keep)
+      showNotification(paste("Saved", basename(keep), "to data/charts/ (add a line to its README)"), duration = 8)
+    }
+    fred_path(dest)
+  })
+  observeEvent(input$csv, fred_path(NULL))
   data <- reactive({
-    path <- if (!is.null(input$csv)) input$csv$datapath else if (!is.null(input$demo) && nzchar(input$demo)) input$demo else NULL
+    path <- if (!is.null(fred_path())) fred_path() else if (!is.null(input$csv)) input$csv$datapath else if (!is.null(input$demo) && nzchar(input$demo)) input$demo else NULL
     validate(need(!is.null(path), "Load a CSV export (or pick a demo file) to start."))
     tryCatch(load_ohlc(path, input$pair, if (isTRUE(input$invert)) TRUE else NA), error = function(e) validate(need(FALSE, conditionMessage(e))))
   })
@@ -122,7 +138,7 @@ server <- function(input, output, session) {
   output$plan <- renderTable({
     r <- res(); if (is.null(r$leg)) return(data.frame(Item = "Plan", Value = "No valid leg: no zone"))
     p <- r$plan; f <- function(x) fmt(x, r$pair)
-    data.frame(Item = c("Direction on screen", "Latest leg", "Zone (38.2 to 61.8%)", "Entry", "Stop (0.5 ATR beyond 61.8%)", "Target (end of leg)",
+    data.frame(Item = c("Direction on screen", "Latest leg", "Zone (38.2 to 61.8%)", "Entry", sprintf("Stop (%s ATR beyond 61.8%%)", format(p$buf)), "Target (end of leg)",
                         "Extensions 127.2% / 161.8%", "Reward to risk", "One ticket", "Loss at stop, per ticket", "Gain at target, per ticket", "Tickets within USD 10,000 limit"),
                Value = c(r$screen_direction, paste(f(r$leg$start), "to", f(r$leg$end)), paste(f(r$fib_zone[1]), "to", f(r$fib_zone[2])),
                          f(p$entry), f(p$stop), f(p$target), paste(f(r$targets[["t2"]]), "/", f(r$targets[["t3"]])), sprintf("%.2f", p$rr),

@@ -35,6 +35,8 @@ PAIRS = {  # pair: (foreign currency, usd_is_base, max ticket in foreign currenc
     "USDCNY": ("CNY", True, 500_000, 0.0001),
 }
 FEE = 10.0
+FRED = {"USDCNY": "DEXCHUS", "USDJPY": "DEXJPUS", "EURUSD": "DEXUSEU", "GBPUSD": "DEXUSUK", "AUDUSD": "DEXUSAL"}
+FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}"
 LOSS_LIMIT = 10_000.0
 MIN_RR = 1.5
 
@@ -258,7 +260,11 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
         res["warnings"].append("Offshore yuan (CNH) data: close to, but not the same as, the onshore CNY the platform trades. Check levels against the platform price.")
     if df.attrs.get("close_only"):
         res["close_only"] = True
-        res["warnings"].append("Close-only data (one rate per day, for example FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher. Use an OHLC export (Dukascopy, Stooq) for trade levels.")
+        res["warnings"].append("Close-only data (one rate per day, FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher and the stop buffer is 1.0 ATR instead of 0.5. Draw the final levels on the live TradingView chart.")
+    age = (datetime.now() - df["time"].iloc[last].to_pydatetime()).days
+    res["data_age_days"] = age
+    if age > 3:
+        res["warnings"].append(f"The last bar is {age} days old (FRED and the Fed H.10 update weekly). Check the live price on TradingView or the platform before trading; the verdict uses the last bar, not today's price.")
     trend_up = e20[last] > e50[last] and c[last] > e50[last]
     trend_down = e20[last] < e50[last] and c[last] < e50[last]
     res["trend"] = "up" if trend_up else "down" if trend_down else "mixed"
@@ -289,7 +295,8 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
     res["confluence_ok"] = len(tools) >= 2
 
     e = entry if entry is not None else fib["50.0"]
-    stop = fib["61.8"] - sgn * 0.5 * A
+    buf = 1.0 if df.attrs.get("close_only") else 0.5   # close-only ATR understates the daily range
+    stop = fib["61.8"] - sgn * buf * A
     tgt = leg["end"]
     risk_pts, reward_pts = abs(e - stop), abs(tgt - e)
     rr = reward_pts / risk_pts if risk_pts else math.nan
@@ -300,7 +307,7 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
         "entry": e, "stop": stop, "target": tgt, "reward_to_risk": rr,
         "ticket_foreign": max_ticket, "ticket_usd_at_entry": usd_value(pair, max_ticket, e),
         "loss_per_ticket_usd": loss_t, "gain_per_ticket_usd": gain_t,
-        "max_tickets_within_limit": tickets, "fee_assumed_usd": FEE,
+        "max_tickets_within_limit": tickets, "fee_assumed_usd": FEE, "stop_buffer_atr": buf,
     }
     in_zone = zlo <= c[last] <= zhi
     if (base_up and c[last] > leg["end"]) or ((not base_up) and c[last] < leg["end"]):
@@ -351,7 +358,7 @@ def report_md(r):
               f"- Price in zone: {'yes' if r['price_in_zone'] else 'no'}"]
         pl = r["plan"]
         L += ["", "## Plan (one ticket = max deal size)",
-              f"- Entry {f(pl['entry'])}; stop {f(pl['stop'])}; target {f(pl['target'])} (extensions {f(r['targets']['t2_127'])}, {f(r['targets']['t3_162'])})",
+              f"- Entry {f(pl['entry'])}; stop {f(pl['stop'])} ({pl['stop_buffer_atr']} ATR beyond 61.8%); target {f(pl['target'])} (extensions {f(r['targets']['t2_127'])}, {f(r['targets']['t3_162'])})",
               f"- Reward to risk {pl['reward_to_risk']:.2f}",
               f"- Ticket {pl['ticket_foreign']:,} {r['foreign']} (about USD {pl['ticket_usd_at_entry']:,.0f}); loss at stop USD {pl['loss_per_ticket_usd']:,.0f}, gain at target USD {pl['gain_per_ticket_usd']:,.0f} per ticket incl. USD {2*pl['fee_assumed_usd']:.0f} fees (assumed)",
               f"- Tickets within the USD 10,000 thesis limit: {pl['max_tickets_within_limit']}"]
@@ -415,7 +422,8 @@ def plot_png(df, r, path, bars=120):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--csv", required=True)
+    ap.add_argument("--csv", help="price file; with --fred, where to save the download")
+    ap.add_argument("--fred", action="store_true", help="download the pair's FRED series (Fed H.10 noon rates, close only) first")
     ap.add_argument("--pair", required=True)
     ap.add_argument("--view", required=True, choices=["foreign_up", "foreign_down"])
     ap.add_argument("--entry", type=float)
@@ -427,6 +435,15 @@ def main():
     ap.add_argument("--invert", action="store_true", help="file is quoted the other way round (for example EUR per USD); auto for USDJPY/USDCNY below 1")
     ap.add_argument("--json", action="store_true", help="print JSON instead of Markdown")
     a = ap.parse_args()
+    if a.fred:
+        import urllib.request
+        sid = FRED[a.pair.upper().replace("/", "")]
+        os.makedirs("data/charts", exist_ok=True)
+        a.csv = a.csv or f"data/charts/{a.pair.upper()}_FRED-{sid}_daily_{datetime.now():%Y%m%d}.csv"
+        urllib.request.urlretrieve(FRED_URL.format(sid), a.csv)
+        print(f"Downloaded FRED {sid} to {a.csv}", file=sys.stderr)
+    if not a.csv:
+        raise SystemExit("Give --csv or --fred")
     df = load_ohlc(a.csv, a.pair, True if a.invert else None)
     r = analyse(df, a.pair, a.view, a.entry, a.k, a.lookback, a.fixing)
     md = report_md(r)

@@ -1,6 +1,6 @@
 # FX zone finder (RStudio app)
 
-**Optional.** Members draw zones directly on TradingView's free charts (built-in Fibonacci retracement tool, horizontal lines, EMA, RSI, ATR). This app is a second check: it applies the team rules the same way every time and works out the money per ticket, when a full CSV export (about 200 daily bars) is available. It also reads semicolon files with a title line (for example chart-scan exports) and flips inverted quotes (CNH/USD 0.14 becomes USD/CNH 7.06) automatically for USD/JPY and USD/CNY.
+**Optional.** Members draw zones directly on TradingView's free charts (built-in Fibonacci retracement tool, horizontal lines, EMA, RSI, ATR). This app is a second check: it applies the team rules the same way every time and works out the money per ticket, from FRED's free daily rates or any CSV export. It also reads semicolon files with a title line (for example chart-scan exports) and flips inverted quotes (CNH/USD 0.14 becomes USD/CNH 7.06) automatically for USD/JPY and USD/CNY.
 
 Finds buy and sell zones, stops and targets for one pair, in the direction the member's view card says (team plan section 6.5; beginner guide in Appendix C). It describes past prices. It is not a forecast and never chooses the direction.
 
@@ -11,19 +11,19 @@ Finds buy and sell zones, stops and targets for one pair, in the direction the m
 2. Open `output/tools/fx_ta_app/app.R` and click **Run App** (or `shiny::runApp("output/tools/fx_ta_app")`).
 3. Load a CSV, pick the pair, choose what the card says. Read the verdict, then the Plan tab.
 
-## Getting a CSV (free sources)
-| Source | Cost | Notes |
-|---|---|---|
-| **Dukascopy** Historical Data Export (Swiss bank) | Free | First choice: daily and 4-hour OHLC for all six currencies; choose Bid, daily (or 4-hour), CSV. The file's "Gmt time" column is read as is |
-| **Stooq** (stooq.com, the pair's historical data page) | Free | Daily OHLC, "Download data in csv file" at the bottom; good for cross-checking Dukascopy |
-| **Investing.com** Historical Data | Free; may ask you to sign in | Daily OHLC; prices with commas are read correctly |
-| TradingView Export chart data | Paid plans only | Not needed |
-| Yahoo Finance download | Paid (Gold) only | Not needed |
-| FRED or Fed H.10 | Free | One rate per day, no high or low: fine for the report's macro figures, not for this app |
+## Getting data (free: FRED)
+FRED is the only free download available to the team (TradingView export needs a paid plan; chart-scan extensions need payment).
 
-- At least 60 bars; about 200 daily bars is ideal. Use the **same source for the whole team**, so zones match.
-- Save it as `data/charts/<PAIR>_<daily|4h>_<yyyymmdd>.csv` (never edit it afterwards) and add a line to `data/charts/README.md`. Use daily bars for zones and the ATR stop; 4-hour bars only to time the entry.
-- Prices differ slightly between sources and from the trading platform. Fills always come from the platform; check one zone level against the platform price before trading.
+- **In the app:** pick the pair, click **Download the pair's daily rates from FRED**. The file is saved to `data/charts/` when the app runs inside the repository; add a line to `data/charts/README.md`.
+- **By hand:** fred.stlouisfed.org, search the series, *Download*, CSV. Series: USD/CNY `DEXCHUS`, USD/JPY `DEXJPUS`, EUR/USD `DEXUSEU`, GBP/USD `DEXUSUK`, AUD/USD `DEXUSAL` (all already quoted the way the app expects).
+- **Command line:** `python3 output/tools/fx_ta/fx_ta.py --fred --pair USDJPY --view foreign_up`
+
+**Limits of FRED data, and how the tools handle them**
+- One rate per day (noon New York), no high or low: the app runs in close-only mode, so ATR is the average daily close-to-close move, swings use closes, and the stop buffer is 1.0 ATR instead of 0.5.
+- Updated weekly (the Fed H.10 release), so the last value can be several days old: the app warns when the last bar is more than 3 days old. Check today's price on TradingView's free live chart or on the platform, and draw the final zone there with TradingView's Fibonacci tool.
+- FRED is an official source (Federal Reserve), so the same file can back rate figures in the report (log them in `docs/ASM3_evidence_log.md`).
+
+The loader also reads full OHLC files (Dukascopy, Stooq, Investing.com, TradingView exports) if one becomes available.
 
 ## Verdicts
 | Verdict | Meaning |

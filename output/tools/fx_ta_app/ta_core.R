@@ -10,6 +10,8 @@ PAIRS <- list(
   USDCNY = list(foreign = "CNY", usd_base = TRUE,  max_ticket = 500000,   pip = 0.0001)
 )
 FEE <- 10; LOSS_LIMIT <- 10000; MIN_RR <- 1.5
+FRED <- c(USDCNY = "DEXCHUS", USDJPY = "DEXJPUS", EURUSD = "DEXUSEU", GBPUSD = "DEXUSUK", AUDUSD = "DEXUSAL")
+fred_url <- function(pair) sprintf("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s", FRED[[pair]])
 
 num <- function(x) suppressWarnings(as.numeric(gsub("[^0-9.eE-]", "", gsub(",", "", as.character(x)))))
 
@@ -161,7 +163,10 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
                                                        if (nzchar(ttl)) attr(df, "title") else "inverse quote", substr(pair, 1, 3), substr(pair, 4, 6)))
   if (grepl("CNH|OFFSHORE", ttl)) res$warnings <- c(res$warnings, "Offshore yuan (CNH) data: close to, but not the same as, the onshore CNY the platform trades. Check levels against the platform price.")
   if (isTRUE(attr(df, "close_only"))) { res$close_only <- TRUE
-    res$warnings <- c(res$warnings, "Close-only data (one rate per day, for example FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher. Use an OHLC export (Dukascopy, Stooq) for trade levels.") }
+    res$warnings <- c(res$warnings, "Close-only data (one rate per day, FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher and the stop buffer is 1.0 ATR instead of 0.5. Draw the final levels on the live TradingView chart.") }
+  age <- as.integer(floor(as.numeric(difftime(Sys.time(), df$time[n], units = "days"))))
+  res$data_age_days <- age
+  if (age > 3) res$warnings <- c(res$warnings, sprintf("The last bar is %d days old (FRED and the Fed H.10 update weekly). Check the live price on TradingView or the platform before trading; the verdict uses the last bar, not today's price.", age))
   tu <- e20[n] > e50[n] && c[n] > e50[n]; td <- e20[n] < e50[n] && c[n] < e50[n]
   res$trend <- if (tu) "up" else if (td) "down" else "mixed"
   res$trend_agrees <- (tu && base_up) || (td && !base_up)
@@ -185,11 +190,12 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
   if (e50[n] >= zl && e50[n] <= zh) tools <- c(tools, paste("EMA50", fmt(e50[n], pair)))
   res$tools <- tools; res$confluence_ok <- length(tools) >= 2
   e <- if (is.na(entry)) res$fib[["50.0"]] else entry
-  stop_ <- res$fib[["61.8"]] - sg * 0.5 * A; tgt <- leg$end
+  buf <- if (isTRUE(attr(df, "close_only"))) 1.0 else 0.5
+  stop_ <- res$fib[["61.8"]] - sg * buf * A; tgt <- leg$end
   rr <- abs(tgt - e) / abs(e - stop_)
   loss_t <- -pnl_usd(pair, P$max_ticket, side, e, stop_) + 2 * FEE
   gain_t <- pnl_usd(pair, P$max_ticket, side, e, tgt) - 2 * FEE
-  res$plan <- list(entry = e, stop = stop_, target = tgt, rr = rr, ticket = P$max_ticket,
+  res$plan <- list(entry = e, stop = stop_, target = tgt, rr = rr, ticket = P$max_ticket, buf = buf,
                    ticket_usd = usd_value(pair, P$max_ticket, e), loss_t = loss_t, gain_t = gain_t,
                    tickets = if (loss_t > 0) max(0, min(4, floor(LOSS_LIMIT / loss_t))) else 0)
   res$in_zone <- c[n] >= zl && c[n] <= zh
@@ -222,7 +228,7 @@ report_md <- function(r) {
            sprintf("- Tools agreeing (%d): %s", length(r$tools), paste(r$tools, collapse = "; ")),
            sprintf("- Price in zone: %s", if (r$in_zone) "yes" else "no"), "",
            "## Plan (one ticket = max deal size)",
-           sprintf("- Entry %s; stop %s; target %s (extensions %s, %s)", f(p$entry), f(p$stop), f(p$target), f(r$targets[["t2"]]), f(r$targets[["t3"]])),
+           sprintf("- Entry %s; stop %s (%s ATR beyond 61.8%%); target %s (extensions %s, %s)", f(p$entry), f(p$stop), format(p$buf), f(p$target), f(r$targets[["t2"]]), f(r$targets[["t3"]])),
            sprintf("- Reward to risk %.2f", p$rr),
            sprintf("- Ticket %s %s (about USD %s); loss at stop USD %s, gain at target USD %s per ticket incl. USD 20 fees (assumed)",
                    format(p$ticket, big.mark = ",", scientific = FALSE), r$foreign, format(round(p$ticket_usd), big.mark = ","),
