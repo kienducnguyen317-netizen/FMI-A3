@@ -79,6 +79,24 @@ function table(headers, rows, widths, o = {}) {
     rows: trs,
   });
 }
+function plain(lines) {
+  const arr = Array.isArray(lines) ? lines : [lines];
+  return new Table({
+    width: { size: W, type: WidthType.DXA }, columnWidths: [W], layout: TableLayoutType.FIXED,
+    rows: [new TableRow({ cantSplit: true, children: [new TableCell({
+      width: { size: W, type: WidthType.DXA }, borders,
+      shading: { fill: "E2EFDA", type: ShadingType.CLEAR, color: "auto" },
+      margins: { top: 80, bottom: 80, left: 140, right: 140 },
+      children: [new Paragraph({ spacing: { before: 0, after: 40 }, children: [new TextRun({ text: "In plain words", bold: true, font: FONT, size: 19, color: "375623" })] }),
+        ...arr.map((l) => new Paragraph({ spacing: { before: 0, after: 50, line: 252 }, children: runs(l, { size: 19 }) }))],
+    })] })],
+  });
+}
+let numInst = 0;
+function numbered(items) {
+  numInst += 1; const inst = numInst;
+  return items.map((t) => new Paragraph({ numbering: { reference: "numbers", level: 0, instance: inst }, spacing: { before: 0, after: 60, line: 264 }, children: runs(t) }));
+}
 function spacer(after = 120) { return new Paragraph({ spacing: { before: 0, after }, children: [] }); }
 function note(lines) {
   // single-cell shaded box
@@ -135,6 +153,7 @@ body.push(h1("1. The plan in one page"));
 body.push(...bullets([
   "**Two assignments, one deadline.** ASM2 (individual report on each member's assigned pair) and ASM3 (team trading report plus an individual interview) are both due **Friday 18 December 2026, 11:59 PM ICT**, each at 20% of the course and 1,000 words.",
   "**One analysis, used twice.** Each member writes a one-page **view card** for their pair before trading starts. The card is the core of that member's ASM2 forecast, the written macro view the lecturer expects before any trade, and the source of every trade note. ASM2 text itself stays in each member's own repository.",
+  "**New to trading? Read Appendix C first.** It explains currency pairs, buying and selling, profit and loss, stops and targets, and the chart tools, with worked examples and a step-by-step checklist for placing one trade.",
   "**A proposed strategy is ready to discuss.** Section 6 pitches a hedging block for the three required purchases (about 13.5% of the account), two to four macro theses (CNY, JPY, EUR, and an AUD event trade) capped at about a fifth of the account, and USD cash for the rest, with loss limits and exposure caps.",
   "**Marks reward process, not profit.** The lecturer's Trading FAQ says marks go to research quality, justified decisions, a consistent strategy and critical reflection. A weak result with a documented, sound strategy can still score well.",
   "**The trading window is short and fixed.** Official performance starts at the platform reset (8 a.m. Wednesday 2 December in the lecturer's example, **to confirm**) and ends at the end of our own Week 7 class. The significant event we analyse must fall inside that window.",
@@ -262,9 +281,14 @@ body.push(note([
   "**Status of this section.** This is a starting proposal, not a decision. Each thesis must be replaced or confirmed by the pair owner's own ASM2 forecast and card tonight. The macro figures are research leads (tagged REPORTED in `docs/ASM3_evidence_log.md`) until a member reads the source; the rates are 20 November H.10 values, not platform quotes. Levels for stops and targets are set from live platform prices, not from this document.",
 ]));
 body.push(spacer(80));
+body.push(p("New to trading? Appendix C explains every term used below, with worked examples. Each subsection also starts with a short **In plain words** box."));
 body.push(h2("6.1 The idea in three sentences"));
+body.push(plain("We have USD 5 million of practice money. Part of it must buy three currencies the company needs (the required task). A small part is used for bets on which way currencies will move, based on our reading of the economy. Most of the money stays in US dollars; because the account is counted in dollars, that part cannot gain or lose."));
+body.push(spacer(60));
 body.push(p("Corporation 3 is a Chinese company that must buy CNY, JPY and EUR, so the portfolio has two parts that are judged differently: a **hedging block** that buys the required currencies at the lowest cost, and a small **speculative block** of two to four macro theses, each traded in several capped tickets. Most of the account stays in USD, which is the base currency and therefore carries no exchange risk in the account's own terms. Every speculative position comes from a written view on a card, is sized so that a wrong view costs little, and is closed or reviewed around a dated catalyst inside the window."));
 body.push(h2("6.2 Macro snapshot as at 1 December 2026 (leads, to be verified)"));
+body.push(plain(["This table is the economic weather report for each country.", "The key idea: when a central bank raises its interest rate, or the market expects it to, its currency usually gets stronger, because investors earn more by holding it. Central banks raise rates to fight inflation, so inflation figures matter too.", "Prices move most when news differs from what was expected (a surprise). News that everyone expected is usually already in the price."]));
+body.push(spacer(60));
 body.push(table(
   ["Economy", "Policy rate and next step", "Inflation", "Pair level, 1 Sep to 20 Nov"],
   [
@@ -281,6 +305,8 @@ body.push(spacer(40));
 body.push(p("The common shock named by the BoE and the RBA is a Middle East conflict that has pushed up energy prices. The US dollar has strengthened against every currency in the case since September, and the US hike on 9 December is already priced, so a further move in the dollar inside the window needs a **surprise**, not the decision itself."));
 
 body.push(h2("6.3 Proposed allocation of the USD 5,000,000 account"));
+body.push(plain(["Think of the account as a pie: 13.5% for the required purchases, about 21% for bets spread over four ideas, 5% held back for new ideas, and about 60% left in dollars.", "Each order has a maximum size set by the case (for example JPY 15 million, about USD 94,000), so one bet is a handful of these orders, not one big order."]));
+body.push(spacer(60));
 body.push(table(
   ["Block", "Purpose", "Maximum gross notional", "Share of account", "How it is built"],
   [
@@ -298,6 +324,8 @@ body.push(spacer(40));
 body.push(p("The deal limits cap each ticket at roughly USD 55,000 to 95,000, so no single order can move the account by much. Speculative size is controlled by the **number of tickets** and by the risk rules in section 6.7, not by one large order. A cap of about one fifth of the account in speculation keeps the attention on reasoning, which is what is marked."));
 
 body.push(h2("6.4 The theses"));
+body.push(plain(["**T1 CNY:** China's central bank sets a reference rate every morning and keeps the yuan in a narrow range. We do not expect a big move; we mainly use this to pick good moments to buy the yuan the company needs.", "**T2 JPY:** the yen has been very weak. Japan's central bank is raising rates, and the government has stepped in before around this level. We think the yen is more likely to strengthen, so we buy yen. On screen that means USD/JPY going **down**. The risk: strong US data can push the dollar up again.", "**T3 EUR:** inflation in Europe is high and the European Central Bank is expected to raise rates on 17 December. We lean towards a stronger euro, but mostly trade short reactions to US data releases.", "**T4 AUD:** Australia's central bank decides on 8 December. We do nothing before it. Afterwards, if the decision or its message surprises the market, we trade in the direction of the surprise."]));
+body.push(spacer(60));
 body.push(table(
   ["Thesis", "View and macro case", "Theory, and where it may fail", "Catalysts in the window", "Trade plan"],
   [
@@ -312,6 +340,8 @@ body.push(spacer(40));
 body.push(p("**Fit with our members' ASM2 pairs.** The default set uses CNY (the author's ASM2 pair) and the three case currencies plus AUD, because AUD has the only central bank decision inside the window. If a member's ASM2 pair is GBP/USD or another pair, that member's card replaces the closest thesis here. Two to three theses are enough; four is the maximum."));
 
 body.push(h2("6.5 Technical layer: buy and sell zones"));
+body.push(plain(["The economy tells us **which way** to trade. The chart tells us **at what price**.", "We wait for the price to come back to an area where it has turned before (a zone), trade there, and decide in advance where we give up (the stop) and where we take profit (the target). Appendix C.6 walks through one complete example with numbers."]));
+body.push(spacer(60));
 body.push(p("The lecturer discourages trading on technical analysis alone; it is not banned. In this plan the macro view decides **which pair and which direction**, and technical analysis decides **where to buy and where to sell**. This keeps the strategy macro-led, as the rubric and the Trading FAQ expect, while giving every entry, stop and target a level the team can name and defend."));
 body.push(table(
   ["Tool", "What it gives", "Proposed setting"],
@@ -336,6 +366,8 @@ body.push(...bullets([
 body.push(spacer(40));
 body.push(p("**Report use and critique.** The Trading Strategy section gives the technical layer one or two sentences: macro chose the direction, zones chose the price. Performance Evaluation tests it with our own data: compare each fill with the price at the time the card was written, and count how many stops and targets came from zones that held. The evidence that technical rules make money in currency markets is mixed and unstable, and the window is about seven trading days, so the report treats the zones as an execution and risk tool, not as a forecast. A peer-reviewed source on technical analysis in FX is added to the fetch list (row 25) for that critique."));
 body.push(h2("6.6 Primary task execution (hedging block)"));
+body.push(plain("We need to buy about USD 675,000 of yuan, yen and euro. Each order has a size limit, so this takes at least 10 orders. Fees are tiny next to the effect of the exchange rate moving, so what matters is buying at good moments. We plan to finish by Friday 4 December."));
+body.push(spacer(60));
 body.push(p("The case requires at least 5% of the USD to CNY (about USD 250,000), JPY 50,000,000 for a Japanese supplier and EUR 100,000 for lease payments in France, all at the lowest possible cost. The deal limits force several tickets per currency."));
 body.push(table(
   ["Currency", "Need", "Deal limit per ticket", "Minimum tickets", "USD cost at 20 Nov rates (illustration)"],
@@ -366,6 +398,8 @@ body.push(...bullets([
 ]));
 
 body.push(h2("6.7 Risk rules (proposed values for D4)"));
+body.push(plain("These are the safety rules. Each idea can lose at most USD 10,000 before we close it. All bets together can lose at most USD 25,000 before we stop and talk as a team. Every trade has its exit prices written down before anyone clicks."));
+body.push(spacer(60));
 body.push(table(
   ["Rule", "Proposed value", "Reason"],
   [
@@ -380,6 +414,8 @@ body.push(table(
 ));
 
 body.push(h2("6.8 How the transactions add up"));
+body.push(plain("The case asks for at least 15 speculative trades. Our four ideas produce about 11 to 19 orders, so we aim for at least 15 separate entries, each with a reason. We never place a trade just to reach the number."));
+body.push(spacer(60));
 body.push(table(
   ["Block", "Planned orders", "Count"],
   [
@@ -587,6 +623,148 @@ body.push(table(
   [2600, 7038],
 ));
 
+
+// ---------- Appendix C: beginners ----------
+{
+const ex1 = { amt: 50000, in: 1.0981, up: 1.1031, dn: 1.0931 };
+const e1cost = ex1.amt * ex1.in, e1up = ex1.amt * ex1.up - e1cost, e1dn = ex1.amt * ex1.dn - e1cost;
+const ex2 = { amt: 15000000, in: 158.76, dn: 156.76, up: 160.76 };
+const e2cost = ex2.amt / ex2.in, e2gain = ex2.amt / ex2.dn - e2cost, e2loss = ex2.amt / ex2.up - e2cost;
+// zone example (illustrative)
+const hi = 160.00, lo = 156.00, rng = hi - lo, atr = 1.20;
+const f382 = lo + 0.382 * rng, f50 = lo + 0.5 * rng, f618 = lo + 0.618 * rng;
+const stop = f618 + 0.5 * atr, entry = f50, target = lo;
+const risk = stop - entry, reward = entry - target;
+const tUsdEntry = ex2.amt / entry, tUsdStop = ex2.amt / stop, tUsdTarget = ex2.amt / target;
+const lossPerTicket = tUsdEntry - tUsdStop, gainPerTicket = tUsdTarget - tUsdEntry;
+const f2 = (n) => n.toFixed(2), f4 = (n) => n.toFixed(4);
+console.log({ e1cost, e1up, e1dn, e2cost, e2gain, e2loss, f382, f50, f618, stop, risk, reward, lossPerTicket, gainPerTicket });
+
+body.push(spacer(80));
+body.push(h1("Appendix C. Trading basics for beginners (read first)"));
+body.push(p("This appendix assumes no trading experience. All prices in the examples are **illustrations**, chosen to make the arithmetic easy; they are not forecasts. Before the reset, every member should place a few practice trades and check that the platform shows what this appendix describes, because platforms label buttons differently."));
+
+body.push(h2("C.1 Reading a currency pair"));
+body.push(p("A pair such as **EUR/USD 1.0981** means one euro costs 1.0981 US dollars. The first currency (EUR) is the **base**; the second (USD) is the **quote**. When the number goes **up**, the first currency has become **stronger**."));
+body.push(p("**USD/JPY 158.76** means one dollar costs 158.76 yen. Here the dollar comes first, so when the number goes **down**, the **yen** has become stronger. This is the most common beginner mistake: if you expect the yen (or the yuan) to strengthen, you want USD/JPY (or USD/CNY) to **fall**."));
+body.push(table(
+  ["What we expect", "What the number on screen should do", "What we do"],
+  [
+    ["Euro gets stronger", "EUR/USD goes up", "Buy EUR with USD"],
+    ["Yen gets stronger", "USD/JPY goes down", "Buy JPY with USD"],
+    ["Yuan gets stronger", "USD/CNY goes down", "Buy CNY with USD"],
+    ["Australian dollar gets weaker", "AUD/USD goes down", "Sell AUD (only if we hold some, or if the platform allows a short); otherwise stay out"],
+    ["Pound gets stronger", "GBP/USD goes up", "Buy GBP with USD"],
+  ],
+  [3000, 3300, 3338],
+));
+body.push(spacer(40));
+body.push(p("Holding a currency because you expect it to rise is being **long** that currency. Selling a currency you do not hold, expecting it to fall, is being **short**. Whether the platform allows shorts is an open question for the lecturer (Q13), so the plan mostly uses longs in non-USD currencies, which is the same as being short USD."));
+
+body.push(h2("C.2 Two prices, the spread and pips"));
+body.push(...bullets([
+  "Every pair shows two prices. The **ask** (offer) is the higher one: it is what you pay when you buy. The **bid** is the lower one: it is what you receive when you sell. Example: bid 1.0979, ask 1.0983.",
+  "The gap between them is the **spread**. It is a cost: if you buy and sell straight away, you lose the spread. We are **price takers** (we accept the bank's prices), so we always pay it.",
+  "A **pip** is the usual smallest step: 0.0001 for EUR/USD, GBP/USD, AUD/USD and USD/CNY, and 0.01 for USD/JPY. \"EUR/USD rose 50 pips\" means it rose by 0.0050.",
+  "Each order also costs a **USD 10 fee** (assumed). On top of that, the price you actually get can differ slightly from the estimate on screen, because the price keeps moving while the order goes through.",
+]));
+
+body.push(h2("C.3 How profit and loss work: two worked examples"));
+body.push(p(`**Example 1: buy euro.** We buy EUR ${f0(ex1.amt)} at EUR/USD ${ex1.in}. This costs USD ${f0(e1cost)}.`, { keepNext: true }));
+body.push(...bullets([
+  `If EUR/USD rises to ${ex1.up} (up 50 pips), the euro is worth USD ${f0(ex1.amt * ex1.up)}: a gain of USD ${f0(e1up)}. After two fees (buy and sell) the profit is USD ${f0(e1up - 20)}.`,
+  `If EUR/USD falls to ${ex1.dn} (down 50 pips), the euro is worth USD ${f0(ex1.amt * ex1.dn)}: a loss of USD ${f0(-e1dn)}, or USD ${f0(-e1dn + 20)} after fees.`,
+]));
+body.push(p(`**Example 2: buy yen.** We buy JPY 15,000,000 when USD/JPY is ${ex2.in}. This costs USD ${f0(e2cost)}.`, { keepNext: true }));
+body.push(...bullets([
+  `If USD/JPY falls to ${ex2.dn} (the yen strengthens by 2 yen), the yen is worth USD ${f0(ex2.amt / ex2.dn)}: a gain of about USD ${f0(e2gain)} before fees.`,
+  `If USD/JPY rises to ${ex2.up} (the yen weakens), the yen is worth USD ${f0(ex2.amt / ex2.up)}: a loss of about USD ${f0(-e2loss)}.`,
+]));
+body.push(p("Both examples ignore the spread. They show why one order can only gain or lose a few hundred to a few thousand dollars: the case's size limits keep every bet small against USD 5 million, which is why the marks go to the reasoning, not the profit."));
+
+body.push(h2("C.4 Stop, target and reward to risk"));
+body.push(...bullets([
+  "The **stop** (stop-loss) is the price at which we admit the idea is wrong and close the trade, to keep the loss small. It is decided **before** the trade and is never moved further away.",
+  "The **target** (take-profit) is the price at which we take the profit.",
+  "**Reward to risk** compares the two distances: if the target is 2.00 yen away and the stop 1.00 yen away, reward to risk is 2 to 1. The plan requires at least 1.5 to 1, so a trade can be wrong more often than right and still not lose money overall.",
+  "Ask the lecturer or test in practice whether the platform supports automatic stop and limit orders. If it does not, the member who placed the trade must watch the price and close it by hand, and must tell the team when they cannot watch.",
+]));
+
+body.push(h2("C.5 The chart tools in plain words"));
+body.push(table(
+  ["Tool", "What it is", "How we use it"],
+  [
+    ["Support and resistance", "Price areas where the market turned before. Support is a floor where buyers stepped in; resistance is a ceiling where sellers stepped in.", "We buy near support or sell near resistance, in the direction our card says."],
+    ["Trend and EMA (exponential moving average)", "A line showing the average price over the last 20 or 50 periods, giving more weight to recent prices. Price above a rising line means an uptrend.", "A quick check that the chart agrees with our economic view. If it disagrees, we trade smaller or wait."],
+    ["Fibonacci retracement", "After a big move, prices often come partly back before continuing. The tool draws lines at 38.2%, 50% and 61.8% of the move.", "The band between 38.2% and 61.8% is where we look to enter."],
+    ["ATR (average true range)", "How far the price typically moves in one day.", "Sets how far away the stop goes, so normal daily noise does not knock us out."],
+    ["RSI (relative strength index)", "A 0 to 100 gauge of how fast the price has moved. Above 70 is stretched up; below 30 is stretched down.", "Only a warning: we do not buy when it is above 70 or sell when it is below 30."],
+  ],
+  [2100, 3800, 3738],
+));
+body.push(spacer(40));
+body.push(p("Chart tools describe where the price has been; they do not predict news. That is why the economic view comes first, and why we write down the stop before every trade."));
+
+body.push(h2("C.6 One complete example: a T2 yen trade (illustrative numbers)"));
+body.push(...numbered([
+  "**The card says:** the yen should strengthen, so we want USD/JPY to fall. We will buy yen.",
+  `**Find the latest move in our direction:** suppose USD/JPY fell from ${f2(hi)} to ${f2(lo)} (a drop of ${f2(rng)} yen) and has started to bounce back up.`,
+  `**Draw the zone:** the Fibonacci levels of that drop are 38.2% at ${f2(f382)}, 50% at ${f2(f50)} and 61.8% at ${f2(f618)}. If an earlier resistance level also sits inside ${f2(f382)} to ${f2(f618)}, two tools agree and this is our zone for buying yen.`,
+  `**Set the stop:** suppose ATR is ${f2(atr)} yen. The stop goes 0.5 ATR beyond the far edge of the zone: ${f2(f618)} + ${f2(0.5 * atr)} = ${f2(stop)}. If USD/JPY rises above ${f2(stop)}, the idea is wrong and we close.`,
+  `**Set the target:** the bottom of the last move, ${f2(target)}.`,
+  `**Check reward to risk:** entering at ${f2(entry)}, the risk is ${f2(risk)} yen and the reward ${f2(reward)} yen, about ${(reward / risk).toFixed(1)} to 1, above the 1.5 minimum, so the trade is allowed.`,
+  `**Check the money:** one ticket of JPY 15 million bought at ${f2(entry)} costs about USD ${f0(tUsdEntry)}. At the stop it would lose about USD ${f0(lossPerTicket)}; at the target it would gain about USD ${f0(gainPerTicket)} (before fees). Four tickets could lose about USD ${f0(4 * lossPerTicket)}, inside the USD 10,000 limit for the thesis.`,
+  "**Place it in steps:** first ticket near the bottom edge of the zone, more only if the price moves deeper into the zone and the stop still holds.",
+  "**Record it:** write the trade note, add the row to your trade-log file, save the chart screenshot, and post the trade in the team chat.",
+]));
+
+body.push(h2("C.7 Checklist before every trade"));
+body.push(...numbered([
+  "Which card is this from, and which direction does it say?",
+  "Is a scheduled release due in the next 30 minutes? If yes, wait.",
+  "Is the price inside a zone where at least two tools agree?",
+  "Stop, target and size written down? Reward to risk at least 1.5 to 1? Loss at the stop within the thesis limit?",
+  "Posted the pair, direction and size in the team chat, and checked Order History so nobody duplicates it?",
+  "Place the order and check the fill (price and amount).",
+  "Log it straight away in `trade-log/<initials>.csv`, write the platform trade note, and save the screenshot.",
+  "Who is watching the stop and target, and until when?",
+]));
+
+body.push(h2("C.8 Beginner mistakes to avoid"));
+body.push(...bullets([
+  "Getting the direction wrong on USD/JPY or USD/CNY (the yen and yuan are the **second** currency).",
+  "Trading in the minutes before a big release, when prices can jump either way.",
+  "Moving the stop further away because the trade is losing, or adding more to a losing trade outside the plan.",
+  "Trying to win back a loss straight away with a bigger trade (revenge trading).",
+  "Doing most of the trades on the last day, or placing trades just to reach 15.",
+  "Very small orders, where the USD 10 fee eats most of any gain.",
+  "Two members placing the same order on the shared account.",
+  "Not writing the reason and the levels at the time: they cannot be reconstructed honestly later, and the report and the interview depend on them.",
+]));
+
+body.push(h2("C.9 Glossary"));
+body.push(table(
+  ["Term", "Meaning"],
+  [
+    ["Base and quote currency", "In EUR/USD, EUR is the base and USD the quote; the price is how many quote units buy one base unit"],
+    ["Long and short", "Long: holding a currency expecting it to rise. Short: sold, expecting it to fall"],
+    ["Bid, ask, spread", "Sell price, buy price, and the gap between them"],
+    ["Pip", "Usual smallest price step: 0.0001, or 0.01 for yen pairs"],
+    ["Ticket or deal", "One order on the platform, within the case's size limits"],
+    ["Stop and target", "Pre-set prices to close for a loss or for a profit"],
+    ["Central bank and policy rate", "The authority that sets a country's main interest rate (Fed, ECB, BoJ, PBoC, RBA, BoE)"],
+    ["Basis point (bp)", "0.01 percentage point; a 25 bp hike raises a rate by 0.25 points"],
+    ["CPI or HICP", "Consumer price index, the main inflation measure (HICP is the euro-area version)"],
+    ["Surprise", "The difference between a result and what the market expected"],
+    ["Carry trade", "Borrowing in a low-rate currency to hold a high-rate one; profitable in calm times, but can crash suddenly"],
+    ["Hedging and speculation", "Hedging reduces a risk the company already has (the required purchases); speculation takes a new risk for profit (the 15 trades)"],
+    ["PBoC fixing", "The reference rate for USD/CNY that China's central bank publishes each morning"],
+    ["Intervention", "A government or central bank buying or selling its own currency to move the rate"],
+  ],
+  [2600, 7038],
+));
+}
+
 // ---------- document ----------
 const doc = new Document({
   creator: "Team",
@@ -604,6 +782,10 @@ const doc = new Document({
   },
   numbering: {
     config: [{
+      reference: "numbers",
+      levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT,
+        style: { paragraph: { indent: { left: 540, hanging: 300 } } } }],
+    }, {
       reference: "bullets",
       levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT,
         style: { paragraph: { indent: { left: 540, hanging: 270 } } } }],
