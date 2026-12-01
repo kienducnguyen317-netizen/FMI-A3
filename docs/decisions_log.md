@@ -20,6 +20,7 @@ Every decision the author makes, with the date, the options considered and the r
 | 1 December 2026 | Rey (2015) superseded by Miranda-Agrippino and Rey (2020) as the preferred transmission source; seminal older works recorded as base-knowledge exceptions | Cite older seminal papers as evidence | 2016 ceiling for research | default (author may change) |
 | 1 December 2026 | Exemplar review (R31) is partial: genre (c) only | Wait for all genres | Plan revised on the evidence found; re-run when the author supplies exemplars for (a), (b), (d) | default (author may change) |
 | 1 December 2026 | AI use ledger kept in `docs/ai_use_ledger.md` for the cover statement | None | The brief requires a statement naming tools and purposes | Brief |
+| 1 December 2026 | Strategy basis: macroeconomic analysis leads, with the team's ASM2 analysis as the base for every speculative thesis; technical analysis is allowed for entry timing only, after a written macro view | Technical-led or mixed | Lecturer (reported by the author, 1 December 2026) highly encourages macroeconomic analysis rather than technical analysis alone; agrees with Trading FAQ Q5 and rubric criterion 2 (ASM2 evidence, FX theories, expectations) | Lecturer, via author |
 
 ## Open questions for the lecturer (from the expectations brief, ASM3 section)
 Numbers refer to `brief/BAFI3182_assignment_expectations.txt`. Ask early; record the answer in the table above.
