@@ -4,7 +4,7 @@
 
 Finds buy and sell zones, stops and targets for one pair, in the direction the member's view card says (team plan section 6.5; beginner guide in Appendix C). It describes past prices. It is not a forecast and never chooses the direction.
 
-![demo](screenshot_demo.png)
+![USD/CNY example: labelled buy zone, entry, stop and target](screenshot_demo.png)
 
 ## Run it
 1. Install once in RStudio: `install.packages(c("shiny", "plotly", "DT"))`

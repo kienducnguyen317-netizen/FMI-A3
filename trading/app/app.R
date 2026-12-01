@@ -17,6 +17,12 @@ view_label <- function(pair) {
              sprintf("%s gets weaker (%s/%s %s): sell %s", f, substr(pair, 1, 3), substr(pair, 4, 6), dn, f)))
 }
 
+zone_word <- function(r) sprintf("%s %s", if (r$view == "foreign_up") "BUY" else "SELL", r$foreign)
+quote_title <- function(pair) {
+  P <- PAIRS[[pair]]; b <- substr(pair, 1, 3); q <- substr(pair, 4, 6)
+  sprintf("%s/%s (%s per 1 %s)", b, q, q, b)
+}
+
 ui <- fluidPage(
   tags$head(tags$style(HTML("
     .verdict{font-size:22px;font-weight:bold;padding:10px 14px;border-radius:6px;margin-bottom:10px}
@@ -47,8 +53,8 @@ ui <- fluidPage(
     mainPanel(width = 9,
       uiOutput("verdict"),
       tabsetPanel(
-        tabPanel("Chart", plotlyOutput("chart", height = "620px"),
-                 p(class = "small", "Grey bands: support and resistance zones. Yellow band: Fibonacci 38.2 to 61.8% zone. Dashed lines: entry (black), stop (red), target (green). Use the camera icon to save a screenshot for the trade note.")),
+        tabPanel("Chart", plotlyOutput("chart", height = "720px"),
+                 p(class = "small", "Yellow band: the buy or sell zone (Fibonacci 38.2 to 61.8%), labelled with its range. Grey bands: support and resistance areas (labelled on the left). Dashed lines: ENTRY (black), STOP (red), TARGET (green), each labelled with its price on the right. Use the camera icon to save a screenshot for the trade note.")),
         tabPanel("Plan", br(), fluidRow(column(6, tableOutput("plan")), column(6, h4("Tools that agree"), uiOutput("tools"), h4("Warnings"), uiOutput("warnings"))),
                  tags$hr(), h4("Check your own levels"),
                  fluidRow(column(3, numericInput("m_entry", "Entry", NA)), column(3, numericInput("m_stop", "Stop", NA)),
@@ -106,8 +112,13 @@ server <- function(input, output, session) {
 
   output$verdict <- renderUI({
     r <- res(); cls <- if (startsWith(r$verdict, "Enter")) "v-enter" else "v-wait"
+    zl <- if (is.null(r$leg)) "No zone: no valid leg in the card's direction" else
+      sprintf("%s ZONE: %s to %s   |   Entry %s   |   Stop %s   |   Target %s   |   Reward to risk %.2f",
+              zone_word(r), fmt(r$fib_zone[1], r$pair), fmt(r$fib_zone[2], r$pair), fmt(r$plan$entry, r$pair),
+              fmt(r$plan$stop, r$pair), fmt(r$plan$target, r$pair), r$plan$rr)
     div(class = paste("verdict", cls), paste("Verdict:", r$verdict),
-        span(class = "small", sprintf("  (last bar %s, close %s)", format(r$last_bar), fmt(r$last_close, r$pair))))
+        span(class = "small", sprintf("  (last bar %s, close %s; check today's price on TradingView)", format(r$last_bar), fmt(r$last_close, r$pair))),
+        div(style = "font-size:16px;margin-top:6px", zl))
   })
 
   output$chart <- renderPlotly({
@@ -123,16 +134,37 @@ server <- function(input, output, session) {
       shapes <- c(shapes, list(hline(r$plan$entry, "#000000"), hline(r$plan$stop, "#C62828"), hline(r$plan$target, "#2E7D32")))
     }
     if (!is.null(r$fixing)) shapes <- c(shapes, list(hline(r$fixing$fixing, "#1565C0")))
-    p1 <- plot_ly(d, x = ~time, type = "candlestick", open = ~open, high = ~high, low = ~low, close = ~close, name = r$pair,
-                  increasing = list(line = list(color = "#2E7D32")), decreasing = list(line = list(color = "#C62828"))) |>
+    f <- function(x) fmt(x, r$pair)
+    lab <- function(y, text, col, xa = 0.995, anchor = "right", ya = "bottom", size = 12, bold = TRUE, bg = "rgba(255,255,255,0.85)")
+      list(x = xa, xref = "paper", y = y, yref = "y", xanchor = anchor, yanchor = ya, showarrow = FALSE,
+           text = if (bold) paste0("<b>", text, "</b>") else text, font = list(color = col, size = size), bgcolor = bg)
+    ann <- list()
+    if (nrow(r$zones)) for (i in seq_len(nrow(r$zones)))
+      ann[[length(ann) + 1]] <- lab(r$zones$high[i], sprintf("%s %s-%s", if (r$zones$kind[i] == "support") "Support" else "Resistance",
+                                                            f(r$zones$low[i]), f(r$zones$high[i])), "#546E7A", xa = 0.005, anchor = "left", size = 10, bold = FALSE)
+    if (!is.null(r$leg)) {
+      ann <- c(ann, list(
+        lab(mean(r$fib_zone), sprintf("%s ZONE  %s to %s  (Fibonacci 38.2-61.8%%)", zone_word(r), f(r$fib_zone[1]), f(r$fib_zone[2])),
+            "#7F6000", xa = 0.5, anchor = "center", ya = "middle", size = 13, bg = "rgba(255,213,79,0.85)"),
+        lab(r$plan$entry, paste("ENTRY", f(r$plan$entry)), "#000000"),
+        lab(r$plan$stop, paste("STOP", f(r$plan$stop)), "#C62828"),
+        lab(r$plan$target, paste("TARGET", f(r$plan$target)), "#2E7D32")))
+    }
+    if (!is.null(r$fixing)) ann[[length(ann) + 1]] <- lab(r$fixing$fixing, paste("PBoC fixing", f(r$fixing$fixing)), "#1565C0", xa = 0.75)
+    close_only <- isTRUE(attr(df, "close_only"))
+    p1 <- (if (close_only) plot_ly(d, x = ~time, y = ~close, type = "scatter", mode = "lines", name = paste(r$pair, "daily rate (FRED)"),
+                                   line = list(color = "#263238", width = 1.5)) else
+      plot_ly(d, x = ~time, type = "candlestick", open = ~open, high = ~high, low = ~low, close = ~close, name = r$pair,
+                  increasing = list(line = list(color = "#2E7D32")), decreasing = list(line = list(color = "#C62828")))) |>
       add_lines(x = d$time, y = r$ema20_series[s:n], name = "EMA20", line = list(color = "#1565C0", width = 1), inherit = FALSE) |>
       add_lines(x = d$time, y = r$ema50_series[s:n], name = "EMA50", line = list(color = "#6A1B9A", width = 1), inherit = FALSE) |>
-      layout(shapes = shapes, xaxis = list(rangeslider = list(visible = FALSE)))
+      layout(shapes = shapes, annotations = ann, xaxis = list(rangeslider = list(visible = FALSE)),
+             yaxis = list(title = quote_title(r$pair)))
     p2 <- plot_ly(x = d$time, y = r$rsi_series[s:n], type = "scatter", mode = "lines", name = "RSI14", line = list(color = "#455A64")) |>
-      layout(yaxis = list(range = c(0, 100)),
+      layout(yaxis = list(range = c(0, 100), title = "RSI (14)"),
              shapes = list(list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = 70, y1 = 70, line = list(color = "#B0BEC5")),
                            list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = 30, y1 = 30, line = list(color = "#B0BEC5"))))
-    subplot(p1, p2, nrows = 2, heights = c(0.75, 0.25), shareX = TRUE) |>
+    subplot(p1, p2, nrows = 2, heights = c(0.75, 0.25), shareX = TRUE, titleY = TRUE) |>
       layout(title = list(text = sprintf("%s  last bar %s  verdict: %s  (made %s)", r$pair, format(r$last_bar), r$verdict, r$generated), font = list(size = 12)),
              showlegend = TRUE, legend = list(orientation = "h")) |>
       config(toImageButtonOptions = list(format = "png", filename = sprintf("%s_%s", r$pair, format(Sys.time(), "%Y%m%d_%H%M")), width = 1400, height = 800))
@@ -141,7 +173,7 @@ server <- function(input, output, session) {
   output$plan <- renderTable({
     r <- res(); if (is.null(r$leg)) return(data.frame(Item = "Plan", Value = "No valid leg: no zone"))
     p <- r$plan; f <- function(x) fmt(x, r$pair)
-    data.frame(Item = c("Direction on screen", "Latest leg", "Zone (38.2 to 61.8%)", "Entry", sprintf("Stop (%s ATR beyond 61.8%%)", format(p$buf)), "Target (end of leg)",
+    data.frame(Item = c("Direction on screen", "Latest leg", sprintf("%s ZONE (Fibonacci 38.2 to 61.8%%)", zone_word(r)), "Entry", sprintf("Stop (%s ATR beyond 61.8%%)", format(p$buf)), "Target (end of leg)",
                         "Extensions 127.2% / 161.8%", "Reward to risk", "One ticket", "Loss at stop, per ticket", "Gain at target, per ticket", "Tickets within USD 10,000 limit"),
                Value = c(r$screen_direction, paste(f(r$leg$start), "to", f(r$leg$end)), paste(f(r$fib_zone[1]), "to", f(r$fib_zone[2])),
                          f(p$entry), f(p$stop), f(p$target), paste(f(r$targets[["t2"]]), "/", f(r$targets[["t3"]])), sprintf("%.2f", p$rr),

@@ -402,20 +402,30 @@ def plot_png(df, r, path, bars=120):
     off = len(df) - len(d)
     ax.plot(range(len(d)), ema(c, 20)[off:], color="#1565C0", lw=1, label="EMA20")
     ax.plot(range(len(d)), ema(c, 50)[off:], color="#6A1B9A", lw=1, label="EMA50")
+    p_ = dp(PAIRS[r["pair"]][3])
+    word = ("BUY " if r["view"] == "foreign_up" else "SELL ") + r["foreign"]
     for z in r["zones"]:
         ax.axhspan(z["low"], z["high"], color="#90A4AE", alpha=0.25)
+        ax.text(0.5, z["high"], f"{'Support' if z['kind']=='support' else 'Resistance'} {z['low']:.{p_}f}-{z['high']:.{p_}f}",
+                fontsize=6, color="#546E7A", va="bottom")
     if r.get("leg"):
-        ax.axhspan(*r["fib_zone"], color="#FFD54F", alpha=0.35, label="Fib 38.2-61.8%")
+        lo, hi = r["fib_zone"]
+        ax.axhspan(lo, hi, color="#FFD54F", alpha=0.35, label=f"{word} zone (Fib 38.2-61.8%)")
+        ax.text(len(d) / 2, (lo + hi) / 2, f"{word} ZONE {lo:.{p_}f} to {hi:.{p_}f}", ha="center", va="center",
+                fontsize=8, fontweight="bold", color="#7F6000", bbox=dict(facecolor="#FFE082", alpha=0.85, edgecolor="none"))
         pl = r["plan"]
-        ax.axhline(pl["entry"], color="#000", ls="--", lw=0.8, label="entry")
-        ax.axhline(pl["stop"], color="#C62828", ls="--", lw=0.8, label="stop")
-        ax.axhline(pl["target"], color="#2E7D32", ls="--", lw=0.8, label="target")
+        for y, name, col in ((pl["entry"], "ENTRY", "#000000"), (pl["stop"], "STOP", "#C62828"), (pl["target"], "TARGET", "#2E7D32")):
+            ax.axhline(y, color=col, ls="--", lw=0.8)
+            ax.text(len(d) - 1, y, f"{name} {y:.{p_}f}", ha="right", va="bottom", fontsize=7, fontweight="bold", color=col,
+                    bbox=dict(facecolor="white", alpha=0.8, edgecolor="none"))
+    b, q = r["pair"][:3], r["pair"][3:]
+    ax.set_ylabel(f"{b}/{q} ({q} per 1 {b})", fontsize=8)
     ax.set_title(f"{r['pair']}  last bar {r['last_bar']}  verdict: {r['verdict']}  (generated {r['generated_utc']} UTC)", fontsize=9)
     ax.legend(fontsize=7, loc="upper left")
     ax2.plot(range(len(d)), rsi(c)[off:], color="#455A64", lw=1)
     for y in (30, 70):
         ax2.axhline(y, color="#B0BEC5", lw=0.8)
-    ax2.set_ylabel("RSI14", fontsize=8)
+    ax2.set_ylabel("RSI (14)", fontsize=8)
     ticks = list(range(0, len(d), max(1, len(d) // 8)))
     ax2.set_xticks(ticks)
     ax2.set_xticklabels([d["time"].iloc[t].strftime("%d %b") for t in ticks], fontsize=7)
