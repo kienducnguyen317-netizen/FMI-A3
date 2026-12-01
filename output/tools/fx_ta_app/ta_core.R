@@ -17,16 +17,16 @@ load_ohlc <- function(path) {
   df <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
   nm <- tolower(trimws(gsub('"', "", names(df))))
   pick <- function(...) { for (n in c(...)) { i <- match(n, nm); if (!is.na(i)) return(i) }; NA }
-  ti <- pick("time", "date", "datetime", "timestamp", "date/time")
-  ci <- pick("close", "price", "last", "adj close")
-  hi <- pick("high"); li <- pick("low"); oi <- pick("open")
+  ti <- pick("time", "date", "datetime", "timestamp", "date/time", "gmt time", "local time", "data")
+  ci <- pick("close", "price", "last", "adj close", "zamkniecie")
+  hi <- pick("high", "najwyzszy"); li <- pick("low", "najnizszy"); oi <- pick("open", "otwarcie")
   if (any(is.na(c(ti, ci, hi, li)))) stop("Need time, high, low and close columns; found: ", paste(names(df), collapse = ", "))
   raw <- df[[ti]]
   if (is.numeric(raw)) {
     tm <- as.POSIXct(if (max(raw, na.rm = TRUE) > 1e11) raw / 1000 else raw, origin = "1970-01-01", tz = "UTC")
   } else {
-    raw <- as.character(raw)
-    fmts <- c("%Y-%m-%dT%H:%M:%OSZ", "%Y-%m-%dT%H:%M:%OS", "%Y-%m-%d %H:%M:%OS", "%Y-%m-%d %H:%M",
+    raw <- sub("\\s*GMT[+-]\\d{4}$", "", as.character(raw))
+    fmts <- c("%d.%m.%Y %H:%M:%OS", "%Y-%m-%dT%H:%M:%OSZ", "%Y-%m-%dT%H:%M:%OS", "%Y-%m-%d %H:%M:%OS", "%Y-%m-%d %H:%M",
               "%Y-%m-%d", "%m/%d/%Y %H:%M", "%m/%d/%Y", "%d/%m/%Y", "%b %d, %Y", "%d.%m.%Y")
     tm <- NULL
     for (f in fmts) { t2 <- as.POSIXct(sub("([+-]\\d\\d:?\\d\\d)$", "", raw), format = f, tz = "UTC"); if (mean(!is.na(t2)) > 0.9) { tm <- t2; break } }

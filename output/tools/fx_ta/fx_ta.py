@@ -60,9 +60,9 @@ def load_ohlc(path):
                 return cols[n]
         return None
 
-    tcol = pick("time", "date", "datetime", "timestamp", "date/time")
-    ccol = pick("close", "price", "last", "adj close")
-    ocol, hcol, lcol = pick("open"), pick("high"), pick("low")
+    tcol = pick("time", "date", "datetime", "timestamp", "date/time", "gmt time", "local time", "data")
+    ccol = pick("close", "price", "last", "adj close", "zamkniecie")
+    ocol, hcol, lcol = pick("open", "otwarcie"), pick("high", "najwyzszy"), pick("low", "najnizszy")
     if not (tcol and ccol and hcol and lcol):
         raise SystemExit(f"Need time, high, low and close columns; found {list(df.columns)}")
     out = pd.DataFrame()
@@ -71,7 +71,11 @@ def load_ohlc(path):
         unit = "ms" if raw_t.max() > 1e11 else "s"
         out["time"] = pd.to_datetime(raw_t, unit=unit, utc=True).dt.tz_localize(None)
     else:
-        out["time"] = pd.to_datetime(raw_t, utc=True, errors="coerce", format="mixed").dt.tz_localize(None)
+        txt = raw_t.astype(str).str.replace(r"\s*GMT[+-]\d{4}$", "", regex=True)
+        if txt.str.match(r"^\d{2}\.\d{2}\.\d{4}").all():   # Dukascopy: DD.MM.YYYY HH:MM:SS.fff
+            out["time"] = pd.to_datetime(txt, format="%d.%m.%Y %H:%M:%S.%f", errors="coerce")
+        else:
+            out["time"] = pd.to_datetime(txt, utc=True, errors="coerce", format="mixed").dt.tz_localize(None)
     out["high"] = df[hcol].map(_num)
     out["low"] = df[lcol].map(_num)
     out["close"] = df[ccol].map(_num)

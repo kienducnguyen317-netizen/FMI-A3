@@ -9,11 +9,19 @@ Finds buy and sell zones, stops and targets for one pair, in the direction the m
 2. Open `output/tools/fx_ta_app/app.R` and click **Run App** (or `shiny::runApp("output/tools/fx_ta_app")`).
 3. Load a CSV, pick the pair, choose what the card says. Read the verdict, then the Plan tab.
 
-## Getting a CSV
-- **TradingView:** daily chart of the pair, chart menu, *Export chart data*.
-- **Investing.com:** the pair's *Historical Data* page, daily, *Download*.
-- Anything with a date or time column and high, low, close (or price) columns works. At least 60 bars; about 200 daily bars is ideal.
-- Save it as `data/charts/<PAIR>_<daily|4h>_<yyyymmdd>.csv` (never edit it afterwards). Use daily bars for zones and the ATR stop; 4-hour bars only to time the entry.
+## Getting a CSV (free sources)
+| Source | Cost | Notes |
+|---|---|---|
+| **Dukascopy** Historical Data Export (Swiss bank) | Free | First choice: daily and 4-hour OHLC for all six currencies; choose Bid, daily (or 4-hour), CSV. The file's "Gmt time" column is read as is |
+| **Stooq** (stooq.com, the pair's historical data page) | Free | Daily OHLC, "Download data in csv file" at the bottom; good for cross-checking Dukascopy |
+| **Investing.com** Historical Data | Free; may ask you to sign in | Daily OHLC; prices with commas are read correctly |
+| TradingView Export chart data | Paid plans only | Not needed |
+| Yahoo Finance download | Paid (Gold) only | Not needed |
+| FRED or Fed H.10 | Free | One rate per day, no high or low: fine for the report's macro figures, not for this app |
+
+- At least 60 bars; about 200 daily bars is ideal. Use the **same source for the whole team**, so zones match.
+- Save it as `data/charts/<PAIR>_<daily|4h>_<yyyymmdd>.csv` (never edit it afterwards) and add a line to `data/charts/README.md`. Use daily bars for zones and the ATR stop; 4-hour bars only to time the entry.
+- Prices differ slightly between sources and from the trading platform. Fills always come from the platform; check one zone level against the platform price before trading.
 
 ## Verdicts
 | Verdict | Meaning |
