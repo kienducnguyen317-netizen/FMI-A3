@@ -11,5 +11,6 @@ The cover page needs an AI use statement naming each tool and its purpose. Keep 
 | 1 December 2026 | Claude (Claude Code session) | Team planning | `docs/ASM2_ASM3_team_plan.docx`: timeline, roles, proposed strategy and allocation, beginner guide (Appendices C and D) | Team (to review) |
 | 1 December 2026 | Claude (Claude Code session) | Trading tools | Zone finder app (`trading/app/`), `trading/fx_ta/fx_ta.py`, skill `fx-ta-analysis`; rules set by the team plan; tools describe past prices and give no forecast | Author |
 | 1 December 2026 | Claude (Claude Code session) | Practice feedback | Feedback on the author's TradingView Fibonacci drawings (USD/CNY, CNH/USD, EUR/USD) and a practice USD/CNY trade plan; no trade placed | Author |
+| 1 December 2026 | Claude Sonnet 5.5; ChatGPT (Thinking); Claude (Claude Code session) | View card | Author's USD/CNY forecast sessions (ASM2 evidence, author's own repository) condensed by Claude Code into `cards/kn_USDCNY.md` (draft v1); AI-stated facts marked unverified | Author (to confirm) |
 
 Rule: Claude never invents trade data, prices, results, prompts or screenshots; the team's own exports are the only source of the team's trades.

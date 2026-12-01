@@ -8,7 +8,7 @@ As at 1 December 2026. Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interv
 | Plan | v1.2, 1 December 2026 (`docs/ASM3_report_plan.md`): structure and answer sheet locked; values pending; section 12 records the changes from research. Research map in `docs/ASM3_research_map.md`. Exemplar review (R31) partial: one peer ASM3 sample (different brief, no grade) reviewed 1 December, plan section 8 |
 | Research | Run 1 done (1 December): findings in `docs/ASM3_research_return.md`, figures in the evidence log (E01 to E11, all REPORTED). No source read in full; 14 retrieval items on `docs/fetch_list.md` (rows 9 to 21). Direct URLs located 1 Dec in `docs/fetch_urls.md` (not yet read). Exemplar review partial |
 | Numbers | Not started (`docs/ASM3_evidence_log.md`) |
-| Cards | `cards/` template added 1 December; no card written yet |
+| Cards | `cards/kn_USDCNY.md` draft v1 (1 Dec, from two AI forecasts; author to confirm, AI facts to verify); other members' cards pending |
 | Trading tools | `trading/` (app, fx_ta.py, FRED charts, analysis, skill `fx-ta-analysis`); guide in team plan Appendix D |
 | Draft | None yet. Current version and word count go here once v1 exists (detail in `draft/ASM3_notes.md`) |
 | Word file | Not built |
