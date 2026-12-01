@@ -23,6 +23,7 @@ Trading window (2 to 11 December): merge each member's trade log to main at leas
 |---|---|---|
 | `trade-log/<initials>.csv` | That member, append only | Read |
 | `draft/inputs/<initials>_<section>.md` | That member | Read |
+| `analysis/ta_log_<initials>.csv`, `analysis/ta/` reports | That member, append only | Read |
 | `cards/<initials>_<PAIR>.md` | That member (owner of the pair); append-only change log | Read. ASM2 files are not stored here: each member's ASM2 stays in their own repository |
 | `draft/ASM3_draft_vN.md`, `STATUS.md`, `CLAUDE.md`, `docs/ASM3_report_plan.md` | Integrator (or the Claude session the integrator runs) | Propose changes in a pull request comment |
 | `docs/decisions_log.md` | Anyone adds rows at the end through a pull request; a team decision needs a line saying who agreed | |

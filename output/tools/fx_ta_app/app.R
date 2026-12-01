@@ -1,0 +1,159 @@
+# FX zone finder: RStudio Shiny app for the ASM3 team (team plan section 6.5, Appendix C).
+# Open this file in RStudio and click "Run App" (or run shiny::runApp("output/tools/fx_ta_app")).
+# Needs: install.packages(c("shiny", "plotly", "DT"))
+# The rules live in ta_core.R (same rules as output/tools/fx_ta/fx_ta.py).
+
+library(shiny); library(plotly); library(DT)
+app_dir <- tryCatch(dirname(sys.frame(1)$ofile), error = function(e) ".")
+if (!file.exists(file.path(app_dir, "ta_core.R"))) app_dir <- "."
+source(file.path(app_dir, "ta_core.R"))
+
+demo_files <- list.files(file.path(app_dir, "demo"), pattern = "\\.csv$", full.names = TRUE)
+view_label <- function(pair) {
+  P <- PAIRS[[pair]]; f <- P$foreign
+  up <- if (P$usd_base) "number DOWN" else "number UP"; dn <- if (P$usd_base) "number UP" else "number DOWN"
+  setNames(c("foreign_up", "foreign_down"),
+           c(sprintf("%s gets stronger (%s/%s %s): buy %s", f, substr(pair, 1, 3), substr(pair, 4, 6), up, f),
+             sprintf("%s gets weaker (%s/%s %s): sell %s", f, substr(pair, 1, 3), substr(pair, 4, 6), dn, f)))
+}
+
+ui <- fluidPage(
+  tags$head(tags$style(HTML("
+    .verdict{font-size:22px;font-weight:bold;padding:10px 14px;border-radius:6px;margin-bottom:10px}
+    .v-enter{background:#E2EFDA;color:#375623}.v-wait{background:#FFF2CC;color:#7F6000}
+    .warn{color:#9C0006}.small{font-size:12px;color:#555}
+    pre{white-space:pre-wrap}"))),
+  titlePanel("FX zone finder (ASM3)"),
+  sidebarLayout(
+    sidebarPanel(width = 3,
+      fileInput("csv", "1. Load a price export (CSV)", accept = ".csv"),
+      if (length(demo_files)) selectInput("demo", "...or a demo file (synthetic, not market data)",
+                                          c("(none)" = "", setNames(demo_files, basename(demo_files)))),
+      selectInput("pair", "2. Pair", names(PAIRS), selected = "USDJPY"),
+      radioButtons("view", "3. What the view card says", view_label("USDJPY")),
+      tags$hr(),
+      numericInput("entry", "Entry price (blank = 50% Fibonacci level)", NA),
+      conditionalPanel("input.pair == 'USDCNY'",
+        numericInput("fixing", "Today's PBoC fixing (USD/CNY)", NA, step = 0.0001)),
+      sliderInput("bars", "Bars to show", 40, 400, 150, step = 10),
+      sliderInput("k", "Swing sensitivity (bars each side)", 2, 6, 3),
+      sliderInput("lookback", "Bars used for support and resistance", 40, 300, 120, step = 10),
+      p(class = "small", "Use daily bars for zones and the ATR stop; 4-hour bars only to time the entry. This tool describes past prices. It is not a forecast and does not replace the view card.")
+    ),
+    mainPanel(width = 9,
+      uiOutput("verdict"),
+      tabsetPanel(
+        tabPanel("Chart", plotlyOutput("chart", height = "620px"),
+                 p(class = "small", "Grey bands: support and resistance zones. Yellow band: Fibonacci 38.2 to 61.8% zone. Dashed lines: entry (black), stop (red), target (green). Use the camera icon to save a screenshot for the trade note.")),
+        tabPanel("Plan", br(), fluidRow(column(6, tableOutput("plan")), column(6, h4("Tools that agree"), uiOutput("tools"), h4("Warnings"), uiOutput("warnings"))),
+                 tags$hr(), h4("Check your own levels"),
+                 fluidRow(column(3, numericInput("m_entry", "Entry", NA)), column(3, numericInput("m_stop", "Stop", NA)),
+                          column(3, numericInput("m_target", "Target", NA)), column(3, numericInput("m_tickets", "Tickets", 1, min = 1, max = 10))),
+                 tableOutput("manual")),
+        tabPanel("Zones", br(), DTOutput("zones")),
+        tabPanel("Report", br(), downloadButton("dl_md", "Download report (.md)"), br(), br(),
+                 h4("Paste into the trade-log column technical_zone"), verbatimTextOutput("logfield"),
+                 h4("Full report"), verbatimTextOutput("report")),
+        tabPanel("Help", br(), helpText(HTML("
+          <b>How to get a CSV.</b> TradingView: open the pair on the daily chart, then the chart menu, <i>Export chart data</i>.
+          Investing.com: the pair's <i>Historical Data</i> page, daily, <i>Download</i>. Any file with a date or time column and
+          high, low and close (or price) columns works. Save it to <code>data/charts/</code> with the pair and date in the name.<br><br>
+          <b>How to read the result.</b> The view card decides the direction; this app only says <i>where</i> to trade.
+          <b>Enter</b> means the price is inside a zone where at least two tools agree, reward to risk is at least 1.5 and RSI is not stretched.
+          <b>Wait for zone</b> means the setup is fine but the price is not there yet. <b>Wait</b> means no valid setup.<br><br>
+          <b>Rules</b> (team plan 6.5): EMA 20 and 50 trend filter; ATR 14 and RSI 14 (Wilder); swings confirmed by k bars each side;
+          zones cluster swings within 0.5 ATR; Fibonacci 38.2 to 61.8% of the latest leg at least 1.5 ATR long; stop 0.5 ATR beyond the 61.8% level;
+          target = end of the leg; USD 10 fee per ticket each way (assumed); thesis loss limit USD 10,000; one ticket = the case's maximum deal size.<br><br>
+          See Appendix C of the team plan for the beginner explanation and a worked example.")))
+      )
+    )
+  )
+)
+
+server <- function(input, output, session) {
+  observeEvent(input$pair, updateRadioButtons(session, "view", choices = view_label(input$pair),
+                                              selected = isolate(input$view)), ignoreInit = TRUE)
+  data <- reactive({
+    path <- if (!is.null(input$csv)) input$csv$datapath else if (!is.null(input$demo) && nzchar(input$demo)) input$demo else NULL
+    validate(need(!is.null(path), "Load a CSV export (or pick a demo file) to start."))
+    tryCatch(load_ohlc(path), error = function(e) validate(need(FALSE, conditionMessage(e))))
+  })
+  res <- reactive({
+    tryCatch(analyse(data(), input$pair, input$view, entry = input$entry, k = input$k, lookback = input$lookback,
+                     fixing = if (input$pair == "USDCNY") input$fixing else NA),
+             error = function(e) validate(need(FALSE, conditionMessage(e))))
+  })
+
+  output$verdict <- renderUI({
+    r <- res(); cls <- if (startsWith(r$verdict, "Enter")) "v-enter" else "v-wait"
+    div(class = paste("verdict", cls), paste("Verdict:", r$verdict),
+        span(class = "small", sprintf("  (last bar %s, close %s)", format(r$last_bar), fmt(r$last_close, r$pair))))
+  })
+
+  output$chart <- renderPlotly({
+    df <- data(); r <- res(); n <- nrow(df); s <- max(1, n - input$bars + 1); d <- df[s:n, ]
+    shapes <- list()
+    band <- function(lo, hi, col, op) list(type = "rect", xref = "paper", x0 = 0, x1 = 1, y0 = lo, y1 = hi, yref = "y",
+                                           fillcolor = col, opacity = op, line = list(width = 0), layer = "below")
+    hline <- function(y, col) list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = y, y1 = y, yref = "y",
+                                   line = list(color = col, dash = "dash", width = 1))
+    if (nrow(r$zones)) for (i in seq_len(nrow(r$zones))) shapes[[length(shapes) + 1]] <- band(r$zones$low[i], r$zones$high[i], "#90A4AE", 0.3)
+    if (!is.null(r$leg)) {
+      shapes[[length(shapes) + 1]] <- band(r$fib_zone[1], r$fib_zone[2], "#FFD54F", 0.4)
+      shapes <- c(shapes, list(hline(r$plan$entry, "#000000"), hline(r$plan$stop, "#C62828"), hline(r$plan$target, "#2E7D32")))
+    }
+    if (!is.null(r$fixing)) shapes <- c(shapes, list(hline(r$fixing$fixing, "#1565C0")))
+    p1 <- plot_ly(d, x = ~time, type = "candlestick", open = ~open, high = ~high, low = ~low, close = ~close, name = r$pair,
+                  increasing = list(line = list(color = "#2E7D32")), decreasing = list(line = list(color = "#C62828"))) |>
+      add_lines(x = d$time, y = r$ema20_series[s:n], name = "EMA20", line = list(color = "#1565C0", width = 1), inherit = FALSE) |>
+      add_lines(x = d$time, y = r$ema50_series[s:n], name = "EMA50", line = list(color = "#6A1B9A", width = 1), inherit = FALSE) |>
+      layout(shapes = shapes, xaxis = list(rangeslider = list(visible = FALSE)))
+    p2 <- plot_ly(x = d$time, y = r$rsi_series[s:n], type = "scatter", mode = "lines", name = "RSI14", line = list(color = "#455A64")) |>
+      layout(yaxis = list(range = c(0, 100)),
+             shapes = list(list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = 70, y1 = 70, line = list(color = "#B0BEC5")),
+                           list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = 30, y1 = 30, line = list(color = "#B0BEC5"))))
+    subplot(p1, p2, nrows = 2, heights = c(0.75, 0.25), shareX = TRUE) |>
+      layout(title = list(text = sprintf("%s  last bar %s  verdict: %s  (made %s)", r$pair, format(r$last_bar), r$verdict, r$generated), font = list(size = 12)),
+             showlegend = TRUE, legend = list(orientation = "h")) |>
+      config(toImageButtonOptions = list(format = "png", filename = sprintf("%s_%s", r$pair, format(Sys.time(), "%Y%m%d_%H%M")), width = 1400, height = 800))
+  })
+
+  output$plan <- renderTable({
+    r <- res(); if (is.null(r$leg)) return(data.frame(Item = "Plan", Value = "No valid leg: no zone"))
+    p <- r$plan; f <- function(x) fmt(x, r$pair)
+    data.frame(Item = c("Direction on screen", "Latest leg", "Zone (38.2 to 61.8%)", "Entry", "Stop (0.5 ATR beyond 61.8%)", "Target (end of leg)",
+                        "Extensions 127.2% / 161.8%", "Reward to risk", "One ticket", "Loss at stop, per ticket", "Gain at target, per ticket", "Tickets within USD 10,000 limit"),
+               Value = c(r$screen_direction, paste(f(r$leg$start), "to", f(r$leg$end)), paste(f(r$fib_zone[1]), "to", f(r$fib_zone[2])),
+                         f(p$entry), f(p$stop), f(p$target), paste(f(r$targets[["t2"]]), "/", f(r$targets[["t3"]])), sprintf("%.2f", p$rr),
+                         sprintf("%s %s (about USD %s)", format(p$ticket, big.mark = ",", scientific = FALSE), r$foreign, format(round(p$ticket_usd), big.mark = ",")),
+                         sprintf("USD %s (incl. USD 20 fees)", format(round(p$loss_t), big.mark = ",")),
+                         sprintf("USD %s (after USD 20 fees)", format(round(p$gain_t), big.mark = ",")), p$tickets))
+  })
+  output$tools <- renderUI({ r <- res(); if (is.null(r$tools)) p("None") else tags$ul(lapply(r$tools, tags$li)) })
+  output$warnings <- renderUI({ r <- res(); if (!length(r$warnings)) p("None") else tags$ul(class = "warn", lapply(r$warnings, tags$li)) })
+
+  output$manual <- renderTable({
+    r <- res(); req(input$m_entry, input$m_stop, input$m_target)
+    P <- PAIRS[[input$pair]]; side <- if (input$view == "foreign_up") 1 else -1; t <- input$m_tickets
+    loss <- (-pnl_usd(input$pair, P$max_ticket, side, input$m_entry, input$m_stop) + 2 * FEE) * t
+    gain <- (pnl_usd(input$pair, P$max_ticket, side, input$m_entry, input$m_target) - 2 * FEE) * t
+    rr <- abs(input$m_target - input$m_entry) / abs(input$m_entry - input$m_stop)
+    ok_dir <- sign(pnl_usd(input$pair, 1, side, input$m_entry, input$m_target)) > 0
+    data.frame(Check = c("Target is in the card's direction", "Reward to risk", "Total loss at stop", "Total gain at target", "Within USD 10,000 limit"),
+               Result = c(if (ok_dir) "yes" else "NO: check the direction (see Appendix C.1)", sprintf("%.2f %s", rr, if (rr >= MIN_RR) "(ok)" else "(below 1.5: no trade)"),
+                          sprintf("USD %s", format(round(loss), big.mark = ",")), sprintf("USD %s", format(round(gain), big.mark = ",")),
+                          if (loss <= LOSS_LIMIT) "yes" else "NO: fewer tickets"))
+  })
+
+  output$zones <- renderDT({
+    r <- res(); z <- r$zones; if (!nrow(z)) return(datatable(data.frame(Note = "No zones")))
+    z$low <- fmt(z$low, r$pair); z$high <- fmt(z$high, r$pair); z$mid <- fmt(z$mid, r$pair)
+    datatable(z, rownames = FALSE, options = list(dom = "t", pageLength = 20))
+  })
+  output$report <- renderText(report_md(res()))
+  output$logfield <- renderText(trade_log_field(res()))
+  output$dl_md <- downloadHandler(filename = function() sprintf("%s_%s.md", input$pair, format(Sys.time(), "%Y%m%d_%H%M")),
+                                  content = function(file) writeLines(report_md(res()), file))
+}
+
+shinyApp(ui, server)

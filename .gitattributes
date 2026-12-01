@@ -1,2 +1,3 @@
 # Trade logs are append-only, one file per member; union merge keeps both sides' new lines.
 trade-log/*.csv merge=union
+analysis/ta_log_*.csv merge=union

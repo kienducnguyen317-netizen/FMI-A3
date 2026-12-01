@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""FX technical analysis: buy and sell zones under a macro view (ASM3 team plan, section 6.5).
+
+Python twin of the RStudio app (`output/tools/fx_ta_app/`); both implement the same rules, so a
+Claude session (no R) and a member in RStudio get the same levels from the same file.
+
+Usage
+  python3 output/tools/fx_ta/fx_ta.py --csv data/charts/USDJPY_daily.csv --pair USDJPY \
+      --view foreign_up [--entry 158.0] [--fixing 6.70] [--out analysis/] [--png]
+
+--view is the card's direction for the NON-USD currency:
+  foreign_up   = the non-USD currency strengthens (EUR/USD up, or USD/JPY down)
+  foreign_down = the non-USD currency weakens
+
+Input: any OHLC export with a date or time column and open, high, low, close (or "price")
+columns, in any order and case (TradingView, Investing.com and similar). Rows are sorted by time.
+
+Rules (team plan 6.5): EMA 20 and 50 trend filter; Wilder ATR 14 and RSI 14; pivots k bars each
+side; support and resistance zones cluster pivots within 0.5 ATR and are at least 0.25 ATR wide;
+Fibonacci 38.2 to 61.8% of the latest completed leg in the view's direction; a zone is valid when
+at least two tools agree; stop 0.5 ATR beyond the 61.8% level; target 1 = end of the leg, target 2
+and 3 = 127.2% and 161.8% extensions; reward to risk at least 1.5; USD 10 fee per ticket each way
+(assumed); thesis loss limit USD 10,000. Nothing here is a forecast: it describes past prices.
+"""
+import argparse, json, math, os, re, sys
+from datetime import datetime, timezone
+
+import pandas as pd
+
+PAIRS = {  # pair: (foreign currency, usd_is_base, max ticket in foreign currency, pip)
+    "EURUSD": ("EUR", False, 50_000, 0.0001),
+    "GBPUSD": ("GBP", False, 50_000, 0.0001),
+    "AUDUSD": ("AUD", False, 100_000, 0.0001),
+    "USDJPY": ("JPY", True, 15_000_000, 0.01),
+    "USDCNY": ("CNY", True, 500_000, 0.0001),
+}
+FEE = 10.0
+LOSS_LIMIT = 10_000.0
+MIN_RR = 1.5
+
+
+# ---------------- loading ----------------
+def _num(s):
+    if s is None or (isinstance(s, float) and math.isnan(s)):
+        return math.nan
+    t = re.sub(r"[^0-9.\-eE]", "", str(s).replace(",", ""))
+    try:
+        return float(t)
+    except ValueError:
+        return math.nan
+
+
+def load_ohlc(path):
+    df = pd.read_csv(path)
+    cols = {c.lower().strip().strip('"'): c for c in df.columns}
+
+    def pick(*names):
+        for n in names:
+            if n in cols:
+                return cols[n]
+        return None
+
+    tcol = pick("time", "date", "datetime", "timestamp", "date/time")
+    ccol = pick("close", "price", "last", "adj close")
+    ocol, hcol, lcol = pick("open"), pick("high"), pick("low")
+    if not (tcol and ccol and hcol and lcol):
+        raise SystemExit(f"Need time, high, low and close columns; found {list(df.columns)}")
+    out = pd.DataFrame()
+    raw_t = df[tcol]
+    if pd.api.types.is_numeric_dtype(raw_t):
+        unit = "ms" if raw_t.max() > 1e11 else "s"
+        out["time"] = pd.to_datetime(raw_t, unit=unit, utc=True).dt.tz_localize(None)
+    else:
+        out["time"] = pd.to_datetime(raw_t, utc=True, errors="coerce", format="mixed").dt.tz_localize(None)
+    out["high"] = df[hcol].map(_num)
+    out["low"] = df[lcol].map(_num)
+    out["close"] = df[ccol].map(_num)
+    out["open"] = df[ocol].map(_num) if ocol else out["close"].shift(1).fillna(out["close"])
+    out = out.dropna(subset=["time", "high", "low", "close"]).sort_values("time").reset_index(drop=True)
+    return out[["time", "open", "high", "low", "close"]]
+
+
+# ---------------- indicators ----------------
+def ema(x, n):
+    out = [math.nan] * len(x)
+    if len(x) < n:
+        return out
+    a = 2.0 / (n + 1)
+    prev = sum(x[:n]) / n
+    out[n - 1] = prev
+    for i in range(n, len(x)):
+        prev = a * x[i] + (1 - a) * prev
+        out[i] = prev
+    return out
+
+
+def atr(h, l, c, n=14):
+    tr = [h[0] - l[0]] + [max(h[i] - l[i], abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1])) for i in range(1, len(c))]
+    out = [math.nan] * len(c)
+    if len(c) < n:
+        return out
+    prev = sum(tr[:n]) / n
+    out[n - 1] = prev
+    for i in range(n, len(c)):
+        prev = (prev * (n - 1) + tr[i]) / n
+        out[i] = prev
+    return out
+
+
+def rsi(c, n=14):
+    out = [math.nan] * len(c)
+    if len(c) <= n:
+        return out
+    gains = [max(c[i] - c[i - 1], 0) for i in range(1, len(c))]
+    losses = [max(c[i - 1] - c[i], 0) for i in range(1, len(c))]
+    ag, al = sum(gains[:n]) / n, sum(losses[:n]) / n
+    out[n] = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
+    for i in range(n + 1, len(c)):
+        ag = (ag * (n - 1) + gains[i - 1]) / n
+        al = (al * (n - 1) + losses[i - 1]) / n
+        out[i] = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
+    return out
+
+
+def pivots(h, l, k=3):
+    """Pivot highs and lows confirmed by k bars on each side. Returns lists of (index, price)."""
+    ph, pl = [], []
+    for i in range(k, len(h) - k):
+        win_h = h[i - k:i + k + 1]
+        win_l = l[i - k:i + k + 1]
+        if h[i] == max(win_h) and win_h.count(h[i]) == 1:
+            ph.append((i, h[i]))
+        if l[i] == min(win_l) and win_l.count(l[i]) == 1:
+            pl.append((i, l[i]))
+    return ph, pl
+
+
+def sr_zones(ph, pl, a, last_close, lookback_start, max_zones=6):
+    pts = sorted([p for i, p in ph + pl if i >= lookback_start])
+    if not pts:
+        return []
+    tol = 0.5 * a
+    groups, cur = [], [pts[0]]
+    for p in pts[1:]:
+        if p - cur[-1] <= tol:
+            cur.append(p)
+        else:
+            groups.append(cur)
+            cur = [p]
+    groups.append(cur)
+    zones = []
+    for g in groups:
+        mid = sum(g) / len(g)
+        half = max(0.125 * a, (max(g) - min(g)) / 2)
+        zones.append({"low": mid - half, "high": mid + half, "mid": mid, "touches": len(g),
+                      "kind": "support" if mid < last_close else "resistance"})
+    zones.sort(key=lambda z: (-z["touches"], abs(z["mid"] - last_close)))
+    zones = zones[:max_zones]
+    return sorted(zones, key=lambda z: z["mid"])
+
+
+def latest_leg(ph, pl, closes, a, base_up, window=40, min_atr=1.5):
+    """Latest valid leg in the base currency's direction (screen terms).
+
+    Up leg: end = a recent pivot high; start = the lowest pivot low within `window` bars before it.
+    Down leg mirrors this. The leg must be at least `min_atr` ATR long, and it is broken (skipped)
+    if any later close goes beyond its start. Returns None when no valid leg exists."""
+    ends = ph if base_up else pl
+    starts = pl if base_up else ph
+    for e_i, e_p in reversed(ends):
+        cand = [(i, p) for i, p in starts if e_i - window <= i < e_i]
+        if not cand:
+            continue
+        s_i, s_p = (min if base_up else max)(cand, key=lambda t: t[1])
+        if abs(e_p - s_p) < min_atr * a or (base_up and s_p >= e_p) or (not base_up and s_p <= e_p):
+            continue
+        later = closes[e_i + 1:]
+        if (base_up and any(x < s_p for x in later)) or (not base_up and any(x > s_p for x in later)):
+            continue
+        return {"start_i": s_i, "start": s_p, "end_i": e_i, "end": e_p}
+    return None
+
+
+# ---------------- money ----------------
+def usd_value(pair, amount_foreign, rate):
+    foreign, usd_base, _, _ = PAIRS[pair]
+    return amount_foreign / rate if usd_base else amount_foreign * rate
+
+
+def pnl_usd(pair, amount_foreign, side_foreign, entry, exit_):
+    return side_foreign * (usd_value(pair, amount_foreign, exit_) - usd_value(pair, amount_foreign, entry))
+
+
+# ---------------- analysis ----------------
+def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.02):
+    pair = pair.upper().replace("/", "")
+    if pair not in PAIRS:
+        raise SystemExit(f"Pair must be one of {list(PAIRS)}")
+    foreign, usd_base, max_ticket, pip = PAIRS[pair]
+    foreign_up = view == "foreign_up"
+    base_up = foreign_up != usd_base          # the number on screen goes up?
+    side_foreign = 1 if foreign_up else -1
+
+    h, l, c = df["high"].tolist(), df["low"].tolist(), df["close"].tolist()
+    e20, e50 = ema(c, 20), ema(c, 50)
+    a14, r14 = atr(h, l, c), rsi(c)
+    n = len(c)
+    last = n - 1
+    A = a14[last]
+    if n < 60 or math.isnan(A):
+        raise SystemExit(f"Need at least 60 bars; got {n}")
+    ph, pl = pivots(h, l, k)
+    zones = sr_zones(ph, pl, A, c[last], max(0, n - lookback))
+    leg = latest_leg(ph, pl, c, A, base_up)
+
+    res = {
+        "pair": pair, "foreign": foreign, "view": view,
+        "screen_direction": "number up" if base_up else "number down",
+        "bars": n, "first_bar": str(df["time"].iloc[0]), "last_bar": str(df["time"].iloc[last]),
+        "last_close": c[last], "ema20": e20[last], "ema50": e50[last], "atr14": A, "rsi14": r14[last],
+        "zones": zones, "leg": leg, "warnings": [],
+        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
+    }
+    trend_up = e20[last] > e50[last] and c[last] > e50[last]
+    trend_down = e20[last] < e50[last] and c[last] < e50[last]
+    res["trend"] = "up" if trend_up else "down" if trend_down else "mixed"
+    res["trend_agrees"] = (trend_up and base_up) or (trend_down and not base_up)
+
+    if leg is None:
+        res["warnings"].append("No valid leg in the card's direction (none at least 1.5 ATR long, or price has gone back beyond its start): no Fibonacci zone. Wait.")
+        res["verdict"] = "Wait"
+        return res
+    R = abs(leg["end"] - leg["start"])
+    sgn = 1 if base_up else -1  # leg direction in screen terms
+    lvl = lambda f: leg["end"] - sgn * f * R           # retracement
+    ext = lambda f: leg["start"] + sgn * f * R          # extension
+    fib = {"38.2": lvl(0.382), "50.0": lvl(0.5), "61.8": lvl(0.618)}
+    zlo, zhi = sorted([fib["38.2"], fib["61.8"]])
+    res["fib"] = fib
+    res["fib_zone"] = [zlo, zhi]
+    res["targets"] = {"t1_leg_end": leg["end"], "t2_127": ext(1.272), "t3_162": ext(1.618)}
+
+    tools = ["Fibonacci 38.2-61.8%"]
+    sr_hit = [z for z in zones if z["high"] >= zlo and z["low"] <= zhi]
+    if sr_hit:
+        tools.append(f"{'support' if base_up else 'resistance'} zone {sr_hit[0]['low']:.{dp(pip)}f}-{sr_hit[0]['high']:.{dp(pip)}f} ({sr_hit[0]['touches']} touches)")
+    for name, v in (("EMA20", e20[last]), ("EMA50", e50[last])):
+        if zlo <= v <= zhi:
+            tools.append(f"{name} {v:.{dp(pip)}f}")
+    res["tools_agreeing"] = tools
+    res["confluence_ok"] = len(tools) >= 2
+
+    e = entry if entry is not None else fib["50.0"]
+    stop = fib["61.8"] - sgn * 0.5 * A
+    tgt = leg["end"]
+    risk_pts, reward_pts = abs(e - stop), abs(tgt - e)
+    rr = reward_pts / risk_pts if risk_pts else math.nan
+    loss_t = -pnl_usd(pair, max_ticket, side_foreign, e, stop) + 2 * FEE
+    gain_t = pnl_usd(pair, max_ticket, side_foreign, e, tgt) - 2 * FEE
+    tickets = max(0, min(4, int(LOSS_LIMIT // loss_t))) if loss_t > 0 else 0
+    res["plan"] = {
+        "entry": e, "stop": stop, "target": tgt, "reward_to_risk": rr,
+        "ticket_foreign": max_ticket, "ticket_usd_at_entry": usd_value(pair, max_ticket, e),
+        "loss_per_ticket_usd": loss_t, "gain_per_ticket_usd": gain_t,
+        "max_tickets_within_limit": tickets, "fee_assumed_usd": FEE,
+    }
+    in_zone = zlo <= c[last] <= zhi
+    if (base_up and c[last] > leg["end"]) or ((not base_up) and c[last] < leg["end"]):
+        res["warnings"].append("Price is already beyond the end of the leg: the move has extended; wait for a new swing before using these levels.")
+    res["price_in_zone"] = in_zone
+    rsi_block = (base_up and r14[last] > 70) or ((not base_up) and r14[last] < 30)
+    if rsi_block:
+        res["warnings"].append(f"RSI {r14[last]:.0f} is stretched in the trade's direction: no new entry.")
+    if not res["trend_agrees"]:
+        res["warnings"].append("Trend filter disagrees with the card: half size or wait.")
+    if rr < MIN_RR:
+        res["warnings"].append(f"Reward to risk {rr:.2f} is below {MIN_RR}: no trade at this entry.")
+    if fixing:
+        lo_b, hi_b = fixing * (1 - band), fixing * (1 + band)
+        res["fixing"] = {"fixing": fixing, "band_low": lo_b, "band_high": hi_b,
+                         "close_vs_fixing_pct": (c[last] / fixing - 1) * 100}
+        if pair == "USDCNY":
+            res["warnings"].append("USD/CNY is managed around the fixing: judge zones by distance from the fixing first.")
+
+    if not res["confluence_ok"] or rr < MIN_RR or rsi_block:
+        res["verdict"] = "Wait"
+    elif in_zone:
+        res["verdict"] = f"Enter: buy {foreign}" if foreign_up else f"Enter: sell {foreign}"
+        if not res["trend_agrees"]:
+            res["verdict"] += " (half size)"
+    else:
+        res["verdict"] = "Wait for zone"
+    return res
+
+
+def dp(pip):
+    return 3 if pip == 0.01 else 5
+
+
+def report_md(r):
+    p = dp(PAIRS[r["pair"]][3])
+    f = lambda v: "n/a" if v is None or (isinstance(v, float) and math.isnan(v)) else f"{v:.{p}f}"
+    L = [f"# {r['pair']} zone report ({r['generated_utc']} UTC)", "",
+         f"Data: {r['bars']} bars, {r['first_bar']} to {r['last_bar']}. Describes past prices; not a forecast.", "",
+         f"- Card view: {r['foreign']} {'stronger' if r['view']=='foreign_up' else 'weaker'} (screen: {r['screen_direction']})",
+         f"- Last close {f(r['last_close'])}; EMA20 {f(r['ema20'])}; EMA50 {f(r['ema50'])}; trend {r['trend']} ({'agrees' if r['trend_agrees'] else 'does not agree'} with the card)",
+         f"- ATR14 {f(r['atr14'])}; RSI14 {r['rsi14']:.1f}"]
+    if r.get("leg"):
+        lg = r["leg"]
+        L += [f"- Latest leg: {f(lg['start'])} to {f(lg['end'])}",
+              f"- Fibonacci zone (38.2 to 61.8%): {f(r['fib_zone'][0])} to {f(r['fib_zone'][1])}; 50% {f(r['fib']['50.0'])}",
+              f"- Tools agreeing ({len(r['tools_agreeing'])}): " + "; ".join(r["tools_agreeing"]),
+              f"- Price in zone: {'yes' if r['price_in_zone'] else 'no'}"]
+        pl = r["plan"]
+        L += ["", "## Plan (one ticket = max deal size)",
+              f"- Entry {f(pl['entry'])}; stop {f(pl['stop'])}; target {f(pl['target'])} (extensions {f(r['targets']['t2_127'])}, {f(r['targets']['t3_162'])})",
+              f"- Reward to risk {pl['reward_to_risk']:.2f}",
+              f"- Ticket {pl['ticket_foreign']:,} {r['foreign']} (about USD {pl['ticket_usd_at_entry']:,.0f}); loss at stop USD {pl['loss_per_ticket_usd']:,.0f}, gain at target USD {pl['gain_per_ticket_usd']:,.0f} per ticket incl. USD {2*pl['fee_assumed_usd']:.0f} fees (assumed)",
+              f"- Tickets within the USD 10,000 thesis limit: {pl['max_tickets_within_limit']}"]
+    if r.get("fixing"):
+        fx = r["fixing"]
+        L.append(f"- Fixing {f(fx['fixing'])}; band {f(fx['band_low'])} to {f(fx['band_high'])}; close {fx['close_vs_fixing_pct']:+.2f}% from fixing")
+    L += ["", "## Zones (support and resistance)"]
+    for z in r["zones"]:
+        L.append(f"- {z['kind']}: {f(z['low'])} to {f(z['high'])} ({z['touches']} touches)")
+    if r["warnings"]:
+        L += ["", "## Warnings"] + [f"- {w}" for w in r["warnings"]]
+    L += ["", f"**Verdict: {r['verdict']}**", "",
+          "Trade-log `technical_zone` field: " + trade_log_field(r)]
+    return "\n".join(L) + "\n"
+
+
+def trade_log_field(r):
+    if not r.get("leg"):
+        return "no zone"
+    p = dp(PAIRS[r["pair"]][3])
+    pl = r["plan"]
+    return (f"zone {r['fib_zone'][0]:.{p}f}-{r['fib_zone'][1]:.{p}f}; tools: {' + '.join(t.split(' ')[0] for t in r['tools_agreeing'])}; "
+            f"ATR {r['atr14']:.{p}f}; stop {pl['stop']:.{p}f}; target {pl['target']:.{p}f}; RR {pl['reward_to_risk']:.2f}")
+
+
+def plot_png(df, r, path, bars=120):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    d = df.tail(bars).reset_index(drop=True)
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(11, 6.5), sharex=True, gridspec_kw={"height_ratios": [3, 1]})
+    for i, row in d.iterrows():
+        col = "#2E7D32" if row.close >= row.open else "#C62828"
+        ax.plot([i, i], [row.low, row.high], color=col, lw=0.8)
+        ax.add_patch(plt.Rectangle((i - 0.3, min(row.open, row.close)), 0.6, abs(row.close - row.open) or 1e-9, color=col))
+    c = df["close"].tolist()
+    off = len(df) - len(d)
+    ax.plot(range(len(d)), ema(c, 20)[off:], color="#1565C0", lw=1, label="EMA20")
+    ax.plot(range(len(d)), ema(c, 50)[off:], color="#6A1B9A", lw=1, label="EMA50")
+    for z in r["zones"]:
+        ax.axhspan(z["low"], z["high"], color="#90A4AE", alpha=0.25)
+    if r.get("leg"):
+        ax.axhspan(*r["fib_zone"], color="#FFD54F", alpha=0.35, label="Fib 38.2-61.8%")
+        pl = r["plan"]
+        ax.axhline(pl["entry"], color="#000", ls="--", lw=0.8, label="entry")
+        ax.axhline(pl["stop"], color="#C62828", ls="--", lw=0.8, label="stop")
+        ax.axhline(pl["target"], color="#2E7D32", ls="--", lw=0.8, label="target")
+    ax.set_title(f"{r['pair']}  last bar {r['last_bar']}  verdict: {r['verdict']}  (generated {r['generated_utc']} UTC)", fontsize=9)
+    ax.legend(fontsize=7, loc="upper left")
+    ax2.plot(range(len(d)), rsi(c)[off:], color="#455A64", lw=1)
+    for y in (30, 70):
+        ax2.axhline(y, color="#B0BEC5", lw=0.8)
+    ax2.set_ylabel("RSI14", fontsize=8)
+    ticks = list(range(0, len(d), max(1, len(d) // 8)))
+    ax2.set_xticks(ticks)
+    ax2.set_xticklabels([d["time"].iloc[t].strftime("%d %b") for t in ticks], fontsize=7)
+    fig.tight_layout()
+    fig.savefig(path, dpi=120)
+    plt.close(fig)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--csv", required=True)
+    ap.add_argument("--pair", required=True)
+    ap.add_argument("--view", required=True, choices=["foreign_up", "foreign_down"])
+    ap.add_argument("--entry", type=float)
+    ap.add_argument("--k", type=int, default=3, help="pivot bars each side")
+    ap.add_argument("--lookback", type=int, default=120, help="bars used for S/R zones")
+    ap.add_argument("--fixing", type=float, help="PBoC fixing (USD/CNY) or any reference rate")
+    ap.add_argument("--out", help="folder for <pair>_<stamp>.md/.json (and .png with --png)")
+    ap.add_argument("--png", action="store_true")
+    ap.add_argument("--json", action="store_true", help="print JSON instead of Markdown")
+    a = ap.parse_args()
+    df = load_ohlc(a.csv)
+    r = analyse(df, a.pair, a.view, a.entry, a.k, a.lookback, a.fixing)
+    md = report_md(r)
+    print(json.dumps(r, indent=2, default=str) if a.json else md)
+    if a.out:
+        os.makedirs(a.out, exist_ok=True)
+        stamp = datetime.now().strftime("%Y%m%d_%H%M")
+        base = os.path.join(a.out, f"{r['pair']}_{stamp}")
+        open(base + ".md", "w").write(md)
+        json.dump(r, open(base + ".json", "w"), indent=2, default=str)
+        if a.png:
+            plot_png(df, r, base + ".png")
+        print(f"Saved {base}.md/.json" + (" and .png" if a.png else ""), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
