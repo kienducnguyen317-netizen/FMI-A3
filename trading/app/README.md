@@ -15,7 +15,18 @@ Finds buy and sell zones, stops and targets for one pair, in the direction the m
 FRED is the only free download available to the team (TradingView export needs a paid plan; chart-scan extensions need payment).
 
 - **In the app:** pick the pair, click **Download the pair's daily rates from FRED**. The file is saved to `trading/charts/` when the app runs inside the repository; add a line to `trading/charts/README.md`.
-- **By hand:** fred.stlouisfed.org, search the series, *Download*, CSV. Series: USD/CNY `DEXCHUS`, USD/JPY `DEXJPUS`, EUR/USD `DEXUSEU`, GBP/USD `DEXUSUK`, AUD/USD `DEXUSAL` (all already quoted the way the app expects).
+- **By hand:** open the pair's page below, click **Download**, choose CSV, and load the file in the app.
+
+| Pair | FRED series | Quoted as | Page (click **Download**, CSV) |
+|---|---|---|---|
+| USD/CNY | `DEXCHUS` | Chinese yuan per 1 US dollar | https://fred.stlouisfed.org/series/DEXCHUS |
+| USD/JPY | `DEXJPUS` | Japanese yen per 1 US dollar | https://fred.stlouisfed.org/series/DEXJPUS |
+| EUR/USD | `DEXUSEU` | US dollars per 1 euro | https://fred.stlouisfed.org/series/DEXUSEU |
+| GBP/USD | `DEXUSUK` | US dollars per 1 pound | https://fred.stlouisfed.org/series/DEXUSUK |
+| AUD/USD | `DEXUSAL` | US dollars per 1 Australian dollar | https://fred.stlouisfed.org/series/DEXUSAL |
+
+All five are Federal Reserve H.10 noon buying rates in New York, daily, updated weekly (Mondays). Cite as: Board of Governors of the Federal Reserve System (US), <series title> [<ID>], retrieved from FRED, Federal Reserve Bank of St. Louis.
+
 - **Command line:** `python3 trading/fx_ta/fx_ta.py --fred --pair USDJPY --view foreign_up`
 
 **Limits of FRED data, and how the tools handle them**

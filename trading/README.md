@@ -10,6 +10,18 @@ Everything the team uses to analyse and place trades, in one folder. Step-by-ste
 | `charts/` | Raw price files (FRED downloads), untouched once saved; list each in `charts/README.md` |
 | `analysis/` | Zone reports (`analysis/ta/`) and each member's analysis log (`ta_log_<initials>.csv`) |
 
+## FRED data pages (free)
+
+| Pair | FRED series | Quoted as | Page (click **Download**, CSV) |
+|---|---|---|---|
+| USD/CNY | `DEXCHUS` | Chinese yuan per 1 US dollar | https://fred.stlouisfed.org/series/DEXCHUS |
+| USD/JPY | `DEXJPUS` | Japanese yen per 1 US dollar | https://fred.stlouisfed.org/series/DEXJPUS |
+| EUR/USD | `DEXUSEU` | US dollars per 1 euro | https://fred.stlouisfed.org/series/DEXUSEU |
+| GBP/USD | `DEXUSUK` | US dollars per 1 pound | https://fred.stlouisfed.org/series/DEXUSUK |
+| AUD/USD | `DEXUSAL` | US dollars per 1 Australian dollar | https://fred.stlouisfed.org/series/DEXUSAL |
+
+All five are Federal Reserve H.10 noon buying rates in New York, daily, updated weekly (Mondays). Cite as: Board of Governors of the Federal Reserve System (US), <series title> [<ID>], retrieved from FRED, Federal Reserve Bank of St. Louis.
+
 Related folders outside `trading/`: `cards/` (each member's view card, written before trading) and `trade-log/` (each member's trades, logged at the time of trading).
 
 **Rules in one line each:** the card decides the direction; the zone decides the price; every trade is against USD; FRED data are a week old at most, so check today's price on TradingView or the platform; nothing in `app/demo/` is real data.

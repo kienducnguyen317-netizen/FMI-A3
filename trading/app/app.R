@@ -28,6 +28,7 @@ ui <- fluidPage(
     sidebarPanel(width = 3,
       actionButton("fred", "1. Download the pair's daily rates from FRED (free)", class = "btn-primary"),
       p(class = "small", "Fed H.10 noon rates, one per day, updated weekly. Needs internet; the file is also saved to trading/charts/ if the app runs inside the repository."),
+      uiOutput("fred_link"),
       fileInput("csv", "...or load a CSV you saved", accept = ".csv"),
       if (length(demo_files)) selectInput("demo", "...or a demo file (synthetic, not market data)",
                                           c("(none)" = "", setNames(demo_files, basename(demo_files)))),
@@ -76,6 +77,8 @@ ui <- fluidPage(
 server <- function(input, output, session) {
   observeEvent(input$pair, updateRadioButtons(session, "view", choices = view_label(input$pair),
                                               selected = isolate(input$view)), ignoreInit = TRUE)
+  output$fred_link <- renderUI({ u <- sprintf("https://fred.stlouisfed.org/series/%s", FRED[[input$pair]])
+    p(class = "small", "FRED page for this pair: ", tags$a(href = u, target = "_blank", u)) })
   fred_path <- reactiveVal(NULL)
   observeEvent(input$fred, {
     pair <- input$pair; dest <- tempfile(fileext = ".csv")

@@ -14,7 +14,7 @@ Four-phase workflow for the BAFI3182 ASM3 team repository (Practical case 3, Cor
 - `trade-log/<initials>.csv`: the member's own trades (open positions have `status` OPEN).
 
 **Facts that shape every analysis**
-- **Data:** the team's only free download is FRED (Federal Reserve H.10 noon rates): `DEXCHUS` USD/CNY, `DEXJPUS` USD/JPY, `DEXUSEU` EUR/USD, `DEXUSUK` GBP/USD, `DEXUSAL` AUD/USD. One rate per day (no high or low) and updated weekly. The tools run in close-only mode (ATR = average daily close-to-close move; stop buffer 1.0 ATR instead of 0.5) and warn when the last bar is more than 3 days old.
+- **Data:** the team's only free download is FRED (Federal Reserve H.10 noon rates): `DEXCHUS` USD/CNY, `DEXJPUS` USD/JPY, `DEXUSEU` EUR/USD, `DEXUSUK` GBP/USD, `DEXUSAL` AUD/USD (pages: https://fred.stlouisfed.org/series/<ID>, for example https://fred.stlouisfed.org/series/DEXJPUS). One rate per day (no high or low) and updated weekly. The tools run in close-only mode (ATR = average daily close-to-close move; stop buffer 1.0 ATR instead of 0.5) and warn when the last bar is more than 3 days old.
 - **Final levels and today's price** come from TradingView's free live chart (built-in Fibonacci tool, EMA, RSI, ATR). Viewing and drawing are free; exporting is paid and is not used.
 - **Every trade is against USD:** the platform has no cross trades, so a switch between two non-USD currencies takes two tickets and two fees.
 - **Quote direction:** FRED and the team plan use market convention (USD/CNY, USD/JPY, EUR/USD, GBP/USD, AUD/USD). The TradingView chart linked from StockTrak for the yuan is CNH/USD (dollars per offshore yuan), the flip of USD/CNY: on it, number **up** means the yuan is stronger. Always state which convention a level is in.

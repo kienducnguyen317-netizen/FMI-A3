@@ -782,6 +782,20 @@ body.push(...numbered([
   "**Check the platform's quotes.** On StockTrak, open the order screen for each currency and write down how it is quoted (for example USD/JPY 158.4, or CNH/USD 0.1497) and which button buys the foreign currency. Put this in your card. The TradingView chart StockTrak links to for the yuan is CNH/USD, where number up means the yuan is stronger.",
   "**Create your files.** Copy `cards/_template.md` to `cards/<initials>_<PAIR>.md` and `trade-log/_template.csv` to `trade-log/<initials>.csv`. Write your card before the reset.",
 ]));
+body.push(h2("FRED pages for the five pairs (free data)"));
+body.push(table(
+  ["Pair", "FRED series", "Quoted as", "Page (click Download, then CSV)"],
+  [
+    ["USD/CNY", "DEXCHUS", "Yuan per 1 US dollar", "https://fred.stlouisfed.org/series/DEXCHUS"],
+    ["USD/JPY", "DEXJPUS", "Yen per 1 US dollar", "https://fred.stlouisfed.org/series/DEXJPUS"],
+    ["EUR/USD", "DEXUSEU", "US dollars per 1 euro", "https://fred.stlouisfed.org/series/DEXUSEU"],
+    ["GBP/USD", "DEXUSUK", "US dollars per 1 pound", "https://fred.stlouisfed.org/series/DEXUSUK"],
+    ["AUD/USD", "DEXUSAL", "US dollars per 1 Australian dollar", "https://fred.stlouisfed.org/series/DEXUSAL"],
+  ],
+  [1200, 1500, 2700, 4238],
+));
+body.push(spacer(40));
+body.push(p("All five are the Federal Reserve's H.10 noon buying rates in New York: one rate per day, updated weekly on Mondays. The app's FRED button downloads the same data. Because FRED is official, the same figures can be cited in the report, for example: Board of Governors of the Federal Reserve System (US), Japanese Yen to U.S. Dollar Spot Exchange Rate [DEXJPUS], retrieved from FRED, Federal Reserve Bank of St. Louis."));
 body.push(h2("D.2 Before every trade (about 10 minutes)"));
 body.push(...numbered([
   "**Read your card:** the direction, the level that proves it wrong, and the next scheduled events. If a release is due in the next 30 minutes, stop and wait.",
