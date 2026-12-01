@@ -13,7 +13,8 @@ Git does not sync live. Work reaches everyone through **main** on GitHub: each p
 | Branch | Who | Lifetime |
 |---|---|---|
 | `main` | Integrator merges pull requests | Always the agreed state |
-| `<initials>/<topic>` (for example `kn/trade-log`) | One member | Merge the same day |
+| `kien/trading`, `tung/trading`, `nam/trading`, `phuong/trading` | One member each (created 2 December) | Long-lived: pull main into it every day; pull request into main at least daily and after every class |
+| `<name>/<topic>` (optional, for a side task) | One member | Merge the same day |
 | `claude/...` (created by a Claude session) | The member who started the session | Open a pull request at the end of the stage; the member who ran it checks it before merging |
 
 Trading window (2 to 11 December): merge each member's trade log to main at least once a day and at the end of every class.
@@ -36,10 +37,10 @@ Trade logs are separate files per member and `.gitattributes` sets a union merge
 ## Daily routine (terminal or GitHub Desktop)
 ```
 git checkout main && git pull
-git checkout -b kn/trade-log      # first time; later: git checkout kn/trade-log && git merge main
+git checkout kien/trading         # your branch (already created); then: git pull origin main
 # ...edit your own files...
 git add -A && git commit -m "kn: trades 2 Dec"
-git push -u origin kn/trade-log   # then open a pull request on GitHub
+git push                          # then open a pull request kien/trading -> main on GitHub
 ```
 If a merge shows a conflict, do not force-push. Keep both versions, tell the integrator, and resolve in the pull request.
 

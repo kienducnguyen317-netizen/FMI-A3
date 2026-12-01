@@ -827,6 +827,20 @@ body.push(...bullets([
 ]));
 body.push(p("Claude never places trades and never writes trade-log rows for you; it prepares the text for you to check and add. Its verdicts apply the team's rules to the data, and the decision stays with the team."));
 
+body.push(h2("D.5 Saving and sharing your work (Git)"));
+body.push(p("What to write is set out in Appendix B: a platform trade note and a trade-log row for every transaction, saying the same thing. This section covers where those files go. Your computer is only where you edit; teammates and Claude sessions see your work only after it reaches `main` on GitHub. Each member has a branch: `kien/trading`, `tung/trading`, `nam/trading` and `phuong/trading`."));
+body.push(...numbered([
+  "**Once:** clone the repository (`git clone https://github.com/kienducnguyen317-netizen/FMI-A3.git`, or GitHub Desktop: File, Clone repository), then switch to your branch: `git checkout <name>/trading`.",
+  "**Before you start each day:** `git checkout <name>/trading`, then `git pull origin main` to take in everyone's merged work.",
+  "**After each trade or session:** save your own files only (your card, `trade-log/<initials>.csv`, your screenshots in `data/screenshots/`, your `trading/analysis/` files), then `git add <files>`, `git commit -m \"<initials>: trades 3 Dec\"` and `git push`.",
+  "**At least once a day and after every class:** on GitHub, open a pull request from your branch into `main`. The integrator merges it. Never push straight to `main` and never force-push.",
+  "**Final exports:** only the data and evidence owner puts the Trade Notes and Transaction history exports in `data/exports/`, unchanged, named with the date and time.",
+]));
+body.push(plain([
+  "Edit on your computer, push to your own branch, then ask for a merge into main. Nobody else sees your work until it is merged.",
+  "Only edit your own files. Trade logs are one file per member, so merges do not clash.",
+]));
+
 // ---------- document ----------
 const doc = new Document({
   creator: "Team",
