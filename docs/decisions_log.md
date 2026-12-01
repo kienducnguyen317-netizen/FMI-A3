@@ -23,7 +23,7 @@ Every decision the author makes, with the date, the options considered and the r
 | 1 December 2026 | Strategy basis: macroeconomic analysis leads, with the team's ASM2 analysis as the base for every speculative thesis; technical analysis is allowed for entry timing only, after a written macro view | Technical-led or mixed | Lecturer (reported by the author, 1 December 2026) highly encourages macroeconomic analysis rather than technical analysis alone; agrees with Trading FAQ Q5 and rubric criterion 2 (ASM2 evidence, FX theories, expectations) | Lecturer, via author |
 
 ## Open questions for the lecturer (from the expectations brief, ASM3 section)
-Numbers refer to `brief/BAFI3182_assignment_expectations.txt`. Ask early; record the answer in the table above.
+Numbers refer to `brief/BAFI3182_assignment_expectations.md`. Ask early; record the answer in the table above.
 1. End of trading: end of own Week 7 class, or Friday of Week 7; must positions be closed?
 2. Do the executive summary and peer review statement count in the 1,000 words (and compact tables)?
 3. May the interlinkages analysis continue in the Trading Strategy section, given the one-paragraph executive summary limit?
