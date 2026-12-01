@@ -1,0 +1,41 @@
+# ASM3 decisions log
+
+Every decision the author makes, with the date, the options considered and the reason, so later sessions do not ask again and the method section can state them. Claude records a default it chose as "default (author may change)".
+
+| Date | Decision | Options considered | Reason | Decided by |
+|---|---|---|---|---|
+| 1 December 2026 | Page size A4 | US Letter (report-instructions `formatting.md`) | Author's standing preference | Author |
+| 1 December 2026 | Workbook: none. Numbers sit in `docs/ASM3_evidence_log.md`, computed by script from the platform exports | Excel workbook; evidence log | The brief requires no workbook; the exports are the record | default (author may change) |
+| 1 December 2026 | AI evidence folder not created | Create `ai-evidence/` | The brief does not require AI use; it requires any use to be referenced and stated on the cover | default (author may change) |
+| 1 December 2026 | Referencing: RMIT Harvard | Any other style | The brief names no style ("the required referencing style"); rubric asks for referencing; author's standing choice | default (author may change); confirm with lecturer (Q6) |
+| 1 December 2026 | Word count: count the executive summary and the peer review statement; count tables both ways | Treat as excluded | Brief excludes only cover page, contents, abbreviations, appendices and references | default (author may change); confirm (Q2) |
+| 1 December 2026 | Rubric (executive summary carries the local, national, global chain) governs over the brief's #AoL1a wording | Brief wording on inclusive perspectives | The rubric is the marking instrument | default (author may change); confirm (Q4) |
+| 1 December 2026 | Case 3 limits and the 15-transaction minimum govern over the deck's | Deck limits (CNY 200,000, JPY 20 million, 5 trades) | The case is later and team-specific | default (author may change); confirm (Q15) |
+| 1 December 2026 | Assumed the brief's three-file rule means two exports are uploaded in addition to the report, 20% deduction if missing | | Brief states it | Brief |
+
+## Open questions for the lecturer (from the expectations brief, ASM3 section)
+Numbers refer to `brief/BAFI3182_assignment_expectations.txt`. Ask early; record the answer in the table above.
+1. End of trading: end of own Week 7 class, or Friday of Week 7; must positions be closed?
+2. Do the executive summary and peer review statement count in the 1,000 words (and compact tables)?
+3. May the interlinkages analysis continue in the Trading Strategy section, given the one-paragraph executive summary limit?
+4. Which #AoL1a wording applies (rubric: interlinkages; brief: inclusive perspectives)?
+5. Is there a separate interview rubric (the file is labelled A3a)?
+6. Which referencing style is required?
+7. Is the individual mark the team mark multiplied by the average contribution percentage?
+8. May related events be mentioned while one is analysed in depth?
+9. Is this the complete brief (no addendum or longer version)?
+10. Does the 8 a.m. Wednesday reset apply to the team's tutorial group, and in which time zone?
+11. Do the practice days count towards the report or only trading after the reset?
+12. Do the practice trades and exports survive the reset; should the submitted exports cover only post-reset trades?
+13. Platform rules for Short positions and buying power.
+14. Must the significant event fall after the reset and before the end of the team's Week 7 class?
+15. Which limits and minimum apply (case or deck)?
+16. What counts as one speculative transaction (order or position); do closing orders and primary deals count towards 15?
+17. Does the USD 10 fee apply; how is "lowest possible cost" assessed?
+18. Is the primary task assessed, and under which criterion?
+19. Any deadline for the primary purchases; may the CNY reserve be reconverted?
+20. Is Corporation 3 the team's case; may speculation use GBP and AUD?
+21. Does the platform value currency bought for payment as part of the account?
+
+## Team facts to record (author supplies)
+Team name; members (names and IDs); campus (SGS or HN; the course code BAFI3182 is the SGS code); tutorial lecturer; team account lead; who wrote which section (also needed for the peer review form); the team's Week 7 class day and time (decides which scheduled events fall inside the window); the author's ASM2 pair (USD/CNY, stated in the expectations brief).

@@ -1,0 +1,17 @@
+{
+  "page_size": "A4",
+  "font": "Times New Roman",
+  "heading_colour": "2F5496",
+  "author": "Team (names on the cover page)",
+  "title": "Group Report: FX Market Analysis and Trading Strategies",
+  "cover_image": null,
+  "cover_sheet_marker": false,
+  "blank_toc_page": true,
+  "new_page_headings": [
+    "Abbreviations",
+    "Executive Summary",
+    "References"
+  ],
+  "new_page_prefix": "Appendix",
+  "landscape_from_heading": null
+}
