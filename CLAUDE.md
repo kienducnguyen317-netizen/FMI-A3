@@ -7,7 +7,8 @@ Keep this file short and stable: rules, locked facts and pointers. **Where the w
 ## Read first, every session
 1. `STATUS.md`: current stage, current draft version and its word count, what the author must supply next.
 2. `draft/ASM3_notes.md`: the running note between versions (what changed in each version, open items carried forward).
-3. `SETUP.md`: the cloud environment (which sites work, which fail) and how files reach the repository.
+3. `docs/TEAM_SYNC.md`: who writes which file and how branches merge. Pull main first.
+4. `SETUP.md`: the cloud environment (which sites work, which fail) and how files reach the repository.
 
 ## Sources of truth (in priority order)
 1. `brief/`: the brief, rubric and any addenda, plus course notes (search notes, do not read them whole). The brief and rubric override everything else.
@@ -38,6 +39,8 @@ Load the `report-instructions` skill at the start of every report task and apply
 - Tables hold facts only; all reasoning stays in counted prose.
 - No workbook in this assignment. Any table of the team's results is computed by script from the exports and logged in the evidence log; tables hold facts only.
 - **Scope:** do not repeat the detailed ASM2 analysis; one significant market event analysed in depth (related events mentioned briefly, open question 8); the Executive Summary is one paragraph; the report is written by the whole team and edited into one voice.
+- **Trade log:** every transaction is logged in `trade-log/<initials>.csv` at the time of trading (columns in `trade-log/README.md`), one file per member, append only. Check it with `python3 output/tools/tradelog_check.py`. The platform exports remain the authority for fills and P&L. Claude never creates or edits a log line from memory, and never edits another member's file.
+- **Team of four:** one writer per file; pull main before starting; branches and merges as in `docs/TEAM_SYNC.md`. The member who started a session says who they are, and the session touches only that member's files.
 - **Submission rules:** all three files must be uploaded (a missing export costs 20% of the total score). One team account for practice and real trading. Peer review form lists the parts each member completed (omission may mean no marks) and is signed by all members.
 - **AI use:** keep `docs/ai_use_ledger.md` current; the cover page carries a statement naming each AI tool and its purpose. Claude Code is an AI tool used on this assignment, so the statement names it and the purposes it served. The author confirms the unit permits each use. Claude never invents trade data, fills, prices, prompts or screenshots.
 - **Interview (20% of ASM3, Week 7, face to face, no submission):** each member must explain, without notes, their contribution, the strategy and decisions, the macro and currency factors, the outcomes, and the course concepts. Keep an interview-prep note per member in `docs/` once the report is drafted; the draft must say only what every member can defend.

@@ -1,0 +1,39 @@
+# Trade log (the team's running record of every transaction)
+
+One CSV per member: copy `_template.csv` to `trade-log/<initials>.csv` (for example `trade-log/kn.csv`) and add one line per transaction **at the time of trading**. Only you edit your file. Lines are appended, never rewritten, so merges between members do not conflict (`.gitattributes` also sets a union merge).
+
+The platform's Trade Notes and Transaction history exports are the authority for fills, prices, fees and P&L. This log holds the reasoning the report needs (macro driver, ASM2 link, trigger, stop, target) and lets the team check the rules while trading. At the end, the log is reconciled line by line against the exports.
+
+| Column | Meaning |
+|---|---|
+| id | Your initials and a sequence number, unique across the team (for example KN-001) |
+| date_ict, time_ict | Date (YYYY-MM-DD) and time of the fill in Vietnam time |
+| member | Who placed the order on the shared account |
+| tag | PRIMARY (CNY reserve, JPY 50,000,000, EUR 100,000) or SPEC (speculative) |
+| thesis | SPEC only: the thesis label (T1, T2, T3) the order belongs to |
+| pair, side | For example USD/JPY, and BUY, SELL, SHORT or COVER |
+| deal_ccy, amount | The currency the deal limit applies to and the deal amount in that currency |
+| price | Executed price (not the on-screen estimate) |
+| usd_value | USD value of the ticket as shown by the platform |
+| fee_usd | Commission charged |
+| asm2_link | Which ASM2 section and conclusion the trade rests on (SPEC: required) |
+| macro_driver | The macro driver (PRIMARY: the reason for the timing) |
+| trigger_source | Dated trigger and its source (SPEC: required) |
+| expectation_priced | What the market already priced at entry (SPEC: required) |
+| stop, target | Exit levels (SPEC: required) |
+| size_pct_account | Share of the USD 5,000,000 account |
+| technical_timing_note | Only if a chart level was used, for timing after the macro view |
+| status | OPEN or CLOSED |
+| closes_id | The id of the trade this order closes, if any |
+| platform_ref | The platform's confirmation or order number |
+| note | Anything else, including an adjustment and its reason |
+
+## Check the log
+
+```
+python3 output/tools/tradelog_check.py
+```
+
+It reports required fields, deal limits, duplicate ids, the speculative count (and how many are opening orders), the primary task progress (CNY reserve of at least 5% of the account, JPY 50,000,000, EUR 100,000) and fees by member. It checks and counts only what you entered.
+
+Rules: never log a trade you did not make; never back-fill a rationale after seeing the result (record the adjustment as a new line with its date and reason); Claude never creates or edits a log line from memory.
