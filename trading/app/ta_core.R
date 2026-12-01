@@ -168,6 +168,10 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
     res$warnings <- c(res$warnings, "Close-only data (one rate per day, FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher and the stop buffer is 1.0 ATR instead of 0.5. Draw the final levels on the live TradingView chart.") }
   age <- as.integer(floor(as.numeric(difftime(Sys.time(), df$time[n], units = "days"))))
   res$data_age_days <- age
+  if (!is.null(price_now) && !is.na(price_now) && P$usd_base && price_now < 1) {   # typed as CNH/USD (0.149) or JPY/USD
+    res$warnings <- c(res$warnings, sprintf("Today's price %s looks quoted the other way round (for example StockTrak's CNH/USD); used 1/price = %s.", format(price_now), fmt(1 / price_now, pair)))
+    price_now <- 1 / price_now
+  }
   px <- if (is.null(price_now) || is.na(price_now)) c[n] else price_now
   res$price_used <- px
   res$price_source <- if (is.null(price_now) || is.na(price_now)) paste("last close", format(as.Date(df$time[n]))) else "today's price (entered)"
@@ -322,6 +326,8 @@ trade_log_field <- function(r) {
 # side: +1 = bought the foreign currency (long foreign), -1 = sold it. r = analyse() result for the same pair.
 review_position <- function(r, side, entry, stop, target, tickets, price, card_valid = TRUE, stop_at_entry = FALSE) {
   pair <- r$pair; P <- PAIRS[[pair]]
+  if (P$usd_base && entry < 1) { entry <- 1 / entry; stop <- 1 / stop; target <- 1 / target }   # levels typed as CNH/USD or JPY/USD
+  if (P$usd_base && price < 1) price <- 1 / price
   sg <- if (side == 1) (if (P$usd_base) -1 else 1) else (if (P$usd_base) 1 else -1)   # favourable screen direction
   risk_pts <- sg * (entry - stop)
   R <- if (risk_pts > 0) sg * (price - entry) / risk_pts else NA

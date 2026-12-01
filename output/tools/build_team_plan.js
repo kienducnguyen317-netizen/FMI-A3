@@ -472,6 +472,7 @@ body.push(table(
     ["Q16", "What counts as one speculative transaction? Do closing orders and primary deals count towards the 15?", "Trade count"],
     ["Q17", "Does the USD 10 fee apply, and how is \"lowest possible cost\" assessed?", "The primary-task arithmetic and benchmark"],
     ["Q18", "Is the primary task assessed, and under which criterion?", "Where to spend words"],
+    ["Q22", "The platform trades the yuan as CNH (offshore), not CNY: does buying CNH meet the CNY reserve requirement?", "Whether the CNY leg of the primary task is met"],
   ],
   [600, 5600, 3438],
 ));
@@ -660,6 +661,7 @@ body.push(table(
   [3000, 3300, 3338],
 ));
 body.push(spacer(40));
+body.push(p("**The platform's yuan is CNH.** StockTrak trades offshore yuan (CNH), quoted as CNH/USD (about 0.1496 US dollars per yuan), the flip of USD/CNY (about 6.68 yuan per dollar): 1 ÷ 0.1496 ≈ 6.68. On CNH/USD the number going **up** means the yuan is stronger. The team treats CNH as the case's CNY (to confirm with the lecturer, Q22). The team's app flips a CNH/USD price automatically."));
 body.push(p("**Every trade is against USD.** The platform does not trade one non-USD currency directly for another, so to go from yen to euro you sell yen for dollars and then buy euro: two tickets and two fees."));
 body.push(p("Holding a currency because you expect it to rise is being **long** that currency. Selling a currency you do not hold, expecting it to fall, is being **short**. Whether the platform allows shorts is an open question for the lecturer (Q13), so the plan mostly uses longs in non-USD currencies, which is the same as being short USD."));
 

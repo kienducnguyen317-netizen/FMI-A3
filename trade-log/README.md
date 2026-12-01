@@ -12,7 +12,7 @@ The platform's Trade Notes and Transaction history exports are the authority for
 | tag | PRIMARY (CNY reserve, JPY 50,000,000, EUR 100,000) or SPEC (speculative) |
 | thesis | SPEC only: the thesis label (T1, T2, T3) the order belongs to |
 | pair, side | For example USD/JPY, and BUY, SELL, SHORT or COVER. **The side refers to `deal_ccy`**: `BUY` with `deal_ccy` JPY means you bought yen (sold USD). The app's Positions tab reads it this way |
-| deal_ccy, amount | The currency the deal limit applies to and the deal amount in that currency |
+| deal_ccy, amount | The currency the deal limit applies to and the deal amount in that currency. StockTrak's yuan is CNH: write CNH (or CNY); the checker counts both towards the CNY reserve and the CNY deal limits |
 | price | Executed price (not the on-screen estimate) |
 | usd_value | USD value of the ticket as shown by the platform |
 | fee_usd | Commission charged |

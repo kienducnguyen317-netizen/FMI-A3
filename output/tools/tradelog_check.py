@@ -41,6 +41,9 @@ def main():
                 if not any(r.values()):
                     continue
                 r['_src'] = f'{os.path.basename(f)}:{n}'
+                # StockTrak trades the yuan as CNH (offshore); the case calls it CNY. Count both as the case's yuan.
+                if (r.get('deal_ccy') or '').strip().upper() == 'CNH':
+                    r['deal_ccy'] = 'CNY'
                 rows.append(r)
     if not rows:
         print('No trades logged yet.'); return 0

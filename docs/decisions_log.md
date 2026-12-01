@@ -29,6 +29,7 @@ Every decision the author makes, with the date, the options considered and the r
 | 1 December 2026 | Zones drawn on TradingView free charts (built-in Fibonacci tool); the zone finder app and fx_ta.py are an optional check that needs a full CSV export; TradingView chart-scan extensions are not relied on (one export stopped at 25 rows) | App as the main tool; third-party extension exports | TradingView already has the tools for free; extension exports were incomplete and are harder to source | Author, 1 December 2026 |
 | 1 December 2026 | FRED (Fed H.10 daily rates) is the team's only free data download; the zone tools download it directly, run in close-only mode (stop buffer 1.0 ATR) and warn when data are more than 3 days old; final levels drawn on TradingView's free live chart | Paid TradingView export; chart-scan extension (paid); Dukascopy or Stooq | Author: only FRED is available free to the team | Author, 1 December 2026 |
 | 1 December 2026 | Trading tools moved into `trading/` (app, fx_ta.py, charts, analysis, skill); the fx-ta-analysis skill stored in `trading/skill/` and copied to `.claude/skills/`; step-by-step guide added as team plan Appendix D | Tools spread across output/, data/ and analysis/ | One place for the team to find everything used while trading | Author, 1 December 2026 |
+| 1 December 2026 | StockTrak trades the yuan as CNH (offshore), quoted CNH/USD; it is treated as the case's CNY (same limits; reserve counted from CNH or CNY tickets); zone tools and the app flip a CNH/USD price automatically; final yuan levels from TradingView CNHUSD and the StockTrak quote, FRED onshore USD/CNY as the history | Treat CNH as a different currency | Only CNH is tradable on the platform; onshore and offshore rates are close but not equal | Author, 1 December 2026; lecturer to confirm (Q22) |
 
 ## Open questions for the lecturer (from the expectations brief, ASM3 section)
 Numbers refer to `brief/BAFI3182_assignment_expectations.md`. Ask early; record the answer in the table above.
@@ -53,6 +54,7 @@ Numbers refer to `brief/BAFI3182_assignment_expectations.md`. Ask early; record 
 19. Any deadline for the primary purchases; may the CNY reserve be reconverted?
 20. Is Corporation 3 the team's case; may speculation use GBP and AUD?
 21. Does the platform value currency bought for payment as part of the account?
+22. The platform trades the yuan as CNH (offshore), not CNY: does buying CNH meet the case's CNY reserve requirement?
 
 ## Team facts to record (author supplies)
 Team name; members (names and IDs); campus (SGS or HN; the course code BAFI3182 is the SGS code); tutorial lecturer; team account lead; who wrote which section (also needed for the peer review form); the team's Week 7 class day and time (decides which scheduled events fall inside the window); the author's ASM2 pair (USD/CNY, stated in the expectations brief).

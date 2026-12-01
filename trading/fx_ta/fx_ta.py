@@ -267,6 +267,9 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
         res["warnings"].append("Close-only data (one rate per day, FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher and the stop buffer is 1.0 ATR instead of 0.5. Draw the final levels on the live TradingView chart.")
     age = (datetime.now() - df["time"].iloc[last].to_pydatetime()).days
     res["data_age_days"] = age
+    if price_now is not None and usd_base and price_now < 1:     # typed as CNH/USD (0.149) or JPY/USD: flip to USD/CNY or USD/JPY
+        res["warnings"].append(f"Today's price {price_now} looks quoted the other way round (for example StockTrak's CNH/USD); used 1/price = {1 / price_now:.{dp(pip)}f}.")
+        price_now = 1 / price_now
     px = price_now if price_now is not None else c[last]
     res["price_used"] = px
     res["price_source"] = "today's price (entered)" if price_now is not None else f"last close {df['time'].iloc[last].date()}"
@@ -525,6 +528,10 @@ def plot_png(df, r, path, bars=120):
 # ---------------- position review (twin of review_position in ta_core.R) ----------------
 def review_position(r, side, entry, stop, target, tickets, price, card_valid=True, stop_at_entry=False):
     pair = r["pair"]; foreign, usd_base, max_ticket, pip = PAIRS[pair]
+    if usd_base and entry < 1:   # levels typed as CNH/USD or JPY/USD: flip all to the app's quote
+        entry, stop, target = 1 / entry, 1 / stop, 1 / target
+    if usd_base and price < 1:
+        price = 1 / price
     sg = (-1 if usd_base else 1) if side == 1 else (1 if usd_base else -1)
     risk_pts = sg * (entry - stop)
     R = sg * (price - entry) / risk_pts if risk_pts > 0 else math.nan
