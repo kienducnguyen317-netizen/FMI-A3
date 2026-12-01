@@ -3,3 +3,4 @@ Raw CSV exports, untouched once saved. Name: `<PAIR>_<daily|4h>_<yyyymmdd>.csv` 
 
 | File | Source | Exported by | When (ICT) |
 |---|---|---|---|
+| USDCNY_FRED-DEXCHUS_daily_20261123.csv | FRED series DEXCHUS (Federal Reserve H.10, noon buying rates in New York; close only, blank rows are US holidays) | Nguyen Duc Kien (uploaded 1 Dec 2026) | 1 Dec 2026, 17:38; last value 23 Nov 2026 |

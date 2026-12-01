@@ -60,11 +60,17 @@ def load_ohlc(path):
                 return cols[n]
         return None
 
-    tcol = pick("time", "date", "datetime", "timestamp", "date/time", "gmt time", "local time", "data")
+    tcol = pick("time", "date", "datetime", "timestamp", "date/time", "gmt time", "local time", "data", "observation_date")
     ccol = pick("close", "price", "last", "adj close", "zamkniecie")
     ocol, hcol, lcol = pick("open", "otwarcie"), pick("high", "najwyzszy"), pick("low", "najnizszy")
-    if not (tcol and ccol and hcol and lcol):
-        raise SystemExit(f"Need time, high, low and close columns; found {list(df.columns)}")
+    others = [c for c in df.columns if c != tcol]
+    if tcol and not ccol and len(others) == 1:      # one value per day (FRED, Fed H.10)
+        ccol = others[0]
+    if not (tcol and ccol):
+        raise SystemExit(f"Need a time column and a close (or single value) column; found {list(df.columns)}")
+    close_only = not (hcol and lcol)
+    if close_only:
+        hcol = lcol = ocol = ccol
     out = pd.DataFrame()
     raw_t = df[tcol]
     if pd.api.types.is_numeric_dtype(raw_t):
@@ -81,7 +87,9 @@ def load_ohlc(path):
     out["close"] = df[ccol].map(_num)
     out["open"] = df[ocol].map(_num) if ocol else out["close"].shift(1).fillna(out["close"])
     out = out.dropna(subset=["time", "high", "low", "close"]).sort_values("time").reset_index(drop=True)
-    return out[["time", "open", "high", "low", "close"]]
+    out = out[["time", "open", "high", "low", "close"]]
+    out.attrs["close_only"] = close_only
+    return out
 
 
 # ---------------- indicators ----------------
@@ -225,6 +233,9 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
         "zones": zones, "leg": leg, "warnings": [],
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
     }
+    if df.attrs.get("close_only"):
+        res["close_only"] = True
+        res["warnings"].append("Close-only data (one rate per day, for example FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher. Use an OHLC export (Dukascopy, Stooq) for trade levels.")
     trend_up = e20[last] > e50[last] and c[last] > e50[last]
     trend_down = e20[last] < e50[last] and c[last] < e50[last]
     res["trend"] = "up" if trend_up else "down" if trend_down else "mixed"

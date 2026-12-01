@@ -17,10 +17,13 @@ load_ohlc <- function(path) {
   df <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
   nm <- tolower(trimws(gsub('"', "", names(df))))
   pick <- function(...) { for (n in c(...)) { i <- match(n, nm); if (!is.na(i)) return(i) }; NA }
-  ti <- pick("time", "date", "datetime", "timestamp", "date/time", "gmt time", "local time", "data")
+  ti <- pick("time", "date", "datetime", "timestamp", "date/time", "gmt time", "local time", "data", "observation_date")
   ci <- pick("close", "price", "last", "adj close", "zamkniecie")
   hi <- pick("high", "najwyzszy"); li <- pick("low", "najnizszy"); oi <- pick("open", "otwarcie")
-  if (any(is.na(c(ti, ci, hi, li)))) stop("Need time, high, low and close columns; found: ", paste(names(df), collapse = ", "))
+  if (!is.na(ti) && is.na(ci) && ncol(df) == 2) ci <- setdiff(1:2, ti)   # one value per day (FRED, Fed H.10)
+  if (is.na(ti) || is.na(ci)) stop("Need a time column and a close (or single value) column; found: ", paste(names(df), collapse = ", "))
+  close_only <- is.na(hi) || is.na(li)
+  if (close_only) { hi <- ci; li <- ci; oi <- ci }
   raw <- df[[ti]]
   if (is.numeric(raw)) {
     tm <- as.POSIXct(if (max(raw, na.rm = TRUE) > 1e11) raw / 1000 else raw, origin = "1970-01-01", tz = "UTC")
@@ -37,6 +40,7 @@ load_ohlc <- function(path) {
   out <- out[stats::complete.cases(out[, c("time", "high", "low", "close")]), ]
   out <- out[order(out$time), c("time", "open", "high", "low", "close")]
   rownames(out) <- NULL
+  attr(out, "close_only") <- close_only
   out
 }
 
@@ -135,6 +139,8 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
               zones = zones, leg = leg, warnings = character(),
               ema20_series = e20, ema50_series = e50, rsi_series = r14,
               generated = format(Sys.time(), "%Y-%m-%d %H:%M %Z"))
+  if (isTRUE(attr(df, "close_only"))) { res$close_only <- TRUE
+    res$warnings <- c(res$warnings, "Close-only data (one rate per day, for example FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher. Use an OHLC export (Dukascopy, Stooq) for trade levels.") }
   tu <- e20[n] > e50[n] && c[n] > e50[n]; td <- e20[n] < e50[n] && c[n] < e50[n]
   res$trend <- if (tu) "up" else if (td) "down" else "mixed"
   res$trend_agrees <- (tu && base_up) || (td && !base_up)
