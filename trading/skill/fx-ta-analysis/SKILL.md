@@ -28,6 +28,7 @@ Phases:
 Every reply that runs a phase ends with **Today's verdict**: a holdings table that says, for each position held, whether to hold, add (buy more), trim, take profit, move the stop or close, and how many tickets; a new-trades table; and a one-line action summary. In addition, every verdict that means a transaction (Enter, Take profit, Close, and every required purchase) comes with a **ready-to-paste trade note** (the case requires a note on every transaction, and the Trade Notes export is one of the three submitted files).
 
 ## Detect what to do
+- A pasted **zone report block** (it starts `=== ZONE REPORT FOR CLAUDE (fx-ta-analysis) ===`, from the app's Report tab, a `trading/analysis/ta/*.md` file or `fx_ta.py`) → interpret it automatically (see Interpreting a zone report), then give Today's verdict and the trade notes. Do not rerun the tool unless a figure is missing or looks inconsistent.
 - "Analyse <pair>", a FRED file, or a TradingView screenshot → Phase 0, then Phase 3 if the member has open positions, then Phases 1 and 2, in one reply.
 - A TradingView screenshot with a Fibonacci drawing → check the anchors (low to high for an up-leg, high to low for a down-leg, on completed swing points, not the current bar), the quote direction, and whether a second tool agrees inside 38.2 to 61.8%.
 - "Review my positions" or news about a pair held → Phase 0 and Phase 3 for those pairs.
@@ -60,6 +61,32 @@ Explain in plain words, once each:
 - ATR ("a normal day's move") and RSI (only a warning above 70 or below 30);
 - every warning the tool prints (close-only data, stale data), and what it means for the trade.
 Show the PNG path so the member can attach it to the trade note.
+
+## Interpreting a zone report (automatic, every time a block is pasted)
+Read every line of the block and explain it in this order, one or two plain sentences each, then give the verdict. Never change a number from the block; if two figures contradict each other, say so and ask for a fresh run.
+
+| Line in the block | What to say | Check against the rule |
+|---|---|---|
+| `pair`, `card_view` | Which currency the card favours, and which way the number on screen should move | The member's card must say the same; if not, `Stay out` until the card or the app setting is fixed |
+| `data`, `data_age_days` | Where the history comes from and how old it is | Close-only data: zones are rough, stop buffer 1.0 ATR. Age over 3 days: the verdict is only valid if `price_used` says today's price was entered |
+| `price_used` | Which price the verdict used | If it says "last close", ask for today's price from TradingView or StockTrak before any Enter or Add |
+| `trend`, `agrees_with_card` | Whether the 20-day average is above or below the 50-day, and whether that matches the card | Disagree: half size or wait |
+| `atr14` | A normal day's move, in price and in pips | Stops closer than about 0.5 ATR are inside noise |
+| `rsi14` | How stretched the recent move is | Above 70 (buying the base) or below 30 (selling it): no new entry; at 1R or more in profit it means Trim |
+| `leg` | The move the zone is measured on, its dates and length | 10 to 40 trading days; at least 3 bars since its end; otherwise say the zone is weak or unconfirmed |
+| `fib`, `zone` | Where the price may pause on its way back, and that this is the buy or sell area | Zone only, never a forecast |
+| `price_vs_zone` | Inside, not yet reached, or gone through towards the stop | Inside: an entry is possible. Not yet reached: Wait for zone (give the level to watch). Through towards the stop: the setup is failing; no entry |
+| `tools_agreeing` | What supports the zone | At least 2, or `Wait` |
+| `plan` | Entry, stop, target, and what reward to risk means in plain words (for every 1 at risk, about X to gain) | At least 1.5; buying above the zone fails it (no chasing) |
+| `money` | What one ticket costs, loses at the stop and gains at the target, and how many tickets fit the USD 10,000 thesis limit | Check against open positions for the exposure caps (Phase 2) |
+| `support_resistance` | The nearest support and resistance on each side of the price, and whether one blocks the target | A resistance (or support) before the target lowers the real reward to risk |
+| `fixing` | Distance from the PBoC fixing (USD/CNY) | Far from the fixing: expect the PBoC to lean against further moves |
+| `verdict` | The tool's verdict, then the skill's own verdict | Agree unless a check above fails (stale price, card mismatch, caps, event within 30 minutes); say which check changed it |
+| `position`, `position_action` | What to do with the position held, with quantities and the stop after | Phase 3 rules; an Add needs today's price and must keep the stop unchanged |
+| `warning` | Each warning in plain words and its effect on the decision | |
+| `technical_zone` | Paste this into the trade log | |
+
+Then end with Today's verdict (holdings table, new-trades table, action summary) and a trade note for every action. Keep the explanation short enough to read in two minutes; the member can ask about any line.
 
 ## Drawing rules for TradingView (check every screenshot against these)
 - **Leg length:** about 10 to 40 trading days on the daily chart. Shorter legs give zones narrower than daily noise and small targets; longer legs give zones price may not reach inside the seven-day window. Use 4-hour bars only to time an entry inside a daily zone.

@@ -141,7 +141,7 @@ pnl_usd <- function(pair, amt, side, entry, exit) side * (usd_value(pair, amt, e
 dp <- function(pair) if (PAIRS[[pair]]$pip == 0.01) 3 else 5
 fmt <- function(x, pair) formatC(x, format = "f", digits = dp(pair))
 
-analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = NA, band = 0.02) {
+analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = NA, band = 0.02, price_now = NA) {
   P <- PAIRS[[pair]]; if (is.null(P)) stop("Unknown pair")
   foreign_up <- view == "foreign_up"
   base_up <- foreign_up != P$usd_base
@@ -168,7 +168,12 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
     res$warnings <- c(res$warnings, "Close-only data (one rate per day, FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher and the stop buffer is 1.0 ATR instead of 0.5. Draw the final levels on the live TradingView chart.") }
   age <- as.integer(floor(as.numeric(difftime(Sys.time(), df$time[n], units = "days"))))
   res$data_age_days <- age
-  if (age > 3) res$warnings <- c(res$warnings, sprintf("The last bar is %d days old (FRED and the Fed H.10 update weekly). Check the live price on TradingView or the platform before trading; the verdict uses the last bar, not today's price.", age))
+  px <- if (is.null(price_now) || is.na(price_now)) c[n] else price_now
+  res$price_used <- px
+  res$price_source <- if (is.null(price_now) || is.na(price_now)) paste("last close", format(as.Date(df$time[n]))) else "today's price (entered)"
+  if (age > 3) res$warnings <- c(res$warnings, if (!is.null(price_now) && !is.na(price_now))
+    sprintf("Zones use data to %s (%d days old; FRED updates weekly). The verdict uses today's price you entered.", format(as.Date(df$time[n])), age) else
+    sprintf("The last bar is %d days old (FRED and the Fed H.10 update weekly). Enter today's price from TradingView or StockTrak: the verdict below uses the last bar, not today's price.", age))
   tu <- e20[n] > e50[n] && c[n] > e50[n]; td <- e20[n] < e50[n] && c[n] < e50[n]
   res$trend <- if (tu) "up" else if (td) "down" else "mixed"
   res$trend_agrees <- (tu && base_up) || (td && !base_up)
@@ -176,6 +181,11 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
     res$warnings <- c(res$warnings, "No valid leg in the card's direction (none at least 1.5 ATR long, or price has gone back beyond its start): no Fibonacci zone. Wait.")
     res$verdict <- "Wait"; return(res)
   }
+  leg$start_date <- format(as.Date(df$time[leg$start_i])); leg$end_date <- format(as.Date(df$time[leg$end_i]))
+  leg$bars <- leg$end_i - leg$start_i; leg$bars_since_end <- n - leg$end_i
+  res$leg <- leg
+  if (leg$bars < 10 || leg$bars > 40) res$warnings <- c(res$warnings, sprintf("The leg is %d trading days long, outside the 10-40 day guideline (%s).", leg$bars,
+                                                                              if (leg$bars < 10) "short: thin zone, small target" else "long: the zone may not be reached inside the window"))
   R <- abs(leg$end - leg$start); sg <- if (base_up) 1 else -1
   lvl <- function(f) leg$end - sg * f * R; ext <- function(f) leg$start + sg * f * R
   res$fib <- c(`38.2` = lvl(0.382), `50.0` = lvl(0.5), `61.8` = lvl(0.618))
@@ -200,8 +210,9 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
   res$plan <- list(entry = e, stop = stop_, target = tgt, rr = rr, ticket = P$max_ticket, buf = buf,
                    ticket_usd = usd_value(pair, P$max_ticket, e), loss_t = loss_t, gain_t = gain_t,
                    tickets = if (loss_t > 0) max(0, min(4, floor(LOSS_LIMIT / loss_t))) else 0)
-  res$in_zone <- c[n] >= zl && c[n] <= zh
-  if ((base_up && c[n] > leg$end) || (!base_up && c[n] < leg$end))
+  res$in_zone <- px >= zl && px <= zh
+  res$price_vs_zone <- if (res$in_zone) "inside" else if (px > zh) "above" else "below"
+  if ((base_up && px > leg$end) || (!base_up && px < leg$end))
     res$warnings <- c(res$warnings, "Price is already beyond the end of the leg: the move has extended; wait for a new swing before using these levels.")
   rsi_block <- (base_up && r14[n] > 70) || (!base_up && r14[n] < 30)
   if (rsi_block) res$warnings <- c(res$warnings, sprintf("RSI %.0f is stretched in the trade's direction: no new entry.", r14[n]))
@@ -216,32 +227,87 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
   res
 }
 
-report_md <- function(r) {
-  f <- function(x) fmt(x, r$pair)
-  L <- c(sprintf("# %s zone report (%s)", r$pair, r$generated), "",
-         sprintf("Data: %d bars, %s to %s. Describes past prices; not a forecast.", r$bars, format(r$first_bar), format(r$last_bar)), "",
-         sprintf("- Card view: %s %s (screen: %s)", r$foreign, if (r$view == "foreign_up") "stronger" else "weaker", r$screen_direction),
-         sprintf("- Last close %s; EMA20 %s; EMA50 %s; trend %s (%s with the card)", f(r$last_close), f(r$ema20), f(r$ema50), r$trend, if (r$trend_agrees) "agrees" else "does not agree"),
-         sprintf("- ATR14 %s; RSI14 %.1f", f(r$atr14), r$rsi14))
+zone_word_up <- function(r) sprintf("%s %s", if (r$view == "foreign_up") "BUY" else "SELL", r$foreign)
+price_vs_zone_text <- function(r) {
+  if (is.null(r$leg)) return("no zone")
+  pz <- r$price_vs_zone
+  if (pz == "inside") return("inside the zone")
+  toward <- (pz == "below") == (r$screen_direction == "number down")
+  sprintf("%s the zone (%s)", pz, if (toward) "not yet pulled back into it" else "through the zone, towards the stop")
+}
+num_fmt <- function(x) format(round(x), big.mark = ",", scientific = FALSE)
+
+figures_block <- function(r, pos = NULL) {
+  f <- function(x) fmt(x, r$pair); b <- substr(r$pair, 1, 3); q <- substr(r$pair, 4, 6)
+  L <- c("=== ZONE REPORT FOR CLAUDE (fx-ta-analysis) ===", "report_version: 1",
+         sprintf("generated: %s", r$generated),
+         sprintf("pair: %s/%s (%s per 1 %s)", b, q, q, b),
+         sprintf("card_view: %s %s (%s %s; screen %s)", r$foreign, if (r$view == "foreign_up") "stronger" else "weaker",
+                 if (r$view == "foreign_up") "buy" else "sell", r$foreign, r$screen_direction),
+         sprintf("data: %s | bars %d | last_bar %s | data_age_days %d", if (isTRUE(r$close_only)) "close only (FRED/H.10)" else "OHLC",
+                 r$bars, format(as.Date(r$last_bar)), r$data_age_days),
+         sprintf("last_close: %s", f(r$last_close)),
+         sprintf("price_used: %s (%s)", f(r$price_used), r$price_source),
+         sprintf("trend: %s | ema20 %s | ema50 %s | agrees_with_card %s", r$trend, f(r$ema20), f(r$ema50), if (r$trend_agrees) "yes" else "no"),
+         sprintf("atr14: %s | rsi14: %.1f", f(r$atr14), r$rsi14))
   if (!is.null(r$leg)) {
-    p <- r$plan
-    L <- c(L, sprintf("- Latest leg: %s to %s", f(r$leg$start), f(r$leg$end)),
-           sprintf("- Fibonacci zone (38.2 to 61.8%%): %s to %s; 50%% %s", f(r$fib_zone[1]), f(r$fib_zone[2]), f(r$fib[["50.0"]])),
-           sprintf("- Tools agreeing (%d): %s", length(r$tools), paste(r$tools, collapse = "; ")),
-           sprintf("- Price in zone: %s", if (r$in_zone) "yes" else "no"), "",
-           "## Plan (one ticket = max deal size)",
-           sprintf("- Entry %s; stop %s (%s ATR beyond 61.8%%); target %s (extensions %s, %s)", f(p$entry), f(p$stop), format(p$buf), f(p$target), f(r$targets[["t2"]]), f(r$targets[["t3"]])),
-           sprintf("- Reward to risk %.2f", p$rr),
-           sprintf("- Ticket %s %s (about USD %s); loss at stop USD %s, gain at target USD %s per ticket incl. USD 20 fees (assumed)",
-                   format(p$ticket, big.mark = ",", scientific = FALSE), r$foreign, format(round(p$ticket_usd), big.mark = ","),
-                   format(round(p$loss_t), big.mark = ","), format(round(p$gain_t), big.mark = ",")),
-           sprintf("- Tickets within the USD 10,000 thesis limit: %d", p$tickets))
+    lg <- r$leg; p <- r$plan
+    L <- c(L, sprintf("leg: %s (%s) -> %s (%s) | %d trading days | %d bars since its end", f(lg$start), lg$start_date, f(lg$end), lg$end_date, lg$bars, lg$bars_since_end),
+           sprintf("fib: 38.2 %s | 50.0 %s | 61.8 %s", f(r$fib[["38.2"]]), f(r$fib[["50.0"]]), f(r$fib[["61.8"]])),
+           sprintf("zone: %s %s to %s", zone_word_up(r), f(r$fib_zone[1]), f(r$fib_zone[2])),
+           sprintf("price_vs_zone: %s", price_vs_zone_text(r)),
+           sprintf("tools_agreeing: %d (%s)", length(r$tools), paste(r$tools, collapse = "; ")),
+           sprintf("plan: entry %s | stop %s (%s ATR beyond 61.8%%) | target %s | ext127 %s | ext162 %s | reward_to_risk %.2f",
+                   f(p$entry), f(p$stop), sprintf("%.1f", p$buf), f(p$target), f(r$targets[["t2"]]), f(r$targets[["t3"]]), p$rr),
+           sprintf("money: ticket %s %s (about USD %s) | loss_at_stop_per_ticket USD %s | gain_at_target_per_ticket USD %s | tickets_within_USD10000 %d | fee_assumed USD %d each way",
+                   num_fmt(p$ticket), r$foreign, num_fmt(p$ticket_usd), num_fmt(p$loss_t), num_fmt(p$gain_t), as.integer(p$tickets), as.integer(FEE)))
+  } else L <- c(L, "leg: none valid")
+  L <- c(L, paste("support_resistance:", if (nrow(r$zones)) paste(sprintf("%s %s-%s (%d)", r$zones$kind, f(r$zones$low), f(r$zones$high), r$zones$touches), collapse = "; ") else "none"))
+  if (!is.null(r$fixing)) L <- c(L, sprintf("fixing: %s | band %s-%s | close_vs_fixing %+.2f%%", f(r$fixing$fixing), f(r$fixing$lo), f(r$fixing$hi), r$fixing$pct))
+  L <- c(L, paste("verdict:", r$verdict))
+  if (!is.null(pos)) L <- c(L, sprintf("position: %s | verdict %s | R %s | open_pnl USD %s | loss_if_stopped USD %s | stop_after %s", pos$desc, pos$verdict,
+                                       if (is.na(pos$R)) "n/a" else sprintf("%.2f", pos$R), num_fmt(pos$open_pnl), num_fmt(pos$loss_at_stop), f(pos$new_stop)),
+                             paste("position_action:", pos$action))
+  if (length(r$warnings)) L <- c(L, paste("warning:", r$warnings))
+  L <- c(L, paste("technical_zone:", trade_log_field(r)), "=== END ===")
+  paste(L, collapse = "\n")
+}
+
+report_md <- function(r, pos = NULL) {
+  f <- function(x) fmt(x, r$pair); b <- substr(r$pair, 1, 3); q <- substr(r$pair, 4, 6)
+  row <- function(a, v) sprintf("| %s | %s |", a, v)
+  L <- c(sprintf("# %s/%s zone report (%s)", b, q, r$generated), "",
+         sprintf("Quote: %s/%s = %s per 1 %s. Data: %d bars to %s (%d days old). Describes past prices; not a forecast.", b, q, q, b, r$bars, format(as.Date(r$last_bar)), r$data_age_days), "",
+         sprintf("## Verdict: %s", r$verdict), "",
+         sprintf("Price used: %s (%s); it is %s.", f(r$price_used), r$price_source, price_vs_zone_text(r)), "",
+         "## Market picture", "| Figure | Value |", "|---|---|",
+         row("Card view", sprintf("%s %s (%s %s; screen %s)", r$foreign, if (r$view == "foreign_up") "stronger" else "weaker", if (r$view == "foreign_up") "buy" else "sell", r$foreign, r$screen_direction)),
+         row("Last close", f(r$last_close)), row("EMA 20 / EMA 50", paste(f(r$ema20), "/", f(r$ema50))),
+         row("Trend", sprintf("%s (%s with the card)", r$trend, if (r$trend_agrees) "agrees" else "does not agree")),
+         row("ATR (14)", paste(f(r$atr14), "(a normal day's move)")), row("RSI (14)", sprintf("%.1f", r$rsi14)), "")
+  if (!is.null(r$leg)) {
+    lg <- r$leg; p <- r$plan
+    L <- c(L, "## Zone", "| Figure | Value |", "|---|---|",
+           row("Latest leg", sprintf("%s (%s) to %s (%s), %d trading days", f(lg$start), lg$start_date, f(lg$end), lg$end_date, lg$bars)),
+           row("Fibonacci 38.2% / 50% / 61.8%", paste(f(r$fib[["38.2"]]), "/", f(r$fib[["50.0"]]), "/", f(r$fib[["61.8"]]))),
+           row(sprintf("**%s zone**", zone_word_up(r)), sprintf("**%s to %s**", f(r$fib_zone[1]), f(r$fib_zone[2]))),
+           row(sprintf("Tools agreeing (%d)", length(r$tools)), paste(r$tools, collapse = "; ")), "",
+           "## Plan (one ticket = the case's maximum deal)", "| Figure | Value |", "|---|---|",
+           row("Entry", f(p$entry)), row("Stop", sprintf("%s (%.1f ATR beyond 61.8%%)", f(p$stop), p$buf)),
+           row("Target 1 (leg end)", f(p$target)),
+           row("Targets 2 and 3 (127.2% / 161.8% extensions)", paste(f(r$targets[["t2"]]), "/", f(r$targets[["t3"]]))),
+           row("Reward to risk", sprintf("%.2f (minimum 1.5)", p$rr)),
+           row("One ticket", sprintf("%s %s (about USD %s)", num_fmt(p$ticket), r$foreign, num_fmt(p$ticket_usd))),
+           row("Loss at stop / gain at target, per ticket", sprintf("USD %s / USD %s (fees USD 20 assumed)", num_fmt(p$loss_t), num_fmt(p$gain_t))),
+           row("Tickets within the USD 10,000 thesis limit", p$tickets), "")
   }
-  if (!is.null(r$fixing)) L <- c(L, sprintf("- Fixing %s; band %s to %s; close %+.2f%% from fixing", f(r$fixing$fixing), f(r$fixing$lo), f(r$fixing$hi), r$fixing$pct))
-  L <- c(L, "", "## Zones (support and resistance)")
-  if (nrow(r$zones)) for (i in seq_len(nrow(r$zones))) L <- c(L, sprintf("- %s: %s to %s (%d touches)", r$zones$kind[i], f(r$zones$low[i]), f(r$zones$high[i]), r$zones$touches[i]))
+  if (!is.null(pos)) L <- c(L, "## Position review", "| Figure | Value |", "|---|---|", row("Position", pos$desc), row("Verdict", sprintf("**%s**", pos$verdict)),
+                            row("Why", pos$reason), row("Do", pos$action),
+                            row("Progress", sprintf("%s; open P&L about USD %s; loss if stopped now about USD %s", if (is.na(pos$R)) "n/a" else sprintf("%.1fR", pos$R), num_fmt(pos$open_pnl), num_fmt(pos$loss_at_stop))), "")
+  if (!is.null(r$fixing)) L <- c(L, sprintf("PBoC fixing %s; band %s to %s; close %+.2f%% from the fixing.", f(r$fixing$fixing), f(r$fixing$lo), f(r$fixing$hi), r$fixing$pct), "")
+  L <- c(L, "## Support and resistance", if (nrow(r$zones)) sprintf("- %s: %s to %s (%d touches)", r$zones$kind, f(r$zones$low), f(r$zones$high), r$zones$touches))
   if (length(r$warnings)) L <- c(L, "", "## Warnings", paste("-", r$warnings))
-  L <- c(L, "", sprintf("**Verdict: %s**", r$verdict), "", paste("Trade-log `technical_zone` field:", trade_log_field(r)))
+  L <- c(L, "", "## For the trade log", paste0("`technical_zone`: ", trade_log_field(r)), "", "## Paste into Claude", "```", figures_block(r, pos), "```")
   paste(L, collapse = "\n")
 }
 

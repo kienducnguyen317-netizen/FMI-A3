@@ -28,7 +28,11 @@ ui <- fluidPage(
     .verdict{font-size:22px;font-weight:bold;padding:10px 14px;border-radius:6px;margin-bottom:10px}
     .v-enter{background:#E2EFDA;color:#375623}.v-wait{background:#FFF2CC;color:#7F6000}
     .warn{color:#9C0006}.small{font-size:12px;color:#555}
-    pre{white-space:pre-wrap}"))),
+    pre{white-space:pre-wrap}
+    #report_html table{border-collapse:collapse;margin:6px 0 14px 0}
+    #report_html th,#report_html td{border:1px solid #D0D7DE;padding:4px 10px;vertical-align:top}
+    #report_html th{background:#F3F6F9}
+    #report_html h1{font-size:22px}#report_html h2{font-size:18px;margin-top:18px}"))),
   titlePanel("FX zone finder (ASM3)"),
   sidebarLayout(
     sidebarPanel(width = 3,
@@ -42,6 +46,7 @@ ui <- fluidPage(
       checkboxInput("invert", "File is quoted the other way round (auto-detected for USD/JPY and USD/CNY)", FALSE),
       radioButtons("view", "3. What the view card says", view_label("USDJPY")),
       tags$hr(),
+      numericInput("price_now", "4. Today's price (from TradingView or StockTrak; blank = FRED's last close)", NA),
       numericInput("entry", "Entry price (blank = 50% Fibonacci level)", NA),
       conditionalPanel("input.pair == 'USDCNY'",
         numericInput("fixing", "Today's PBoC fixing (USD/CNY)", NA, step = 0.0001)),
@@ -66,7 +71,7 @@ ui <- fluidPage(
                    column(4, uiOutput("pos_side_ui"), numericInput("pos_entry", "Entry price (your fill)", NA),
                           numericInput("pos_stop", "Current stop", NA), numericInput("pos_target", "Target", NA)),
                    column(4, numericInput("pos_tickets", "Tickets held (maximum-size deals)", 1, min = 1, max = 10),
-                          numericInput("pos_price", "Today's price (from TradingView or StockTrak)", NA),
+                          numericInput("pos_price", "Today's price (blank = the price in the sidebar)", NA),
                           checkboxInput("pos_stop_entry", "Stop already moved to entry", FALSE),
                           checkboxInput("pos_card", "My card still supports this position", TRUE)),
                    column(4, uiOutput("pos_verdict"))),
@@ -75,9 +80,15 @@ ui <- fluidPage(
                  tableOutput("pos_table"),
                  p(class = "small", "Rules: Close if the stop is reached or the card no longer supports the trade; Take profit (half) at the target; Trim (a third) when in profit by 1R or more and RSI is stretched in your favour; Move stop to entry at 1R; Add one ticket only when price is back inside the zone, the card holds, the stop stays where it is and the thesis loss stays within USD 10,000 (planned scaling, never averaging down a losing idea). A stop is never moved further away.")),
         tabPanel("Zones", br(), DTOutput("zones")),
-        tabPanel("Report", br(), downloadButton("dl_md", "Download report (.md)"), br(), br(),
-                 h4("Paste into the trade-log column technical_zone"), verbatimTextOutput("logfield"),
-                 h4("Full report"), verbatimTextOutput("report")),
+        tabPanel("Report", br(),
+                 fluidRow(column(8, h4("1. Copy this block and paste it into Claude"),
+                                 p(class = "small", "The fx-ta-analysis skill reads it and explains every figure, gives the verdict, the holdings actions and the trade note. It includes your position if you filled in the Positions tab.")),
+                          column(4, br(), tags$button(id = "copybtn", class = "btn btn-primary", "Copy block for Claude",
+                                                      onclick = "navigator.clipboard.writeText(document.getElementById('figures').innerText); this.innerText='Copied';"),
+                                 downloadButton("dl_md", "Download full report (.md)"))),
+                 verbatimTextOutput("figures"),
+                 h4("2. Paste into the trade-log column technical_zone"), verbatimTextOutput("logfield"),
+                 h4("3. Every figure, explained by section"), uiOutput("report_html")),
         tabPanel("Help", br(), helpText(HTML("
           <b>How to get a CSV.</b> TradingView: open the pair on the daily chart, then the chart menu, <i>Export chart data</i>.
           Investing.com: the pair's <i>Historical Data</i> page, daily, <i>Download</i>. Any file with a date or time column and
@@ -120,7 +131,7 @@ server <- function(input, output, session) {
   })
   res <- reactive({
     tryCatch(analyse(data(), input$pair, input$view, entry = input$entry, k = input$k, lookback = input$lookback,
-                     fixing = if (input$pair == "USDCNY") input$fixing else NA),
+                     fixing = if (input$pair == "USDCNY") input$fixing else NA, price_now = input$price_now),
              error = function(e) validate(need(FALSE, conditionMessage(e))))
   })
 
@@ -131,7 +142,7 @@ server <- function(input, output, session) {
               zone_word(r), fmt(r$fib_zone[1], r$pair), fmt(r$fib_zone[2], r$pair), fmt(r$plan$entry, r$pair),
               fmt(r$plan$stop, r$pair), fmt(r$plan$target, r$pair), r$plan$rr)
     div(class = paste("verdict", cls), paste("Verdict:", r$verdict),
-        span(class = "small", sprintf("  (last bar %s, close %s; check today's price on TradingView)", format(r$last_bar), fmt(r$last_close, r$pair))),
+        span(class = "small", sprintf("  (price used %s: %s; data to %s)", fmt(r$price_used, r$pair), r$price_source, format(as.Date(r$last_bar)))),
         div(style = "font-size:16px;margin-top:6px", zl))
   })
 
@@ -217,14 +228,14 @@ server <- function(input, output, session) {
   })
   output$pos_verdict <- renderUI({
     r <- res(); req(input$pos_side, input$pos_entry, input$pos_stop, input$pos_target, input$pos_tickets)
-    price <- if (is.na(input$pos_price)) r$last_close else input$pos_price
+    price <- if (!is.na(input$pos_price)) input$pos_price else r$price_used
     o <- review_position(r, as.numeric(input$pos_side), input$pos_entry, input$pos_stop, input$pos_target, input$pos_tickets,
                          price, card_valid = input$pos_card, stop_at_entry = input$pos_stop_entry)
     cls <- if (o$verdict %in% c("Close")) "background:#FFC7CE;color:#9C0006" else if (o$verdict %in% c("Add", "Take profit", "Trim", "Move stop to entry")) "background:#E2EFDA;color:#375623" else "background:#FFF2CC;color:#7F6000"
     tagList(div(style = paste("font-size:22px;font-weight:bold;padding:10px;border-radius:6px;", cls), paste("Position:", o$verdict)),
             p(tags$b("Why: "), o$reason), p(tags$b("Do: "), o$action),
             p(sprintf("Price used: %s%s | Progress: %s | Open P&L about USD %s | Loss if stopped now about USD %s (fees assumed USD 10 each way)",
-                      fmt(price, r$pair), if (is.na(input$pos_price)) " (FRED last close: type today's price)" else "",
+                      fmt(price, r$pair), if (is.na(input$pos_price)) paste0(" (", r$price_source, ")") else "",
                       if (is.na(o$R)) "n/a" else sprintf("%.1fR", o$R), format(round(o$open_pnl), big.mark = ","), format(round(o$loss_at_stop), big.mark = ","))))
   })
   output$pos_table <- renderTable({
@@ -234,7 +245,7 @@ server <- function(input, output, session) {
     validate(need(all(need %in% names(tl)), "This does not look like a trade-log file (see trade-log/README.md)."))
     tl <- tl[toupper(tl$status) == "OPEN" & gsub("[^A-Z]", "", toupper(tl$pair)) == r$pair & toupper(tl$deal_ccy) == r$foreign, ]
     validate(need(nrow(tl) > 0, paste("No OPEN positions in", r$pair, "in this file.")))
-    price <- if (is.na(input$pos_price)) r$last_close else input$pos_price
+    price <- if (!is.na(input$pos_price)) input$pos_price else r$price_used
     do.call(rbind, lapply(seq_len(nrow(tl)), function(i) {
       side <- if (toupper(tl$side[i]) %in% c("BUY", "COVER")) 1 else -1
       tk <- max(1, round(num(tl$amount[i]) / PAIRS[[r$pair]]$max_ticket, 2))
@@ -248,10 +259,25 @@ server <- function(input, output, session) {
     z$low <- fmt(z$low, r$pair); z$high <- fmt(z$high, r$pair); z$mid <- fmt(z$mid, r$pair)
     datatable(z, rownames = FALSE, options = list(dom = "t", pageLength = 20))
   })
-  output$report <- renderText(report_md(res()))
+  pos_obj <- reactive({
+    r <- res()
+    if (is.null(input$pos_side) || any(is.na(c(input$pos_entry, input$pos_stop, input$pos_target, input$pos_tickets)))) return(NULL)
+    price <- if (!is.na(input$pos_price)) input$pos_price else r$price_used
+    o <- review_position(r, as.numeric(input$pos_side), input$pos_entry, input$pos_stop, input$pos_target, input$pos_tickets,
+                         price, card_valid = input$pos_card, stop_at_entry = input$pos_stop_entry)
+    o$desc <- sprintf("%s %s, %d ticket(s) from %s, stop %s, target %s", if (input$pos_side == "1") "long" else "short", r$foreign,
+                      as.integer(input$pos_tickets), fmt(input$pos_entry, r$pair), fmt(input$pos_stop, r$pair), fmt(input$pos_target, r$pair))
+    o
+  })
+  output$report_html <- renderUI({
+    md <- report_md(res(), pos_obj())
+    md <- sub("\n## Paste into Claude.*$", "", md)
+    shiny::markdown(md)
+  })
+  output$figures <- renderText(figures_block(res(), pos_obj()))
   output$logfield <- renderText(trade_log_field(res()))
   output$dl_md <- downloadHandler(filename = function() sprintf("%s_%s.md", input$pair, format(Sys.time(), "%Y%m%d_%H%M")),
-                                  content = function(file) writeLines(report_md(res()), file))
+                                  content = function(file) writeLines(report_md(res(), pos_obj()), file))
 }
 
 shinyApp(ui, server)

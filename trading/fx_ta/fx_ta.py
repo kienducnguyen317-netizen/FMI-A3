@@ -229,7 +229,7 @@ def pnl_usd(pair, amount_foreign, side_foreign, entry, exit_):
 
 
 # ---------------- analysis ----------------
-def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.02):
+def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.02, price_now=None):
     pair = pair.upper().replace("/", "")
     if pair not in PAIRS:
         raise SystemExit(f"Pair must be one of {list(PAIRS)}")
@@ -267,8 +267,14 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
         res["warnings"].append("Close-only data (one rate per day, FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher and the stop buffer is 1.0 ATR instead of 0.5. Draw the final levels on the live TradingView chart.")
     age = (datetime.now() - df["time"].iloc[last].to_pydatetime()).days
     res["data_age_days"] = age
+    px = price_now if price_now is not None else c[last]
+    res["price_used"] = px
+    res["price_source"] = "today's price (entered)" if price_now is not None else f"last close {df['time'].iloc[last].date()}"
     if age > 3:
-        res["warnings"].append(f"The last bar is {age} days old (FRED and the Fed H.10 update weekly). Check the live price on TradingView or the platform before trading; the verdict uses the last bar, not today's price.")
+        if price_now is not None:
+            res["warnings"].append(f"Zones use data to {df['time'].iloc[last].date()} ({age} days old; FRED updates weekly). The verdict uses today's price you entered.")
+        else:
+            res["warnings"].append(f"The last bar is {age} days old (FRED and the Fed H.10 update weekly). Enter today's price from TradingView or StockTrak: the verdict below uses the last bar, not today's price.")
     trend_up = e20[last] > e50[last] and c[last] > e50[last]
     trend_down = e20[last] < e50[last] and c[last] < e50[last]
     res["trend"] = "up" if trend_up else "down" if trend_down else "mixed"
@@ -278,6 +284,12 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
         res["warnings"].append("No valid leg in the card's direction (none at least 1.5 ATR long, or price has gone back beyond its start): no Fibonacci zone. Wait.")
         res["verdict"] = "Wait"
         return res
+    leg["start_date"] = str(df["time"].iloc[leg["start_i"]].date())
+    leg["end_date"] = str(df["time"].iloc[leg["end_i"]].date())
+    leg["bars"] = leg["end_i"] - leg["start_i"]
+    leg["bars_since_end"] = last - leg["end_i"]
+    if leg["bars"] < 10 or leg["bars"] > 40:
+        res["warnings"].append(f"The leg is {leg['bars']} trading days long, outside the 10-40 day guideline ({'short: thin zone, small target' if leg['bars'] < 10 else 'long: the zone may not be reached inside the window'}).")
     R = abs(leg["end"] - leg["start"])
     sgn = 1 if base_up else -1  # leg direction in screen terms
     lvl = lambda f: leg["end"] - sgn * f * R           # retracement
@@ -313,8 +325,9 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
         "loss_per_ticket_usd": loss_t, "gain_per_ticket_usd": gain_t,
         "max_tickets_within_limit": tickets, "fee_assumed_usd": FEE, "stop_buffer_atr": buf,
     }
-    in_zone = zlo <= c[last] <= zhi
-    if (base_up and c[last] > leg["end"]) or ((not base_up) and c[last] < leg["end"]):
+    in_zone = zlo <= px <= zhi
+    res["price_vs_zone"] = "inside" if in_zone else ("above" if px > zhi else "below")
+    if (base_up and px > leg["end"]) or ((not base_up) and px < leg["end"]):
         res["warnings"].append("Price is already beyond the end of the leg: the move has extended; wait for a new swing before using these levels.")
     res["price_in_zone"] = in_zone
     rsi_block = (base_up and r14[last] > 70) or ((not base_up) and r14[last] < 30)
@@ -346,36 +359,110 @@ def dp(pip):
     return 3 if pip == 0.01 else 5
 
 
-def report_md(r):
-    p = dp(PAIRS[r["pair"]][3])
-    f = lambda v: "n/a" if v is None or (isinstance(v, float) and math.isnan(v)) else f"{v:.{p}f}"
-    L = [f"# {r['pair']} zone report ({r['generated_utc']} UTC)", "",
-         f"Data: {r['bars']} bars, {r['first_bar']} to {r['last_bar']}. Describes past prices; not a forecast.", "",
-         f"- Card view: {r['foreign']} {'stronger' if r['view']=='foreign_up' else 'weaker'} (screen: {r['screen_direction']})",
-         f"- Last close {f(r['last_close'])}; EMA20 {f(r['ema20'])}; EMA50 {f(r['ema50'])}; trend {r['trend']} ({'agrees' if r['trend_agrees'] else 'does not agree'} with the card)",
-         f"- ATR14 {f(r['atr14'])}; RSI14 {r['rsi14']:.1f}"]
+def zone_word(r):
+    return ("BUY " if r["view"] == "foreign_up" else "SELL ") + r["foreign"]
+
+
+def price_vs_zone_text(r):
+    if not r.get("leg"):
+        return "no zone"
+    pos = r["price_vs_zone"]
+    if pos == "inside":
+        return "inside the zone"
+    # is the zone still ahead (price must retrace to it) or has price gone through it towards the stop?
+    toward_target = (pos == "below") == (r["screen_direction"] == "number down")
+    return f"{pos} the zone ({'not yet pulled back into it' if toward_target else 'through the zone, towards the stop'})"
+
+
+def figures_block(r, pos=None):
+    """Compact key: value block for pasting into Claude (fx-ta-analysis skill reads it)."""
+    P = PAIRS[r["pair"]]; p_ = dp(P[3]); f = lambda v: "n/a" if v is None or (isinstance(v, float) and math.isnan(v)) else f"{v:.{p_}f}"
+    b, q = r["pair"][:3], r["pair"][3:]
+    L = ["=== ZONE REPORT FOR CLAUDE (fx-ta-analysis) ===",
+         "report_version: 1",
+         f"generated: {r['generated_utc']} UTC",
+         f"pair: {b}/{q} ({q} per 1 {b})",
+         f"card_view: {r['foreign']} {'stronger' if r['view']=='foreign_up' else 'weaker'} ({('buy ' if r['view']=='foreign_up' else 'sell ') + r['foreign']}; screen {r['screen_direction']})",
+         f"data: {'close only (FRED/H.10)' if r.get('close_only') else 'OHLC'} | bars {r['bars']} | last_bar {r['last_bar'][:10]} | data_age_days {r['data_age_days']}",
+         f"last_close: {f(r['last_close'])}",
+         f"price_used: {f(r['price_used'])} ({r['price_source']})",
+         f"trend: {r['trend']} | ema20 {f(r['ema20'])} | ema50 {f(r['ema50'])} | agrees_with_card {'yes' if r['trend_agrees'] else 'no'}",
+         f"atr14: {f(r['atr14'])} | rsi14: {r['rsi14']:.1f}"]
     if r.get("leg"):
-        lg = r["leg"]
-        L += [f"- Latest leg: {f(lg['start'])} to {f(lg['end'])}",
-              f"- Fibonacci zone (38.2 to 61.8%): {f(r['fib_zone'][0])} to {f(r['fib_zone'][1])}; 50% {f(r['fib']['50.0'])}",
-              f"- Tools agreeing ({len(r['tools_agreeing'])}): " + "; ".join(r["tools_agreeing"]),
-              f"- Price in zone: {'yes' if r['price_in_zone'] else 'no'}"]
-        pl = r["plan"]
-        L += ["", "## Plan (one ticket = max deal size)",
-              f"- Entry {f(pl['entry'])}; stop {f(pl['stop'])} ({pl['stop_buffer_atr']} ATR beyond 61.8%); target {f(pl['target'])} (extensions {f(r['targets']['t2_127'])}, {f(r['targets']['t3_162'])})",
-              f"- Reward to risk {pl['reward_to_risk']:.2f}",
-              f"- Ticket {pl['ticket_foreign']:,} {r['foreign']} (about USD {pl['ticket_usd_at_entry']:,.0f}); loss at stop USD {pl['loss_per_ticket_usd']:,.0f}, gain at target USD {pl['gain_per_ticket_usd']:,.0f} per ticket incl. USD {2*pl['fee_assumed_usd']:.0f} fees (assumed)",
-              f"- Tickets within the USD 10,000 thesis limit: {pl['max_tickets_within_limit']}"]
+        lg, pl = r["leg"], r["plan"]
+        L += [f"leg: {f(lg['start'])} ({lg['start_date']}) -> {f(lg['end'])} ({lg['end_date']}) | {lg['bars']} trading days | {lg['bars_since_end']} bars since its end",
+              f"fib: 38.2 {f(r['fib']['38.2'])} | 50.0 {f(r['fib']['50.0'])} | 61.8 {f(r['fib']['61.8'])}",
+              f"zone: {zone_word(r)} {f(r['fib_zone'][0])} to {f(r['fib_zone'][1])}",
+              f"price_vs_zone: {price_vs_zone_text(r)}",
+              f"tools_agreeing: {len(r['tools_agreeing'])} ({'; '.join(r['tools_agreeing'])})",
+              f"plan: entry {f(pl['entry'])} | stop {f(pl['stop'])} ({pl['stop_buffer_atr']} ATR beyond 61.8%) | target {f(pl['target'])} | ext127 {f(r['targets']['t2_127'])} | ext162 {f(r['targets']['t3_162'])} | reward_to_risk {pl['reward_to_risk']:.2f}",
+              f"money: ticket {pl['ticket_foreign']:,} {r['foreign']} (about USD {pl['ticket_usd_at_entry']:,.0f}) | loss_at_stop_per_ticket USD {pl['loss_per_ticket_usd']:,.0f} | gain_at_target_per_ticket USD {pl['gain_per_ticket_usd']:,.0f} | tickets_within_USD10000 {pl['max_tickets_within_limit']} | fee_assumed USD {FEE:.0f} each way"]
+    else:
+        L.append("leg: none valid")
+    L.append("support_resistance: " + ("; ".join(f"{z['kind']} {f(z['low'])}-{f(z['high'])} ({z['touches']})" for z in r["zones"]) or "none"))
     if r.get("fixing"):
         fx = r["fixing"]
-        L.append(f"- Fixing {f(fx['fixing'])}; band {f(fx['band_low'])} to {f(fx['band_high'])}; close {fx['close_vs_fixing_pct']:+.2f}% from fixing")
-    L += ["", "## Zones (support and resistance)"]
-    for z in r["zones"]:
-        L.append(f"- {z['kind']}: {f(z['low'])} to {f(z['high'])} ({z['touches']} touches)")
+        L.append(f"fixing: {f(fx['fixing'])} | band {f(fx['band_low'])}-{f(fx['band_high'])} | close_vs_fixing {fx['close_vs_fixing_pct']:+.2f}%")
+    L.append(f"verdict: {r['verdict']}")
+    if pos:
+        L.append(f"position: {pos['desc']} | verdict {pos['verdict']} | R {('n/a' if math.isnan(pos['R']) else format(pos['R'], '.2f'))} | open_pnl USD {pos['open_pnl']:,.0f} | loss_if_stopped USD {pos['loss_at_stop']:,.0f} | stop_after {f(pos['new_stop'])}")
+        L.append(f"position_action: {pos['action']}")
+    for w in r["warnings"]:
+        L.append(f"warning: {w}")
+    L.append(f"technical_zone: {trade_log_field(r)}")
+    L.append("=== END ===")
+    return "\n".join(L)
+
+
+def report_md(r, pos=None):
+    P = PAIRS[r["pair"]]; p_ = dp(P[3]); f = lambda v: "n/a" if v is None or (isinstance(v, float) and math.isnan(v)) else f"{v:.{p_}f}"
+    b, q = r["pair"][:3], r["pair"][3:]
+    L = [f"# {b}/{q} zone report ({r['generated_utc']} UTC)", "",
+         f"Quote: {b}/{q} = {q} per 1 {b}. Data: {r['bars']} bars to {r['last_bar'][:10]} ({r['data_age_days']} days old). Describes past prices; not a forecast.", "",
+         f"## Verdict: {r['verdict']}", "",
+         f"Price used: {f(r['price_used'])} ({r['price_source']}); it is {price_vs_zone_text(r)}.", "",
+         "## Market picture",
+         "| Figure | Value |", "|---|---|",
+         f"| Card view | {r['foreign']} {'stronger' if r['view']=='foreign_up' else 'weaker'} ({('buy ' if r['view']=='foreign_up' else 'sell ') + r['foreign']}; screen {r['screen_direction']}) |",
+         f"| Last close | {f(r['last_close'])} |",
+         f"| EMA 20 / EMA 50 | {f(r['ema20'])} / {f(r['ema50'])} |",
+         f"| Trend | {r['trend']} ({'agrees' if r['trend_agrees'] else 'does not agree'} with the card) |",
+         f"| ATR (14) | {f(r['atr14'])} (a normal day's move) |",
+         f"| RSI (14) | {r['rsi14']:.1f} |", ""]
+    if r.get("leg"):
+        lg, pl = r["leg"], r["plan"]
+        L += ["## Zone",
+              "| Figure | Value |", "|---|---|",
+              f"| Latest leg | {f(lg['start'])} ({lg['start_date']}) to {f(lg['end'])} ({lg['end_date']}), {lg['bars']} trading days |",
+              f"| Fibonacci 38.2% / 50% / 61.8% | {f(r['fib']['38.2'])} / {f(r['fib']['50.0'])} / {f(r['fib']['61.8'])} |",
+              f"| **{zone_word(r)} zone** | **{f(r['fib_zone'][0])} to {f(r['fib_zone'][1])}** |",
+              f"| Tools agreeing ({len(r['tools_agreeing'])}) | {'; '.join(r['tools_agreeing'])} |", "",
+              "## Plan (one ticket = the case's maximum deal)",
+              "| Figure | Value |", "|---|---|",
+              f"| Entry | {f(pl['entry'])} |",
+              f"| Stop | {f(pl['stop'])} ({pl['stop_buffer_atr']} ATR beyond 61.8%) |",
+              f"| Target 1 (leg end) | {f(pl['target'])} |",
+              f"| Targets 2 and 3 (127.2% / 161.8% extensions) | {f(r['targets']['t2_127'])} / {f(r['targets']['t3_162'])} |",
+              f"| Reward to risk | {pl['reward_to_risk']:.2f} (minimum 1.5) |",
+              f"| One ticket | {pl['ticket_foreign']:,} {r['foreign']} (about USD {pl['ticket_usd_at_entry']:,.0f}) |",
+              f"| Loss at stop / gain at target, per ticket | USD {pl['loss_per_ticket_usd']:,.0f} / USD {pl['gain_per_ticket_usd']:,.0f} (fees USD {2*FEE:.0f} assumed) |",
+              f"| Tickets within the USD 10,000 thesis limit | {pl['max_tickets_within_limit']} |", ""]
+    if pos:
+        L += ["## Position review",
+              "| Figure | Value |", "|---|---|",
+              f"| Position | {pos['desc']} |",
+              f"| Verdict | **{pos['verdict']}** |",
+              f"| Why | {pos['reason']} |",
+              f"| Do | {pos['action']} |",
+              f"| Progress | {('n/a' if math.isnan(pos['R']) else format(pos['R'], '.1f') + 'R')}; open P&L about USD {pos['open_pnl']:,.0f}; loss if stopped now about USD {pos['loss_at_stop']:,.0f} |", ""]
+    if r.get("fixing"):
+        fx = r["fixing"]
+        L += [f"PBoC fixing {f(fx['fixing'])}; band {f(fx['band_low'])} to {f(fx['band_high'])}; close {fx['close_vs_fixing_pct']:+.2f}% from the fixing.", ""]
+    L += ["## Support and resistance"] + [f"- {z['kind']}: {f(z['low'])} to {f(z['high'])} ({z['touches']} touches)" for z in r["zones"]]
     if r["warnings"]:
         L += ["", "## Warnings"] + [f"- {w}" for w in r["warnings"]]
-    L += ["", f"**Verdict: {r['verdict']}**", "",
-          "Trade-log `technical_zone` field: " + trade_log_field(r)]
+    L += ["", "## For the trade log", f"`technical_zone`: {trade_log_field(r)}", "",
+          "## Paste into Claude", "```", figures_block(r, pos), "```"]
     return "\n".join(L) + "\n"
 
 
@@ -483,6 +570,8 @@ def main():
     ap.add_argument("--pair", required=True)
     ap.add_argument("--view", required=True, choices=["foreign_up", "foreign_down"])
     ap.add_argument("--entry", type=float)
+    ap.add_argument("--price", type=float, help="today's price from TradingView or StockTrak (the verdict uses it)")
+    ap.add_argument("--position", help="review a held position: long|short,entry,stop,target,tickets (long = bought the non-USD currency)")
     ap.add_argument("--k", type=int, default=3, help="pivot bars each side")
     ap.add_argument("--lookback", type=int, default=120, help="bars used for S/R zones")
     ap.add_argument("--fixing", type=float, help="PBoC fixing (USD/CNY) or any reference rate")
@@ -501,8 +590,14 @@ def main():
     if not a.csv:
         raise SystemExit("Give --csv or --fred")
     df = load_ohlc(a.csv, a.pair, True if a.invert else None)
-    r = analyse(df, a.pair, a.view, a.entry, a.k, a.lookback, a.fixing)
-    md = report_md(r)
+    r = analyse(df, a.pair, a.view, a.entry, a.k, a.lookback, a.fixing, price_now=a.price)
+    pos = None
+    if a.position:
+        sd, en, st, tg, tk = a.position.split(",")
+        side = 1 if sd.strip().lower() in ("long", "buy", "1") else -1
+        pos = review_position(r, side, float(en), float(st), float(tg), int(float(tk)), r["price_used"])
+        pos["desc"] = f"{'long' if side == 1 else 'short'} {r['foreign']}, {int(float(tk))} ticket(s) from {float(en)}, stop {float(st)}, target {float(tg)}"
+    md = report_md(r, pos)
     print(json.dumps(r, indent=2, default=str) if a.json else md)
     if a.out:
         os.makedirs(a.out, exist_ok=True)
