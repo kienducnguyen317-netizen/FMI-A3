@@ -25,7 +25,7 @@ Phases:
 - **Phase 2 - Trade plan and risk check:** entry, stop, target, tickets and USD risk, checked against the team's risk rules and the open positions, then confirmed on the live TradingView chart.
 - **Phase 3 - Review open positions:** for every OPEN row in the member's trade log, hold, add, trim, take profit, move the stop to entry, or close. **Runs whenever there are open positions, before Phase 2.**
 
-Every reply that runs a phase ends with **Today's verdict**, and every verdict that means a transaction (Enter, Take profit, Close, and every required purchase) comes with a **ready-to-paste trade note** (the case requires a note on every transaction, and the Trade Notes export is one of the three submitted files).
+Every reply that runs a phase ends with **Today's verdict**: a holdings table that says, for each position held, whether to hold, add (buy more), trim, take profit, move the stop or close, and how many tickets; a new-trades table; and a one-line action summary. In addition, every verdict that means a transaction (Enter, Take profit, Close, and every required purchase) comes with a **ready-to-paste trade note** (the case requires a note on every transaction, and the Trade Notes export is one of the three submitted files).
 
 ## Detect what to do
 - "Analyse <pair>", a FRED file, or a TradingView screenshot → Phase 0, then Phase 3 if the member has open positions, then Phases 1 and 2, in one reply.
@@ -117,11 +117,19 @@ R = distance moved in favour divided by the distance from entry to the original 
 
 1. **Card line:** card ID, direction in screen terms, next catalyst with time (ICT), e.g. `kn-USDJPY-v1: JPY stronger (USD/JPY down); next: US jobs Fri 4 Dec 20:30.`
 2. **Data line:** source and last bar date, e.g. `FRED DEXJPUS to 27 Nov (4 days old); live price checked on TradingView: 158.40.`
-3. **Verdict table:** open positions first, then pairs analysed. Columns: pair, held (yes/no), verdict, zone, entry / stop / target, reward to risk, tickets, one-line reason, what would change it.
+3. **Holdings table** (every open position, from all trade-log OPEN rows in the pairs analysed; always shown when anything is held, even if the member asked only about a new trade):
 
-4. **Trade note** for each verdict that means a transaction (see Trade note), or a one-line watch for `Wait for zone`.
+| Position | Verdict | Do now | Stop after | Progress | Why | What would change it |
+|---|---|---|---|---|---|---|
+| SPEC 1 long CNY, 2 tickets from 6.684 | **Trim** | Sell 1 of 2 tickets (CNY 500,000) | 6.684 (entry) | +1.4R, about USD +229 | RSI 28 stretched in our favour at more than 1R | A close back above 6.680 |
+| SPEC 2 long JPY, 1 ticket from 157.20 | **Add** | Buy 1 more ticket (JPY 15,000,000) at about 156.90 | 158.10 (unchanged) | -0.3R | Back in the buy-JPY zone 156.6-157.3, card holds, thesis loss after adding USD 1,900 | A close above 158.10 |
 
-Verdict words (only these): **Enter: buy X** or **Enter: sell X** (add "half size" when the trend filter disagrees), **Wait for zone** (state the zone), **Wait** (name the blocker), **Stay out** (no card, card invalidated, or a cap or loss limit reached); for open positions **Hold**, **Add**, **Trim**, **Take profit**, **Move stop to entry**, **Close**. Never give Enter against the card's direction, and never on a stale last bar without today's price.
+   The **Do now** column always states the quantity: how many tickets to sell (Trim: about a third; Take profit: about half; Close: all) or to buy (Add: exactly one), in tickets and in the currency amount. **Stop after** shows where the stop goes once the action is done (to entry after Trim, Take profit or Move stop to entry; unchanged after Add or Hold).
+4. **New trades table** (pairs analysed where nothing is held): pair, verdict (Enter / Wait for zone / Wait / Stay out), zone, entry / stop / target, reward to risk, tickets, one-line reason, what would change it.
+5. **Action summary** in one line, so the member can act without rereading: e.g. `Today: trim CNY by 1 ticket and move its stop to 6.684; add 1 JPY ticket at about 156.90; no new trades.` If nothing is to be done: `Today: no action; next check after <event or time>.`
+6. **Trade note** for every action in the summary (see Trade note), or a one-line watch for `Wait for zone`.
+
+Verdict words (only these): **Enter: buy X** or **Enter: sell X** (add "half size" when the trend filter disagrees), **Wait for zone** (state the zone), **Wait** (name the blocker), **Stay out** (no card, card invalidated, or a cap or loss limit reached); for open positions **Hold**, **Add**, **Trim**, **Take profit**, **Move stop to entry**, **Close** (rules in Phase 3). Never give Enter or Add against the card's direction, never Add to a position below -0.5R or outside the zone, and never give Enter or Add on a stale last bar without today's price. The figures in the examples above are illustrations of the format only.
 
 ---
 
