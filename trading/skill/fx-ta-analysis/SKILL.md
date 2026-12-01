@@ -1,6 +1,6 @@
 ---
 name: fx-ta-analysis
-description: Use for ASM3 FX trading: card-led macro check, buy and sell zones from FRED data and TradingView, trade plan with risk checks, open-position review and a verdict.
+description: Use for ASM3 FX trading: card-led macro check, buy and sell zones from FRED data and TradingView, trade plan with risk checks, open-position review, a verdict and a ready trade note.
 ---
 
 # FX zone analysis (ASM3 trading: macro first, technical zones second)
@@ -25,7 +25,7 @@ Phases:
 - **Phase 2 - Trade plan and risk check:** entry, stop, target, tickets and USD risk, checked against the team's risk rules and the open positions, then confirmed on the live TradingView chart.
 - **Phase 3 - Review open positions:** for every OPEN row in the member's trade log, hold, take profit, move the stop to entry, or close. **Runs whenever there are open positions, before Phase 2.**
 
-Every reply that runs a phase ends with **Today's verdict**.
+Every reply that runs a phase ends with **Today's verdict**, and every verdict that means a transaction (Enter, Take profit, Close, and every required purchase) comes with a **ready-to-paste trade note** (the case requires a note on every transaction, and the Trade Notes export is one of the three submitted files).
 
 ## Detect what to do
 - "Analyse <pair>", a FRED file, or a TradingView screenshot → Phase 0, then Phase 3 if the member has open positions, then Phases 1 and 2, in one reply.
@@ -61,6 +61,16 @@ Explain in plain words, once each:
 - every warning the tool prints (close-only data, stale data), and what it means for the trade.
 Show the PNG path so the member can attach it to the trade note.
 
+## Drawing rules for TradingView (check every screenshot against these)
+- **Leg length:** about 10 to 40 trading days on the daily chart. Shorter legs give zones narrower than daily noise and small targets; longer legs give zones price may not reach inside the seven-day window. Use 4-hour bars only to time an entry inside a daily zone.
+- **Confirmed swings only:** a high or low counts once about 3 daily candles after it have failed to go beyond it. Never anchor on the current or previous candle.
+- **Wick to wick:** anchor on the extreme wick, not a candle body. The leg's end must be its extreme (no higher high, or lower low, between start and end).
+- **Order of clicks:** for a move up, click the low then the high (zone below price, a buy zone for the base currency); for a move down, the high then the low (zone above price, a sell zone).
+- **Levels beyond 1 or below 0:** TradingView's retracement tool draws 1.618 and 2.618 in the bounce direction; they are not targets for a trade in the leg's direction. Use the leg end as target 1 and the **Trend-Based Fib Extension** tool (or the zone tool's extensions) for further targets.
+- **Confluence:** a zone counts only where a second tool agrees: an earlier swing low or high, an old support or resistance area, or EMA 20 or 50 inside the band. An earlier bounce exactly at a Fibonacci level is strong evidence and worth recording for the report.
+- **Quote direction and conversion:** FRED, the app and the plan use USD/CNY and USD/JPY; StockTrak's linked TradingView chart for the yuan is CNH/USD. Convert with 1 / price (0.14924 on CNH/USD is about 6.701 on USD/CNH) and state both. CNH is offshore and differs slightly from onshore CNY: when the member's drawing and the app's zone disagree, report the overlap, which is the stronger area.
+- **Ignore TradingView's SELL/BUY boxes:** they are indicative quotes; costs, spreads and fills come from StockTrak only.
+
 ## Phase 2 - Trade plan and risk check
 From the report's plan (or the member's own levels, checked the same way):
 
@@ -78,6 +88,12 @@ From the report's plan (or the member's own levels, checked the same way):
 | Deal limits | CNY 100,000 to 500,000; GBP 10,000 to 50,000; JPY 5,000,000 to 15,000,000; EUR 10,000 to 50,000; AUD 10,000 to 100,000 per ticket |
 | USD legs only | Every ticket buys or sells one currency against USD; a switch between two non-USD currencies costs two tickets |
 | Event rule | No entry within 30 minutes before a scheduled release |
+
+**Required purchases come first.** The case's CNY (at least USD 250,000), JPY 50,000,000 and EUR 100,000 are hedges of known needs, not speculation. If the card expects that currency to strengthen, buy the required amount early (over the first fixings or days, fewest tickets the deal limits allow) and say so: waiting for a better price would be a bet against the card. If the card expects it to weaken, spreading the purchases across the window is defensible. Tag these PRIMARY; they never wait for a technical zone.
+
+**Never chase.** If price is outside the zone in the card's direction, test reward to risk at the current price with the same stop and target. It almost always fails; say so with the numbers (a two-column table: buy now against buy in zone) and keep the verdict `Wait for zone`. Prefer an entry at or below the 50% level: at the zone's near edge the target is closer and the stop further, and 1.5 to 1 often fails.
+
+**Breakout rule.** A daily close beyond the leg's end (a new high for an up-leg, a new low for a down-leg) means the old zone is out of date: redraw from the last confirmed swing to the new extreme and trade the first pullback into the new zone. No pullback and no breakout means no speculative trade; the view may still be expressed through the required purchases.
 
 Use open positions from all members' trade logs for the caps (one shared account), reading only. Then ask the member to confirm the zone on TradingView's live chart (redraw the Fibonacci on the same swing points) and the platform's current quote and spread. Give the number of tickets, the order to place them (first ticket at the zone's near edge), the stop and target, and the USD loss and gain. End with the `technical_zone` line to paste into the trade log.
 
@@ -101,9 +117,32 @@ Never widen a stop. A stop moves only towards profit. Record the reason for ever
 2. **Data line:** source and last bar date, e.g. `FRED DEXJPUS to 27 Nov (4 days old); live price checked on TradingView: 158.40.`
 3. **Verdict table:** open positions first, then pairs analysed. Columns: pair, held (yes/no), verdict, zone, entry / stop / target, reward to risk, tickets, one-line reason, what would change it.
 
+4. **Trade note** for each verdict that means a transaction (see Trade note), or a one-line watch for `Wait for zone`.
+
 Verdict words (only these): **Enter: buy X** or **Enter: sell X** (add "half size" when the trend filter disagrees), **Wait for zone** (state the zone), **Wait** (name the blocker), **Stay out** (no card, card invalidated, or a cap or loss limit reached); for open positions **Hold**, **Take profit**, **Move stop to entry**, **Close**. Never give Enter against the card's direction, and never on a stale last bar without today's price.
 
 ---
+
+## Trade note (every transaction)
+Give the note as a short block the member pastes into the platform's trade note field, then the matching `trade-log/<initials>.csv` row for them to check and add (never written by Claude). Fields follow decision D6 in the plan. For a `Wait` or `Stay out` verdict give no note; give a one-line "watch" instead (the level and event to wait for).
+
+**Entry (SPEC):**
+```
+SPEC n/15 | BUY CNY 500,000 vs USD | 2026-12-02 09:40 ICT | fill 0.14924 (CNH/USD; USD/CNH 6.701)
+Card kn-USDCNY-v1 (ASM2 USD/CNY forecast, s.3: managed appreciation)
+Macro driver: <driver and dated source>
+Trigger: pullback into zone after <event, date, source>; expectation priced: <what the market expected>
+Zone 0.14903-0.14945 (Fib 61.8% + 20 Nov low) | stop 0.14888 | target 0.15013 | RR 2.5
+Size: 1 ticket, about 1.5% of account; thesis risk about USD 200 (fees assumed USD 10 each way)
+```
+**Required purchase (PRIMARY):**
+```
+PRIMARY 1/4 (CNY reserve) | BUY CNY 500,000 vs USD | <date, time> | fill <rate>
+Reason for timing: card expects CNY strength, so buying early fixes the USD cost; benchmark: first ask after the reset
+```
+**Exit (Take profit or Close):** the tag of the trade it closes (`closes SPEC n`), fill, P&L as shown by the platform, and the reason (target reached, stop reached, card invalidated, event risk). A closing order is a transaction and needs its own note whether or not it counts towards the 15 (open question Q16).
+
+Rules for every note: written at the time of the trade, never reconstructed later; fill and time from the platform; every claim the report will make about the trade must be traceable to this note.
 
 ## Log (memory between sessions)
 After each analysed pair, append one row to `trading/analysis/ta_log_<initials>.csv` (create it from `trading/analysis/ta_log_template.csv` if missing; append only; one writer per file):
