@@ -5,8 +5,8 @@ As at 1 December 2026. Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interv
 | Area | State |
 |---|---|
 | Brief, rubric, notes | In `brief/` (brief, rubric A3a, Practical case 3, expectations brief, course notebook); facts and word rule recorded in CLAUDE.md |
-| Plan | Not started (`docs/ASM3_report_plan.md`) |
-| Research | Not started (`docs/ASM3_research_return.md`, `sources/`, `docs/fetch_list.md`) |
+| Plan | v1 written, 1 December 2026 (`docs/ASM3_report_plan.md`): structure and answer sheet locked; values pending. Research map in `docs/ASM3_research_map.md`. Exemplar review (R31) not yet run |
+| Research | Map written; no source read yet. Fetch list header and candidates in `docs/fetch_list.md` |
 | Numbers | Not started (`docs/ASM3_evidence_log.md`) |
 | Draft | None yet. Current version and word count go here once v1 exists (detail in `draft/ASM3_notes.md`) |
 | Word file | Not built |
@@ -20,4 +20,4 @@ As at 1 December 2026. Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interv
 6. Bring the ASM2 report (USD/CNY) into `brief/` or `data/`: ASM3 builds on it and the plan needs its expectations.
 
 ## Next session (start here)
-Stage 1, plan (`docs/WORKFLOW.md`). It needs the ASM2 report and the team facts first; the draft stages need the platform exports.
+Before the first official trade: the team settles D1 to D8 (section 9 of the plan). Then Stage 3, exemplar review (R31), and Stage 2 research in Research mode with `docs/ASM3_research_map.md`. The draft stages need the platform exports and the ASM2 reports.
