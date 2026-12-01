@@ -1,0 +1,13 @@
+{
+  "page_size": "A4",
+  "font": "Times New Roman",
+  "heading_colour": "2F5496",
+  "author": "",
+  "title": "",
+  "cover_image": null,
+  "cover_sheet_marker": false,
+  "blank_toc_page": true,
+  "new_page_headings": ["Abbreviations", "Introduction", "References"],
+  "new_page_prefix": "Appendix",
+  "landscape_from_heading": null
+}
