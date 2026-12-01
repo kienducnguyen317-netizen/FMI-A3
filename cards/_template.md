@@ -43,7 +43,7 @@ What the market already expects, so a surprise can be told from an anticipated m
 | Buy or sell zone (in the card's direction only) and the tools that agree (S/R zone, Fibonacci 38.2 to 61.8%, EMA trend filter) | |
 | ATR (14, daily) used for the stop | |
 | Reward to risk (at least 1.5 to 1) | |
-| Chart source and screenshot file | |
+| Chart source (TradingView free chart, same for the whole team) and screenshot file | |
 | Stop | |
 | Target | |
 | Maximum share of the account at risk for this thesis | |

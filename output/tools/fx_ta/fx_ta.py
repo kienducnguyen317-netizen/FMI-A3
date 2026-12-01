@@ -50,8 +50,19 @@ def _num(s):
         return math.nan
 
 
-def load_ohlc(path):
-    df = pd.read_csv(path)
+def _read_any(path):
+    """Read CSV or semicolon files, skipping title lines before the header (TradingView scans)."""
+    lines = open(path, encoding="utf-8-sig", errors="replace").read().splitlines()
+    sep = ";" if sum(l.count(";") for l in lines[:5]) > sum(l.count(",") for l in lines[:5]) else ","
+    keys = ("time", "date", "observation_date", "timestamp")
+    start = next((i for i, l in enumerate(lines[:10]) if any(k in l.lower() for k in keys) and l.count(sep) >= 1), 0)
+    title = " ".join(lines[:start]).strip()
+    from io import StringIO
+    return pd.read_csv(StringIO("\n".join(lines[start:])), sep=sep), title
+
+
+def load_ohlc(path, pair=None, invert=None):
+    df, title = _read_any(path)
     cols = {c.lower().strip().strip('"'): c for c in df.columns}
 
     def pick(*names):
@@ -60,7 +71,7 @@ def load_ohlc(path):
                 return cols[n]
         return None
 
-    tcol = pick("time", "date", "datetime", "timestamp", "date/time", "gmt time", "local time", "data", "observation_date")
+    tcol = pick("time", "date", "datetime", "timestamp", "timestamp utc", "date/time", "gmt time", "local time", "data", "observation_date")
     ccol = pick("close", "price", "last", "adj close", "zamkniecie")
     ocol, hcol, lcol = pick("open", "otwarcie"), pick("high", "najwyzszy"), pick("low", "najnizszy")
     others = [c for c in df.columns if c != tcol]
@@ -88,7 +99,15 @@ def load_ohlc(path):
     out["open"] = df[ocol].map(_num) if ocol else out["close"].shift(1).fillna(out["close"])
     out = out.dropna(subset=["time", "high", "low", "close"]).sort_values("time").reset_index(drop=True)
     out = out[["time", "open", "high", "low", "close"]]
+    # inverted quotes (for example CNH/USD 0.14 or JPY/USD 0.0063 instead of USD/CNY 7.0 or USD/JPY 158)
+    if invert is None:
+        invert = bool(pair and PAIRS.get(pair.upper().replace("/", ""), (None, False))[1] and out["close"].median() < 1)
+    if invert:
+        o, h, l, c = 1 / out["open"], 1 / out["low"], 1 / out["high"], 1 / out["close"]
+        out = out.assign(open=o, high=h, low=l, close=c)
     out.attrs["close_only"] = close_only
+    out.attrs["inverted"] = bool(invert)
+    out.attrs["title"] = title
     return out
 
 
@@ -220,7 +239,7 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
     last = n - 1
     A = a14[last]
     if n < 60 or math.isnan(A):
-        raise SystemExit(f"Need at least 60 bars; got {n}")
+        raise SystemExit(f"Need at least 60 bars; got {n}. Load more history before exporting (about 200 daily bars is ideal).")
     ph, pl = pivots(h, l, k)
     zones = sr_zones(ph, pl, A, c[last], max(0, n - lookback))
     leg = latest_leg(ph, pl, c, A, base_up)
@@ -233,6 +252,10 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
         "zones": zones, "leg": leg, "warnings": [],
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
     }
+    if df.attrs.get("inverted"):
+        res["warnings"].append(f"The file was quoted the other way round ({df.attrs.get('title') or 'inverse quote'}); prices were inverted (1/price, high and low swapped) to {pair[:3]}/{pair[3:]}.")
+    if "CNH" in (df.attrs.get("title") or "").upper() or "OFFSHORE" in (df.attrs.get("title") or "").upper():
+        res["warnings"].append("Offshore yuan (CNH) data: close to, but not the same as, the onshore CNY the platform trades. Check levels against the platform price.")
     if df.attrs.get("close_only"):
         res["close_only"] = True
         res["warnings"].append("Close-only data (one rate per day, for example FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher. Use an OHLC export (Dukascopy, Stooq) for trade levels.")
@@ -401,9 +424,10 @@ def main():
     ap.add_argument("--fixing", type=float, help="PBoC fixing (USD/CNY) or any reference rate")
     ap.add_argument("--out", help="folder for <pair>_<stamp>.md/.json (and .png with --png)")
     ap.add_argument("--png", action="store_true")
+    ap.add_argument("--invert", action="store_true", help="file is quoted the other way round (for example EUR per USD); auto for USDJPY/USDCNY below 1")
     ap.add_argument("--json", action="store_true", help="print JSON instead of Markdown")
     a = ap.parse_args()
-    df = load_ohlc(a.csv)
+    df = load_ohlc(a.csv, a.pair, True if a.invert else None)
     r = analyse(df, a.pair, a.view, a.entry, a.k, a.lookback, a.fixing)
     md = report_md(r)
     print(json.dumps(r, indent=2, default=str) if a.json else md)

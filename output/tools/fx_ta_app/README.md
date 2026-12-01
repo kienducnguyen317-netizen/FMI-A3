@@ -1,5 +1,7 @@
 # FX zone finder (RStudio app)
 
+**Optional.** Members draw zones directly on TradingView's free charts (built-in Fibonacci retracement tool, horizontal lines, EMA, RSI, ATR). This app is a second check: it applies the team rules the same way every time and works out the money per ticket, when a full CSV export (about 200 daily bars) is available. It also reads semicolon files with a title line (for example chart-scan exports) and flips inverted quotes (CNH/USD 0.14 becomes USD/CNH 7.06) automatically for USD/JPY and USD/CNY.
+
 Finds buy and sell zones, stops and targets for one pair, in the direction the member's view card says (team plan section 6.5; beginner guide in Appendix C). It describes past prices. It is not a forecast and never chooses the direction.
 
 ![demo](screenshot_demo.png)

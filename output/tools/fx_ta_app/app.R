@@ -30,6 +30,7 @@ ui <- fluidPage(
       if (length(demo_files)) selectInput("demo", "...or a demo file (synthetic, not market data)",
                                           c("(none)" = "", setNames(demo_files, basename(demo_files)))),
       selectInput("pair", "2. Pair", names(PAIRS), selected = "USDJPY"),
+      checkboxInput("invert", "File is quoted the other way round (auto-detected for USD/JPY and USD/CNY)", FALSE),
       radioButtons("view", "3. What the view card says", view_label("USDJPY")),
       tags$hr(),
       numericInput("entry", "Entry price (blank = 50% Fibonacci level)", NA),
@@ -76,7 +77,7 @@ server <- function(input, output, session) {
   data <- reactive({
     path <- if (!is.null(input$csv)) input$csv$datapath else if (!is.null(input$demo) && nzchar(input$demo)) input$demo else NULL
     validate(need(!is.null(path), "Load a CSV export (or pick a demo file) to start."))
-    tryCatch(load_ohlc(path), error = function(e) validate(need(FALSE, conditionMessage(e))))
+    tryCatch(load_ohlc(path, input$pair, if (isTRUE(input$invert)) TRUE else NA), error = function(e) validate(need(FALSE, conditionMessage(e))))
   })
   res <- reactive({
     tryCatch(analyse(data(), input$pair, input$view, entry = input$entry, k = input$k, lookback = input$lookback,

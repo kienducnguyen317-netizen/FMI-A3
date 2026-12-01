@@ -13,11 +13,23 @@ FEE <- 10; LOSS_LIMIT <- 10000; MIN_RR <- 1.5
 
 num <- function(x) suppressWarnings(as.numeric(gsub("[^0-9.eE-]", "", gsub(",", "", as.character(x)))))
 
-load_ohlc <- function(path) {
-  df <- utils::read.csv(path, check.names = FALSE, stringsAsFactors = FALSE)
+read_any <- function(path) {
+  lines <- readLines(path, warn = FALSE, encoding = "UTF-8")
+  lines <- sub("^\ufeff", "", lines)
+  h <- head(lines, 5)
+  sep <- if (sum(lengths(regmatches(h, gregexpr(";", h)))) > sum(lengths(regmatches(h, gregexpr(",", h))))) ";" else ","
+  hit <- which(grepl("time|date|observation_date|timestamp", tolower(head(lines, 10))) & grepl(sep, head(lines, 10), fixed = TRUE))
+  start <- if (length(hit)) hit[1] else 1
+  title <- trimws(paste(head(lines, start - 1), collapse = " "))
+  df <- utils::read.csv(text = paste(lines[start:length(lines)], collapse = "\n"), sep = sep, check.names = FALSE, stringsAsFactors = FALSE)
+  list(df = df, title = title)
+}
+
+load_ohlc <- function(path, pair = NULL, invert = NA) {
+  ra <- read_any(path); df <- ra$df
   nm <- tolower(trimws(gsub('"', "", names(df))))
   pick <- function(...) { for (n in c(...)) { i <- match(n, nm); if (!is.na(i)) return(i) }; NA }
-  ti <- pick("time", "date", "datetime", "timestamp", "date/time", "gmt time", "local time", "data", "observation_date")
+  ti <- pick("time", "date", "datetime", "timestamp", "timestamp utc", "date/time", "gmt time", "local time", "data", "observation_date")
   ci <- pick("close", "price", "last", "adj close", "zamkniecie")
   hi <- pick("high", "najwyzszy"); li <- pick("low", "najnizszy"); oi <- pick("open", "otwarcie")
   if (!is.na(ti) && is.na(ci) && ncol(df) == 2) ci <- setdiff(1:2, ti)   # one value per day (FRED, Fed H.10)
@@ -40,7 +52,12 @@ load_ohlc <- function(path) {
   out <- out[stats::complete.cases(out[, c("time", "high", "low", "close")]), ]
   out <- out[order(out$time), c("time", "open", "high", "low", "close")]
   rownames(out) <- NULL
-  attr(out, "close_only") <- close_only
+  if (is.na(invert)) invert <- !is.null(pair) && isTRUE(PAIRS[[pair]]$usd_base) && stats::median(out$close) < 1
+  if (invert) {
+    o <- 1 / out$open; h <- 1 / out$low; l <- 1 / out$high; c <- 1 / out$close
+    out$open <- o; out$high <- h; out$low <- l; out$close <- c
+  }
+  attr(out, "close_only") <- close_only; attr(out, "inverted") <- invert; attr(out, "title") <- ra$title
   out
 }
 
@@ -128,7 +145,7 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
   h <- df$high; l <- df$low; c <- df$close; n <- length(c)
   e20 <- ema(c, 20); e50 <- ema(c, 50); a14 <- atr(h, l, c); r14 <- rsi(c)
   A <- a14[n]
-  if (n < 60 || is.na(A)) stop("Need at least 60 bars; got ", n)
+  if (n < 60 || is.na(A)) stop("Need at least 60 bars; got ", n, ". Load more history before exporting (about 200 daily bars is ideal).")
   pv <- pivots(h, l, k)
   zones <- sr_zones(pv$ph, pv$pl, A, c[n], max(1, n - lookback + 1))
   leg <- latest_leg(pv$ph, pv$pl, c, A, base_up)
@@ -139,6 +156,10 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
               zones = zones, leg = leg, warnings = character(),
               ema20_series = e20, ema50_series = e50, rsi_series = r14,
               generated = format(Sys.time(), "%Y-%m-%d %H:%M %Z"))
+  ttl <- toupper(if (is.null(attr(df, "title"))) "" else attr(df, "title"))
+  if (isTRUE(attr(df, "inverted"))) res$warnings <- c(res$warnings, sprintf("The file was quoted the other way round (%s); prices were inverted (1/price, high and low swapped) to %s/%s.",
+                                                       if (nzchar(ttl)) attr(df, "title") else "inverse quote", substr(pair, 1, 3), substr(pair, 4, 6)))
+  if (grepl("CNH|OFFSHORE", ttl)) res$warnings <- c(res$warnings, "Offshore yuan (CNH) data: close to, but not the same as, the onshore CNY the platform trades. Check levels against the platform price.")
   if (isTRUE(attr(df, "close_only"))) { res$close_only <- TRUE
     res$warnings <- c(res$warnings, "Close-only data (one rate per day, for example FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher. Use an OHLC export (Dukascopy, Stooq) for trade levels.") }
   tu <- e20[n] > e50[n] && c[n] > e50[n]; td <- e20[n] < e50[n] && c[n] < e50[n]

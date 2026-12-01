@@ -262,6 +262,7 @@ body.push(...bullets([
   "**Trade across the whole window.** Positions are managed throughout, not only in class. Do not leave trades to the last hours of the last class: rates move fast and heavy traffic can block orders.",
   "**One account, one voice.** Before placing an order, post the pair and thesis in the team chat, then check Order History, because a fill can take minutes to appear. Log the trade in your own file straight after the fill.",
   "**Evidence daily.** Export Trade Notes and Transaction history to `data/` every day, and screenshot prices around any large move with the time visible. Record any platform fault with its time and tell the lecturer at once.",
+  "**Every trade goes through USD.** The platform does not allow trades between two non-USD currencies. Moving from JPY to EUR takes two tickets (sell JPY for USD, then buy EUR), so two fees and two fills. Every position is therefore a view on that currency against the dollar, and theses that all sell USD are partly one bet (the net USD short cap in section 6.7).",
   "**Honest accounting.** P&L, return and costs come only from the exports, computed by script. A number with no source row does not enter the report.",
 ]));
 
@@ -340,7 +341,7 @@ body.push(spacer(40));
 body.push(p("**Fit with our members' ASM2 pairs.** The default set uses CNY (the author's ASM2 pair) and the three case currencies plus AUD, because AUD has the only central bank decision inside the window. If a member's ASM2 pair is GBP/USD or another pair, that member's card replaces the closest thesis here. Two to three theses are enough; four is the maximum."));
 
 body.push(h2("6.5 Technical layer: buy and sell zones"));
-body.push(plain(["The economy tells us **which way** to trade. The chart tells us **at what price**.", "We wait for the price to come back to an area where it has turned before (a zone), trade there, and decide in advance where we give up (the stop) and where we take profit (the target). Appendix C.6 walks through one complete example with numbers."]));
+body.push(plain(["The economy tells us **which way** to trade. The chart tells us **at what price**.", "We wait for the price to come back to an area where it has turned before (a zone), trade there, and decide in advance where we give up (the stop) and where we take profit (the target). Appendix C.6 walks through one complete example with numbers.", "All of this can be drawn for free on TradingView, which has a built-in Fibonacci tool."]));
 body.push(spacer(60));
 body.push(p("The lecturer discourages trading on technical analysis alone; it is not banned. In this plan the macro view decides **which pair and which direction**, and technical analysis decides **where to buy and where to sell**. This keeps the strategy macro-led, as the rubric and the Trading FAQ expect, while giving every entry, stop and target a level the team can name and defend."));
 body.push(table(
@@ -361,7 +362,7 @@ body.push(...bullets([
   "**Stop and target.** Stop 0.5 ATR beyond the zone; first target at the next opposing zone or the 127.2% extension; reward to risk at least 1.5 to 1, or no trade. Take part of the position at the first target and move the stop to the entry price.",
   "**Events come first.** Zones are redrawn after every scheduled release. No zone entry in the 30 minutes before a release; after a surprise, the new swing defines the new zones.",
   "**CNY is different.** USD/CNY is managed around the daily fixing, so its zones are set by the distance from the fixing (and the trading band) rather than by Fibonacci levels.",
-  "**Record.** Each note gives the zone, the tools that agreed and the stop and target levels; a chart screenshot with the zones and the time visible is saved as `data/screenshots/<initials>_<yyyymmdd_hhmm>_<pair>.png`. Charts come from one named source (for example the platform or TradingView), the same for the whole team.",
+  "**Record.** Each note gives the zone, the tools that agreed and the stop and target levels; a chart screenshot with the zones and the time visible is saved as `data/screenshots/<initials>_<yyyymmdd_hhmm>_<pair>.png`. Zones are drawn on **TradingView's free charts** (Fibonacci retracement tool, horizontal lines, EMA, RSI and ATR indicators; the free plan limits how many indicators fit on one chart), and the screenshot comes from its camera button. The team's zone finder app (`output/tools/fx_ta_app/`) is optional: use it to check levels and the money per ticket when a full CSV export is available.",
 ]));
 body.push(spacer(40));
 body.push(p("**Report use and critique.** The Trading Strategy section gives the technical layer one or two sentences: macro chose the direction, zones chose the price. Performance Evaluation tests it with our own data: compare each fill with the price at the time the card was written, and count how many stops and targets came from zones that held. The evidence that technical rules make money in currency markets is mixed and unstable, and the window is about seven trading days, so the report treats the zones as an execution and risk tool, not as a forecast. A peer-reviewed source on technical analysis in FX is added to the fetch list (row 25) for that critique."));
@@ -394,7 +395,7 @@ body.push(...bullets([
   "**JPY first (Wed 2 to Thu 3 Dec, 4 tickets).** USD/JPY is near the 159 to 160 level it has held for months, so the JPY is cheap in USD terms, and the T2 view expects yen strength. Waiting would be a bet against our own view. The JPY bought here is also a long-JPY position, so it counts towards the JPY exposure cap in section 6.7.",
   "**CNY across the first fixings (Wed 2 to Fri 4 Dec, 4 tickets).** CNY is low-volatility and managed, so spreading the tickets over several fixings lowers the risk of buying at one bad print at no extra cost.",
   "**EUR in two tickets (one early, one by Fri 4 Dec).** One ticket fixes half the cost at once; the second is placed after the US jobs report (Fri 4 Dec, 20:30), so the team can say how the release affected the price paid.",
-  "**Every ticket** is tagged PRIMARY with its timing reason and compared with the D3 benchmark. Use direct USD legs, not crosses, and if the platform spread changes during the day, trade when it is narrowest.",
+  "**Every ticket** is tagged PRIMARY with its timing reason and compared with the D3 benchmark. Every ticket is a USD leg (the platform has no cross trades), and if the platform spread changes during the day, trade when it is narrowest.",
 ]));
 
 body.push(h2("6.7 Risk rules (proposed values for D4)"));
@@ -659,6 +660,7 @@ body.push(table(
   [3000, 3300, 3338],
 ));
 body.push(spacer(40));
+body.push(p("**Every trade is against USD.** The platform does not trade one non-USD currency directly for another, so to go from yen to euro you sell yen for dollars and then buy euro: two tickets and two fees."));
 body.push(p("Holding a currency because you expect it to rise is being **long** that currency. Selling a currency you do not hold, expecting it to fall, is being **short**. Whether the platform allows shorts is an open question for the lecturer (Q13), so the plan mostly uses longs in non-USD currencies, which is the same as being short USD."));
 
 body.push(h2("C.2 Two prices, the spread and pips"));
@@ -691,6 +693,7 @@ body.push(...bullets([
 ]));
 
 body.push(h2("C.5 The chart tools in plain words"));
+body.push(p("All five tools are free on TradingView: open the pair (for example USDJPY or USDCNY), add EMA, RSI and ATR from the Indicators menu, and use the Fibonacci retracement and horizontal line tools from the drawing toolbar on the left. The free plan limits how many indicators fit on one chart, so keep only the ones in this table."));
 body.push(table(
   ["Tool", "What it is", "How we use it"],
   [
@@ -709,7 +712,7 @@ body.push(h2("C.6 One complete example: a T2 yen trade (illustrative numbers)"))
 body.push(...numbered([
   "**The card says:** the yen should strengthen, so we want USD/JPY to fall. We will buy yen.",
   `**Find the latest move in our direction:** suppose USD/JPY fell from ${f2(hi)} to ${f2(lo)} (a drop of ${f2(rng)} yen) and has started to bounce back up.`,
-  `**Draw the zone:** the Fibonacci levels of that drop are 38.2% at ${f2(f382)}, 50% at ${f2(f50)} and 61.8% at ${f2(f618)}. If an earlier resistance level also sits inside ${f2(f382)} to ${f2(f618)}, two tools agree and this is our zone for buying yen.`,
+  `**Draw the zone:** on TradingView, select the Fibonacci retracement tool and drag it from the top of the drop to the bottom. The levels of that drop are 38.2% at ${f2(f382)}, 50% at ${f2(f50)} and 61.8% at ${f2(f618)}. If an earlier resistance level also sits inside ${f2(f382)} to ${f2(f618)}, two tools agree and this is our zone for buying yen.`,
   `**Set the stop:** suppose ATR is ${f2(atr)} yen. The stop goes 0.5 ATR beyond the far edge of the zone: ${f2(f618)} + ${f2(0.5 * atr)} = ${f2(stop)}. If USD/JPY rises above ${f2(stop)}, the idea is wrong and we close.`,
   `**Set the target:** the bottom of the last move, ${f2(target)}.`,
   `**Check reward to risk:** entering at ${f2(entry)}, the risk is ${f2(risk)} yen and the reward ${f2(reward)} yen, about ${(reward / risk).toFixed(1)} to 1, above the 1.5 minimum, so the trade is allowed.`,
