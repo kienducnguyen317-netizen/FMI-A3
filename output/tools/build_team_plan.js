@@ -820,6 +820,7 @@ body.push(...bullets([
 ]));
 body.push(h2("D.4 Asking Claude to help"));
 body.push(p("Each member can open a Claude session on the repository and use the bundled `fx-ta-analysis` skill. Start with: \"Read CLAUDE.md and STATUS.md. Fetch and merge origin/main first. I am member <initials>.\" Then, for example:"));
+body.push(p("**Every official session, upload three things together:** the zone report block (the app's Report tab, Copy button), the TradingView screenshot of the same pair with your drawing, and your trade-log CSV (`trade-log/<initials>.csv`). Claude creates that CSV, empty, at your first official run after the reset; from then on download it from your branch or keep your own copy. Claude reads your open positions from it, checks the drawing against the block, gives the verdict and trade notes, logs your trades and pushes everything to your branch."));
 body.push(...bullets([
   "\"Analyse USDJPY with my card.\" Claude checks the card and calendar, runs the zone tool on FRED data, explains the result in plain words and gives a verdict.",
   "\"Check my Fibonacci drawing\" with a TradingView screenshot. Claude checks the anchors, the quote direction and whether a second tool agrees.",
