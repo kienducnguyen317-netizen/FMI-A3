@@ -5,7 +5,7 @@ As at 1 December 2026. Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interv
 | Area | State |
 |---|---|
 | Brief, rubric, notes | In `brief/` (brief, rubric A3a, Practical case 3, expectations brief, course notebook); facts and word rule recorded in CLAUDE.md |
-| Plan | v1.1, 1 December 2026 (`docs/ASM3_report_plan.md`): structure and answer sheet locked; values pending; section 12 records the changes from research. Research map in `docs/ASM3_research_map.md`. Exemplar review (R31) partial: one peer ASM3 sample (different brief, no grade) reviewed 1 December, plan section 8 |
+| Plan | v1.2, 1 December 2026 (`docs/ASM3_report_plan.md`): structure and answer sheet locked; values pending; section 12 records the changes from research. Research map in `docs/ASM3_research_map.md`. Exemplar review (R31) partial: one peer ASM3 sample (different brief, no grade) reviewed 1 December, plan section 8 |
 | Research | Run 1 done (1 December): findings in `docs/ASM3_research_return.md`, figures in the evidence log (E01 to E11, all REPORTED). No source read in full; 14 retrieval items on `docs/fetch_list.md` (rows 9 to 21). Direct URLs located 1 Dec in `docs/fetch_urls.md` (not yet read). Exemplar review partial |
 | Numbers | Not started (`docs/ASM3_evidence_log.md`) |
 | Cards | `cards/` template added 1 December; no card written yet |
@@ -24,12 +24,14 @@ ASM2 (individual, its own repository) and ASM3 (team, this repository) share the
 
 ## Author to do now
 1. Supply the team facts listed at the end of `docs/decisions_log.md` (team name, members, campus, tutorial lecturer, class day and time, who writes which section).
-2. Write your card (`cards/`) before the reset; each other member writes theirs.
-3. Ask the lecturer the open questions in `docs/decisions_log.md`, at least Q1, Q2, Q10, Q15 to Q18.
-4. Each member copies `trade-log/_template.csv` to `trade-log/<initials>.csv` and logs every transaction as it happens (PRIMARY or SPEC, with the running count); run the checker daily. Set up the shared repository as in `docs/TEAM_SYNC.md`.
-5. When trading ends, export Trade Notes and Transaction history (Excel) into `data/` untouched.
-6. Copy the cover page and peer review form pages from `brief/ASM3_brief_2026C.docx` into `data/cover/` as a template.
-7. Parked: open the `sources/` originals and fetch-list items after trading, for the event and lessons only.
+2. Send `docs/ASM2_ASM3_team_plan.docx` to the team and hold the sync (its section 1 lists tonight's decisions). Add the members as GitHub collaborators.
+3. Each member: clone the repository with GitHub Desktop, set up the trading tools (team plan Appendix D.1), check on StockTrak how CNY and JPY are quoted and which button buys them, and place a practice trade before the reset.
+4. Write your card (`cards/kn_USDCNY.md`) before the reset; each other member writes theirs.
+5. Ask the lecturer the open questions in `docs/decisions_log.md`, at least Q1, Q2, Q10, Q15 to Q18.
+6. Each member copies `trade-log/_template.csv` to `trade-log/<initials>.csv` and logs every transaction as it happens (PRIMARY or SPEC, with the running count); run the checker daily. Set up the shared repository as in `docs/TEAM_SYNC.md`.
+7. When trading ends, export Trade Notes and Transaction history (Excel) into `data/` untouched.
+8. Copy the cover page and peer review form pages from `brief/ASM3_brief_2026C.docx` into `data/cover/` as a template.
+9. Parked: open the `sources/` originals and fetch-list items after trading, for the event and lessons only.
 
 ## Next session (start here)
-Cards written, D1 to D8 settled, then trading. The draft stages need the platform exports.
+Cards written, D1 to D8 settled, tools set up, then trading (team plan Appendix D.2; skill `fx-ta-analysis` for analysis sessions). The draft stages need the platform exports.

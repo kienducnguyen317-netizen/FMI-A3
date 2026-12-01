@@ -7,5 +7,9 @@ The cover page needs an AI use statement naming each tool and its purpose. Keep 
 | 1 December 2026 | Claude (Claude Code session) | Repository set-up | Folder structure, workflow, CLAUDE.md, STATUS and templates from the brief, rubric, case and course notes | Author |
 | 1 December 2026 | Claude (report-planner skill) | Planning | Requirement checklist, answer sheet, word budget, plan and research map | Author |
 | 1 December 2026 | Claude (research mode, delegated web research) | Research | Findings and a source register in `docs/ASM3_research_return.md`; all figures are leads until the author opens the source | Author (pending) |
+| 1 December 2026 | Claude (Claude Code session) | Source location | Direct URLs for fetch-list items (`docs/fetch_urls.md`), located by web search; no source read in full | Author (pending) |
+| 1 December 2026 | Claude (Claude Code session) | Team planning | `docs/ASM2_ASM3_team_plan.docx`: timeline, roles, proposed strategy and allocation, beginner guide (Appendices C and D) | Team (to review) |
+| 1 December 2026 | Claude (Claude Code session) | Trading tools | Zone finder app (`trading/app/`), `trading/fx_ta/fx_ta.py`, skill `fx-ta-analysis`; rules set by the team plan; tools describe past prices and give no forecast | Author |
+| 1 December 2026 | Claude (Claude Code session) | Practice feedback | Feedback on the author's TradingView Fibonacci drawings (USD/CNY, CNH/USD, EUR/USD) and a practice USD/CNY trade plan; no trade placed | Author |
 
 Rule: Claude never invents trade data, prices, results, prompts or screenshots; the team's own exports are the only source of the team's trades.

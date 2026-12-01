@@ -17,7 +17,7 @@ Nguyen Duc Kien's own report skills, copied from his claude.ai account so that e
 | assignment-audit | How the personal writing method was derived |
 
 **Rules**
-- This is a read-only copy. Change a skill in the claude.ai account, then copy it here again in one commit; do not edit these files in the repository.
+- These are read-only copies. Change a personal skill in the claude.ai account, then copy it here again in one commit. Exception: `fx-ta-analysis` is the team's own skill; its master copy is `trading/skill/fx-ta-analysis/SKILL.md`: edit that file and copy it here in the same commit.
 - Anyone running a Claude session here should still say which member they are (see `docs/TEAM_SYNC.md`).
 - Anthropic's built-in skills (docx, pdf, xlsx, pptx and others) are not copied: every Claude session has them already.
 - The skills carry the author's personal method (built from his own marked work). The team may use them for this report; ask before reusing them elsewhere.

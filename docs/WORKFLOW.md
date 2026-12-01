@@ -18,15 +18,15 @@ Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interview: Week 7 live tradin
 ## ASM3 timeline (this report depends on live trading)
 | When | What |
 |---|---|
-| Tue 1 Dec (now) | Stage 1 plan: pairs, ASM2 expectations, risk rules, how the primary task will be met at lowest cost. Ask the lecturer Q1, Q2, Q15 to Q18. |
-| Wed 2 Dec, 8 a.m. (confirm) | Platform reset to USD 5 million; official performance starts. Trade early; no last-day trading; a note on every trade, tagged PRIMARY or SPEC. |
-| Weeks 6 and 7 | Stage 2 research (outlooks from at least three institutions, dated event sources) alongside trading. Record any strategy change with its reason in `docs/decisions_log.md`. |
+| Tue 1 Dec (now) | Stage 1 plan done. Each member writes the ASM2 forecast and a view card (`cards/`), sets up the trading tools (team plan Appendix D.1) and practises on the platform. Team sync on the team plan (`docs/ASM2_ASM3_team_plan.docx`): pairs, D1 to D8, roles. Ask the lecturer Q1, Q2, Q10, Q15 to Q18. |
+| Wed 2 Dec, 8 a.m. (confirm) | Platform reset to USD 5 million; official performance starts. Required purchases early (team plan 6.6); speculative trades only from a card, in a zone, inside the risk rules (team plan Appendix D.2; skill `fx-ta-analysis`). No last-day trading; a note on every transaction, tagged PRIMARY or SPEC. |
+| Weeks 6 and 7 | Trading, logging and daily exports. Stage 2 research only once the cards exist (outlooks from at least three institutions, dated event sources) alongside trading. Record any strategy change with its reason in `docs/decisions_log.md`. |
 | Your Week 7 class | Trading ends. Interview (face to face). Export Trade Notes and Transaction history to `data/` straight away. |
 | After the class to Wed 16 Dec | Stage 4 numbers, 5 first draft, 6 cite audit, 7 and 8 refine. |
 | Thu 17 Dec | Stage 9 build, Stage 10 check, peer review signed by all members. |
 | Fri 18 Dec, 11:59 PM ICT | Upload all three files to Turnitin. |
 
-Group work: the same repository serves the whole team. One member runs the Claude sessions, but every member reviews the draft against their own contribution. The draft must say only what each member can explain at the interview.
+Group work: the same repository serves the whole team. The integrator runs the draft-stage sessions; each member runs trading and logging sessions on their own files (`docs/TEAM_SYNC.md`). Every member reviews the draft against their own contribution. The draft must say only what each member can explain at the interview.
 
 ## Team and trade log
 All four members trade on one account and log every transaction in `trade-log/<initials>.csv` (see `trade-log/README.md`); `docs/TEAM_SYNC.md` sets who writes which file and how branches merge. Run `python3 output/tools/tradelog_check.py` after each session. Stage 4 reconciles the log with the platform exports.

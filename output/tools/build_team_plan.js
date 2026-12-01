@@ -606,7 +606,7 @@ body.push(table(
 ));
 body.push(spacer(80));
 body.push(h1("Appendix B. Trade note and trade-log fields (D6)"));
-body.push(p("Every transaction is logged in `trade-log/<initials>.csv` at the time of trading (append only) and noted on the platform. The platform exports remain the authority for fills and P&L."));
+body.push(p("Every transaction, including PRIMARY purchases and every closing order, is logged in `trade-log/<initials>.csv` at the time of trading (append only) and gets a trade note on the platform; the Trade Notes export is one of the three submitted files. The ready-to-paste note format is in `trading/skill/fx-ta-analysis/SKILL.md`. The platform exports remain the authority for fills and P&L."));
 body.push(table(
   ["Field", "Content"],
   [

@@ -28,6 +28,9 @@ The platform's Trade Notes and Transaction history exports are the authority for
 | platform_ref | The platform's confirmation or order number |
 | note | Anything else, including an adjustment and its reason |
 
+## Platform trade note
+Every transaction (PRIMARY, SPEC entry, and every close) also gets a trade note on the platform at the time of trading: the Trade Notes export is one of the three submitted files. Use the format in `trading/skill/fx-ta-analysis/SKILL.md` (Trade note); the log row and the note must say the same thing.
+
 ## Check the log
 
 ```

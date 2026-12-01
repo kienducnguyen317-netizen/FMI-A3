@@ -3,7 +3,7 @@
 One card per member and pair, written **before the platform reset** and kept as a dated record. A card is the shared link between ASM2 (individual) and ASM3 (team):
 
 - it states the member's ASM2 forecast conclusion in one page, so the team can trade on it;
-- it is the written macro view the lecturer wants before any trade (technical levels are for entry timing only);
+- it is the written macro view the lecturer wants before any trade: the card decides the pair and direction, and technical zones (team plan 6.5) only decide the price within that direction;
 - every trade note names its card (the "ASM2 link" and "macro driver" fields).
 
 **Rules**
