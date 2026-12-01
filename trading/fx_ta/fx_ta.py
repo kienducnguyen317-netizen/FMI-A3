@@ -434,6 +434,48 @@ def plot_png(df, r, path, bars=120):
     plt.close(fig)
 
 
+
+# ---------------- position review (twin of review_position in ta_core.R) ----------------
+def review_position(r, side, entry, stop, target, tickets, price, card_valid=True, stop_at_entry=False):
+    pair = r["pair"]; foreign, usd_base, max_ticket, pip = PAIRS[pair]
+    sg = (-1 if usd_base else 1) if side == 1 else (1 if usd_base else -1)
+    risk_pts = sg * (entry - stop)
+    R = sg * (price - entry) / risk_pts if risk_pts > 0 else math.nan
+    per = lambda a, b: pnl_usd(pair, max_ticket, side, a, b)
+    open_pnl = tickets * per(entry, price) - tickets * 2 * FEE
+    loss_stop = tickets * (-per(entry, stop)) + tickets * 2 * FEE
+    hit_stop = sg * (price - stop) <= 0
+    hit_target = sg * (price - target) >= 0
+    base_up = sg == 1
+    stretched = (base_up and r["rsi14"] > 70) or ((not base_up) and r["rsi14"] < 30)
+    view_side = 1 if r["view"] == "foreign_up" else -1
+    p_ = dp(pip); f = lambda x: f"{x:.{p_}f}"
+    def out(v, why, act, new_stop=stop):
+        return {"verdict": v, "reason": why, "action": act, "R": R, "open_pnl": open_pnl, "loss_at_stop": loss_stop, "new_stop": new_stop}
+    if not card_valid or view_side != side:
+        return out("Close", "The card no longer supports this position (invalidated, or its direction differs from the position).",
+                   f"Close all {tickets} ticket(s). Record the reason in the card's change log.")
+    if hit_stop:
+        return out("Close", f"Price {f(price)} has reached the stop {f(stop)}.", f"Close all {tickets} ticket(s) now; never move the stop further away.")
+    if hit_target:
+        return out("Take profit", f"Price {f(price)} has reached the target {f(target)}.",
+                   f"Close {max(1, math.ceil(tickets / 2))} of {tickets} ticket(s) (about half) and move the stop on the rest to entry {f(entry)}.", entry)
+    if stretched and R >= 1:
+        return out("Trim", f"In profit ({R:.1f}R) and RSI {r['rsi14']:.0f} is stretched in your favour: a pause or reversal is more likely.",
+                   f"Close {max(1, tickets // 3)} of {tickets} ticket(s) (about a third) and move the stop to entry {f(entry)}.", entry)
+    if R >= 1 and not stop_at_entry:
+        return out("Move stop to entry", f"Price has moved {R:.1f}R in your favour.",
+                   f"Keep the {tickets} ticket(s); move the stop from {f(stop)} to entry {f(entry)} so the trade can no longer lose.", entry)
+    if (r.get("leg") and r.get("confluence_ok") and r["plan"]["reward_to_risk"] >= MIN_RR and not stretched
+            and r["fib_zone"][0] <= price <= r["fib_zone"][1] and R > -0.5 and tickets < 4):
+        add_loss = loss_stop + (-per(price, stop)) + 2 * FEE
+        if add_loss <= LOSS_LIMIT:
+            word = ("buy " if r["view"] == "foreign_up" else "sell ") + foreign
+            return out("Add", f"Price {f(price)} is back inside the {word} zone ({f(r['fib_zone'][0])} to {f(r['fib_zone'][1])}), the card still holds and the stop is unchanged.",
+                       f"Add 1 ticket at about {f(price)} (planned scaling, not averaging down); keep the stop at {f(stop)}. Loss at the stop for the whole thesis becomes about USD {add_loss:,.0f}.")
+    held = "check the stop is on the losing side of the entry" if math.isnan(R) else f"{R:.1f}R so far"
+    return out("Hold", f"Stop {f(stop)} and target {f(target)} not reached; {held}.", f"Keep the {tickets} ticket(s); stop stays at {f(stop)}.")
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--csv", help="price file; with --fred, where to save the download")

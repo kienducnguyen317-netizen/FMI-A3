@@ -60,6 +60,20 @@ ui <- fluidPage(
                  fluidRow(column(3, numericInput("m_entry", "Entry", NA)), column(3, numericInput("m_stop", "Stop", NA)),
                           column(3, numericInput("m_target", "Target", NA)), column(3, numericInput("m_tickets", "Tickets", 1, min = 1, max = 10))),
                  tableOutput("manual")),
+        tabPanel("Positions", br(),
+                 p("Review a position you already hold in this pair: Hold, Add, Trim, Take profit, Move stop to entry or Close. Uses the zone and RSI from this analysis and today's price you type in."),
+                 fluidRow(
+                   column(4, uiOutput("pos_side_ui"), numericInput("pos_entry", "Entry price (your fill)", NA),
+                          numericInput("pos_stop", "Current stop", NA), numericInput("pos_target", "Target", NA)),
+                   column(4, numericInput("pos_tickets", "Tickets held (maximum-size deals)", 1, min = 1, max = 10),
+                          numericInput("pos_price", "Today's price (from TradingView or StockTrak)", NA),
+                          checkboxInput("pos_stop_entry", "Stop already moved to entry", FALSE),
+                          checkboxInput("pos_card", "My card still supports this position", TRUE)),
+                   column(4, uiOutput("pos_verdict"))),
+                 tags$hr(), h4("Or load your trade-log file to review every open position in this pair"),
+                 fileInput("pos_log", NULL, accept = ".csv", placeholder = "trade-log/<initials>.csv"),
+                 tableOutput("pos_table"),
+                 p(class = "small", "Rules: Close if the stop is reached or the card no longer supports the trade; Take profit (half) at the target; Trim (a third) when in profit by 1R or more and RSI is stretched in your favour; Move stop to entry at 1R; Add one ticket only when price is back inside the zone, the card holds, the stop stays where it is and the thesis loss stays within USD 10,000 (planned scaling, never averaging down a losing idea). A stop is never moved further away.")),
         tabPanel("Zones", br(), DTOutput("zones")),
         tabPanel("Report", br(), downloadButton("dl_md", "Download report (.md)"), br(), br(),
                  h4("Paste into the trade-log column technical_zone"), verbatimTextOutput("logfield"),
@@ -197,6 +211,38 @@ server <- function(input, output, session) {
                           if (loss <= LOSS_LIMIT) "yes" else "NO: fewer tickets"))
   })
 
+  output$pos_side_ui <- renderUI({
+    f <- PAIRS[[input$pair]]$foreign
+    radioButtons("pos_side", "Position", setNames(c("1", "-1"), c(paste("I bought", f, "(long", f, ")"), paste("I sold", f, "(short", f, ")"))))
+  })
+  output$pos_verdict <- renderUI({
+    r <- res(); req(input$pos_side, input$pos_entry, input$pos_stop, input$pos_target, input$pos_tickets)
+    price <- if (is.na(input$pos_price)) r$last_close else input$pos_price
+    o <- review_position(r, as.numeric(input$pos_side), input$pos_entry, input$pos_stop, input$pos_target, input$pos_tickets,
+                         price, card_valid = input$pos_card, stop_at_entry = input$pos_stop_entry)
+    cls <- if (o$verdict %in% c("Close")) "background:#FFC7CE;color:#9C0006" else if (o$verdict %in% c("Add", "Take profit", "Trim", "Move stop to entry")) "background:#E2EFDA;color:#375623" else "background:#FFF2CC;color:#7F6000"
+    tagList(div(style = paste("font-size:22px;font-weight:bold;padding:10px;border-radius:6px;", cls), paste("Position:", o$verdict)),
+            p(tags$b("Why: "), o$reason), p(tags$b("Do: "), o$action),
+            p(sprintf("Price used: %s%s | Progress: %s | Open P&L about USD %s | Loss if stopped now about USD %s (fees assumed USD 10 each way)",
+                      fmt(price, r$pair), if (is.na(input$pos_price)) " (FRED last close: type today's price)" else "",
+                      if (is.na(o$R)) "n/a" else sprintf("%.1fR", o$R), format(round(o$open_pnl), big.mark = ","), format(round(o$loss_at_stop), big.mark = ","))))
+  })
+  output$pos_table <- renderTable({
+    req(input$pos_log); r <- res()
+    tl <- utils::read.csv(input$pos_log$datapath, stringsAsFactors = FALSE, check.names = FALSE)
+    need <- c("id", "pair", "side", "deal_ccy", "amount", "price", "stop", "target", "status")
+    validate(need(all(need %in% names(tl)), "This does not look like a trade-log file (see trade-log/README.md)."))
+    tl <- tl[toupper(tl$status) == "OPEN" & gsub("[^A-Z]", "", toupper(tl$pair)) == r$pair & toupper(tl$deal_ccy) == r$foreign, ]
+    validate(need(nrow(tl) > 0, paste("No OPEN positions in", r$pair, "in this file.")))
+    price <- if (is.na(input$pos_price)) r$last_close else input$pos_price
+    do.call(rbind, lapply(seq_len(nrow(tl)), function(i) {
+      side <- if (toupper(tl$side[i]) %in% c("BUY", "COVER")) 1 else -1
+      tk <- max(1, round(num(tl$amount[i]) / PAIRS[[r$pair]]$max_ticket, 2))
+      o <- review_position(r, side, num(tl$price[i]), num(tl$stop[i]), num(tl$target[i]), tk, price)
+      data.frame(id = tl$id[i], position = paste(toupper(tl$side[i]), tl$amount[i], tl$deal_ccy[i]), entry = tl$price[i],
+                 stop = tl$stop[i], target = tl$target[i], verdict = o$verdict, action = o$action, check.names = FALSE)
+    }))
+  })
   output$zones <- renderDT({
     r <- res(); z <- r$zones; if (!nrow(z)) return(datatable(data.frame(Note = "No zones")))
     z$low <- fmt(z$low, r$pair); z$high <- fmt(z$high, r$pair); z$mid <- fmt(z$mid, r$pair)

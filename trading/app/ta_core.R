@@ -251,3 +251,49 @@ trade_log_field <- function(r) {
   sprintf("zone %s-%s; tools: %s; ATR %s; stop %s; target %s; RR %.2f", f(r$fib_zone[1]), f(r$fib_zone[2]),
           paste(sub(" .*", "", r$tools), collapse = " + "), f(r$atr14), f(p$stop), f(p$target), p$rr)
 }
+
+# ---------------- position review (Hold / Add / Trim / Take profit / Move stop to entry / Close) ----------------
+# side: +1 = bought the foreign currency (long foreign), -1 = sold it. r = analyse() result for the same pair.
+review_position <- function(r, side, entry, stop, target, tickets, price, card_valid = TRUE, stop_at_entry = FALSE) {
+  pair <- r$pair; P <- PAIRS[[pair]]
+  sg <- if (side == 1) (if (P$usd_base) -1 else 1) else (if (P$usd_base) 1 else -1)   # favourable screen direction
+  risk_pts <- sg * (entry - stop)
+  R <- if (risk_pts > 0) sg * (price - entry) / risk_pts else NA
+  per <- function(a, b) pnl_usd(pair, P$max_ticket, side, a, b)
+  open_pnl <- tickets * per(entry, price) - tickets * 2 * FEE
+  loss_stop <- tickets * (-per(entry, stop)) + tickets * 2 * FEE
+  hit_stop <- sg * (price - stop) <= 0
+  hit_target <- sg * (price - target) >= 0
+  base_up <- sg == 1
+  stretched <- (base_up && isTRUE(r$rsi14 > 70)) || (!base_up && isTRUE(r$rsi14 < 30))
+  view_side <- if (r$view == "foreign_up") 1 else -1
+  f <- function(x) fmt(x, pair)
+  out <- function(v, why, act, new_stop = stop) list(verdict = v, reason = why, action = act, R = R, open_pnl = open_pnl,
+                                                     loss_at_stop = loss_stop, new_stop = new_stop)
+  if (!card_valid || view_side != side)
+    return(out("Close", "The card no longer supports this position (invalidated, or its direction differs from the position).",
+               sprintf("Close all %d ticket(s). Record the reason in the card's change log.", tickets)))
+  if (hit_stop) return(out("Close", sprintf("Price %s has reached the stop %s.", f(price), f(stop)),
+                           sprintf("Close all %d ticket(s) now; never move the stop further away.", tickets)))
+  if (hit_target) return(out("Take profit", sprintf("Price %s has reached the target %s.", f(price), f(target)),
+                             sprintf("Close %d of %d ticket(s) (about half) and move the stop on the rest to entry %s.",
+                                     max(1, ceiling(tickets / 2)), tickets, f(entry)), entry))
+  if (stretched && isTRUE(R >= 1)) return(out("Trim", sprintf("In profit (%.1fR) and RSI %.0f is stretched in your favour: a pause or reversal is more likely.", R, r$rsi14),
+                                            sprintf("Close %d of %d ticket(s) (about a third) and move the stop to entry %s.",
+                                                    max(1, floor(tickets / 3)), tickets, f(entry)), entry))
+  if (isTRUE(R >= 1) && !stop_at_entry) return(out("Move stop to entry", sprintf("Price has moved %.1fR in your favour.", R),
+                                                   sprintf("Keep the %d ticket(s); move the stop from %s to entry %s so the trade can no longer lose.", tickets, f(stop), f(entry)), entry))
+  if (!is.null(r$leg) && isTRUE(r$confluence_ok) && isTRUE(r$plan$rr >= MIN_RR) && !stretched &&
+      price >= r$fib_zone[1] && price <= r$fib_zone[2] && isTRUE(R > -0.5) && tickets < 4) {
+    add_loss <- loss_stop + (-per(price, stop)) + 2 * FEE
+    if (add_loss <= LOSS_LIMIT)
+      return(out("Add", sprintf("Price %s is back inside the %s zone (%s to %s), the card still holds and the stop is unchanged.",
+                                f(price), zone_word_core(r), f(r$fib_zone[1]), f(r$fib_zone[2])),
+                 sprintf("Add 1 ticket at about %s (planned scaling, not averaging down); keep the stop at %s. Loss at the stop for the whole thesis becomes about USD %s.",
+                         f(price), f(stop), format(round(add_loss), big.mark = ","))))
+  }
+  out("Hold", sprintf("Stop %s and target %s not reached; %s.", f(stop), f(target),
+                      if (is.na(R)) "check the stop is on the losing side of the entry" else sprintf("%.1fR so far", R)),
+      sprintf("Keep the %d ticket(s); stop stays at %s.", tickets, f(stop)))
+}
+zone_word_core <- function(r) sprintf("%s %s", if (r$view == "foreign_up") "buy" else "sell", r$foreign)

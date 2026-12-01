@@ -23,7 +23,7 @@ Phases:
 - **Phase 0 - Card, calendar and data check.** **Never skip it.** No card, no direction: Phase 1 may describe levels, but every verdict is `Stay out`.
 - **Phase 1 - Zones:** run the zone engine on the FRED file and explain the result in plain words.
 - **Phase 2 - Trade plan and risk check:** entry, stop, target, tickets and USD risk, checked against the team's risk rules and the open positions, then confirmed on the live TradingView chart.
-- **Phase 3 - Review open positions:** for every OPEN row in the member's trade log, hold, take profit, move the stop to entry, or close. **Runs whenever there are open positions, before Phase 2.**
+- **Phase 3 - Review open positions:** for every OPEN row in the member's trade log, hold, add, trim, take profit, move the stop to entry, or close. **Runs whenever there are open positions, before Phase 2.**
 
 Every reply that runs a phase ends with **Today's verdict**, and every verdict that means a transaction (Enter, Take profit, Close, and every required purchase) comes with a **ready-to-paste trade note** (the case requires a note on every transaction, and the Trade Notes export is one of the three submitted files).
 
@@ -98,16 +98,18 @@ From the report's plan (or the member's own levels, checked the same way):
 Use open positions from all members' trade logs for the caps (one shared account), reading only. Then ask the member to confirm the zone on TradingView's live chart (redraw the Fibonacci on the same swing points) and the platform's current quote and spread. Give the number of tickets, the order to place them (first ticket at the zone's near edge), the stop and target, and the USD loss and gain. End with the `technical_zone` line to paste into the trade log.
 
 ## Phase 3 - Review open positions
-For each OPEN row in the member's trade log, using today's price:
+For each OPEN row in the member's trade log, using today's price (the app's **Positions** tab and `review_position()` in `trading/fx_ta/fx_ta.py` apply the same rules, first match wins):
 
-| Verdict | When |
-|---|---|
-| **Hold** | Stop and target not reached; card still valid. State the stop |
-| **Take profit** | First target reached: close part (say how much, usually half) and move the stop to entry |
-| **Move stop to entry** | Price has covered at least 1R in favour |
-| **Close** | Stop reached, card invalidated, or a release is about to hit a position the card did not plan to hold through |
+| Verdict | When | Action |
+|---|---|---|
+| **Close** | Stop reached, or the card is invalidated or no longer points the same way as the position, or a release is about to hit a position the card did not plan to hold through | Close all tickets; record the reason in the card's change log if the view changed |
+| **Take profit** | Target reached | Close about half; move the stop on the rest to entry |
+| **Trim** | In profit by 1R or more and RSI stretched in the position's favour (above 70 when the screen number should rise, below 30 when it should fall) | Close about a third; move the stop to entry |
+| **Move stop to entry** | In profit by 1R or more, stop not yet at entry | Keep the tickets; stop to entry so the trade cannot lose |
+| **Add** | Price back inside the current zone in the card's direction, at least two tools agree, reward to risk at least 1.5, RSI not stretched, the position no worse than -0.5R, fewer than 4 tickets, and the thesis loss at the unchanged stop (including the new ticket) within USD 10,000 | Add one ticket; keep the stop. This is planned scaling into the zone, never averaging down a broken idea |
+| **Hold** | None of the above | Keep the tickets; state the stop |
 
-Never widen a stop. A stop moves only towards profit. Record the reason for every Close in the member's card change log if the view changed.
+R = distance moved in favour divided by the distance from entry to the original stop. Never widen a stop; a stop moves only towards profit. Every Take profit, Trim, Close and Add is a transaction and needs its own trade note.
 
 ---
 
@@ -119,7 +121,7 @@ Never widen a stop. A stop moves only towards profit. Record the reason for ever
 
 4. **Trade note** for each verdict that means a transaction (see Trade note), or a one-line watch for `Wait for zone`.
 
-Verdict words (only these): **Enter: buy X** or **Enter: sell X** (add "half size" when the trend filter disagrees), **Wait for zone** (state the zone), **Wait** (name the blocker), **Stay out** (no card, card invalidated, or a cap or loss limit reached); for open positions **Hold**, **Take profit**, **Move stop to entry**, **Close**. Never give Enter against the card's direction, and never on a stale last bar without today's price.
+Verdict words (only these): **Enter: buy X** or **Enter: sell X** (add "half size" when the trend filter disagrees), **Wait for zone** (state the zone), **Wait** (name the blocker), **Stay out** (no card, card invalidated, or a cap or loss limit reached); for open positions **Hold**, **Add**, **Trim**, **Take profit**, **Move stop to entry**, **Close**. Never give Enter against the card's direction, and never on a stale last bar without today's price.
 
 ---
 

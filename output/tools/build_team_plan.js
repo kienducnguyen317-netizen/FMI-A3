@@ -812,7 +812,7 @@ body.push(...numbered([
 ]));
 body.push(h2("D.3 Every day during the window"));
 body.push(...bullets([
-  "Check each open position against its stop and target, and against new events; close or keep it according to the card, never by moving the stop further away.",
+  "Review each open position in the app's **Positions** tab (type in the position, or load your trade-log file, and enter today's price). It answers Hold, Add, Trim, Take profit, Move stop to entry or Close, with the reason and the action. Every Add, Trim, Take profit and Close is a transaction: place it, write its trade note and log it. A stop is never moved further away.",
   "The data and evidence owner exports Trade Notes and Transaction history from StockTrak into `data/`.",
   "If the view changes, add a dated line to the card's change log with the reason before trading on the new view.",
 ]));
@@ -821,7 +821,7 @@ body.push(p("Each member can open a Claude session on the repository and use the
 body.push(...bullets([
   "\"Analyse USDJPY with my card.\" Claude checks the card and calendar, runs the zone tool on FRED data, explains the result in plain words and gives a verdict.",
   "\"Check my Fibonacci drawing\" with a TradingView screenshot. Claude checks the anchors, the quote direction and whether a second tool agrees.",
-  "\"Review my open positions.\" Claude compares each open trade with its stop and target and gives Hold, Take profit, Move stop to entry or Close.",
+  "\"Review my open positions.\" Claude compares each open trade with its stop, target and zone and gives Hold, Add, Trim, Take profit, Move stop to entry or Close, with a trade note for every action.",
 ]));
 body.push(p("Claude never places trades and never writes trade-log rows for you; it prepares the text for you to check and add. Its verdicts apply the team's rules to the data, and the decision stays with the team."));
 

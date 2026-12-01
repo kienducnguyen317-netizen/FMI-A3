@@ -44,7 +44,7 @@ The loader also reads full OHLC files (Dukascopy, Stooq, Investing.com, TradingV
 | Wait | No valid setup (no leg, too few tools agree, reward to risk too low, or RSI stretched) |
 
 ## Tabs
-Chart (save a PNG with the camera icon for the trade note), Plan (levels, money per ticket, warnings, and a checker for your own entry, stop and target), Zones, Report (download a .md and copy the `technical_zone` line for the trade log), Help.
+Chart (save a PNG with the camera icon for the trade note), Plan (levels, money per ticket, warnings, and a checker for your own entry, stop and target), **Positions** (review a position you hold, typed in or loaded from your trade-log file: Hold, Add, Trim, Take profit, Move stop to entry or Close, with the reason and the action), Zones, Report (download a .md and copy the `technical_zone` line for the trade log), Help.
 
 ## Files
 | File | Role |
