@@ -222,9 +222,13 @@ body.push(p("For open positions the first matching row wins, from Close downward
 body.push(h1("6. Step by step, every trading day"));
 body.push(h2("Morning (before 08:30)"));
 body.push(...numbered([
-  "Pull the latest work: open your branch (`<name>/trading`) and pull `main` (GitHub Desktop: Fetch origin, then Branch, Update from default branch).",
-  "Check the PBoC fixing (CNY) and the day's events in section 8. If a release is due within 30 minutes, wait.",
-  "Review open positions (see \"Reviewing open positions\" below).",
+  "**Get everyone's latest work.** In GitHub Desktop: **Current branch** = `<name>/trading` (for example `kien/trading`); click **Fetch origin**; then **Branch, Update from default branch** (this merges `main` into your branch); then **Push origin** if it offers. Terminal: `git checkout <name>/trading`, `git pull origin main`, `git push`. If it reports a conflict, stop and ask the integrator; do not edit other members' files.",
+  "**Check the trade log is current:** your `trade-log/<initials>.csv` should end with yesterday's last trade. Run `python3 output/tools/tradelog_check.py` (or ask Claude to) and read the summary: required purchases still missing, speculative count so far, any errors.",
+  "**Check the PBoC fixing (about 08:15)** against the estimate: a fixing much weaker than expected is a warning for CNH; a stronger one supports it. Note it in the team chat.",
+  "**Check today's events** in section 8 (and the day's consensus on investing.com's calendar). If a release is due within 30 minutes, no new entries until it is out.",
+  "**Check the news since yesterday** for each currency you hold or plan to trade (central bank comments, Japanese intervention warnings, US-China headlines). If a forecast no longer holds, add a dated line to the card's change log first.",
+  "**Review open positions** (see \"Reviewing open positions\" below) and place any exits the verdicts call for before new entries.",
+  "**Agree today's plan in the team chat:** who trades which pair, which required purchases are due today (section 3), and who watches each open stop and target, until when.",
 ]));
 body.push(h2("Before each trade (about 10 minutes)"));
 body.push(...numbered([
@@ -249,11 +253,16 @@ body.push(...numbered([
   "Act on the verdict for each position. The first rule that matches wins: **Close** (stop reached or forecast no longer valid), **Take profit** (target reached: sell half, stop to entry), **Trim** (at least 1R up and RSI stretched: sell a third, stop to entry), **Move stop to entry** (at least 1R up), **Add** (back in the zone with confluence, within the loss limit: one ticket), or **Hold**.",
   "Every Close, Take profit, Trim and Add is a transaction: place it on StockTrak with its trade note (`closes SPEC n` or `adds to SPEC n`), then \"Log this trade\" as above. A stop is never moved further away, and required (PRIMARY) holdings are never sold.",
 ]));
-body.push(h2("End of day"));
+body.push(h2("End of day (after your last trade, and before 23:00)"));
 body.push(...numbered([
-  "Data owner: export Trade Notes and Transaction history (My Portfolio, Export To Excel) as a backup, named with the date and time.",
-  "If a view changed, add a dated line to the card's change log with the reason before trading on it.",
-  "Make sure your pull request is open; the integrator merges every member's branch into `main`.",
+  "**Close out the day's records.** Every transaction placed today has a trade note on StockTrak and a row in your trade log. Ask Claude \"Run the log checker\" (or run `python3 output/tools/tradelog_check.py`) and fix any error with the next row, never by editing an old one.",
+  "**Review open positions once more** if anything is held overnight, and write down in the team chat each position's stop, target and who checks it first tomorrow (Friday night: who watches payrolls at 20:30).",
+  "**Update the cards.** If a view changed today, add a dated line to the card's change log with the reason and the source. Never edit an earlier line.",
+  "**Save your files** (trade log, screenshots in `data/screenshots/`, Report blocks in `trading/analysis/ta/`): ask Claude \"Push my work\", or in GitHub Desktop tick the files, write a message such as `kn: trades 2 Dec`, **Commit**, then **Push origin**.",
+  "**Pull request:** if your branch has no open pull request, open one (GitHub shows **Compare & pull request** after a push, or go to `github.com/kienducnguyen317-netizen/FMI-A3/compare/main...<name>/trading`). If one is already open, your pushes have been added to it, so there is nothing to do. Check it shows today's commits.",
+  "**Integrator:** merge every member's open pull request into `main` (Merge pull request, then Confirm). A merged pull request closes; the member opens a new one after their next push. If GitHub reports a conflict, ask the member concerned before resolving it.",
+  "**Data owner:** export Trade Notes and Transaction history from StockTrak (My Portfolio, Export To Excel) as a backup, rename them with the date and time (for example `TradeNotes_20261202_2200.xlsx`), and put them in `data/exports/` unchanged. The final exports after 12:00 on Tue 8 Dec are the ones submitted.",
+  "**Tomorrow's plan in one line** in the team chat: the required purchases left, the events, and which zones each member is watching.",
 ]));
 
 // 7
