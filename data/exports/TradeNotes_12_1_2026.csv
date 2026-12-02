@@ -1,0 +1,43 @@
+TradeDate,Symbol,OrderSide,NoteCreateDate,Note
+11/30/2026 1:52:29 AM,CHF/USD,Buy       ,11/30/2026 1:52:29 AM,hello
+11/30/2026 10:05:59 AM,CNH/USD,Buy       ,11/30/2026 10:05:59 AM,"usd depreciating, chinese export demand rising gradually, us-china trade resolved"
+11/30/2026 10:18:14 AM,BRL/USD,Buy       ,11/30/2026 10:18:14 AM,""President  named Bradesco veteran Luiz Carlos Trabuco to lead the finance ministry starting in January, reassuring markets on fiscal discipline  HIGH INTEREST RATES""
+11/30/2026 10:27:39 AM,BRL/USD,Sell      ,11/30/2026 10:27:38 AM,"jackpot , high interest rates, -> expect profits here"
+11/30/2026 10:57:07 AM,JPY/USD,Buy       ,11/30/2026 10:57:07 AM,JPY tend to appreciate against USD
+11/30/2026 11:02:11 AM,EUR/USD,Buy       ,11/30/2026 11:02:11 AM,EUR tend to appreciate against USD
+11/30/2026 11:06:06 AM,NZD/USD,Buy       ,11/30/2026 11:06:06 AM,NZD tend to appreciate against USD
+11/30/2026 1:08:37 PM,GBP/USD,Buy       ,11/30/2026 1:08:37 PM,GBP tend to appreciate against USD
+11/30/2026 8:09:35 PM,AUD/USD,Buy       ,11/30/2026 8:09:35 PM," AUD's higher interest rate and potential mean-reversion  neutral. slight increase"
+11/30/2026 9:16:58 PM,CAD/USD,Buy       ,11/30/2026 9:16:58 PM,.
+11/30/2026 10:27:00 PM,BRL/USD,Sell      ,11/30/2026 10:27:00 PM,.....
+11/30/2026 10:28:25 PM,EUR/USD,Buy       ,11/30/2026 10:28:25 PM,test euro
+11/30/2026 10:30:24 PM,JPY/USD,Buy       ,11/30/2026 10:30:24 PM,test Yen
+11/30/2026 10:36:07 PM,CNH/USD,Buy       ,11/30/2026 10:36:08 PM,test yuan
+11/30/2026 10:38:51 PM,PLN/USD,Buy       ,11/30/2026 10:38:51 PM,.
+11/30/2026 10:54:34 PM,CNH/USD,Buy       ,11/30/2026 10:54:35 PM,....
+11/30/2026 10:55:18 PM,SEK/USD,Buy       ,11/30/2026 10:55:18 PM,..
+11/30/2026 10:56:10 PM,CNH/USD,Buy       ,11/30/2026 10:56:10 PM,hi kien
+11/30/2026 10:56:23 PM,EUR/USD,Buy       ,11/30/2026 10:56:24 PM,test Euro
+11/30/2026 10:56:48 PM,NOK/USD,Buy       ,11/30/2026 10:56:48 PM,..
+11/30/2026 11:00:20 PM,RUB/USD,Buy       ,11/30/2026 11:00:20 PM,..........
+12/1/2026 1:01:12 AM,JPY/USD,Buy       ,12/1/2026 1:01:12 AM,....
+12/1/2026 3:20:39 AM,NOK/USD,Sell      ,12/1/2026 3:20:39 AM,....
+12/1/2026 3:22:20 AM,SEK/USD,Sell      ,12/1/2026 3:22:20 AM,..
+12/1/2026 3:22:46 AM,PLN/USD,Sell      ,12/1/2026 3:22:46 AM,gg
+12/1/2026 6:17:16 AM,JMD/USD,Buy       ,12/1/2026 6:17:17 AM,...
+12/1/2026 6:18:08 AM,GHS/USD,Buy       ,12/1/2026 6:18:08 AM,...
+12/1/2026 7:59:29 AM,EUR/USD,Sell      ,12/1/2026 7:59:29 AM,"profit lock  "
+12/1/2026 8:13:56 AM,NZD/USD,Sell      ,12/1/2026 8:13:56 AM,"profit lock  "
+12/1/2026 9:17:27 AM,AUD/USD,Buy       ,12/1/2026 9:17:27 AM,.
+12/1/2026 9:18:19 AM,AUD/USD,Sell      ,12/1/2026 9:18:19 AM,..
+12/1/2026 10:17:24 PM,EUR/USD,Buy       ,12/1/2026 10:17:24 PM,""PRIMARY 1/2 (EUR lease, France) | BUY EUR 50,000 vs USD | 2026-12-02 10:17 ICT | fill 1.08537  Reason for timing: required EUR 100,000; price 1.0852 in the lower half of the 1.0825-1.1086 zone, so bought now in the fewest tickets (2)  Benchmark: first ask after the reset; fee assumed USD 10""
+12/1/2026 10:17:24 PM,EUR/USD,Buy       ,12/2/2026 8:23:00 AM,"PRIMARY 1/5 (EUR reserve, local currency) | BUY EUR 50,000 vs USD | 2026-12-02 10:17 ICT | fill 1.08542 Reason for timing: case 5 requires a EUR reserve of at least USD 250,000; team plan spreads 5 tickets to Mon 7 Dec, mostly after payrolls Entry: inside the buy-EUR zone 1.08245-1.10855 near 61.8% "
+12/1/2026 10:18:18 PM,EUR/USD,Buy       ,12/2/2026 8:23:34 AM,"PRIMARY 2/5 (EUR reserve, local currency) | BUY EUR 50,000 vs USD | 2026-12-02 10:18 ICT | fill 1.08527 Reason for timing: second reserve ticket bought before payrolls against a plan of one; remaining 3 tickets (EUR 135,000) after payrolls, by Mon 7 Dec Entry: same zone as KN-001 (1.08245-1.10855)"
+12/1/2026 10:18:18 PM,EUR/USD,Buy       ,12/1/2026 10:18:18 PM,""PRIMARY 2/2 (EUR lease, France) | BUY EUR 50,000 vs USD | 2026-12-02 10:17 ICT | 1.08533  Reason for timing: completes EUR 100,000 in the minimum two tickets  Benchmark: first ask after the reset; fee assumed USD 10""
+12/2/2026 4:45:30 AM,CNH/USD,Buy       ,12/2/2026 4:45:30 AM,""PRIMARY 1/2 (CNY reserve) | BUY CNY 500,000 vs USD | <2/12/16:45 ICT> | (CNH/USD; USD/CNH <1/0.14968>)  Reason for timing: card nn-USDCNY-v1 expects CNY strength (managed appreciation, year-end exporter conversion), so buying early fixes the USD cost; benchmark: first quote after the reset""
+12/2/2026 6:46:45 AM,JPY/USD,Buy       ,12/2/2026 6:46:45 AM,""PRIMARY 1/4 (JPY requirement, case 5) | BUY JPY 15,000,000 vs USD | 2026-12-02 18:46 ICT | fill 0.006198 JPY/USD  Reason for timing: required purchase; team outlook expects JPY strength and intervention risk is high, so buy early to fix the USD cost""
+12/2/2026 6:48:01 AM,JPY/USD,Buy       ,12/2/2026 6:48:01 AM,""PRIMARY 2/4 (JPY requirement, case 5) | BUY JPY 15,000,000 vs USD | 2026-12-02 18:47 ICT | fill 0.006198 JPY/USD  Reason for timing: required purchase; team outlook expects JPY strength and intervention risk is high, so buy early to fix the USD cost""
+12/2/2026 6:48:58 AM,JPY/USD,Buy       ,12/2/2026 6:48:58 AM,""PRIMARY 3/4 (JPY requirement, case 5) | BUY JPY 15,000,000 vs USD | 2026-12-02 18:48 ICT | fill 0.006196 JPY/USD  Reason for timing: required purchase; team outlook expects JPY strength and intervention risk is high, so buy early to fix the USD cost""
+12/2/2026 6:49:48 AM,JPY/USD,Buy       ,12/2/2026 6:49:48 AM,""PRIMARY 4/4 (JPY requirement, case 5) | BUY JPY 15,000,000 vs USD | 2026-12-02 18:49 ICT | fill 0.006196 JPY/USD  Reason for timing: required purchase; team outlook expects JPY strength and intervention risk is high, so buy early to fix the USD cost""
+12/2/2026 7:25:27 AM,CNH/USD,Buy       ,12/2/2026 7:25:27 AM,""PRIMARY 2/2 (CNY supplier payment) | BUY CNH 500,000 vs USD | 2026-12-02 19:24 ICT | fill 0.15009  Reason for timing: card KN-USDCNY-v1 expects CNY strength (forecast holds, checked 19:35), so buying now fixes the USD cost; completes CNY 1,000,000 with NN-001""
+12/2/2026 7:25:27 AM,CNH/USD,Buy       ,12/2/2026 7:45:16 AM,"PRIMARY 2/2 (CNY supplier payment) | BUY CNH 500,000 vs USD | 2026-12-02 19:25 ICT | fill 0.15009 Reason for timing: card KN-USDCNY-v1 expects CNY strength (forecast holds, checked 19:20), so buying now fixes the USD cost; completes CNY 1,000,000 with NN-001"
