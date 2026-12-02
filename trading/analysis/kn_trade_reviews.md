@@ -23,3 +23,11 @@ Dated assessments of kn's own trades, written at the time and never edited after
 ## 2026-12-02 19:35: correction to the 19:17 review: Holds
 
 The 19:17 entry compared two different price sources: nn's StockTrak fill (CNH/USD 0.15008, 16:45, NN-001) and TradingView's indicative ICE quote (0.14967, 19:17). On the same source the price did not move: TradingView showed 0.14972 at 16:23 (`ta_log_kn.csv`, 16:35 row) and 0.14967 at 19:17. The "0.27% fall" is withdrawn. StockTrak quotes CNH about 0.25 to 0.3% stronger than TradingView's indicative feed, so distances to triggers depend on the source: on TradingView the card stop (6.6928) is 0.17% away; on StockTrak's 0.15008 (6.6631) it is about 0.45% away and the 6.70 trigger about 0.55%. No trigger is hit and no driver has turned, so the forecast **holds**. The doubtful "fifth monthly gain" claim stays unverified. Lesson: compare prices from one source only; the platform quote decides fills and trigger checks for trades.
+
+## 2026-12-02 19:30: CNY supplier ticket KN-003 (PRIMARY 2 of 2)
+
+**Trade:** buy CNH 500,000 against USD at 19:25 ICT (platform 12/02/2026 07:25, US Eastern), price paid 0.15009 (USD/CNH about 6.6627), amount USD 75,044.00 plus USD 10 commission (`data/screenshots/kn_20261202_1925_StockTrak_transactionhistory.png`). With NN-001 (0.15008, 16:45 ICT) the CNY 1,000,000 payment is covered for USD 150,082 plus USD 20 fees.
+
+**Why now.** The card expects a stronger yuan and the forecast held at the 19:20 check, so waiting would have been a bet against the card; no release was due within 30 minutes. The two tickets were bought one pip apart on the platform's quote.
+
+**Timestamp correction.** The 19:17 correction entry above is headed 19:35 but was written at 19:20 ICT (commit d4683e5). The content stands.
