@@ -829,7 +829,7 @@ body.push(...numbered([
   "**Place the order on StockTrak:** buy or sell the currency against USD (there are no cross trades), within the deal limit. Check the fill price and amount once it appears.",
   "**Record it straight away:** write the platform trade note (card, macro driver, zone, stop, target) and add a row to `trade-log/<initials>.csv`. Copy the `technical_zone` text from the app's **Report** tab.",
   "**Agree who watches the stop and target,** and until when. If the platform has no automatic stop order, that person closes the trade by hand.",
-  "**Save your work to GitHub:** commit your trade-log, card and screenshot in GitHub Desktop, push, and open a pull request.",
+  "**Save your work to GitHub:** pull `main`, commit only your own trade-log, card and screenshot (names with your initials) and push to `main`, or ask Claude to.",
 ]));
 body.push(h2("D.3 Every day during the window"));
 body.push(...bullets([
@@ -851,17 +851,17 @@ body.push(...bullets([
 body.push(p("Claude never places trades and never logs a trade from memory: it records only the fill the platform shows, after you confirm the row, and only in your own file and branch. Its verdicts apply the team's rules to the data, and the decision stays with the team."));
 
 body.push(h2("D.5 Saving and sharing your work (Git)"));
-body.push(p("What to write is set out in Appendix B: a platform trade note and a trade-log row for every transaction, saying the same thing. This section covers where those files go. Your computer is only where you edit; teammates and Claude sessions see your work only after it reaches `main` on GitHub. Each member has a branch: `kien/trading`, `tung/trading`, `nam/trading` and `phuong/trading`."));
+body.push(p("What to write is set out in Appendix B: a platform trade note and a trade-log row for every transaction, saying the same thing. This section covers where those files go. Your computer is only where you edit; teammates and Claude sessions see your work only after it reaches `main` on GitHub. **During trading everyone pushes straight to `main`** (decision of 2 December 2026), with four rules."));
 body.push(...numbered([
-  "**Once:** clone the repository (`git clone https://github.com/kienducnguyen317-netizen/FMI-A3.git`, or GitHub Desktop: File, Clone repository), then switch to your branch: `git checkout <name>/trading`.",
-  "**Before you start each day:** `git checkout <name>/trading`, then `git pull origin main` to take in everyone's merged work.",
-  "**After each trade or session:** save your own files only (your card, `trade-log/<initials>.csv`, your screenshots in `data/screenshots/`, your `trading/analysis/` files), then `git add <files>`, `git commit -m \"<initials>: trades 3 Dec\"` and `git push`.",
-  "**At least once a day and after every class:** on GitHub, open a pull request from your branch into `main`. The integrator merges it. Never push straight to `main` and never force-push.",
+  "**Pull before every change:** `git pull --rebase origin main` (GitHub Desktop: Fetch origin, Pull origin). The GitHub website always starts from the latest version.",
+  "**Touch only files carrying your initials** (kn, tt, nn, pn): `trade-log/<initials>.csv`, `cards/<initials>_*`, `trading/analysis/ta_log_<initials>.csv` and `<initials>_*` reports, `data/screenshots/<initials>_*`. Shared files (plans, guides, CLAUDE.md, STATUS.md) change only through the integrator.",
+  "**Append only** to trade logs and change logs; never edit or delete an earlier line.",
+  "**If a push is rejected, pull and push again. Never force-push.** Stage your own files by name (`git add trade-log/kn.csv ...`), never `git add -A`.",
   "**Final exports:** only the data and evidence owner puts the Trade Notes and Transaction history exports in `data/exports/`, unchanged, named with the date and time.",
 ]));
 body.push(plain([
-  "Edit on your computer, push to your own branch, then ask for a merge into main. Nobody else sees your work until it is merged.",
-  "Only edit your own files. Trade logs are one file per member, so merges do not clash.",
+  "Pull, edit only your own files, push to main. Everyone sees your work as soon as it is pushed.",
+  "Trade logs are one file per member, so two people pushing at once never edit the same file; a rejected push only means: pull, then push again.",
 ]));
 
 // ---------- document ----------

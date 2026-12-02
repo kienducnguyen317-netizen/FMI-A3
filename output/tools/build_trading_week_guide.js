@@ -222,7 +222,7 @@ body.push(p("For open positions the first matching row wins, from Close downward
 body.push(h1("6. Step by step, every trading day"));
 body.push(h2("Morning (before 08:30)"));
 body.push(...numbered([
-  "**Get everyone's latest work.** In GitHub Desktop: **Current branch** = `<name>/trading` (for example `kien/trading`); click **Fetch origin**; then **Branch, Update from default branch** (this merges `main` into your branch); then **Push origin** if it offers. Terminal: `git checkout <name>/trading`, `git pull origin main`, `git push`. **On the GitHub website:** open your branch and click **Y commits behind** in the banner, then **Create pull request** and **Merge pull request, Confirm** (check the base is your branch, not `main`). If it reports a conflict, stop and ask the integrator; do not edit other members' files.",
+  "**Get everyone's latest work.** We all push straight to `main` during trading. GitHub Desktop: **Current branch** = `main`, then **Fetch origin** and **Pull origin**. Terminal: `git checkout main` then `git pull --rebase origin main`. Website: nothing to do, it always shows the latest `main`. A Claude session does this itself when you include the GitHub link.",
   "**Check the trade log is current:** your `trade-log/<initials>.csv` should end with yesterday's last trade. Run `python3 output/tools/tradelog_check.py` (or ask Claude to) and read the summary: required purchases still missing, speculative count so far, any errors.",
   "**Check the PBoC fixing (about 08:15)** against the estimate: a fixing much weaker than expected is a warning for CNH; a stronger one supports it. Note it in the team chat.",
   "**Check today's events** in section 8 (and the day's consensus on investing.com's calendar). If a release is due within 30 minutes, no new entries until it is out.",
@@ -242,14 +242,14 @@ body.push(...numbered([
 body.push(h2("Straight after each trade"));
 body.push(...numbered([
   "Tell Claude: \"Log this trade\" with the confirmation screenshot or the fill (time, side, amount, price, USD value, fee, order number). Check the row it shows and say yes.",
-  "Claude runs the log checker and pushes your files to your branch. Open the pull request from the link (at least daily and after every class); the integrator merges.",
+  "Claude runs the log checker and pushes your own files straight to `main`, then shows the commit. Check your row appears in `trade-log/<initials>.csv` on GitHub.",
   "Agree who watches the stop and target, and until when. If the platform has no stop order, that person closes it by hand.",
 ]));
 body.push(h2("Reviewing open positions"));
 body.push(p("**When:** every morning after the 08:15 fixing; within 15 minutes after any release a position was held through (US jobs Fri 4 Dec 20:30; China trade about 10:00 and the RBA 10:30 on Tue 8 Dec); whenever the price nears a stop or a target; and a **final review by 11:00 on Tue 8 Dec**, so every exit is placed well before trading ends at 12:00."));
 body.push(...numbered([
   "In the app, for each pair you hold: steps 1 to 4 as before, then **5 Get the current price now**. Open the **Positions** tab and enter each open position from your trade log: entry, stop, target and tickets. Tick **card still valid** only if the forecast has not changed, and **stop already at entry** if it has been moved. Copy the block from the Report tab (it now includes the position figures).",
-  "Send Claude: (1) the Report block for each pair held; (2) your trade-log CSV, so Claude reads the open rows; (3) the forecast card or pair note, with any news since; (4) your GitHub branch; (5) \"Skill: /fx-ta-analysis; review my open positions; push directly to my branch\".",
+  "Send Claude the prompt in section 7 (GitHub link, the skill line, the Report block for each pair held, the forecast with any news since). Claude reads your open positions from your trade log on `main`.",
   "Act on the verdict for each position. The first rule that matches wins: **Close** (stop reached or forecast no longer valid), **Take profit** (target reached: sell half, stop to entry), **Trim** (at least 1R up and RSI stretched: sell a third, stop to entry), **Move stop to entry** (at least 1R up), **Add** (back in the zone with confluence, within the loss limit: one ticket), or **Hold**.",
   "Every Close, Take profit, Trim and Add is a transaction: place it on StockTrak with its trade note (`closes SPEC n` or `adds to SPEC n`), then \"Log this trade\" as above. A stop is never moved further away, and required (PRIMARY) holdings are never sold.",
 ]));
@@ -258,26 +258,23 @@ body.push(...numbered([
   "**Close out the day's records.** Every transaction placed today has a trade note on StockTrak and a row in your trade log. Ask Claude \"Run the log checker\" (or run `python3 output/tools/tradelog_check.py`) and fix any error with the next row, never by editing an old one.",
   "**Review open positions once more** if anything is held overnight, and write down in the team chat each position's stop, target and who checks it first tomorrow (Friday night: who watches payrolls at 20:30).",
   "**Update the cards.** If a view changed today, add a dated line to the card's change log with the reason and the source. Never edit an earlier line.",
-  "**Save your files** (trade log, screenshots in `data/screenshots/`, Report blocks in `trading/analysis/ta/`): ask Claude \"Push my work\", or in GitHub Desktop tick the files, write a message such as `kn: trades 2 Dec`, **Commit**, then **Push origin**.",
-  "**Pull request:** if your branch has no open pull request, open one (GitHub shows **Compare & pull request** after a push, or go to `github.com/kienducnguyen317-netizen/FMI-A3/compare/main...<name>/trading`). If one is already open, your pushes have been added to it, so there is nothing to do. Check it shows today's commits. **On the GitHub website:** open your branch and click **X commits ahead** in the banner (base `main`, compare your branch), then **Create pull request**; if the banner says up to date, there is nothing to send.",
-  "**Integrator:** merge every member's open pull request into `main` (Merge pull request, then Confirm). A merged pull request closes; the member opens a new one after their next push. If GitHub reports a conflict, ask the member concerned before resolving it.",
+  "**Save your files** (trade log, screenshots in `data/screenshots/`, Report blocks in `trading/analysis/ta/`), straight to `main`: ask Claude \"Push my files to main\", or in GitHub Desktop pull first, tick only your own files (names with your initials), write a message such as `kn: trades 2 Dec`, **Commit to main**, then **Push origin**. If GitHub rejects the push, **Pull origin** and push again; never force-push. Check on GitHub that your commit is there.",
   "**Data owner:** export Trade Notes and Transaction history from StockTrak (My Portfolio, Export To Excel) as a backup, rename them with the date and time (for example `TradeNotes_20261202_2200.xlsx`), and put them in `data/exports/` unchanged. The final exports after 12:00 on Tue 8 Dec are the ones submitted.",
   "**Tomorrow's plan in one line** in the team chat: the required purchases left, the events, and which zones each member is watching.",
 ]));
 
 body.push(h2("Doing the Git steps on the GitHub website (no install)"));
-body.push(p("Everything above can be done at `github.com/kienducnguyen317-netizen/FMI-A3` in a browser. Always check the **branch menu** (top left of the file list) shows **your** branch, `<name>/trading`, before you change anything."));
+body.push(p("Everything above can be done at `github.com/kienducnguyen317-netizen/FMI-A3` in a browser. During trading everyone works on **`main`** (check the branch menu, top left of the file list, says `main`) and changes only files whose names carry their own initials (kn, tt, nn, pn)."));
 body.push(table(
   ["Step", "On the GitHub website"],
   [
-    ["Get everyone's latest work (morning)", "Open your branch. The banner above the files says **This branch is X commits ahead of, Y commits behind main**. Click **Y commits behind**: GitHub opens a comparison with `main` going into your branch; click **Create pull request**, then **Merge pull request, Confirm**. This copies `main` into your branch. (If your own pull request is open and shows **Update branch**, that button does the same.) If the banner says only \"ahead\" or \"up to date\", there is nothing to pull."],
-    ["Upload files (screenshots, Report blocks, exports)", "Switch to your branch, open the folder (for example `data/screenshots/`), **Add file, Upload files**, drag the files in, write a message such as `kn: screenshots 2 Dec`, choose **Commit directly to the `<name>/trading` branch**, **Commit changes**."],
-    ["Add a row to your trade log", "Better through Claude (\"Log this trade\"). By hand: open `trade-log/<initials>.csv` on your branch, click the **pencil** (Edit), add the new row at the **end** only, **Commit changes** to your branch. Never change an earlier row."],
-    ["Add a line to a card's change log", "Open `cards/<initials>_<PAIR>.md` on your branch, pencil, add the dated line at the end of the change-log table, **Commit changes**."],
-    ["Open a pull request (first push of the day)", "On your branch, click **X commits ahead** in the banner (or **Contribute, Open pull request**), check it reads **base: `main` <- compare: `<name>/trading`**, then **Create pull request**. Or use the yellow **Compare & pull request** banner. One open pull request per branch; later commits join it automatically."],
-    ["Merge (integrator)", "Open each member's pull request, check **Files changed** (only that member's files), then **Merge pull request, Confirm merge**. If it says there are conflicts, ask the member first."],
-    ["Check what changed", "**Commits** (clock icon above the file list) on your branch, or the pull request's **Files changed** tab."],
-    ["Download the latest version (app users without Git)", "On `main`: **Code, Download ZIP**, unzip to a new folder; copy your own files out of the old folder first."],
+    ["Get everyone's latest work", "Nothing to do: the website always shows the latest `main`. Reload the page."],
+    ["Upload files (screenshots, Report blocks)", "Open the folder (for example `data/screenshots/`), **Add file, Upload files**, drag in files named with your initials, write a message such as `kn: screenshots 2 Dec`, keep **Commit directly to the `main` branch**, **Commit changes**."],
+    ["Add a row to your trade log", "Better through Claude (\"Log this trade\"). By hand: open `trade-log/<initials>.csv`, click the **pencil**, add the new row at the **end** only, **Commit changes**. Never change an earlier row or another member's file."],
+    ["Add a line to a card's change log", "Open `cards/<initials>_<PAIR>.md`, pencil, add the dated line at the end of the change-log table, **Commit changes**."],
+    ["If GitHub says the file changed while you edited", "Copy your new lines, reload the file, edit again from the latest version, commit."],
+    ["Check what changed", "**Commits** (clock icon above the file list), or open a file and click **History**."],
+    ["Download the latest version (app users without Git)", "**Code, Download ZIP**, unzip to a new folder; copy your own files out of the old folder first."],
   ],
   [2600, 7038],
 ));
@@ -285,7 +282,16 @@ body.push(p("The website cannot run the app or the log checker. Run those on you
 
 // 7
 body.push(h1("7. Working with Claude"));
-body.push(p("Open a Claude session on the repository and start with: \"Read CLAUDE.md and STATUS.md. Fetch and merge origin/main first. I am member <initials>.\" Upload three things together: the **zone report block** (app Report tab, Copy), the **TradingView screenshot** of the same pair, and **your trade-log CSV**. At your first official run Claude creates the CSV, empty; after that, keep using the copy from your branch."));
+body.push(p("Open a Claude session and paste this, filling in each item (one message):"));
+body.push(note([
+  "1. GitHub link: https://github.com/kienducnguyen317-netizen/FMI-A3 (branch `main`).",
+  "2. \"Skill: fx-ta-analysis. I am member <initials> (kn, tt, nn or pn). Pull main first. Review my open positions from my trade log, if any. Read, edit and push only files named with my initials, straight to main.\"",
+  "3. The block from the app's Report tab (Copy block for Claude), one per pair.",
+  "4. The forecast for the pair, pasted as text (for example the pair note: \"EUR/USD: stay in USD ...\"). Paste the text: a Claude session cannot open the Google Doc.",
+  "5. The TradingView Fibonacci screenshot of the same pair.",
+  "6. The purpose: required purchase (which one: EUR reserve, CNY supplier, JPY lease) or speculative.",
+]));
+body.push(p("Claude reads your trade log from the repository, so you no longer upload the CSV. Go ahead only on **Enter** (or a required purchase). After the fill, say \"Log this trade\" with the confirmation screenshot."));
 body.push(table(
   ["You want", "Say"],
   [
@@ -298,7 +304,7 @@ body.push(table(
   ],
   [2600, 7038],
 ));
-body.push(p("Claude never places trades and never logs from memory: it records only the platform's fill, after you confirm the row, in your own file and branch. Its verdicts apply the team's rules; the decision stays with you."));
+body.push(p("Claude never places trades and never logs from memory: it records only the platform's fill, after you confirm the row, in your own file, pushed to `main`. Its verdicts apply the team's rules; the decision stays with you."));
 
 // 8
 body.push(h1("8. Event calendar"));
@@ -333,7 +339,7 @@ body.push(...numbered([
   "Check with the log checker: required purchases complete (EUR reserve of at least USD 250,000, CNY 1,000,000, JPY 50,000,000), at least 15 speculative trades and as many more as the strategy supported, every transaction noted.",
   "Open speculative positions: close anything we do not want valued at the end price (whether positions must be closed is lecturer question Q1).",
   "Data owner exports Trade Notes and Transaction history, unchanged, to `data/exports/` and pushes them. A missing export costs 20% of the total score.",
-  "Everyone: last trade-log rows and screenshots pushed; pull requests merged.",
+  "Everyone: last trade-log rows and screenshots pushed to main and visible on GitHub.",
 ]));
 body.push(h2("Still open with the lecturer"));
 body.push(...bullets([

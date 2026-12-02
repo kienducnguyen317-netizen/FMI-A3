@@ -9,15 +9,23 @@ Git does not sync live. Work reaches everyone through **main** on GitHub: each p
 3. Settings, Branches: protect `main` (require a pull request; no force pushes). One person, the **integrator**, merges.
 4. Each member connects GitHub to Claude at claude.ai/code and authorises the repository, so each can start their own sessions.
 
-## Branches
+## Trading week: push straight to main (author decision, 2 December 2026)
+During trading (2 to 8 December) everyone, and every Claude session, pushes **directly to `main`**, with no member branches or pull requests. Four rules keep this safe:
+1. **Pull before every change** (`git pull --rebase origin main`), or edit on the GitHub website, which always starts from the latest version.
+2. **Touch only files or folders carrying your initials** (kn, tt, nn, pn): `trade-log/<initials>.csv`, `cards/<initials>_*`, `trading/analysis/ta_log_<initials>.csv` and `<initials>_*` files, `data/screenshots/<initials>_*`. Shared files (plans, guides, CLAUDE.md, STATUS.md) only through the integrator.
+3. **Append only** to trade logs and change logs; never edit or delete an earlier line.
+4. **If a push is rejected, pull and push again. Never force-push.**
+The `*/trading` branches are kept but not used during trading. After trading, report drafting goes back to branches and pull requests (below).
+
+## Branches (report drafting, after trading)
 | Branch | Who | Lifetime |
 |---|---|---|
 | `main` | Integrator merges pull requests | Always the agreed state |
-| `kien/trading`, `tung/trading`, `nam/trading`, `phuong/trading` | One member each (created 2 December) | Long-lived: pull main into it every day; pull request into main at least daily and after every class |
+| `kien/trading`, `tung/trading`, `nam/trading`, `phuong/trading` | One member each (created 2 December) | Not used during trading (members push to main); kept for later |
 | `<name>/<topic>` (optional, for a side task) | One member | Merge the same day |
 | `claude/...` (created by a Claude session) | The member who started the session | Open a pull request at the end of the stage; the member who ran it checks it before merging |
 
-Trading window (2 to 8 December, ending with our Week 7 class): merge each member's trade log to main at least once a day and at the end of every class.
+Trading window (2 December to 12:00 ICT on 8 December): every member pushes trade logs to main straight after each trade, as above.
 
 ## Who writes which file (one writer per file)
 | File or folder | Writer | Others |
@@ -36,19 +44,20 @@ Trade logs are separate files per member and `.gitattributes` sets a union merge
 
 ## Daily routine (terminal or GitHub Desktop)
 ```
-git checkout main && git pull
-git checkout kien/trading         # your branch (already created); then: git pull origin main
-# ...edit your own files...
-git add -A && git commit -m "kn: trades 2 Dec"
-git push                          # then open a pull request kien/trading -> main on GitHub
+git checkout main
+git pull --rebase origin main     # always first
+# ...edit only your own files (names with your initials)...
+git add trade-log/kn.csv cards/kn_* data/screenshots/kn_*   # your files only, never 'git add -A'
+git commit -m "kn: trades 2 Dec"
+git push origin main              # rejected? git pull --rebase origin main, then push again
 ```
 If a merge shows a conflict, do not force-push. Keep both versions, tell the integrator, and resolve in the pull request.
 
 ## Working with Claude sessions
-- Start each session with: "Read CLAUDE.md and STATUS.md. Fetch and merge origin/main first. I am member <initials>."
+- Start each session with: "Read CLAUDE.md and STATUS.md. Pull main first. I am member <initials> (kn, tt, nn or pn)."
 - Give Claude only your own data to log. It never creates or edits a trade-log line from memory and never touches another member's files.
 - Do not run two Claude sessions on the same file at once. The integrator runs the draft stages (first-draft, cite-audit, refine); members run research and logging sessions on their own files.
-- End the session with "Commit and push, and tell me the branch name", then open the pull request.
+- End the session with "Push my files to main" and check the commit appears on GitHub.
 - Claude sessions read the repository as pushed, so work that is not pushed is invisible to teammates and to their sessions.
 
 ## The one shared account
