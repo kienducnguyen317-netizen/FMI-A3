@@ -1,0 +1,9 @@
+trade_date_ny,type,security_type,symbol,qty,price_paid,commission,amount,source
+12/01/2026 22:17,Market - Buy,Cash Spots,EUR/USD,50000,1.08542,-10,-54271.00,data/screenshots/kn_20261202_2124_StockTrak_transactionhistory.png
+12/01/2026 22:18,Market - Buy,Cash Spots,EUR/USD,50000,1.08527,-10,-54263.50,data/screenshots/kn_20261202_2124_StockTrak_transactionhistory.png
+12/02/2026 04:45,Market - Buy,Cash Spots,CNH/USD,500000,0.15008,-10,-75038.00,data/screenshots/kn_20261202_2124_StockTrak_transactionhistory.png
+12/02/2026 06:46,Market - Buy,Cash Spots,JPY/USD,15000000,0.00620,-10,-92971.95,data/screenshots/kn_20261202_2124_StockTrak_transactionhistory.png
+12/02/2026 06:48,Market - Buy,Cash Spots,JPY/USD,15000000,0.00620,-10,-92952.30,data/screenshots/kn_20261202_2124_StockTrak_transactionhistory.png
+12/02/2026 06:48,Market - Buy,Cash Spots,JPY/USD,15000000,0.00620,-10,-92946.00,data/screenshots/kn_20261202_2124_StockTrak_transactionhistory.png
+12/02/2026 06:49,Market - Buy,Cash Spots,JPY/USD,5000000,0.00620,-10,-30979.50,data/screenshots/kn_20261202_2124_StockTrak_transactionhistory.png
+12/02/2026 07:25,Market - Buy,Cash Spots,CNH/USD,500000,0.15009,-10,-75044.00,data/screenshots/kn_20261202_2124_StockTrak_transactionhistory.png
