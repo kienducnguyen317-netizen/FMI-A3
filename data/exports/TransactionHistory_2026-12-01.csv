@@ -1,0 +1,3 @@
+Symbol,TransactionType,CompanyName,Exchange,Quantity,FXRate,Currency,SecurityType,Price,Amount,CreateDate
+EUR/USD,Market - Buy,Euro,FX,50000,1.00,USD,CashSpots,$1.0853,"-$54,263.5000",12/01/2026 - 22:18
+EUR/USD,Market - Buy,Euro,FX,50000,1.00,USD,CashSpots,$1.0854,"-$54,271.0000",12/01/2026 - 22:17
