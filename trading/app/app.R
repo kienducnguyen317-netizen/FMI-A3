@@ -72,7 +72,10 @@ ui <- fluidPage(
                                           c("(none)" = "", setNames(demo_files, basename(demo_files)))),
       checkboxInput("invert", "A loaded EUR, GBP or AUD file is quoted per US dollar (leave unticked for FRED, Alpha Vantage, USD/JPY and USD/CNY: detected automatically)", FALSE),
       radioButtons("view", "4. What the view card says", view_label("USDJPY")),
-      numericInput("price_now", "5. Today's price (from TradingView or StockTrak; blank = the last close). A CNH/USD or JPY/USD price such as 0.1496 is flipped automatically", NA),
+      numericInput("price_now", "5. Current price (blank = the last close). Click below, or type it from StockTrak or TradingView; a CNH/USD or JPY/USD price such as 0.1496 is flipped automatically", NA),
+      actionButton("live", "Get the current price now", class = "btn-primary"),
+      uiOutput("live_status"),
+      p(class = "small", "Prices move all the time: click again just before you trade. One request per click. StockTrak's own quote decides the fill, so check it before placing the order."),
       tags$hr(),
       textAreaInput("closes", "Only if step 3 fails: recent daily closes typed by hand. One per line, YYYY-MM-DD price, for each trading day after the last date, from TradingView's daily chart (hover the candle) or StockTrak. CNH/USD prices are flipped automatically", "", rows = 3, placeholder = "2026-11-24 6.6590\n2026-11-25 6.6550"),
       numericInput("entry", "Entry price (blank = 50% Fibonacci level)", NA),
@@ -166,6 +169,19 @@ server <- function(input, output, session) {
     }
     av_path(got$path); av_sym(got$symbol)
     showNotification(sprintf("Alpha Vantage %s loaded with key %d of %d: the bars after FRED's last date are added.", got$symbol, got$key_no, length(key)), duration = 8)
+  })
+  live_info <- reactiveVal(NULL)
+  observeEvent(input$pair, live_info(NULL), ignoreInit = TRUE)
+  observeEvent(input$live, {
+    x <- tryCatch(av_live(input$pair, av_key(input$av_key)), error = function(e) { showNotification(conditionMessage(e), type = "error", duration = 12); NULL })
+    if (is.null(x)) return()
+    updateNumericInput(session, "price_now", value = x$rate)
+    x$fetched <- format(Sys.time(), "%H:%M:%S"); live_info(x)
+  })
+  output$live_status <- renderUI({
+    x <- live_info(); if (is.null(x)) return(NULL)
+    p(class = "small", style = "color:#375623", sprintf("%s %s at %s %s (fetched %s ICT)%s", x$symbol, format(x$rate, nsmall = 4), x$time, x$tz, x$fetched,
+      if (!is.na(x$bid) && !is.na(x$ask)) sprintf("; bid %s, ask %s", format(x$bid, nsmall = 4), format(x$ask, nsmall = 4)) else ""))
   })
   output$av_status <- renderUI({
     if (is.null(av_path())) return(NULL)

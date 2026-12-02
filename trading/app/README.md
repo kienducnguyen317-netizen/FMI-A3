@@ -9,7 +9,7 @@ Finds buy and sell zones, stops and targets for one pair, in the direction the m
 ## Run it
 1. Install once in RStudio: `install.packages(c("shiny", "plotly", "DT"))`
 2. Open `trading/app/app.R` and click **Run App** (or `shiny::runApp("trading/app")`).
-3. In the sidebar, in order: **1** choose the pair, **2** Download from FRED, **3** Get the recent daily prices, **4** what the view card says, **5** today's price. Read the verdict, then the Plan tab.
+3. In the sidebar, in order: **1** choose the pair, **2** Download from FRED, **3** Get the recent daily prices, **4** what the view card says, **5** current price (click **Get the current price now**: the live Alpha Vantage rate, with bid, ask and time; click again just before trading). Read the verdict, then the Plan tab.
 
 **Copy button:** RStudio's viewer window can block the clipboard. The button then selects the whole block and shows "Selected: press Ctrl+C"; press Ctrl+C (Cmd+C on a Mac). For one-click copying, click **Open in Browser** at the top of the app window.
 
@@ -50,7 +50,7 @@ The loader also reads full OHLC files (Dukascopy, Stooq, Investing.com, TradingV
 | Wait | No valid setup (no leg, too few tools agree, reward to risk too low, or RSI stretched) |
 
 ## Tabs
-Chart (save a PNG with the camera icon for the trade note), Plan (levels, money per ticket, warnings, and a checker for your own entry, stop and target), **Positions** (review a position you hold, typed in or loaded from your trade-log file: Hold, Add, Trim, Take profit, Move stop to entry or Close, with the reason and the action), Zones, Report (every figure by section, the `technical_zone` line for the trade log, a download, and a **block to copy into Claude**: the fx-ta-analysis skill interprets it automatically), Help. Type **today's price** in the sidebar (step 5) so the verdict and the position review use it instead of FRED's last close.
+Chart (save a PNG with the camera icon for the trade note), Plan (levels, money per ticket, warnings, and a checker for your own entry, stop and target), **Positions** (review a position you hold, typed in or loaded from your trade-log file: Hold, Add, Trim, Take profit, Move stop to entry or Close, with the reason and the action), Zones, Report (every figure by section, the `technical_zone` line for the trade log, a download, and a **block to copy into Claude**: the fx-ta-analysis skill interprets it automatically), Help. Click **Get the current price now** (step 5), or type the price, so the verdict and the position review use it instead of FRED's last close.
 
 ## Files
 | File | Role |

@@ -184,6 +184,42 @@ def av_fetch(pair, keys, dest):
     raise SystemExit(f"Alpha Vantage ({len(keys)} key(s) tried): {msg}")
 
 
+AV_LIVE_URL = "https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency={}&to_currency={}&apikey={}"
+
+
+def parse_live(txt):
+    def g(k):
+        m = re.search(r'"[0-9]+\. ' + k + r'"\s*:\s*"([^"]*)"', txt)
+        return m.group(1) if m else None
+    try:
+        rate = float(g("Exchange Rate"))
+    except (TypeError, ValueError):
+        return None
+    num = lambda v: float(v) if v not in (None, "", "-") else None
+    return {"rate": rate, "bid": num(g("Bid Price")), "ask": num(g("Ask Price")), "time": g("Last Refreshed"), "tz": g("Time Zone")}
+
+
+def av_live(pair, keys):
+    """Live rate (Alpha Vantage CURRENCY_EXCHANGE_RATE) in the pair's market convention (USD/CNH for the yuan)."""
+    import urllib.request
+    keys = split_keys(keys)
+    if not keys:
+        raise SystemExit("No Alpha Vantage key")
+    msg = None
+    for key in keys:
+        for fr, to in av_symbols(pair):
+            txt = urllib.request.urlopen(AV_LIVE_URL.format(fr, to, key), timeout=20).read().decode("utf-8", "replace")
+            x = parse_live(txt)
+            if x:
+                x["symbol"] = f"{fr}/{to}"
+                return x
+            m = re.search(r'"(Note|Information|Error Message)"\s*:\s*"([^"]*)', txt)
+            msg = m.group(2) if m else txt[:200]
+            if not re.search(r"Invalid API call|symbol", msg, re.I):
+                break
+    raise SystemExit(f"Alpha Vantage live rate: {msg}")
+
+
 def merge_recent(base, recent, source):
     """Appends the recent bars dated after the base file's last bar; the base keeps its history and flags."""
     last = base["time"].iloc[-1]
@@ -721,6 +757,7 @@ def main():
     ap.add_argument("--entry", type=float)
     ap.add_argument("--price", type=float, help="today's price from TradingView or StockTrak (the verdict uses it)")
     ap.add_argument("--recent", action="store_true", help="fill FRED's gap with Alpha Vantage FX_DAILY bars (free key: ALPHAVANTAGE_API_KEY, ~/.alphavantage_key or --av-key)")
+    ap.add_argument("--live", action="store_true", help="use the live Alpha Vantage rate as today's price (one request)")
     ap.add_argument("--av-key", default="", help="Alpha Vantage key (better: the environment variable or ~/.alphavantage_key)")
     ap.add_argument("--recent-csv", help="merge a saved Alpha Vantage FX_DAILY CSV instead of downloading")
     ap.add_argument("--closes", help="recent daily closes after the last bar (FRED lags about a week), for example '2026-11-24 6.66;2026-11-25 6.65'; CNH/USD prices are flipped")
@@ -754,6 +791,10 @@ def main():
             print(f"Downloaded Alpha Vantage {sym} to {rp}", file=sys.stderr)
         df = merge_recent(df, load_ohlc(rp, pr), f"Alpha Vantage FX_DAILY ({sym})")
     df = append_closes(df, a.pair, a.closes)
+    if a.live and a.price is None:
+        lv = av_live(a.pair, av_key(a.av_key))
+        a.price = lv["rate"]
+        print(f"Live {lv['symbol']} {lv['rate']} (bid {lv['bid']}, ask {lv['ask']}) at {lv['time']} {lv['tz']}", file=sys.stderr)
     r = analyse(df, a.pair, a.view, a.entry, a.k, a.lookback, a.fixing, price_now=a.price)
     pos = None
     if a.position:

@@ -56,6 +56,28 @@ av_fetch <- function(pair, keys, dest) {
   }
   stop("Alpha Vantage (", length(keys), " key(s) tried): ", msg)
 }
+# Live rate (Alpha Vantage CURRENCY_EXCHANGE_RATE): one request; returns the rate in the pair's market convention
+# (USD/CNH for the yuan, falling back to CNY), with bid, ask and the time it was last refreshed (UTC).
+av_live_url <- function(from, to, key) sprintf("https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=%s&to_currency=%s&apikey=%s", from, to, key)
+parse_live <- function(txt) {
+  g <- function(k) { m <- regmatches(txt, regexec(sprintf('"[0-9]+\\. %s"\\s*:\\s*"([^"]*)"', k), txt))[[1]]; if (length(m) == 2) m[2] else NA }
+  rate <- suppressWarnings(as.numeric(g("Exchange Rate")))
+  if (is.na(rate)) return(NULL)
+  list(rate = rate, bid = suppressWarnings(as.numeric(g("Bid Price"))), ask = suppressWarnings(as.numeric(g("Ask Price"))),
+       time = g("Last Refreshed"), tz = g("Time Zone"))
+}
+av_live <- function(pair, keys) {
+  keys <- split_keys(keys); if (!length(keys)) stop("No Alpha Vantage key")
+  msg <- NULL
+  for (ki in seq_along(keys)) for (sy in av_symbols(pair)) {
+    f <- tempfile(fileext = ".json"); utils::download.file(av_live_url(sy[1], sy[2], keys[ki]), f, quiet = TRUE, mode = "wb")
+    txt <- paste(readLines(f, warn = FALSE), collapse = " "); x <- parse_live(txt)
+    if (!is.null(x)) { x$symbol <- paste0(sy[1], "/", sy[2]); return(x) }
+    msg <- av_check(f); if (is.null(msg)) msg <- substr(txt, 1, 200)
+    if (!grepl("Invalid API call|symbol", msg, ignore.case = TRUE)) break
+  }
+  stop("Alpha Vantage live rate: ", msg)
+}
 # Appends the recent bars dated after the base file's last bar; the base keeps its own history and flags.
 merge_recent <- function(base, recent, source) {
   last <- base$time[nrow(base)]; add <- recent[recent$time > last, c("time", "open", "high", "low", "close")]
