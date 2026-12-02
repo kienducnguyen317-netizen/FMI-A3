@@ -1,6 +1,6 @@
 # Price exports for the zone finder
 
-Free sources: FRED (links in `trading/README.md`) and Alpha Vantage FX_DAILY (app step 1b or `fx_ta.py --recent`, saved as `<PAIR>_AV-FX_DAILY_daily_<yyyymmdd>.csv`: the last 100 daily bars, zones only, not cited).
+Free sources: FRED (links in `trading/README.md`) and Alpha Vantage FX_DAILY (app step 3 or `fx_ta.py --recent`, saved as `<PAIR>_AV-FX_DAILY_daily_<yyyymmdd>.csv`: the last 100 daily bars, zones only, not cited).
 Raw CSV exports, untouched once saved. Name: `<PAIR>_<daily|4h>_<yyyymmdd>.csv` and add one line to this table: file, source (TradingView, Investing.com, platform), exported by, date and time (ICT).
 
 | File | Source | Exported by | When (ICT) |

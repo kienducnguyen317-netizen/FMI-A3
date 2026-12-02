@@ -57,26 +57,24 @@ ui <- fluidPage(
   titlePanel("FX zone finder (ASM3)"),
   sidebarLayout(
     sidebarPanel(width = 3,
-      actionButton("fred", "1. Download the pair's daily rates from FRED (free)", class = "btn-primary"),
-      p(class = "small", "Fed H.10 noon rates, one per day, updated weekly. Needs internet; the file is also saved to trading/charts/ if the app runs inside the repository."),
+      selectInput("pair", "1. Pair", names(PAIRS), selected = "USDJPY"),
+      conditionalPanel("input.pair == 'USDCNY'", p(class = "small", "StockTrak trades the yuan as CNH (offshore). FRED's history is onshore CNY, close but not identical: confirm levels on TradingView CNHUSD and the StockTrak quote.")),
+      actionButton("fred", "2. Download the pair's daily history from FRED (free)", class = "btn-primary"),
+      p(class = "small", "Fed H.10 noon rates, one per day, updated on Mondays about a week behind. Saved to trading/charts/ when the app runs inside the repository."),
       uiOutput("fred_link"),
-      tags$b("1b. Fill FRED's one-week gap automatically (Alpha Vantage, free key)"),
-      passwordInput("av_key", "Alpha Vantage key(s), separated by commas (blank = keys saved on this computer, else the team keys in trading/alphavantage_keys.txt)", ""),
-      checkboxInput("av_remember", "Remember the key(s) on this computer (home folder, never the repository)", FALSE),
-      actionButton("av", "Get the recent daily prices"),
+      actionButton("av", "3. Get the recent daily prices (fills FRED's one-week gap)", class = "btn-primary"),
       uiOutput("av_status"),
-      p(class = "small", "Free key (email only): ", tags$a(href = "https://www.alphavantage.co/support/#api-key", target = "_blank", "alphavantage.co/support/#api-key"),
-        ". 25 requests a day: one click per pair per session is enough. Adds the real daily open, high, low and close after FRED's last date (USD/CNH for the yuan)."),
-      fileInput("csv", "...or load a CSV you saved", accept = ".csv"),
+      p(class = "small", "Alpha Vantage, free: the team keys in trading/alphavantage_keys.txt are used unless you type your own below. 25 requests a day per key: one click per pair per session. Adds the real daily open, high, low and close after FRED's last date (USD/CNH for the yuan)."),
+      passwordInput("av_key", "Own Alpha Vantage key(s), optional, separated by commas", ""),
+      checkboxInput("av_remember", "Remember my key(s) on this computer (home folder, never the repository)", FALSE),
+      fileInput("csv", "...instead of step 2, load a CSV you saved", accept = ".csv"),
       if (length(demo_files)) selectInput("demo", "...or a demo file (synthetic, not market data)",
                                           c("(none)" = "", setNames(demo_files, basename(demo_files)))),
-      selectInput("pair", "2. Pair", names(PAIRS), selected = "USDJPY"),
-      conditionalPanel("input.pair == 'USDCNY'", p(class = "small", "StockTrak trades the yuan as CNH (offshore). FRED's history is onshore CNY, close but not identical: confirm levels on TradingView CNHUSD and the StockTrak quote.")),
-      checkboxInput("invert", "File is quoted the other way round (for EUR, GBP or AUD files only; USD/JPY and USD/CNY, FRED and Alpha Vantage are detected automatically: leave unticked)", FALSE),
-      radioButtons("view", "3. What the view card says", view_label("USDJPY")),
+      checkboxInput("invert", "A loaded EUR, GBP or AUD file is quoted per US dollar (leave unticked for FRED, Alpha Vantage, USD/JPY and USD/CNY: detected automatically)", FALSE),
+      radioButtons("view", "4. What the view card says", view_label("USDJPY")),
+      numericInput("price_now", "5. Today's price (from TradingView or StockTrak; blank = the last close). A CNH/USD or JPY/USD price such as 0.1496 is flipped automatically", NA),
       tags$hr(),
-      textAreaInput("closes", "4a. Only if step 1b is not used: recent daily closes typed by hand. One per line, YYYY-MM-DD price, for each trading day after the last date, from TradingView's daily chart (hover the candle) or StockTrak. CNH/USD prices are flipped automatically", "", rows = 4, placeholder = "2026-11-24 6.6590\n2026-11-25 6.6550"),
-      numericInput("price_now", "4. Today's price (from TradingView or StockTrak; blank = FRED's last close). A CNH/USD or JPY/USD price such as 0.1496 is flipped automatically", NA),
+      textAreaInput("closes", "Only if step 3 fails: recent daily closes typed by hand. One per line, YYYY-MM-DD price, for each trading day after the last date, from TradingView's daily chart (hover the candle) or StockTrak. CNH/USD prices are flipped automatically", "", rows = 3, placeholder = "2026-11-24 6.6590\n2026-11-25 6.6550"),
       numericInput("entry", "Entry price (blank = 50% Fibonacci level)", NA),
       conditionalPanel("input.pair == 'USDCNY'",
         numericInput("fixing", "Today's PBoC fixing (USD/CNY)", NA, step = 0.0001)),
@@ -154,7 +152,7 @@ server <- function(input, output, session) {
   })
   observeEvent(input$csv, fred_path(NULL))
   av_path <- reactiveVal(NULL); av_sym <- reactiveVal(NULL)
-  observeEvent(input$pair, { av_path(NULL); av_sym(NULL) }, ignoreInit = TRUE)
+  observeEvent(input$pair, { av_path(NULL); av_sym(NULL); fred_path(NULL) }, ignoreInit = TRUE)   # a new pair needs its own downloads
   observeEvent(input$av, {
     pair <- input$pair; key <- av_key(input$av_key)
     if (isTRUE(input$av_remember) && nzchar(trimws(input$av_key))) { writeLines(split_keys(input$av_key), AV_KEY_FILE); Sys.chmod(AV_KEY_FILE, "600") }
@@ -178,7 +176,7 @@ server <- function(input, output, session) {
   data <- reactive({
     path <- if (!is.null(fred_path())) fred_path() else if (!is.null(input$csv)) input$csv$datapath else if (!is.null(input$demo) && nzchar(input$demo)) input$demo else NULL
     if (is.null(path) && !is.null(av_path())) path <- av_path()      # Alpha Vantage alone: last 100 daily bars
-    validate(need(!is.null(path), "Download FRED (step 1), get the recent prices (step 1b), load a CSV, or pick a demo file to start."))
+    validate(need(!is.null(path), "Choose the pair (step 1), then download FRED (step 2) and get the recent prices (step 3), or load a CSV or a demo file."))
     tryCatch({
       df <- load_ohlc(path, input$pair, if (isTRUE(input$invert)) TRUE else NA)
       if (!is.null(av_path()) && !identical(path, av_path()))

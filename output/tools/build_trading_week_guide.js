@@ -215,7 +215,7 @@ body.push(...numbered([
 body.push(h2("Before each trade (about 10 minutes)"));
 body.push(...numbered([
   "Read your card: direction, the level that proves it wrong, the next event.",
-  "Run the app (`trading/app/app.R`): pair, **1** Download from FRED, **1b** Get the recent daily prices (Alpha Vantage fills FRED's one-week gap; free key, saved once), **3** the card's direction, **4** today's price from TradingView or StockTrak. Copy the block from the Report tab.",
+  "Run the app (`trading/app/app.R`): follow the sidebar's numbers: **1** pair, **2** Download from FRED, **3** Get the recent daily prices (Alpha Vantage fills FRED's one-week gap; team keys, no setup), **4** the card's direction, **5** today's price from TradingView or StockTrak. Copy the block from the Report tab.",
   "Draw the Fibonacci retracement on TradingView's live chart from the start to the end of the last completed move; the zone is 0.382 to 0.618. Look for a second tool in the zone (an old turning point or EMA 20/50). Take a screenshot (camera icon).",
   "Upload the block, the screenshot and your trade-log CSV to Claude (section 7) and read the verdict. Go ahead only on **Enter** (or a required purchase).",
   "Post the trade in the team chat and check Order History.",
