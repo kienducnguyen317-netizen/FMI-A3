@@ -282,16 +282,30 @@ body.push(p("The website cannot run the app or the log checker. Run those on you
 
 // 7
 body.push(h1("7. Working with Claude"));
-body.push(p("Open a Claude session and paste this, filling in each item (one message):"));
+body.push(p("**Prompt for Claude** (copy, fill in, send as one message):"));
 body.push(note([
-  "1. GitHub link: https://github.com/kienducnguyen317-netizen/FMI-A3 (branch `main`).",
-  "2. \"Skill: fx-ta-analysis. I am member <initials> (kn, tt, nn or pn). Pull main first. Review my open positions from my trade log, if any. Read, edit and push only files named with my initials, straight to main.\"",
-  "3. The block from the app's Report tab (Copy block for Claude), one per pair.",
-  "4. The forecast for the pair, pasted as text (for example the pair note: \"EUR/USD: stay in USD ...\"). Paste the text: a Claude session cannot open the Google Doc.",
-  "5. The TradingView Fibonacci screenshot of the same pair.",
-  "6. The purpose: required purchase (which one: EUR reserve, CNY supplier, JPY lease) or speculative.",
+  "1. GitHub link (https://github.com/kienducnguyen317-netizen/FMI-A3/tree/main)",
+  "2. \u201cSkill: /fx-ta-analysis; I am <initials> (kn/tt/nn/pn); review my open positions (if available); fetch, edit and push files named with my initials only (kn/tt/nn/pn), straight to main\u201d",
+  "3. Copy block for Claude (from the app's Report tab, one per pair)",
+  "4. Forecast card (pair notes pasted as text, eg: EUR/USD: stay in USD \u2026; Claude cannot open the Google Doc)",
+  "5. TradingView Fibonacci screenshot",
+  "6. Buy purpose (Buy for reserve / hedge / speculate)",
 ]));
-body.push(p("Claude reads your trade log from the repository, so you no longer upload the CSV. Go ahead only on **Enter** (or a required purchase). After the fill, say \"Log this trade\" with the confirmation screenshot."));
+body.push(p("7. Go ahead only on **Enter** (or a required purchase)."));
+body.push(p("**After the fill** (same chat, one message):"));
+body.push(note([
+  "1. \u201cLog this trade\u201d",
+  "2. StockTrak confirmation screenshot, or the fill: time, side, amount, price, USD value, fee, order number",
+  "3. Trade note as pasted in StockTrak",
+  "4. Check the row Claude shows and reply \u201cyes\u201d",
+]));
+body.push(p("**Reviewing open positions only** (no new trade):"));
+body.push(note([
+  "1. GitHub link (https://github.com/kienducnguyen317-netizen/FMI-A3/tree/main)",
+  "2. \u201cSkill: /fx-ta-analysis; I am <initials> (kn/tt/nn/pn); review my open positions; fetch, edit and push files named with my initials only (kn/tt/nn/pn), straight to main\u201d",
+  "3. Copy block for Claude for each pair I hold (with the Positions tab filled in)",
+  "4. Forecast card (pair notes as text) and any news since",
+]));
 body.push(table(
   ["You want", "Say"],
   [
