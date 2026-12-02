@@ -299,6 +299,15 @@ body.push(note([
   "3. Trade note as pasted in StockTrak",
   "4. Check the row Claude shows and reply \u201cyes\u201d",
 ]));
+body.push(p("**Reviewing the forecast** (every morning, after each release such as payrolls or the RBA, or when news hits a pair):"));
+body.push(note([
+  "1. GitHub link (https://github.com/kienducnguyen317-netizen/FMI-A3/tree/main)",
+  "2. \u201cSkill: /fx-ta-analysis; I am <initials> (kn/tt/nn/pn); review my forecast for <pair>: check its drivers and triggers against the news below and the team outlook; say Holds / Weakened / Invalidated; if it changed and I agree, add a dated line to my card\u2019s change log; push files named with my initials only (kn/tt/nn/pn), straight to main\u201d",
+  "3. Forecast card (pair notes pasted as text)",
+  "4. What happened since: news headlines, the release result against consensus (eg: payrolls +60K vs +90K expected), the morning fixing for CNY",
+  "5. Copy block for Claude (with the current price), if you want the zone rechecked too",
+]));
+body.push(p("If the forecast is **Invalidated**, make no new trades in its direction and review open positions in that pair next. Required purchases are never sold."));
 body.push(p("**Reviewing open positions only** (no new trade):"));
 body.push(note([
   "1. GitHub link (https://github.com/kienducnguyen317-netizen/FMI-A3/tree/main)",

@@ -49,6 +49,7 @@ If one of the three is missing, work with the other two and say what the missing
 - "Analyse <pair>", a FRED file, or a TradingView screenshot → Phase 0, then Phase 3 if the member has open positions, then Phases 1 and 2, in one reply.
 - A TradingView screenshot with a Fibonacci drawing → check the anchors (low to high for an up-leg, high to low for a down-leg, on completed swing points, not the current bar), the quote direction, and whether a second tool agrees inside 38.2 to 61.8%.
 - "Review my positions" or news about a pair held → Phase 0 and Phase 3 for those pairs.
+- "Review my forecast" (or news, a release result or an invalidation trigger for a pair) → Forecast review below; then Phase 3 for any position in that pair.
 - "I bought / sold ...", "log this trade" or a platform confirmation screenshot → Phase 4 (record and push).
 - "Push", "save my work" or the end of a session → Phase 4, step 4 only.
 - "What's the verdict?" with no new file → answer from the latest rows of `trading/analysis/ta_log_<initials>.csv` and say how old the data is.
@@ -57,6 +58,15 @@ If one of the three is missing, work with the other two and say what the missing
 Research and process support for a university simulation, not investment advice. Say so once per reply, briefly. Never invent prices, levels or news: every figure comes from a FRED file, a TradingView or platform screenshot, or a cited, dated source. Files in `trading/app/demo/` are synthetic: practice only.
 
 ---
+
+## Forecast review (when asked, every morning, after each release, or when a trigger is hit)
+The card's view is the member's own judgement; Claude checks it against evidence and proposes, the member decides.
+1. Read the member's card (`cards/<initials>_<PAIR>.md`, change log included) and the team outlook (`docs/ASM3_pair_outlook_*.md`, latest date) for the pair.
+2. Check each driver, catalyst and "what would prove the view wrong" trigger against what the member supplies (news, release actual against consensus, the fixing, today's price) and, if web search is available, primary sources dated today. Never invent a figure; mark anything unverified.
+3. Verdict for the forecast: **Holds** (no trigger hit, drivers unchanged), **Weakened** (a driver turned or a trigger is close: smaller size, tighter stops, no adds), or **Invalidated** (a trigger was hit: no new trades in the card's direction; Phase 3 closes speculative positions in that pair; required purchases are never sold).
+4. Expectation and surprise: say whether the latest release was a surprise against what was priced, and in which direction for the currency.
+5. If the view changed and the member agrees, append one dated line to the card's change log (date and time ICT, the change, the reason and source); never edit an earlier line. Push as in Phase 4, step 4.
+6. End with a short table: driver, status (unchanged / turned / unverified), source and date; then the forecast verdict and what it means for open and planned trades.
 
 ## Phase 0 - Card, calendar and data check
 1. Read the member's card for the pair (`cards/<initials>_<PAIR>.md`), including its change log. Record the card ID, the direction for the non-USD currency (`foreign_up` or `foreign_down`), the invalidation level and the dated catalysts.
