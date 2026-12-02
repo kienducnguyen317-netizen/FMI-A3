@@ -224,7 +224,7 @@ body.push(h2("Morning (before 08:30)"));
 body.push(...numbered([
   "Pull the latest work: open your branch (`<name>/trading`) and pull `main` (GitHub Desktop: Fetch origin, then Branch, Update from default branch).",
   "Check the PBoC fixing (CNY) and the day's events in section 8. If a release is due within 30 minutes, wait.",
-  "Review open positions: the app's Positions tab, or a Claude session (section 7).",
+  "Review open positions (see \"Reviewing open positions\" below).",
 ]));
 body.push(h2("Before each trade (about 10 minutes)"));
 body.push(...numbered([
@@ -240,6 +240,14 @@ body.push(...numbered([
   "Tell Claude: \"Log this trade\" with the confirmation screenshot or the fill (time, side, amount, price, USD value, fee, order number). Check the row it shows and say yes.",
   "Claude runs the log checker and pushes your files to your branch. Open the pull request from the link (at least daily and after every class); the integrator merges.",
   "Agree who watches the stop and target, and until when. If the platform has no stop order, that person closes it by hand.",
+]));
+body.push(h2("Reviewing open positions"));
+body.push(p("**When:** every morning after the 08:15 fixing; within 15 minutes after any release a position was held through (US jobs Fri 4 Dec 20:30; China trade about 10:00 and the RBA 10:30 on Tue 8 Dec); whenever the price nears a stop or a target; and a **final review by 11:00 on Tue 8 Dec**, so every exit is placed well before trading ends at 12:00."));
+body.push(...numbered([
+  "In the app, for each pair you hold: steps 1 to 4 as before, then **5 Get the current price now**. Open the **Positions** tab and enter each open position from your trade log: entry, stop, target and tickets. Tick **card still valid** only if the forecast has not changed, and **stop already at entry** if it has been moved. Copy the block from the Report tab (it now includes the position figures).",
+  "Send Claude: (1) the Report block for each pair held; (2) your trade-log CSV, so Claude reads the open rows; (3) the forecast card or pair note, with any news since; (4) your GitHub branch; (5) \"Skill: /fx-ta-analysis; review my open positions; push directly to my branch\".",
+  "Act on the verdict for each position. The first rule that matches wins: **Close** (stop reached or forecast no longer valid), **Take profit** (target reached: sell half, stop to entry), **Trim** (at least 1R up and RSI stretched: sell a third, stop to entry), **Move stop to entry** (at least 1R up), **Add** (back in the zone with confluence, within the loss limit: one ticket), or **Hold**.",
+  "Every Close, Take profit, Trim and Add is a transaction: place it on StockTrak with its trade note (`closes SPEC n` or `adds to SPEC n`), then \"Log this trade\" as above. A stop is never moved further away, and required (PRIMARY) holdings are never sold.",
 ]));
 body.push(h2("End of day"));
 body.push(...numbered([
