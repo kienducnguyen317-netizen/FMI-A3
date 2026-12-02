@@ -24,11 +24,14 @@ av_symbols <- function(pair) {
 av_url <- function(from, to, key) sprintf("https://www.alphavantage.co/query?function=FX_DAILY&from_symbol=%s&to_symbol=%s&outputsize=compact&datatype=csv&apikey=%s", from, to, key)
 # Several keys may be given (typed separated by commas or spaces, one per line in the key file, or comma-separated in
 # the environment variable); the next key is tried when one reaches its daily limit.
-split_keys <- function(x) { k <- trimws(unlist(strsplit(paste(x, collapse = ","), "[,;[:space:]]+"))); unique(k[nzchar(k)]) }
+split_keys <- function(x) { x <- x[!grepl("^\\s*#", x)]; k <- trimws(unlist(strsplit(paste(x, collapse = ","), "[,;[:space:]]+"))); unique(k[nzchar(k)]) }
+# Team keys shared in the repository (author decision, 2 Dec 2026): used only when no key is typed or saved locally.
+AV_TEAM_FILES <- c("../alphavantage_keys.txt", "trading/alphavantage_keys.txt", "../../trading/alphavantage_keys.txt")
 av_key <- function(typed = "") {
   if (nzchar(trimws(typed))) return(split_keys(typed))
   k <- Sys.getenv("ALPHAVANTAGE_API_KEY"); if (nzchar(k)) return(split_keys(k))
   if (file.exists(AV_KEY_FILE)) return(split_keys(readLines(AV_KEY_FILE, warn = FALSE)))
+  for (f in AV_TEAM_FILES) if (file.exists(f)) return(split_keys(readLines(f, warn = FALSE)))
   character()
 }
 # A reply that is JSON instead of CSV carries the service's message (rate limit, bad key, unknown symbol).

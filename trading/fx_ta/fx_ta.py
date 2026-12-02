@@ -126,9 +126,13 @@ def av_symbols(pair):
     return [("USD", "CNH"), ("USD", "CNY")] if pair == "USDCNY" else [(pair[:3], pair[3:])]   # StockTrak trades CNH
 
 
+AV_TEAM_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "alphavantage_keys.txt")  # shared team keys
+
+
 def split_keys(x):
     if isinstance(x, (list, tuple)):
         x = ",".join(x)
+    x = "\n".join(l for l in str(x or "").splitlines() if not l.strip().startswith("#"))
     out = []
     for k in re.split(r"[,;\s]+", x or ""):
         if k and k not in out:
@@ -144,6 +148,9 @@ def av_key(typed=""):
         return split_keys(os.environ["ALPHAVANTAGE_API_KEY"])
     if os.path.exists(AV_KEY_FILE):
         with open(AV_KEY_FILE, encoding="utf-8") as f:
+            return split_keys(f.read())
+    if os.path.exists(AV_TEAM_FILE):
+        with open(AV_TEAM_FILE, encoding="utf-8") as f:
             return split_keys(f.read())
     return []
 

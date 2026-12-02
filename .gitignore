@@ -7,4 +7,3 @@ node_modules/
 
 # API keys never go in the repository
 .alphavantage_key
-*.key

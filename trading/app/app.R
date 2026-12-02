@@ -61,7 +61,7 @@ ui <- fluidPage(
       p(class = "small", "Fed H.10 noon rates, one per day, updated weekly. Needs internet; the file is also saved to trading/charts/ if the app runs inside the repository."),
       uiOutput("fred_link"),
       tags$b("1b. Fill FRED's one-week gap automatically (Alpha Vantage, free key)"),
-      passwordInput("av_key", "Alpha Vantage key(s), separated by commas: the next is used when one reaches its daily limit (blank = the keys saved on this computer)", ""),
+      passwordInput("av_key", "Alpha Vantage key(s), separated by commas (blank = keys saved on this computer, else the team keys in trading/alphavantage_keys.txt)", ""),
       checkboxInput("av_remember", "Remember the key(s) on this computer (home folder, never the repository)", FALSE),
       actionButton("av", "Get the recent daily prices"),
       uiOutput("av_status"),
