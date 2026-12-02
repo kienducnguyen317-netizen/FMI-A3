@@ -7,7 +7,7 @@
 | Card ID | KN-USDCNY-v1 |
 | Written (date, time ICT) | 1 December 2026 (draft); author confirms before the reset, 8 a.m. Wed 2 December |
 | Data as at | FRED H.10 (DEXCHUS) 23 Nov 2026, 6.6643 (evidence log E01b, VERIFIED); AI sessions cite later data to 30 Nov *(AI, unverified)* |
-| View horizon | Trading window (to the end of the team's Week 7 class) and the 3-month ASM2 horizon |
+| View horizon | Trading window (to the end of the team's Week 7 class, Tue 8 Dec) and the 3-month ASM2 horizon |
 | ASM2 link | Author's own ASM2 repository, Task 2 forecast (USD/CNY) and its AI evidence; no text copied here |
 | AI tools used for this card | Claude Sonnet 5.5 and ChatGPT (Thinking) for the forecast; Claude Code (Opus 5.5) condensed them into this card (`docs/ai_use_ledger.md`) |
 
@@ -38,8 +38,8 @@ Where they differ: Claude ranks the daily fix first, ChatGPT ranks exporters' co
 | Event | Date and time (ICT) | Expected | Why it matters for this pair |
 |---|---|---|---|
 | PBoC daily fix | Every trading day, about 08:15 | Fix stays weaker than models; watch the spot-fix gap | A fix set lower (stronger CNY) confirms the view; a weaker fix or a shrinking gap is the first warning |
-| FOMC decision | About 02:00 Thu 10 Dec *(confirm on the Fed calendar)* | [EVIDENCE NEEDED: market pricing] | A hawkish surprise lifts the dollar and USD/CNY |
-| US CPI (Nov) | 20:30 Thu 10 Dec *(confirm on the BLS schedule)* | [EVIDENCE NEEDED: consensus] | High CPI lifts the dollar |
+| FOMC decision (after trading ends on 8 Dec; positioning only) | About 02:00 Thu 10 Dec | [EVIDENCE NEEDED: market pricing] | A hawkish surprise lifts the dollar and USD/CNY |
+| US CPI (Nov) (after trading ends) | 20:30 Thu 10 Dec (BLS schedule) | [EVIDENCE NEEDED: consensus] | High CPI lifts the dollar |
 | After the window: SAFE Nov FX settlement data (mid-Dec); truce expiry 10 Jan 2027 | — | — | ASM2 horizon only; not traded on |
 
 ## 5. FX theory used, and where it may fail
@@ -72,3 +72,4 @@ CIP 3-month forward about 6.6167 (−0.71% from spot; US bill 4.18% discount, 4.
 | Date and time (ICT) | Change of view or rule | Reason and dated source |
 |---|---|---|
 | 1 Dec 2026 | v1 drafted: CNY stronger, modestly; central 6.64 (3 months) | Two AI forecasts (Claude Sonnet 5.5, ChatGPT Thinking) agree on the centre; FRED DEXCHUS 23 Nov 6.6643 (E01b) |
+| 2 Dec 2026 | No change of view. Trading ends with the class on Tue 8 Dec, so the FOMC and US CPI fall after the window: they matter only as positioning; the in-window catalysts are the daily fixing and the US jobs report (4 Dec, 20:30) | Author, 2 Dec (class day); BLS CPI schedule |

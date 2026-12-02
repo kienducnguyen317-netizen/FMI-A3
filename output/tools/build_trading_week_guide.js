@@ -123,7 +123,7 @@ function note(lines) {
 const body = [];
 body.push(new Paragraph({ spacing: { before: 0, after: 60 }, children: [new TextRun({ text: "BAFI3182 ASM3", font: FONT, size: 20, color: "595959", bold: true })] }));
 body.push(new Paragraph({ spacing: { before: 0, after: 80 }, children: [new TextRun({ text: "Trading week guide", font: FONT, size: 40, bold: true, color: NAVY })] }));
-body.push(p("Wednesday 2 December to the end of our Week 7 class. The short version of the team plan (`docs/ASM2_ASM3_team_plan.docx`) for use at the screen: rules, the daily workflow, the event calendar and what to ask Claude. Values marked **proposed** are the plan's proposals until the team agrees them (decisions D1 to D8). Where this guide and the plan differ, the plan and the brief win.", { run: { size: 20, color: "595959" }, after: 160 }));
+body.push(p("Wednesday 2 December to the end of our Week 7 class on Tuesday 8 December (class end time to confirm): about five trading days. The short version of the team plan (`docs/ASM2_ASM3_team_plan.docx`) for use at the screen: rules, the daily workflow, the event calendar and what to ask Claude. Values marked **proposed** are the plan's proposals until the team agrees them (decisions D1 to D8). Where this guide and the plan differ, the plan and the brief win.", { run: { size: 20, color: "595959" }, after: 160 }));
 
 // 1
 body.push(h1("1. The week at a glance"));
@@ -134,8 +134,8 @@ body.push(table(
     ["Thu 3 Dec", "Required purchases continue. Speculative trades only in a zone", "Fixing 08:15"],
     ["Fri 4 Dec", "Finish the required purchases (second EUR ticket after the jobs report). Cut or close what you do not want to hold through the release", "US jobs report 20:30"],
     ["Sat 5 to Sun 6 Dec", "Review the week: P&L by script, cards still valid? Plan Week 7", "None"],
-    ["Mon 7 to Wed 9 Dec", "Trade from the cards. AUD idea waits for the RBA. Before 02:00 Thu, decide what to hold through the FOMC", "RBA Tue 10:30; FOMC about 02:00 Thu"],
-    ["Thu 10 to Fri 11 Dec", "Review after the FOMC and CPI. Last trades well before our class ends; trading ends at the end of the class (interviews in class)", "US CPI Thu 20:30"],
+    ["Mon 7 Dec", "Last full trading day: reach the speculative count (at least 15, aim 18). Decide what stays open into Tuesday", "Fixing 08:15"],
+    ["Tue 8 Dec", "Last trades well before our class ends; the AUD idea trades the RBA only if the class ends after 10:30. Trading ends at the end of the class (interviews in class)", "RBA 10:30"],
     ["Right after the class", "Final exports of Trade Notes and Transaction history, unchanged, to `data/exports/`", "Choose the one event (D5)"],
   ],
   [1700, 5638, 2300],
@@ -149,7 +149,7 @@ body.push(...bullets([
   "**Deal limits per ticket:** CNY (CNH) 100,000 to 500,000; JPY 5 million to 15 million; EUR 10,000 to 50,000; GBP 10,000 to 50,000; AUD 10,000 to 100,000. One ticket normally uses the maximum.",
   "**Fee:** assume USD 10 per ticket each way until the lecturer confirms.",
   "**A trade note on every transaction,** including required purchases and every close, written in the platform's Trade Notes box before Place Order. The Trade Notes export is a submitted file.",
-  "**At least 15 speculative trades; aim for 18.** Never place a trade only to reach the count.",
+  "**At least 15 speculative trades; aim for 18.** With about five trading days that is three to four a day across the team, so start on Wednesday. Never place a trade only to reach the count.",
   "**Loss limits (proposed):** USD 10,000 per idea; USD 25,000 for all speculation (then stop and review as a team). JPY exposure at most 15% of the account including the required yen; any other currency at most 10%; net USD short at most 15%.",
   "**Every trade has its stop and target written before the click.** A stop is never moved further away.",
   "**No chasing:** buy only inside the zone. No new position in the 30 minutes before a scheduled release unless the card says why.",
@@ -177,7 +177,7 @@ body.push(table(
     ["T1 CNY (USD/CNY card, KN)", "CNY stronger, modestly", "2 tickets of CNH 500,000", "Only on a pull-back into the zone; the old 23 Nov zone is stale, so redraw on the current chart"],
     ["T2 JPY", "Yen stronger (USD/JPY lower)", "4 tickets of JPY 15m", "Scale in on USD/JPY strength near 160; one stop for the whole idea; take profit in steps on a sharp fall"],
     ["T3 EUR", "Modestly long EUR; trade US data surprises", "6 tickets of EUR 50,000", "Small start; add or cut after each US release by its surprise against consensus"],
-    ["T4 AUD", "The RBA surprise, either way", "3 tickets of AUD 100,000", "No position before Tue 8 Dec 10:30; trade the surprise afterwards; exit within the window"],
+    ["T4 AUD", "The RBA surprise, either way", "3 tickets of AUD 100,000", "No position before Tue 8 Dec 10:30; trade the surprise only if our class ends after 10:30, and exit before it ends; otherwise drop T4"],
     ["Reserve", "New idea after new information (for example GBP)", "USD 250,000", "Released only by team agreement, recorded in the decisions log"],
   ],
   [2000, 2300, 1900, 3438],
@@ -251,7 +251,7 @@ body.push(p("Claude never places trades and never logs from memory: it records o
 
 // 8
 body.push(h1("8. Event calendar"));
-body.push(p("Check the consensus and market pricing the day before each event; the expected column was gathered on 2 December. Write the actual against the expected straight after each release, with a screenshot of the price at that time: this is the evidence for the event we analyse (D5). Which events count depends on our class day: trading ends at the end of the class."));
+body.push(p("Check the consensus and market pricing the day before each event; the expected column was gathered on 2 December. Write the actual against the expected straight after each release, with a screenshot of the price at that time: this is the evidence for the event we analyse (D5). Trading ends with our class on Tue 8 Dec, so only the US jobs report, the RBA (if the class ends after 10:30) and unscheduled events can be the analysed event. The FOMC and CPI come after; they matter only as what the market was positioning for."));
 body.push(table(["Event", "When (ICT)", "In our window?", "Expected (as at 2 Dec)", "What would surprise"], EVENTS, [1750, 1250, 1250, 2700, 2688]));
 body.push(spacer(60));
 body.push(p("**Unscheduled risks, any day:** Japanese intervention near USD/JPY 160 (warnings three times in 2026, joint US and Japan intervention in the summer; no position against the yen near 160 without a stop); China's Politburo meeting and Central Economic Work Conference (early to mid December, dates not announced) and China's November trade and CPI data (dates to check)."));

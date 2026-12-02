@@ -157,7 +157,7 @@ body.push(...bullets([
   "**New to trading? Read Appendix C first, then follow Appendix D.** Appendix C explains currency pairs, buying and selling, profit and loss, stops and targets, and the chart tools, with worked examples. Appendix D is the step-by-step guide from view card to logged trade, including setting up R, the app and TradingView.",
   "**A proposed strategy is ready to discuss.** Section 6 pitches a hedging block for the three required purchases (about 13.5% of the account), two to four macro theses (CNY, JPY, EUR, and an AUD event trade) capped at about a fifth of the account, and USD cash for the rest, with loss limits and exposure caps.",
   "**Marks reward process, not profit.** The lecturer's Trading FAQ says marks go to research quality, justified decisions, a consistent strategy and critical reflection. A weak result with a documented, sound strategy can still score well.",
-  "**The trading window is short and fixed.** Official performance starts at the platform reset (8 a.m. Wednesday 2 December in the lecturer's example, **to confirm**) and ends at the end of our own Week 7 class. The significant event we analyse must fall inside that window.",
+  "**The trading window is short and fixed.** Official performance starts at the platform reset (8 a.m. Wednesday 2 December in the lecturer's example, **to confirm**) and ends at the end of our own Week 7 class on **Tuesday 8 December** (class end time to confirm): about five trading days. The significant event we analyse must fall inside that window, so the FOMC and US CPI (10 December) are out.",
   "**Submission target: Thursday 17 December**, one day before the deadline. ASM3 needs three files: the report, the Trade Notes export and the Transaction history export. A missing export costs 20% of the total score.",
 ]));
 body.push(spacer(60));
@@ -170,7 +170,7 @@ body.push(table(
     ["3", "Roles: integrator, data and evidence owner, referencing owner (section 9)", "One writer per file keeps the repository clean"],
     ["4", "Accept or change the strategy and allocation pitch (section 6), then settle D1 to D8 (section 7)", "They must be fixed before the first official trade"],
     ["5", "Questions to send the lecturer (section 7)", "Several answers change the word count, the fee arithmetic and the trade count"],
-    ["6", "Our Week 7 class day and time", "It decides which scheduled events fall inside our window"],
+    ["6", "Our Week 7 class end time on Tue 8 Dec", "Decides whether the RBA decision (10:30) falls inside our window"],
   ],
   [500, 5000, 4138],
 ));
@@ -332,8 +332,8 @@ body.push(table(
   ["Thesis", "View and macro case", "Theory, and where it may fail", "Catalysts in the window", "Trade plan"],
   [
     ["T1 CNY (USD/CNY)", "CNY has firmed since September, but the PBoC appears to lean against further strength through the fixing; Chinese inflation is low (0.7%) and the rate gap with the US favours the dollar. Expect a narrow, managed range rather than a trend.", "Managed exchange rate and intervention. Fails if the PBoC changes its tolerance (a sharp move in the fixing or the counter-cyclical factor).", "Daily fixing about 08:15 ICT", "Small: fade moves far from the fixing, close within days. Its main use is timing the CNY primary tickets."],
-    ["T2 JPY (USD/JPY lower)", "USD/JPY sits near 159 to 160, a level the press calls the intervention line; the BoJ is guiding to more hikes while the US hike is priced. Upside for USD/JPY looks limited and the downside is abrupt (intervention, carry unwind as in August 2024).", "Interest differentials and carry favour USD/JPY higher, which is the risk to this view; carry is negatively skewed (Daniel, Hodrick and Lu 2017; BIS Bulletin No. 90). Fails if US data surprise strongly upward.", "US jobs (4 Dec), FOMC (10 Dec), US CPI (10 Dec), official comments on the yen", "Scale in over two to four tickets on strength in USD/JPY; one stop for the whole thesis; take profit in steps on a sharp fall."],
-    ["T3 EUR (EUR/USD)", "Euro inflation (4.0%) is above US inflation (3.7%) and an ECB hike is widely expected for 17 December, after a 5% fall in EUR/USD. Lean modestly long EUR, but trade mainly the US data surprises.", "Relative interest rates and expectations: a hike that is already priced should not move the rate. Fails if the US surprises hawkishly or euro-area fiscal risk returns.", "US jobs (4 Dec), US CPI (10 Dec), ECB speakers and the November flash HICP", "Small starting position; add or cut after each US release according to surprise against consensus; close event positions within a day or two."],
+    ["T2 JPY (USD/JPY lower)", "USD/JPY sits near 159 to 160, a level the press calls the intervention line; the BoJ is guiding to more hikes while the US hike is priced. Upside for USD/JPY looks limited and the downside is abrupt (intervention, carry unwind as in August 2024).", "Interest differentials and carry favour USD/JPY higher, which is the risk to this view; carry is negatively skewed (Daniel, Hodrick and Lu 2017; BIS Bulletin No. 90). Fails if US data surprise strongly upward.", "US jobs (4 Dec), official comments on the yen; positioning before the FOMC (10 Dec, after our window)", "Scale in over two to four tickets on strength in USD/JPY; one stop for the whole thesis; take profit in steps on a sharp fall."],
+    ["T3 EUR (EUR/USD)", "Euro inflation (4.0%) is above US inflation (3.7%) and an ECB hike is widely expected for 17 December, after a 5% fall in EUR/USD. Lean modestly long EUR, but trade mainly the US data surprises.", "Relative interest rates and expectations: a hike that is already priced should not move the rate. Fails if the US surprises hawkishly or euro-area fiscal risk returns.", "US jobs (4 Dec), ECB speakers and the November flash HICP", "Small starting position; add or cut after each US release according to surprise against consensus; close event positions within a day or two."],
     ["T4 AUD (AUD/USD)", "The RBA hiked in November but dropped its tightening bias; a pause is expected in December.", "Expectations and surprise: only the gap between the decision or guidance and what was priced moves the rate.", "RBA, Tue 8 Dec, 10:30 ICT (only if our class ends after it)", "No position before the decision; trade the surprise afterwards with up to three tickets; exit within the window."],
   ],
   [1200, 2700, 2200, 1500, 2038],
@@ -464,7 +464,7 @@ body.push(h2("7.2 Questions for the lecturer (send tonight)"));
 body.push(table(
   ["Q", "Question", "What it changes"],
   [
-    ["Q1", "Does trading end at the end of our own Week 7 class or on Friday of Week 7? Must positions be closed?", "The length of the window and the event choice"],
+    ["Q1", "Trading ends with our Week 7 class on Tue 8 Dec (author, 2 Dec): at the class end time or at a set time? Must positions be closed?", "The length of the window and the event choice"],
     ["Q2", "Do the Executive Summary, the peer review statement and compact tables count in the 1,000 words?", "The whole word budget"],
     ["Q5", "Is there a separate interview rubric (the rubric file is labelled A3a)?", "Interview preparation"],
     ["Q6", "Which referencing style is required?", "Every citation"],
@@ -489,7 +489,7 @@ body.push(table(
     ["Wed 2 Dec, 08:00 (to confirm)", "Reset", "Account returns to USD 5,000,000 and official performance starts. First PBoC fixing about 08:15. Primary tickets placed according to D2.", "First exports taken; trades logged and noted"],
     ["Wed 2 to Fri 4 Dec (Week 6)", "Trade and log", "Trade from the cards. Daily: pull main, log trades, run the log checker, export to `data/`. Fri 4 Dec 20:30: US Employment Situation (November). Any change of view goes in the card's change log. Fit ASM2 Task 1 (chart, three movements) into gaps.", "Daily export; log matches platform"],
     ["Sat 5 to Sun 6 Dec", "Review", "Check whether the platform accepts weekend orders. Review the week: P&L by script, what changed, what the cards now say. Draft ASM2 Task 1 and journal entries.", "Cards updated; Week 7 plan agreed"],
-    ["Mon 7 to Fri 11 Dec (Week 7)", "Trade and interview", "Tue 8 Dec 10:30: RBA decision. About 02:00 Thu 10 Dec: FOMC statement (Wed 9 Dec, 2 p.m. ET). Thu 10 Dec 20:30: US CPI (November). Trading ends at the end of our Week 7 class, where the individual interviews also take place.", "Positions managed throughout; evidence kept"],
+    ["Mon 7 to Tue 8 Dec (Week 7)", "Trade and interview", "Mon 7 Dec: last full trading day; finish the speculative count. Tue 8 Dec 10:30: RBA decision. Trading ends at the end of our Week 7 class on Tue 8 Dec, where the individual interviews also take place. The FOMC (02:00 Thu 10 Dec) and US CPI (Thu 10 Dec 20:30) fall after trading ends.", "Positions managed throughout; evidence kept"],
     ["Right after the class ends", "Lock the evidence", "The data owner exports Trade Notes and Transaction history untouched to `data/` and saves screenshots of the event window. P&L, return and costs are computed by script. Apply D5 to choose the event.", "Both exports saved; evidence-log rows for every number"],
     ["Sat 12 to Sun 13 Dec", "Draft", "Members supply their strategy and event inputs. The integrator drafts Trading Strategy and Performance Evaluation, then the Executive Summary and Conclusion. Nothing is cited until the source is read.", "Draft v1 with word count both ways"],
     ["Mon 14 to Tue 15 Dec", "Edit", "One-voice edit by the whole team; two-way citation check; word count. Each member finalises ASM2: refresh data, state an as-at date, keep the original forecast as v1 and show later changes as dated revisions.", "Report within 1,000 words; ASM2 drafts complete"],
@@ -516,7 +516,7 @@ body.push(table(
   [1500, 2700, 2719, 2719],
 ));
 body.push(spacer(40));
-body.push(p("Write each actual against the expected straight after the release, with a screenshot of the price at the time, so the event chosen under D5 has dated evidence. A Tuesday daytime class can use the US jobs report and, if it ends after 10:30, the RBA decision. A Wednesday daytime class adds nothing. A Thursday daytime class can use the FOMC but not CPI. A Friday class can use all four. Our class day therefore shapes which event we can analyse, and we should pick our theses with that in mind."));
+body.push(p("Write each actual against the expected straight after the release, with a screenshot of the price at the time, so the event chosen under D5 has dated evidence. Our trading ends with our class on Tuesday 8 December, so the candidate events are the US jobs report (Fri 4 Dec) and, if the class ends after 10:30, the RBA decision, plus any unscheduled event (a PBoC fixing surprise or Japanese intervention). The FOMC and US CPI fall after trading ends: they can be discussed as what the market was positioning for, not as the analysed event."));
 
 // 9 Roles
 body.push(spacer(80));

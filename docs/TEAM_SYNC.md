@@ -17,7 +17,7 @@ Git does not sync live. Work reaches everyone through **main** on GitHub: each p
 | `<name>/<topic>` (optional, for a side task) | One member | Merge the same day |
 | `claude/...` (created by a Claude session) | The member who started the session | Open a pull request at the end of the stage; the member who ran it checks it before merging |
 
-Trading window (2 to 11 December): merge each member's trade log to main at least once a day and at the end of every class.
+Trading window (2 to 8 December, ending with our Week 7 class): merge each member's trade log to main at least once a day and at the end of every class.
 
 ## Who writes which file (one writer per file)
 | File or folder | Writer | Others |
