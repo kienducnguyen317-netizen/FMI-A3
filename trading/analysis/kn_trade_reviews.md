@@ -39,3 +39,15 @@ The StockTrak Transaction History (`data/screenshots/kn_20261202_1925_StockTrak_
 ## 2026-12-02 19:55: correction: the EUR buy zone cited for KN-001 and KN-002 is void
 
 The first EUR entry, the 19:40 correction and the trade-log rows KN-001 and KN-002 cite the buy-EUR zone 1.08245 to 1.10855 (10:10 zone report, `trading/analysis/ta/EURUSD_20261202.md`). That run used the setting "EUR stronger" with no card, and the EUR card (KN-EURUSD-v1, 17:55) records the zone as void. The two tickets were PRIMARY and did not need a zone: their reason is the case 5 reserve and the team plan's timing. "Entry quality" in the first entry is therefore withdrawn as a zone judgement. What stands: RSI(14) 27.9 and EMA20 below EMA50 (these do not depend on the view setting) show the euro was already falling and stretched when the tickets were bought. The trade-log rows are left unchanged (append only); this entry is the correction.
+
+## 2026-12-02 21:15: correction notes added on the platform (KN-001, KN-002)
+
+Source: Trade Notes export `data/exports/TradeNotes_12_1_2026_1.csv` (NoteCreateDate in US Eastern time; ICT = ET + 12 h). Notes added on the shared account between 21:08 and 21:12 ICT:
+
+| Trade | Note added (ICT) | Text (as exported) | State |
+|---|---|---|---|
+| KN-001 (10:17) | 21:08:14 | "PRIMARY 1/5 (EUR reserve, local currency, case 5) ... fill 1.08542 ... Entry: no zone (PRIMARY); RSI 27.9 and EMA20 below" | Correct fill, time and reason; the text is cut at 300 characters (the four-line version was pasted); no CORRECTION prefix |
+| KN-002 (10:18) | 21:08:32 | Four-line version, cut at "same conditi" | Superseded by the 21:09:56 note |
+| KN-002 (10:18) | 21:09:56 | "PRIMARY 2/5 EUR reserve (case 5) \| BUY EUR 50,000 vs USD \| 2026-12-02 10:18 ICT \| fill 1.08527 \| Why: 2nd ticket bought before payrolls vs plan of 1; last 3 (EUR 135k) after payrolls, by 7 Dec \| No zone (PRIMARY)" | Correct; no CORRECTION prefix |
+
+The same session added the corrected notes for NN-001 (21:10:36), TT-002 (21:11:25) and TT-004 (21:11:47); they match the texts drafted for nn and tt, without the CORRECTION prefix; nn and tt record them in their own files. On every corrected trade the most recent note (latest NoteCreateDate) is the correct one, so the report can state that the latest note on a trade stands. The trade-log rows KN-001 and KN-002 are unchanged (append only).
