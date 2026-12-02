@@ -265,6 +265,24 @@ body.push(...numbered([
   "**Tomorrow's plan in one line** in the team chat: the required purchases left, the events, and which zones each member is watching.",
 ]));
 
+body.push(h2("Doing the Git steps on the GitHub website (no install)"));
+body.push(p("Everything above can be done at `github.com/kienducnguyen317-netizen/FMI-A3` in a browser. Always check the **branch menu** (top left of the file list) shows **your** branch, `<name>/trading`, before you change anything."));
+body.push(table(
+  ["Step", "On the GitHub website"],
+  [
+    ["Get everyone's latest work (morning)", "If your pull request is open and GitHub says the branch is out of date, click **Update branch** on the pull request. Otherwise: **Pull requests, New pull request**, set **base: `<name>/trading`** and **compare: `main`**, **Create pull request**, then **Merge pull request, Confirm**. This copies `main` into your branch."],
+    ["Upload files (screenshots, Report blocks, exports)", "Switch to your branch, open the folder (for example `data/screenshots/`), **Add file, Upload files**, drag the files in, write a message such as `kn: screenshots 2 Dec`, choose **Commit directly to the `<name>/trading` branch**, **Commit changes**."],
+    ["Add a row to your trade log", "Better through Claude (\"Log this trade\"). By hand: open `trade-log/<initials>.csv` on your branch, click the **pencil** (Edit), add the new row at the **end** only, **Commit changes** to your branch. Never change an earlier row."],
+    ["Add a line to a card's change log", "Open `cards/<initials>_<PAIR>.md` on your branch, pencil, add the dated line at the end of the change-log table, **Commit changes**."],
+    ["Open a pull request (first push of the day)", "**Pull requests, New pull request**, **base: `main`**, **compare: `<name>/trading`**, **Create pull request**. Or use the yellow **Compare & pull request** banner. One open pull request per branch; later commits join it automatically."],
+    ["Merge (integrator)", "Open each member's pull request, check **Files changed** (only that member's files), then **Merge pull request, Confirm merge**. If it says there are conflicts, ask the member first."],
+    ["Check what changed", "**Commits** (clock icon above the file list) on your branch, or the pull request's **Files changed** tab."],
+    ["Download the latest version (app users without Git)", "On `main`: **Code, Download ZIP**, unzip to a new folder; copy your own files out of the old folder first."],
+  ],
+  [2600, 7038],
+));
+body.push(p("The website cannot run the app or the log checker. Run those on your computer, or ask Claude in a session."));
+
 // 7
 body.push(h1("7. Working with Claude"));
 body.push(p("Open a Claude session on the repository and start with: \"Read CLAUDE.md and STATUS.md. Fetch and merge origin/main first. I am member <initials>.\" Upload three things together: the **zone report block** (app Report tab, Copy), the **TradingView screenshot** of the same pair, and **your trade-log CSV**. At your first official run Claude creates the CSV, empty; after that, keep using the copy from your branch."));
