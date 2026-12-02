@@ -213,6 +213,8 @@ Reason for timing: card expects CNY strength, so buying early fixes the USD cost
 Rules for every note: written at the time of the trade, never reconstructed later; fill and time from the platform; every claim the report will make about the trade must be traceable to this note.
 
 ## Log (memory between sessions)
+
+Every verdict, Wait and Skip included, gets one `ta_log_<initials>.csv` row. In addition, write a dated entry in `trading/analysis/<initials>_trade_reviews.md` (create it from `_trade_reviews_template.md` if missing) for every trade placed and for no-trade decisions that matter: a delayed required purchase, an avoided chase, a position held or skipped around a release, or a forecast weakened or invalidated. Never edit an earlier entry.
 After each analysed pair, append one row to `trading/analysis/ta_log_<initials>.csv` (create it from `trading/analysis/ta_log_template.csv` if missing; append only; one writer per file):
 `date_ict,time_ict,member,pair,card_id,view,data_file,last_bar,last_close,trend,atr14,rsi14,zone_low,zone_high,tools,entry,stop,target,rr,verdict,report_file,note`
 Leave a field empty rather than guess. Commit with `<initials>: TA <PAIR> <date>` and push as in Phase 4, step 4.
