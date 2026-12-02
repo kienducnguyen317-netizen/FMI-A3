@@ -107,7 +107,7 @@ ui <- fluidPage(
                           checkboxInput("pos_card", "My card still supports this position", TRUE)),
                    column(4, uiOutput("pos_verdict"))),
                  tags$hr(), h4("Or load your trade-log file to review every open position in this pair"),
-                 fileInput("pos_log", NULL, accept = ".csv", placeholder = "trade-log/<initials>.csv"),
+                 fileInput("pos_log", NULL, accept = ".csv", placeholder = "trading/trade-log/<initials>.csv"),
                  tableOutput("pos_table"),
                  p(class = "small", "Rules: Close if the stop is reached or the card no longer supports the trade; Take profit (half) at the target; Trim (a third) when in profit by 1R or more and RSI is stretched in your favour; Move stop to entry at 1R; Add one ticket only when price is back inside the zone, the card holds, the stop stays where it is and the thesis loss stays within USD 10,000 (planned scaling, never averaging down a losing idea). A stop is never moved further away.")),
         tabPanel("Zones", br(), DTOutput("zones")),
@@ -313,7 +313,7 @@ server <- function(input, output, session) {
     req(input$pos_log); r <- res()
     tl <- utils::read.csv(input$pos_log$datapath, stringsAsFactors = FALSE, check.names = FALSE)
     need <- c("id", "pair", "side", "deal_ccy", "amount", "price", "stop", "target", "status")
-    validate(need(all(need %in% names(tl)), "This does not look like a trade-log file (see trade-log/README.md)."))
+    validate(need(all(need %in% names(tl)), "This does not look like a trade-log file (see trading/trade-log/README.md)."))
     tl <- tl[toupper(tl$status) == "OPEN" & gsub("[^A-Z]", "", toupper(tl$pair)) == r$pair & toupper(tl$deal_ccy) == r$foreign, ]
     validate(need(nrow(tl) > 0, paste("No OPEN positions in", r$pair, "in this file.")))
     price <- if (!is.na(input$pos_price)) input$pos_price else r$price_used

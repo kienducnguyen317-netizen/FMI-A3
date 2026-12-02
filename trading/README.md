@@ -22,6 +22,6 @@ Everything the team uses to analyse and place trades, in one folder. Step-by-ste
 
 All five are Federal Reserve H.10 noon buying rates in New York, daily, updated weekly (Mondays). Cite as: Board of Governors of the Federal Reserve System (US), <series title> [<ID>], retrieved from FRED, Federal Reserve Bank of St. Louis.
 
-Related folders outside `trading/`: `cards/` (each member's view card, written before trading) and `trade-log/` (each member's trades, logged at the time of trading).
+Related folders outside `trading/`: `cards/` (each member's view card, written before trading) and `trading/trade-log/` (each member's trades, logged at the time of trading).
 
 **Rules in one line each:** the card decides the direction; the zone decides the price; every trade is against USD; FRED updates on Mondays with about a week's lag (30 Nov update ends 23 Nov), so fill the gap automatically from Alpha Vantage (free key; app step 3, `fx_ta.py --recent`), or type the closes by hand ("Only if step 3 fails" box), and check today's price; TradingView is never scraped; nothing in `app/demo/` is real data.

@@ -29,7 +29,7 @@ Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interview: Week 7 live tradin
 Group work: the same repository serves the whole team. The integrator runs the draft-stage sessions; each member runs trading and logging sessions on their own files (`docs/TEAM_SYNC.md`). Every member reviews the draft against their own contribution. The draft must say only what each member can explain at the interview.
 
 ## Team and trade log
-All four members trade on one account and log every transaction in `trade-log/<initials>.csv` (see `trade-log/README.md`); `docs/TEAM_SYNC.md` sets who writes which file and how branches merge. Run `python3 output/tools/tradelog_check.py` after each session. Stage 4 reconciles the log with the platform exports.
+All four members trade on one account and log every transaction in `trading/trade-log/<initials>.csv` (see `trading/trade-log/README.md`); `docs/TEAM_SYNC.md` sets who writes which file and how branches merge. Run `python3 output/tools/tradelog_check.py` after each session. Stage 4 reconciles the log with the platform exports.
 
 ## Between stages
 - Read the new draft yourself; note what you want changed before the next session.

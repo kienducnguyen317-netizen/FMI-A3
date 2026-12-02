@@ -12,7 +12,7 @@ Git does not sync live. Work reaches everyone through **main** on GitHub: each p
 ## Trading week: push straight to main (author decision, 2 December 2026)
 During trading (2 to 8 December) everyone, and every Claude session, pushes **directly to `main`**, with no member branches or pull requests. Four rules keep this safe:
 1. **Pull before every change** (`git pull --rebase origin main`), or edit on the GitHub website, which always starts from the latest version.
-2. **Touch only files or folders carrying your initials** (kn, tt, nn, pn): `trade-log/<initials>.csv`, `cards/<initials>_*`, `trading/analysis/ta_log_<initials>.csv` and `<initials>_*` files, `data/screenshots/<initials>_*`. Shared files (plans, guides, CLAUDE.md, STATUS.md) only through the integrator.
+2. **Touch only files or folders carrying your initials** (kn, tt, nn, pn): `trading/trade-log/<initials>.csv`, `cards/<initials>_*`, `trading/analysis/ta_log_<initials>.csv` and `<initials>_*` files, `data/screenshots/<initials>_*`. Shared files (plans, guides, CLAUDE.md, STATUS.md) only through the integrator.
 3. **Append only** to trade logs and change logs; never edit or delete an earlier line.
 4. **If a push is rejected, pull and push again. Never force-push.**
 The `*/trading` branches are kept but not used during trading. After trading, report drafting goes back to branches and pull requests (below).
@@ -30,7 +30,7 @@ Trading window (2 December to 12:00 ICT on 8 December): every member pushes trad
 ## Who writes which file (one writer per file)
 | File or folder | Writer | Others |
 |---|---|---|
-| `trade-log/<initials>.csv` | That member, append only | Read |
+| `trading/trade-log/<initials>.csv` | That member, append only | Read |
 | `draft/inputs/<initials>_<section>.md` | That member | Read |
 | `trading/analysis/ta_log_<initials>.csv`, `trading/analysis/ta/` reports | That member, append only | Read |
 | `cards/<initials>_<PAIR>.md` | That member (owner of the pair); append-only change log | Read. ASM2 files are not stored here: each member's ASM2 stays in their own repository |
@@ -47,7 +47,7 @@ Trade logs are separate files per member and `.gitattributes` sets a union merge
 git checkout main
 git pull --rebase origin main     # always first
 # ...edit only your own files (names with your initials)...
-git add trade-log/kn.csv cards/kn_* data/screenshots/kn_*   # your files only, never 'git add -A'
+git add trading/trade-log/kn.csv cards/kn_* data/screenshots/kn_*   # your files only, never 'git add -A'
 git commit -m "kn: trades 2 Dec"
 git push origin main              # rejected? git pull --rebase origin main, then push again
 ```

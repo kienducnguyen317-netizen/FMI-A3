@@ -20,7 +20,7 @@ As at 1 December 2026. Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interv
 ## Order of work (set 1 December 2026, evening)
 ASM2 (individual, its own repository) and ASM3 (team, this repository) share the same due date, 18 December 2026. One analysis serves both: the **view cards** in `cards/`. The plan and timeline for the team are in `docs/ASM2_ASM3_team_plan.docx`.
 1. **Before the reset (Wed 2 Dec, 8 a.m., confirm the group time):** each member writes the ASM2 Task 2 forecast for their own pair (in their own ASM2 repository, two AI tools, evidence saved) and condenses it into `cards/<initials>_<PAIR>.md`. Team sync: settle D1 to D8, who trades what, the primary-task plan; send the lecturer Q1, Q2, Q10, Q15 to Q18.
-2. **Trading period (to the end of the team's Week 7 class, Tuesday 8 December):** trade from the cards; every trade logged in `trade-log/<initials>.csv` and noted against its card; export Trade Notes and Transaction history to `data/` daily.
+2. **Trading period (to the end of the team's Week 7 class, Tuesday 8 December):** trade from the cards; every trade logged in `trading/trade-log/<initials>.csv` and noted against its card; export Trade Notes and Transaction history to `data/` daily.
 3. **Right after trading ends:** final exports (missing either costs 20%); compute P&L by script; pick the one event (D5).
 4. **Week 8:** draft, edit, word count, cover page, peer review form, AI statements; submit by Thursday 17 December.
 
@@ -32,7 +32,7 @@ ASM2 (individual, its own repository) and ASM3 (team, this repository) share the
 3. Each member: clone the repository with GitHub Desktop, set up the trading tools (team plan Appendix D.1), check on StockTrak how CNY and JPY are quoted and which button buys them, and place a practice trade before the reset.
 4. Write your card (`cards/kn_USDCNY.md`) before the reset; each other member writes theirs.
 5. Ask the lecturer the open questions in `docs/decisions_log.md`, at least Q1, Q2, Q10, Q15 to Q18.
-6. Each member copies `trade-log/_template.csv` to `trade-log/<initials>.csv` and logs every transaction as it happens (PRIMARY or SPEC, with the running count); run the checker daily. Set up the shared repository as in `docs/TEAM_SYNC.md`.
+6. Each member copies `trading/trade-log/_template.csv` to `trading/trade-log/<initials>.csv` and logs every transaction as it happens (PRIMARY or SPEC, with the running count); run the checker daily. Set up the shared repository as in `docs/TEAM_SYNC.md`.
 7. When trading ends, export Trade Notes and Transaction history (Excel) into `data/` untouched.
 8. Copy the cover page and peer review form pages from `brief/ASM3_brief_2026C.docx` into `data/cover/` as a template.
 9. Parked: open the `sources/` originals and fetch-list items after trading, for the event and lessons only.

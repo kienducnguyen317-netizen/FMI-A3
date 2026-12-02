@@ -1,4 +1,4 @@
-"""Check the team trade log (trade-log/*.csv) against the case rules and summarise it.
+"""Check the team trade log (trading/trade-log/*.csv) against the case rules and summarise it.
 
 Usage:  python3 output/tools/tradelog_check.py [trade-log-dir]
 
@@ -33,7 +33,7 @@ def num(x):
 
 
 def main():
-    d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '..', 'trade-log')
+    d = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), '..', '..', 'trading', 'trade-log')
     files = [f for f in sorted(glob.glob(os.path.join(d, '*.csv'))) if not os.path.basename(f).startswith('_')]
     rows, errors, warns = [], [], []
     for f in files:

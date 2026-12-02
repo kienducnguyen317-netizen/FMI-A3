@@ -223,7 +223,7 @@ body.push(h1("6. Step by step, every trading day"));
 body.push(h2("Morning (before 08:30)"));
 body.push(...numbered([
   "**Get everyone's latest work.** We all push straight to `main` during trading. GitHub Desktop: **Current branch** = `main`, then **Fetch origin** and **Pull origin**. Terminal: `git checkout main` then `git pull --rebase origin main`. Website: nothing to do, it always shows the latest `main`. A Claude session does this itself when you include the GitHub link.",
-  "**Check the trade log is current:** your `trade-log/<initials>.csv` should end with yesterday's last trade. Run `python3 output/tools/tradelog_check.py` (or ask Claude to) and read the summary: required purchases still missing, speculative count so far, any errors.",
+  "**Check the trade log is current:** your `trading/trade-log/<initials>.csv` should end with yesterday's last trade. Run `python3 output/tools/tradelog_check.py` (or ask Claude to) and read the summary: required purchases still missing, speculative count so far, any errors.",
   "**Check the PBoC fixing (about 08:15)** against the estimate: a fixing much weaker than expected is a warning for CNH; a stronger one supports it. Note it in the team chat.",
   "**Check today's events** in section 8 (and the day's consensus on investing.com's calendar). If a release is due within 30 minutes, no new entries until it is out.",
   "**Check the news since yesterday** for each currency you hold or plan to trade (central bank comments, Japanese intervention warnings, US-China headlines). If a forecast no longer holds, add a dated line to the card's change log first.",
@@ -242,7 +242,7 @@ body.push(...numbered([
 body.push(h2("Straight after each trade"));
 body.push(...numbered([
   "Tell Claude: \"Log this trade\" with the confirmation screenshot or the fill (time, side, amount, price, USD value, fee, order number). Check the row it shows and say yes.",
-  "Claude runs the log checker and pushes your own files straight to `main`, then shows the commit. Check your row appears in `trade-log/<initials>.csv` on GitHub.",
+  "Claude runs the log checker and pushes your own files straight to `main`, then shows the commit. Check your row appears in `trading/trade-log/<initials>.csv` on GitHub.",
   "Agree who watches the stop and target, and until when. If the platform has no stop order, that person closes it by hand.",
 ]));
 body.push(h2("Reviewing open positions"));
@@ -270,7 +270,7 @@ body.push(table(
   [
     ["Get everyone's latest work", "Nothing to do: the website always shows the latest `main`. Reload the page."],
     ["Upload files (screenshots, Report blocks)", "Open the folder (for example `data/screenshots/`), **Add file, Upload files**, drag in files named with your initials, write a message such as `kn: screenshots 2 Dec`, keep **Commit directly to the `main` branch**, **Commit changes**."],
-    ["Add a row to your trade log", "Better through Claude (\"Log this trade\"). By hand: open `trade-log/<initials>.csv`, click the **pencil**, add the new row at the **end** only, **Commit changes**. Never change an earlier row or another member's file."],
+    ["Add a row to your trade log", "Better through Claude (\"Log this trade\"). By hand: open `trading/trade-log/<initials>.csv`, click the **pencil**, add the new row at the **end** only, **Commit changes**. Never change an earlier row or another member's file."],
     ["Add a line to a card's change log", "Open `cards/<initials>_<PAIR>.md`, pencil, add the dated line at the end of the change-log table, **Commit changes**."],
     ["If GitHub says the file changed while you edited", "Copy your new lines, reload the file, edit again from the latest version, commit."],
     ["Check what changed", "**Commits** (clock icon above the file list), or open a file and click **History**."],

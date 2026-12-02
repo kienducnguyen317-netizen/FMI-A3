@@ -624,7 +624,7 @@ body.push(table(
 ));
 body.push(spacer(80));
 body.push(h1("Appendix B. Trade note and trade-log fields (D6)"));
-body.push(p("Every transaction, including PRIMARY purchases and every closing order, is logged in `trade-log/<initials>.csv` at the time of trading (append only) and gets a trade note on the platform; the Trade Notes export is one of the three submitted files. The ready-to-paste note format is in `trading/skill/fx-ta-analysis/SKILL.md`. The platform exports remain the authority for fills and P&L."));
+body.push(p("Every transaction, including PRIMARY purchases and every closing order, is logged in `trading/trade-log/<initials>.csv` at the time of trading (append only) and gets a trade note on the platform; the Trade Notes export is one of the three submitted files. The ready-to-paste note format is in `trading/skill/fx-ta-analysis/SKILL.md`. The platform exports remain the authority for fills and P&L."));
 body.push(table(
   ["Field", "Content"],
   [
@@ -767,7 +767,7 @@ body.push(...numbered([
   "Stop, target and size written down? Reward to risk at least 1.5 to 1? Loss at the stop within the thesis limit?",
   "Posted the pair, direction and size in the team chat, and checked Order History so nobody duplicates it?",
   "Place the order and check the fill (price and amount).",
-  "Log it straight away in `trade-log/<initials>.csv`, write the platform trade note, and save the screenshot.",
+  "Log it straight away in `trading/trade-log/<initials>.csv`, write the platform trade note, and save the screenshot.",
   "Who is watching the stop and target, and until when?",
 ]));
 
@@ -819,7 +819,7 @@ body.push(...numbered([
   "**Recent prices need no setup.** The app's step 3 uses the team's free Alpha Vantage keys stored in the repository. A member who wants their own key gets one free at https://www.alphavantage.co/support/#api-key and types it in the optional key box.",
   "**Set up TradingView** (free account). Open each pair you trade (USDJPY, EURUSD, GBPUSD, AUDUSD, and USDCNY for the yuan), choose **D** (daily) at the top, and add from **Indicators**: EMA with length 20, EMA with length 50, and RSI (14). Add ATR (14) if the free plan allows; otherwise read ATR from the app. Save the layout.",
   "**Check the platform's quotes.** On StockTrak, open the order screen for each currency and write down how it is quoted (for example USD/JPY 158.4, or CNH/USD 0.1497) and which button buys the foreign currency. Put this in your card. The TradingView chart StockTrak links to for the yuan is CNH/USD, where number up means the yuan is stronger.",
-  "**Create your files.** Copy `cards/_template.md` to `cards/<initials>_<PAIR>.md` and `trade-log/_template.csv` to `trade-log/<initials>.csv`. Write your card before the reset.",
+  "**Create your files.** Copy `cards/_template.md` to `cards/<initials>_<PAIR>.md` and `trading/trade-log/_template.csv` to `trading/trade-log/<initials>.csv`. Write your card before the reset.",
 ]));
 body.push(h2("FRED pages for the five pairs (free data)"));
 body.push(table(
@@ -845,7 +845,7 @@ body.push(...numbered([
   "**Take the screenshot:** TradingView camera icon, saved as `data/screenshots/<initials>_<yyyymmdd_hhmm>_<pair>.png` with the time visible.",
   "**Tell the team:** post the pair, direction, size and levels in the team chat, and check **Order History** on StockTrak so nobody places the same order.",
   "**Place the order on StockTrak:** buy or sell the currency against USD (there are no cross trades), within the deal limit. Check the fill price and amount once it appears.",
-  "**Record it straight away:** write the platform trade note (card, macro driver, zone, stop, target) and add a row to `trade-log/<initials>.csv`. Copy the `technical_zone` text from the app's **Report** tab.",
+  "**Record it straight away:** write the platform trade note (card, macro driver, zone, stop, target) and add a row to `trading/trade-log/<initials>.csv`. Copy the `technical_zone` text from the app's **Report** tab.",
   "**Agree who watches the stop and target,** and until when. If the platform has no automatic stop order, that person closes the trade by hand.",
   "**Save your work to GitHub:** pull `main`, commit only your own trade-log, card and screenshot (names with your initials) and push to `main`, or ask Claude to.",
 ]));
@@ -857,7 +857,7 @@ body.push(...bullets([
 ]));
 body.push(h2("D.4 Asking Claude to help"));
 body.push(p("Each member can open a Claude session on the repository and use the bundled `fx-ta-analysis` skill. Start with: \"Read CLAUDE.md and STATUS.md. Fetch and merge origin/main first. I am member <initials>.\" Then, for example:"));
-body.push(p("**Every official session, upload three things together:** the zone report block (the app's Report tab, Copy button), the TradingView screenshot of the same pair with your drawing, and your trade-log CSV (`trade-log/<initials>.csv`). Claude creates that CSV, empty, at your first official run after the reset; from then on download it from your branch or keep your own copy. Claude reads your open positions from it, checks the drawing against the block, gives the verdict and trade notes, logs your trades and pushes everything to your branch."));
+body.push(p("**Every official session, upload three things together:** the zone report block (the app's Report tab, Copy button), the TradingView screenshot of the same pair with your drawing, and your trade-log CSV (`trading/trade-log/<initials>.csv`). Claude creates that CSV, empty, at your first official run after the reset; from then on download it from your branch or keep your own copy. Claude reads your open positions from it, checks the drawing against the block, gives the verdict and trade notes, logs your trades and pushes everything to your branch."));
 body.push(...bullets([
   "\"Analyse USDJPY with my card.\" Claude checks the card and calendar, runs the zone tool on FRED data, explains the result in plain words and gives a verdict.",
   "\"Check my Fibonacci drawing\" with a TradingView screenshot. Claude checks the anchors, the quote direction and whether a second tool agrees.",
@@ -872,9 +872,9 @@ body.push(h2("D.5 Saving and sharing your work (Git)"));
 body.push(p("What to write is set out in Appendix B: a platform trade note and a trade-log row for every transaction, saying the same thing. This section covers where those files go. Your computer is only where you edit; teammates and Claude sessions see your work only after it reaches `main` on GitHub. **During trading everyone pushes straight to `main`** (decision of 2 December 2026), with four rules."));
 body.push(...numbered([
   "**Pull before every change:** `git pull --rebase origin main` (GitHub Desktop: Fetch origin, Pull origin). The GitHub website always starts from the latest version.",
-  "**Touch only files carrying your initials** (kn, tt, nn, pn): `trade-log/<initials>.csv`, `cards/<initials>_*`, `trading/analysis/ta_log_<initials>.csv` and `<initials>_*` reports, `data/screenshots/<initials>_*`. Shared files (plans, guides, CLAUDE.md, STATUS.md) change only through the integrator.",
+  "**Touch only files carrying your initials** (kn, tt, nn, pn): `trading/trade-log/<initials>.csv`, `cards/<initials>_*`, `trading/analysis/ta_log_<initials>.csv` and `<initials>_*` reports, `data/screenshots/<initials>_*`. Shared files (plans, guides, CLAUDE.md, STATUS.md) change only through the integrator.",
   "**Append only** to trade logs and change logs; never edit or delete an earlier line.",
-  "**If a push is rejected, pull and push again. Never force-push.** Stage your own files by name (`git add trade-log/kn.csv ...`), never `git add -A`.",
+  "**If a push is rejected, pull and push again. Never force-push.** Stage your own files by name (`git add trading/trade-log/kn.csv ...`), never `git add -A`.",
   "**Final exports:** only the data and evidence owner puts the Trade Notes and Transaction history exports in `data/exports/`, unchanged, named with the date and time.",
 ]));
 body.push(plain([

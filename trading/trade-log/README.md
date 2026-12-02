@@ -1,6 +1,6 @@
 # Trade log (the team's running record of every transaction)
 
-One CSV per member: copy `_template.csv` to `trade-log/<initials>.csv` (for example `trade-log/kn.csv`) and add one line per transaction **at the time of trading**. Only you edit your file. Lines are appended, never rewritten, so merges between members do not conflict (`.gitattributes` also sets a union merge).
+One CSV per member: copy `_template.csv` to `trading/trade-log/<initials>.csv` (for example `trading/trade-log/kn.csv`) and add one line per transaction **at the time of trading**. Only you edit your file. Lines are appended, never rewritten, so merges between members do not conflict (`.gitattributes` also sets a union merge).
 
 The platform's Trade Notes and Transaction history exports are the authority for fills, prices, fees and P&L. This log holds the reasoning the report needs (macro driver, ASM2 link, trigger, stop, target) and lets the team check the rules while trading. At the end, the log is reconciled line by line against the exports.
 

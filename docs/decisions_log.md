@@ -39,6 +39,7 @@ Every decision the author makes, with the date, the options considered and the r
 | 2 December 2026 | Trading ends 12:00 ICT on Tuesday 8 December; trade as many times as the strategy supports (15 speculative trades is a floor) | End of the team's Week 7 class; a target of 18 | Lecturer's announcement, 2 December 2026 | Lecturer, via author |
 | 2 December 2026 | Required purchases for case 5: JPY 4 tickets and CNY 2 tickets early (Wed 2 to Thu 3 Dec); EUR reserve EUR 235,000 in 5 tickets spread to Mon 7 Dec, mostly after payrolls | All required purchases by Fri 4 Dec | Research verdicts: yen and yuan expected to strengthen, EUR flat to lower; EUR 235,000 keeps the reserve above USD 250,000 down to EUR/USD 1.064 | Author (team to agree) |
 | 2 December 2026 | During trading, members and Claude sessions push their own files straight to `main` (no member branches or pull requests); four rules: pull first, own-initials files only, append only, never force-push | Member branches plus daily pull requests (set up 2 Dec morning) | Fewer steps for a Git-new team in a five-day window; files are already separated by initials and trade logs merge by union | Author |
+| 2 December 2026 | Trade logs moved from `trade-log/` to `trading/trade-log/` (all trading files in one folder) | Keep at the repository root | Author | Author |
 
 ## Open questions for the lecturer (from the expectations brief, ASM3 section)
 Numbers refer to `brief/BAFI3182_assignment_expectations.md`. Ask early; record the answer in the table above.
