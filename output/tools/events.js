@@ -1,0 +1,18 @@
+// shared event tables (team plan section 8 and the trading-week guide)
+const EVENTS = [
+    ["US jobs report (Employment Situation, November)", "Fri 4 Dec, 20:30", "Yes, Week 6", "October payrolls 165K against a 65K forecast; last major labour data before the FOMC", "A second big beat makes a larger Fed hike likelier (USD up); a miss makes a hold likelier (USD down)"],
+    ["RBA decision", "Tue 8 Dec, 10:30", "Yes, AUD only", "Cash rate 4.85% after a November hike opposed by three Board members; CommBank expects a hold", "A second hike (AUD up); a clearly dovish hold (AUD down)"],
+    ["FOMC statement, projections and press conference", "About 02:00 Thu 10 Dec", "Only if our class ends after it", "Held at 3.75 to 4.00% on 28 Oct (two votes for a hike); markets priced about 70 to 88% odds of a 25bp December hike", "A hold (USD down) or a 50bp hike (USD up). After a 25bp hike, the projections and press conference decide the move"],
+    ["US CPI (November)", "Thu 10 Dec, 20:30", "Only if our class ends after it", "Inflation well above 2% (headline about 3.7%); consensus published a few days before", "Hot CPI after a hike means more hikes (USD up); soft CPI (USD down)"],
+    ["PBoC daily fixing", "About 08:15 each trading day", "Daily, CNY leg", "Fixings set weaker than models since late July: the PBoC slows CNY gains", "A fixing far weaker than the estimate (CNY down, against our card); a stronger fixing (CNY up)"],
+    ["ECB, BoE (17 Dec), BoJ (17 to 18 Dec)", "After the window", "No, but priced inside it", "BoJ hike to 1.50% (86% of economists in a Reuters poll); ECB hike expected by some banks", "Hints of a BoJ delay (JPY down); ECB hike talk fading (EUR down)"],
+  ];
+const EVENT_ASK = [
+    ["US jobs report", "bls.gov/schedule/news_release/empsit.htm; consensus: investing.com/economic-calendar", "\"Jobs report tomorrow 20:30 ICT. Consensus is <x>. Check my card and open positions: what is priced, and should I cut size first?\"", "\"Payrolls <actual> against <consensus>, unemployment <x>. Review my positions and give the verdict and trade notes.\""],
+    ["RBA decision", "rba.gov.au/schedules-events (decision at rba.gov.au/media-releases)", "\"RBA tomorrow 10:30 ICT. Market pricing is <x>. Should the AUD idea wait until after it?\"", "\"RBA <held / hiked> at <rate>, statement <hawkish / dovish>. Re-run AUD/USD with today's price and give the verdict.\""],
+    ["FOMC", "federalreserve.gov/monetarypolicy/fomccalendars.htm; odds: cmegroup.com FedWatch tool", "\"FOMC at 02:00 ICT. FedWatch shows <x>% for 25bp. Review every open position: what do I hold through it and what do I close?\"", "\"Fed <decision>, projections <higher / lower>, dollar <move>. Review all positions and pairs, give verdicts and trade notes, and note this as a candidate event for D5.\""],
+    ["US CPI", "bls.gov/schedule/news_release/cpi.htm; consensus: investing.com/economic-calendar", "\"CPI at 20:30 ICT, consensus <x>. Same check as for the FOMC.\"", "\"CPI <actual> against <consensus>. Review positions; was this a surprise, and how big?\""],
+    ["PBoC fixing", "chinamoney.com.cn/english (CFETS central parity); estimate: news wires", "Not needed; check the fixing each morning before trading CNH", "\"Fixing <rate> against estimate <rate>. Does my USD/CNY card still hold? Verdict for CNH.\""],
+    ["Japanese intervention", "mof.go.jp/english (foreign exchange intervention operations, published after the fact)", "\"USD/JPY at <x> and officials are warning. Check my JPY position and stop.\"", "\"USD/JPY fell <x> yen in minutes at <time>. Review the JPY position and record the event evidence.\""],
+  ];
+module.exports = { EVENTS, EVENT_ASK };

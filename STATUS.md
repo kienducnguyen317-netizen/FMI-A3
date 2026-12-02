@@ -13,6 +13,8 @@ As at 1 December 2026. Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interv
 | Draft | None yet. Current version and word count go here once v1 exists (detail in `draft/ASM3_notes.md`) |
 | Word file | Not built |
 
+**Trading week guide:** `docs/ASM3_trading_week_guide.docx` (6 pages: rules, daily workflow, event calendar with official pages and Claude prompts, trade note formats). Built by `output/tools/build_trading_week_guide.js`; event tables shared with the team plan in `output/tools/events.js`.
+
 ## Order of work (set 1 December 2026, evening)
 ASM2 (individual, its own repository) and ASM3 (team, this repository) share the same due date, 18 December 2026. One analysis serves both: the **view cards** in `cards/`. The plan and timeline for the team are in `docs/ASM2_ASM3_team_plan.docx`.
 1. **Before the reset (Wed 2 Dec, 8 a.m., confirm the group time):** each member writes the ASM2 Task 2 forecast for their own pair (in their own ASM2 repository, two AI tools, evidence saved) and condenses it into `cards/<initials>_<PAIR>.md`. Team sync: settle D1 to D8, who trades what, the primary-task plan; send the lecturer Q1, Q2, Q10, Q15 to Q18.

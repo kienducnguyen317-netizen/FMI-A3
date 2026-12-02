@@ -1,4 +1,5 @@
 const fs = require("fs");
+const { EVENTS, EVENT_ASK } = require("./events.js");
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType,
   AlignmentType, LevelFormat, HeadingLevel, BorderStyle, Footer, PageNumber, TableLayoutType,
@@ -181,7 +182,7 @@ body.push(note([
   "**Reset time and group.** The lecturer's example was 8 a.m. Wednesday 2 December; the time zone and whether it applies to every tutorial group are unconfirmed.",
   "**The USD 10 fee.** The \"How to trade\" deck says USD 10 per transaction; whether it applies to this case is unconfirmed. This plan assumes it applies and says so wherever a cost appears.",
   "**Case versus deck.** The case sets 15 speculative transactions and the deal limits used here (CNY 500,000 and JPY 15 million maximum). The deck says 5 transactions, CNY 200,000 and JPY 20 million. We follow the case until the lecturer says otherwise.",
-  "**Event calendar.** Dates and times in section 8 are inferred from secondary calendars and converted to ICT. Check each against the official calendar before relying on it.",
+  "**Event calendar.** Section 8 gives each event's time in ICT, what the market expected on 2 December, the official page and what to ask Claude. The US CPI date is confirmed by the BLS; check the others on the linked official pages, and the expectations the day before.",
   "**Referencing style.** The brief says only \"the required referencing style\". RMIT Harvard is assumed.",
   "**Rates in section 6.** They are 20 November Federal Reserve H.10 noon rates taken from an extract that has not yet been read in full. They are illustrations, not platform quotes.",
 ]));
@@ -499,21 +500,23 @@ body.push(table(
   [1500, 1100, 5038, 2000],
 ));
 body.push(spacer(80));
-body.push(h2("Scheduled events and the class-day effect (inferred; verify with official calendars)"));
+body.push(h2("Scheduled events and the class-day effect"));
+body.push(p("Times are converted to ICT from the official calendars (US Eastern is 12 hours behind ICT; Sydney is 4 hours ahead). The US CPI date is confirmed on the BLS schedule; check the others on the linked pages. A surprise is the gap between the result and what the market already priced, so check the consensus and the market pricing the day before each event (the expected column was gathered on 2 December 2026 from news reports and is not yet in the evidence log)."));
 body.push(table(
-  ["Event", "Date and time (ICT)", "Inside the window?"],
-  [
-    ["US Employment Situation (November)", "Fri 4 Dec, 20:30", "Yes, Week 6"],
-    ["RBA decision", "Tue 8 Dec, 10:30", "Yes, AUD pairs only"],
-    ["FOMC statement (with projections)", "About 02:00 Thu 10 Dec", "Only if our class ends after it"],
-    ["US CPI (November)", "Thu 10 Dec, 20:30", "Only if our class ends after it"],
-    ["PBoC daily fixing", "About 08:15 daily", "Daily, CNY leg"],
-    ["ECB and BoE (17 Dec), BoJ (17 to 18 Dec)", "After the window", "No, but expectations for them move EUR, GBP and JPY inside it"],
-  ],
-  [3600, 2800, 3238],
+  ["Event", "When (ICT)", "In our window?", "Expected (as at 2 Dec)", "What would surprise"],
+  EVENTS,
+  [1750, 1250, 1250, 2700, 2688],
+));
+body.push(spacer(60));
+body.push(p("**Unscheduled risks, any day.** (1) Japanese intervention: USD/JPY near 160 has drawn official warnings three times in 2026 and joint US and Japan intervention in the summer; intervention moves USD/JPY several yen in minutes, so no position against the yen near 160 without a stop. (2) China's year-end Politburo meeting and Central Economic Work Conference (early to mid December; dates not announced) and China's November trade and CPI releases (dates to check)."));
+body.push(h2("Sources and what to ask Claude"));
+body.push(table(
+  ["Event", "Official page (and where to see the expectation)", "Ask Claude the day before", "Ask Claude after the result"],
+  EVENT_ASK,
+  [1500, 2700, 2719, 2719],
 ));
 body.push(spacer(40));
-body.push(p("A Tuesday daytime class can use the US jobs report and, if it ends after 10:30, the RBA decision. A Wednesday daytime class adds nothing. A Thursday daytime class can use the FOMC but not CPI. A Friday class can use all four. Our class day therefore shapes which event we can analyse, and we should pick our theses with that in mind."));
+body.push(p("Write each actual against the expected straight after the release, with a screenshot of the price at the time, so the event chosen under D5 has dated evidence. A Tuesday daytime class can use the US jobs report and, if it ends after 10:30, the RBA decision. A Wednesday daytime class adds nothing. A Thursday daytime class can use the FOMC but not CPI. A Friday class can use all four. Our class day therefore shapes which event we can analyse, and we should pick our theses with that in mind."));
 
 // 9 Roles
 body.push(spacer(80));
