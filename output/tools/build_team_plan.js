@@ -2,7 +2,7 @@ const fs = require("fs");
 const { EVENTS, EVENT_ASK } = require("./events.js");
 const {
   Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, ShadingType,
-  AlignmentType, LevelFormat, HeadingLevel, BorderStyle, Footer, PageNumber, TableLayoutType,
+  AlignmentType, LevelFormat, HeadingLevel, BorderStyle, Footer, PageNumber, TableLayoutType, ImageRun,
 } = require("docx");
 
 const W = 9638; // content width in DXA (A4, 1134 margins)
@@ -727,6 +727,24 @@ body.push(table(
 ));
 body.push(spacer(40));
 body.push(p("Chart tools describe where the price has been; they do not predict news. That is why the economic view comes first, and why we write down the stop before every trade."));
+body.push(p("**How the five tools work together on one trade.** The forecast card decides which currency to buy. The tools decide only three things: where to buy, where to give up (the stop) and where to take profit (the target). Figure C.1 shows them on one buy setup.", { keepNext: true }));
+body.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60, after: 40 }, keepNext: true, children: [new ImageRun({ type: "png", data: fs.readFileSync("" + require("path").join(__dirname, "figures", "fib_setup.png") + ""), transformation: { width: 600, height: 362 } })] }));
+body.push(p("Figure C.1: a buy setup. The leg runs from A to B; the price pulls back into the 38.2% to 61.8% zone, where we buy; the stop sits beyond the zone plus an ATR buffer; the target is the end of the leg. Illustrative, not market data.", { run: { size: 18, italics: true, color: "595959" } }));
+body.push(...numbered([
+  "**The leg (where to draw).** The last completed move in the card's direction, from its start (A) to its end (B). Rules: 10 to 40 trading days long; each turning point confirmed by at least 3 days on each side; B must be the most extreme price of the move. The app finds the leg itself; on TradingView you draw from A to B. A leg that is too short is noise.",
+  "**Fibonacci retracement (where to buy).** After a strong move, prices usually come part of the way back before continuing. The band between 38.2% and 61.8% of the leg is the buy zone: buying a dip in the direction we expect. Price above the zone: Wait, do not chase. Price through the 61.8% line and still going: the move may be failing.",
+  "**EMA 20 and EMA 50 (is the trend on our side?).** Smoothed averages of the last 20 and 50 days. If the 20 is on the right side of the 50 (above it when we expect the currency to rise), the trend agrees; if not, the app says enter at half size. An EMA running through the zone also counts as a second tool there.",
+  "**ATR, average true range (where the stop goes).** The average daily swing over 14 days. The stop sits beyond the far edge of the zone by 0.5 ATR (1 ATR on FRED's close-only data), so a normal day's wiggle does not knock us out; only a real failure does.",
+  "**RSI, relative strength index (is it stretched?).** A 0 to 100 gauge: above 70 stretched up, below 30 stretched down. Stretched in our direction before entry: Skip, the easy part has gone. Stretched after a gain on an open position: Trim.",
+]));
+body.push(p("**The three checks before Enter.** (1) Confluence: at least two tools agree on the zone, for example Fibonacci plus an old turning point or an EMA. (2) Reward to risk of at least 1.5: the distance to the target is at least 1.5 times the distance to the stop (1R is a gain equal to the amount risked). (3) RSI not stretched, and no scheduled release within 30 minutes."));
+body.push(note([
+  "**Worked example: USD/CNY practice on FRED data to 23 November.** On USD/CNY the number goes down when CNY strengthens, so Figure C.1 is upside down; the rules are the same.",
+  "Zone 6.6728 to 6.6881; entry 6.6804 (middle of the zone); stop 6.6928 (beyond the zone plus 1 ATR); target 6.6480 (the end of the leg).",
+  "Risk 6.6928 - 6.6804 = 0.0124; reward 6.6804 - 6.6480 = 0.0324; reward to risk 0.0324 / 0.0124 = 2.6, so the trade passes.",
+  "Later the price fell to about 6.65, below the zone and near the target: buying there would have been chasing, so the verdict became Wait for a new pull-back.",
+]));
+body.push(p("**Their limits.** The tools do not predict anything. They are a disciplined way to choose price levels: buy on a dip, accept a small known loss, aim for a larger gain. A surprise release or a central bank intervention can jump past any level, which is why we check the calendar and keep positions small. In the report the zones are treated as an execution and risk tool and are tested against our own fills, which is the critical evaluation the marker looks for."));
 
 body.push(h2("C.6 One complete example: a T2 yen trade (illustrative numbers)"));
 body.push(...numbered([

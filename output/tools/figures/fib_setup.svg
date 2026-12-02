@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="410" viewBox="0 0 680 410" font-family="Arial, sans-serif">
+<rect width="680" height="410" fill="#FFFFFF"/>
+<rect x="60" y="179" width="410" height="62" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<line x1="60" y1="80" x2="470" y2="80" stroke="#1D9E75" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="60" y1="268" x2="470" y2="268" stroke="#E24B4A" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="60" y1="340" x2="470" y2="340" stroke="#888780" stroke-width="0.6" stroke-dasharray="2 4"/>
+<path d="M80 332 C 180 300, 280 230, 470 170" fill="none" stroke="#7F77DD" stroke-width="1.6"/>
+<polyline points="80,340 120,300 150,312 190,230 220,250 260,80 290,120 320,150 345,205 365,222 390,190 420,150 450,110 470,95" fill="none" stroke="#2C2C2A" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80" cy="340" r="4" fill="#2C2C2A"/><circle cx="260" cy="80" r="4" fill="#2C2C2A"/>
+<circle cx="360" cy="218" r="6" fill="none" stroke="#BA7517" stroke-width="2"/>
+<g font-size="12" fill="#444441">
+<text x="88" y="362">A: start of the leg</text>
+<text x="230" y="66">B: end of the leg</text>
+<text x="496" y="84" fill="#0F6E56">Target: back to B</text>
+<text x="496" y="200" font-weight="bold" fill="#854F0B">Buy zone</text>
+<text x="496" y="218" fill="#854F0B">38.2% to 61.8% pull-back</text>
+<text x="496" y="248">Entry inside the zone</text>
+<text x="496" y="276" fill="#A32D2D">Stop: zone edge + ATR</text>
+<text x="496" y="146" fill="#534AB7">EMA rising: trend agrees</text>
+<text x="60" y="384">Drawn for a currency expected to rise (the number goes up as it strengthens).</text><text x="60" y="398">On USD/JPY and USD/CNY the picture is upside down.</text>
+</g>
+<g stroke="#888780" stroke-width="0.6" stroke-dasharray="3 3">
+<line x1="470" y1="80" x2="490" y2="80"/><line x1="470" y1="210" x2="490" y2="210"/><line x1="368" y1="226" x2="490" y2="244"/><line x1="470" y1="268" x2="490" y2="272"/><line x1="470" y1="170" x2="490" y2="150"/>
+</g>
+</svg>
