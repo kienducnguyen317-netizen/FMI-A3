@@ -161,9 +161,9 @@ body.push(h1("3. Required purchases (finish by Friday 4 December, proposed)"));
 body.push(table(
   ["Currency", "Need", "Tickets", "When", "Tag and note"],
   [
-    ["JPY", "JPY 50,000,000 for the supplier", "4 (15m, 15m, 15m, 5m)", "Wed 2 to Thu 3 Dec; the yen looks cheap near 159 to 160 and our view expects it to strengthen", "PRIMARY n/10; reason for the timing"],
-    ["CNY (CNH)", "At least 5% of the account, about USD 250,000 (about CNH 1.67m)", "4 of CNH 500,000 (about USD 300,000)", "Spread over the first fixings, Wed 2 to Fri 4 Dec, so one bad fixing does not set the price", "PRIMARY n/10; time against the 08:15 fixing"],
-    ["EUR", "EUR 100,000 for the lease", "2 of EUR 50,000", "One early; one after the US jobs report (Fri 4 Dec 20:30)", "PRIMARY n/10"],
+    ["JPY", "JPY 50,000,000 for the supplier", "4 (15m, 15m, 15m, 5m)", "Wed 2 to Thu 3 Dec; the yen looks cheap near 159 to 160 and our view expects it to strengthen", "PRIMARY n/4 (JPY payment); reason for the timing"],
+    ["CNY (CNH)", "At least 5% of the account, about USD 250,000 (about CNH 1.67m)", "4 of CNH 500,000 (about USD 300,000)", "Spread over the first fixings, Wed 2 to Fri 4 Dec, so one bad fixing does not set the price", "PRIMARY n/4 (CNY reserve); time against the 08:15 fixing"],
+    ["EUR", "EUR 100,000 for the lease", "2 of EUR 50,000", "One early; one after the US jobs report (Fri 4 Dec 20:30)", "PRIMARY n/2 (EUR lease)"],
   ],
   [1100, 2100, 1700, 3038, 1700],
 ));
@@ -269,7 +269,7 @@ body.push(note([
 ]));
 body.push(spacer(60));
 body.push(note([
-  "**Required purchase:** `PRIMARY 1/10 (CNY reserve) | BUY CNH 500,000 vs USD | <date, time> | fill <rate>` and one line: `Reason for timing: card expects CNY strength, so buying early fixes the USD cost`",
+  "**Required purchase:** `PRIMARY 1/4 (CNY reserve) | BUY CNH 500,000 vs USD | <date, time> | fill <rate>` and one line: `Reason for timing: card expects CNY strength, so buying early fixes the USD cost`",
   "**Exit:** which trade it closes (`closes SPEC n`), tickets, fill, P&L shown by the platform, the reason (target, stop, card changed, RSI stretched, event risk) and the new stop on anything left.",
 ]));
 body.push(spacer(60));
