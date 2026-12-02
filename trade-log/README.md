@@ -9,10 +9,10 @@ The platform's Trade Notes and Transaction history exports are the authority for
 | id | Your initials and a sequence number, unique across the team (for example KN-001) |
 | date_ict, time_ict | Date (YYYY-MM-DD) and time of the fill in Vietnam time |
 | member | Who placed the order on the shared account |
-| tag | PRIMARY (CNY reserve, JPY 50,000,000, EUR 100,000) or SPEC (speculative) |
+| tag | PRIMARY (case 5: EUR reserve of at least USD 250,000, CNY 1,000,000, JPY 50,000,000) or SPEC (speculative) |
 | thesis | SPEC only: the thesis label (T1, T2, T3) the order belongs to |
 | pair, side | For example USD/JPY, and BUY or SELL (no SHORT or COVER: buy and sell only, decision of 2 December 2026). **The side refers to `deal_ccy`**: `BUY` with `deal_ccy` JPY means you bought yen (sold USD). The app's Positions tab reads it this way |
-| deal_ccy, amount | The currency the deal limit applies to and the deal amount in that currency. StockTrak's yuan is CNH: write CNH (or CNY); the checker counts both towards the CNY reserve and the CNY deal limits |
+| deal_ccy, amount | The currency the deal limit applies to and the deal amount in that currency. StockTrak's yuan is CNH: write CNH (or CNY); the checker counts both towards the CNY 1,000,000 payment and the CNY deal limits |
 | price | Executed price (not the on-screen estimate) |
 | usd_value | USD value of the ticket as shown by the platform |
 | fee_usd | Commission charged |
@@ -37,6 +37,6 @@ Every transaction (PRIMARY, SPEC entry, and every close) also gets a trade note 
 python3 output/tools/tradelog_check.py
 ```
 
-It reports required fields, deal limits, duplicate ids, the speculative count (and how many are opening orders), the primary task progress (CNY reserve of at least 5% of the account, JPY 50,000,000, EUR 100,000) and fees by member. It checks and counts only what you entered.
+It reports required fields, deal limits, duplicate ids, the speculative count (and how many are opening orders), the primary task progress (EUR reserve of at least 5% of the account, CNY 1,000,000, JPY 50,000,000) and fees by member. It checks and counts only what you entered.
 
 Rules: never log a trade you did not make; never back-fill a rationale after seeing the result (record the adjustment as a new line with its date and reason); Claude never creates or edits a log line from memory.

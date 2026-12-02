@@ -8,6 +8,7 @@ As at 1 December 2026. Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interv
 | Plan | v1.2, 1 December 2026 (`docs/ASM3_report_plan.md`): structure and answer sheet locked; values pending; section 12 records the changes from research. Research map in `docs/ASM3_research_map.md`. Exemplar review (R31) partial: one peer ASM3 sample (different brief, no grade) reviewed 1 December, plan section 8 |
 | Research | Run 1 done (1 December): findings in `docs/ASM3_research_return.md`, figures in the evidence log (E01 to E11, all REPORTED). No source read in full; 14 retrieval items on `docs/fetch_list.md` (rows 9 to 21). Direct URLs located 1 Dec in `docs/fetch_urls.md` (not yet read). Exemplar review partial |
 | Numbers | Not started (`docs/ASM3_evidence_log.md`) |
+| Case | **Practical case 5 (Corporation 5, Europe)** from 2 Dec: EUR reserve at least USD 250,000, CNY 1,000,000, JPY 50,000,000. Trading ends **12:00 ICT Tue 8 Dec**; as many trades as the strategy supports |
 | Pair outlook | `docs/ASM3_pair_outlook_20261202.md` (2 Dec research run): buy CNH, buy JPY small, stay in USD on EUR, GBP, AUD; evidence E12 to E33; team to agree |
 | Cards | `cards/kn_USDCNY.md` draft v1 (1 Dec, from two AI forecasts; author to confirm, AI facts to verify); other members' cards pending |
 | Trading tools | `trading/` (app, fx_ta.py, FRED charts, analysis, skill `fx-ta-analysis`); guide in team plan Appendix D |

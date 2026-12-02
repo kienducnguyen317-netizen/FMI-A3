@@ -119,14 +119,16 @@ function note(lines) {
 }
 
 // ---------- numbers for the primary task (20 Nov H.10 noon rates, REPORTED, illustrative) ----------
-const R = { USDCNY: 6.6770, USDJPY: 158.76, EURUSD: 1.0981, AUDUSD: 0.6639 };
-const cnyUsd = 250000;
-const cnyCny = cnyUsd * R.USDCNY; // 1,669,250
+const R = { USDCNY: 6.655, USDJPY: 160.8, EURUSD: 1.0885, AUDUSD: 0.6615 };   // 30 Nov to 2 Dec spot (research run, E23/E24/E28/E32; REPORTED)
+// Practical case 5 (Corporation 5, Europe): EUR reserve >= USD 250,000; CNY 1,000,000 supplier; JPY 50,000,000 lease
+const eurEur = 235000;                                   // 4 x 50,000 + 1 x 35,000: stays above USD 250,000 down to EUR/USD 1.064
+const eurUsd = eurEur * R.EURUSD;
+const eurTickets = 5;
+const cnyCny = 1000000;
+const cnyUsd = cnyCny / R.USDCNY;
 const cnyTickets = Math.ceil(cnyCny / 500000);
 const jpyUsd = 50000000 / R.USDJPY;
 const jpyTickets = Math.ceil(50000000 / 15000000);
-const eurUsd = 100000 * R.EURUSD;
-const eurTickets = Math.ceil(100000 / 50000);
 const totalUsd = cnyUsd + jpyUsd + eurUsd;
 const tickets = cnyTickets + jpyTickets + eurTickets;
 const f0 = (n) => Math.round(n).toLocaleString("en-US");
@@ -147,15 +149,18 @@ body.push(new Paragraph({
   spacing: { before: 0, after: 80 },
   children: [new TextRun({ text: "Plan and timeline for team discussion", font: FONT, size: 40, bold: true, color: NAVY })],
 }));
-body.push(p("Practical case 3, Corporation 3 (China), USD 5 million. Prepared on Tuesday 1 December 2026 (ICT) as a discussion draft. Items marked **to confirm** are not settled and are listed in section 2.", { run: { size: 20, color: "595959" }, after: 160 }));
+body.push(p("Practical case 5, Corporation 5 (Europe), USD 5 million (the case changed from case 3 on 2 December 2026). Prepared on 1 December 2026 (ICT) as a discussion draft and updated on 2 December. Items marked **to confirm** are not settled and are listed in section 2.", { run: { size: 20, color: "595959" }, after: 160 }));
 
+body.push(note([
+  "**Changes on 2 December 2026.** (1) The team's real case is **Practical case 5, Corporation 5 (Europe)**: a EUR reserve worth at least USD 250,000 (EUR is the local currency), CNY 1,000,000 for a supplier in China, and JPY 50,000,000 for leases in Japan; the deal limits are unchanged. (2) Trading ends at **12:00 ICT on Tuesday 8 December**, so the RBA decision (10:30) falls inside the window. (3) The lecturer asks for **as many transactions as possible** based on the strategy: 15 speculative trades is a floor. (4) Buy and sell only, no shorting. (5) The research verdicts of 2 December are in section 6.4.",
+]));
 // 1 Summary
 body.push(h1("1. The plan in one page"));
 body.push(...bullets([
   "**Two assignments, one deadline.** ASM2 (individual report on each member's assigned pair) and ASM3 (team trading report plus an individual interview) are both due **Friday 18 December 2026, 11:59 PM ICT**, each at 20% of the course and 1,000 words.",
   "**One analysis, used twice.** Each member writes a one-page **view card** for their pair before trading starts. The card is the core of that member's ASM2 forecast, the written macro view the lecturer expects before any trade, and the source of every trade note. ASM2 text itself stays in each member's own repository.",
   "**New to trading? Read Appendix C first, then follow Appendix D.** Appendix C explains currency pairs, buying and selling, profit and loss, stops and targets, and the chart tools, with worked examples. Appendix D is the step-by-step guide from view card to logged trade, including setting up R, the app and TradingView.",
-  "**A proposed strategy is ready to discuss.** Section 6 pitches a hedging block for the three required purchases (about 13.5% of the account), two to four macro theses (CNY, JPY, EUR, and an AUD event trade) capped at about a fifth of the account, and USD cash for the rest, with loss limits and exposure caps.",
+  "**A proposed strategy is ready to discuss.** Section 6 pitches a hedging block for the three required purchases (about 14% of the account under case 5), two to four macro theses (CNY, JPY, EUR, and an AUD event trade) capped at about a fifth of the account, and USD cash for the rest, with loss limits and exposure caps.",
   "**Marks reward process, not profit.** The lecturer's Trading FAQ says marks go to research quality, justified decisions, a consistent strategy and critical reflection. A weak result with a documented, sound strategy can still score well.",
   "**The trading window is short and fixed.** Official performance starts at the platform reset (8 a.m. Wednesday 2 December in the lecturer's example, **to confirm**) and ends at the end of our own Week 7 class on **Tuesday 8 December** (class end time to confirm): about five trading days. The significant event we analyse must fall inside that window, so the FOMC and US CPI (10 December) are out.",
   "**Submission target: Thursday 17 December**, one day before the deadline. ASM3 needs three files: the report, the Trade Notes export and the Transaction history export. A missing export costs 20% of the total score.",
@@ -287,7 +292,7 @@ body.push(p("New to trading? Appendix C explains every term used below, with wor
 body.push(h2("6.1 The idea in three sentences"));
 body.push(plain("We have USD 5 million of practice money. Part of it must buy three currencies the company needs (the required task). A small part is used for bets on which way currencies will move, based on our reading of the economy. Most of the money stays in US dollars; because the account is counted in dollars, that part cannot gain or lose."));
 body.push(spacer(60));
-body.push(p("Corporation 3 is a Chinese company that must buy CNY, JPY and EUR, so the portfolio has two parts that are judged differently: a **hedging block** that buys the required currencies at the lowest cost, and a small **speculative block** of two to four macro theses, each traded in several capped tickets. Most of the account stays in USD, which is the base currency and therefore carries no exchange risk in the account's own terms. Every speculative position comes from a written view on a card, is sized so that a wrong view costs little, and is closed or reviewed around a dated catalyst inside the window."));
+body.push(p("Corporation 5 is a European company that must hold a EUR reserve and buy CNY and JPY for payments, so the portfolio has two parts that are judged differently: a **hedging block** that buys the required currencies at the lowest cost, and a small **speculative block** of two to four macro theses, each traded in several capped tickets. Most of the account stays in USD, which is the base currency and therefore carries no exchange risk in the account's own terms. Every speculative position comes from a written view on a card, is sized so that a wrong view costs little, and is closed or reviewed around a dated catalyst inside the window."));
 body.push(h2("6.2 Macro snapshot as at 1 December 2026 (leads, to be verified)"));
 body.push(plain(["This table is the economic weather report for each country.", "The key idea: when a central bank raises its interest rate, or the market expects it to, its currency usually gets stronger, because investors earn more by holding it. Central banks raise rates to fight inflation, so inflation figures matter too.", "Prices move most when news differs from what was expected (a surprise). News that everyone expected is usually already in the price."]));
 body.push(spacer(60));
@@ -307,12 +312,12 @@ body.push(spacer(40));
 body.push(p("The common shock named by the BoE and the RBA is a Middle East conflict that has pushed up energy prices. The US dollar has strengthened against every currency in the case since September, and the US hike on 9 December is already priced, so a further move in the dollar inside the window needs a **surprise**, not the decision itself."));
 
 body.push(h2("6.3 Proposed allocation of the USD 5,000,000 account"));
-body.push(plain(["Think of the account as a pie: 13.5% for the required purchases, about 21% for bets spread over four ideas, 5% held back for new ideas, and about 60% left in dollars.", "Each order has a maximum size set by the case (for example JPY 15 million, about USD 94,000), so one bet is a handful of these orders, not one big order."]));
+body.push(plain([`Think of the account as a pie: about ${(totalUsd / 5e6 * 100).toFixed(0)}% for the required purchases, about 21% for bets spread over four ideas, 5% held back for new ideas, and about 60% left in dollars.`, "Each order has a maximum size set by the case (for example JPY 15 million, about USD 94,000), so one bet is a handful of these orders, not one big order."]));
 body.push(spacer(60));
 body.push(table(
   ["Block", "Purpose", "Maximum gross notional", "Share of account", "How it is built"],
   [
-    ["Hedging block (primary task)", "Buy the CNY reserve, the JPY payment and the EUR lease money at the lowest cost; held to the end of the window", `USD ${f0(totalUsd)}`, pc(totalUsd), `${tickets} tickets: CNY ${cnyTickets}, JPY ${jpyTickets}, EUR ${eurTickets}`],
+    ["Hedging block (primary task)", "Buy the EUR reserve, the CNY supplier payment and the JPY lease money at the lowest cost; held to the end of the window", `USD ${f0(totalUsd)}`, pc(totalUsd), `${tickets} tickets: EUR ${eurTickets}, CNY ${cnyTickets}, JPY ${jpyTickets}`],
     ["T1 CNY (author's ASM2 pair)", "Small tactical view around the PBoC fixing", `USD ${f0(alloc.T1)}`, pc(alloc.T1), `Up to 2 tickets of CNY 500,000 (about USD ${f0(T.CNY)} each)`],
     ["T2 JPY", "Main directional thesis: yen strength from a stretched level", `USD ${f0(alloc.T2)}`, pc(alloc.T2), `Up to 4 tickets of JPY 15 million (about USD ${f0(T.JPY)} each), scaled in`],
     ["T3 EUR", "Event-driven around US data and the ECB expectation", `USD ${f0(alloc.T3)}`, pc(alloc.T3), `Up to 6 tickets of EUR 50,000 (about USD ${f0(T.EUR)} each)`],
@@ -377,15 +382,15 @@ body.push(...bullets([
 body.push(spacer(40));
 body.push(p("**Report use and critique.** The Trading Strategy section gives the technical layer one or two sentences: macro chose the direction, zones chose the price. Performance Evaluation tests it with our own data: compare each fill with the price at the time the card was written, and count how many stops and targets came from zones that held. The evidence that technical rules make money in currency markets is mixed and unstable, and the window is about seven trading days, so the report treats the zones as an execution and risk tool, not as a forecast. A peer-reviewed source on technical analysis in FX is added to the fetch list (row 25) for that critique."));
 body.push(h2("6.6 Primary task execution (hedging block)"));
-body.push(plain("We need to buy about USD 675,000 of yuan, yen and euro. Each order has a size limit, so this takes at least 10 orders. Fees are tiny next to the effect of the exchange rate moving, so what matters is buying at good moments. We plan to finish by Friday 4 December."));
+body.push(plain(`We need to buy about USD ${f0(totalUsd)} of euro, yuan and yen (case 5). Each order has a size limit, so this takes at least ${tickets} orders. Fees are tiny next to the effect of the exchange rate moving, so what matters is buying at good moments: yen and yuan early, euro spread out, all done by Monday 7 December.`));
 body.push(spacer(60));
-body.push(p("The case requires at least 5% of the USD to CNY (about USD 250,000), JPY 50,000,000 for a Japanese supplier and EUR 100,000 for lease payments in France, all at the lowest possible cost. The deal limits force several tickets per currency."));
+body.push(p("Case 5 requires at least 5% of the USD in the local currency, EUR (about USD 250,000), CNY 1,000,000 for a supplier in China and JPY 50,000,000 for lease payments in Japan, all at the lowest possible cost. The deal limits force several tickets per currency."));
 body.push(table(
-  ["Currency", "Need", "Deal limit per ticket", "Minimum tickets", "USD cost at 20 Nov rates (illustration)"],
+  ["Currency", "Need", "Deal limit per ticket", "Tickets", "USD cost at 1 to 2 Dec rates (illustration)"],
   [
-    ["CNY", `USD 250,000 = CNY ${f0(cnyCny)} at ${R.USDCNY}`, "CNY 100,000 to 500,000", String(cnyTickets), `USD ${f0(cnyUsd)}`],
-    ["JPY", "JPY 50,000,000", "JPY 5 million to 15 million", String(jpyTickets), `USD ${f0(jpyUsd)} at ${R.USDJPY}`],
-    ["EUR", "EUR 100,000", "EUR 10,000 to 50,000", String(eurTickets), `USD ${f0(eurUsd)} at ${R.EURUSD}`],
+    ["EUR (reserve, local currency)", `At least USD 250,000: EUR ${f0(eurEur)} (4 of 50,000 and 1 of 35,000) keeps a margin if the euro dips`, "EUR 10,000 to 50,000", String(eurTickets), `USD ${f0(eurUsd)} at ${R.EURUSD}`],
+    ["CNY (supplier in China)", "CNY 1,000,000 (bought as CNH)", "CNY 100,000 to 500,000", String(cnyTickets), `USD ${f0(cnyUsd)} at ${R.USDCNY}`],
+    ["JPY (leases in Japan)", "JPY 50,000,000 (15m, 15m, 15m, 5m)", "JPY 5 million to 15 million", String(jpyTickets), `USD ${f0(jpyUsd)} at ${R.USDJPY}`],
     ["Total", "", "", String(tickets), `USD ${f0(totalUsd)} (${(totalUsd / 5e6 * 100).toFixed(1)}% of the account)`],
   ],
   [1200, 2700, 2000, 1200, 2538],
@@ -394,17 +399,17 @@ body.push(spacer(60));
 body.push(...bullets([
   `**Fees.** If USD 10 applies to each ticket, the primary task costs at least USD ${tickets * 10} in fees. Timing matters far more: a 1% move in USD/JPY changes the USD cost of the JPY leg by about USD ${f0(sens)}.`,
   `**Fee drag by ticket size.** USD 10 is ${dragAud.toFixed(2)}% of a minimum AUD ticket (AUD 10,000 at ${R.AUDUSD}) but ${dragJpy.toFixed(3)}% of a maximum JPY ticket. Size each speculative ticket with that in mind.`,
-  "**Method (D2).** Use the fewest tickets the limits allow, direct USD legs, and tag each ticket PRIMARY with the reason for its timing. For CNY, note the time against the first PBoC fixing, about 08:15 ICT (inferred).",
+  "**Method (D2).** Use the fewest tickets the limits allow, direct USD legs, and tag each ticket PRIMARY with the reason for its timing. For CNY, note the time against the PBoC fixing, about 08:15 ICT. For the EUR reserve, check after each ticket that the total is still worth at least USD 250,000.",
   "**Benchmark (D3).** Total USD paid including fees and the average rate per currency, compared with buying everything at the first available ask after the reset.",
   "**Why timing is a decision.** A known payment is an exposure. Buying now fixes the USD cost; waiting is a speculative stance even though the purchase is required. The report separates this scenario block from speculation when it evaluates performance.",
   "**Not stated in the case:** payment dates, a measure of \"lowest possible cost\", whether currency bought for payment counts in the account value, and whether primary deals count towards the 15. These are lecturer questions.",
 ]));
 body.push(spacer(40));
-body.push(p("**Proposed timing (for D2).** The ten tickets are the minimum the limits allow, so spreading them over several days adds no fees. The proposal is to finish the hedging block by Friday 4 December, before the Week 7 event cluster, in this order:", { keepNext: true }));
+body.push(p("**Proposed timing (for D2, updated for case 5 and the research of 2 December).** The eleven tickets are the minimum the limits allow, so spreading them adds no fees. Trading ends at 12:00 ICT on Tuesday 8 December. The order follows the research verdicts:", { keepNext: true }));
 body.push(...bullets([
-  "**JPY first (Wed 2 to Thu 3 Dec, 4 tickets).** USD/JPY is near the 159 to 160 level it has held for months, so the JPY is cheap in USD terms, and the T2 view expects yen strength. Waiting would be a bet against our own view. The JPY bought here is also a long-JPY position, so it counts towards the JPY exposure cap in section 6.7.",
-  "**CNY across the first fixings (Wed 2 to Fri 4 Dec, 4 tickets).** CNY is low-volatility and managed, so spreading the tickets over several fixings lowers the risk of buying at one bad print at no extra cost.",
-  "**EUR in two tickets (one early, one by Fri 4 Dec).** One ticket fixes half the cost at once; the second is placed after the US jobs report (Fri 4 Dec, 20:30), so the team can say how the release affected the price paid.",
+  "**JPY first (Wed 2 to Thu 3 Dec, 4 tickets).** USD/JPY is about 161, where Japan and the US intervened in July, and the research expects the yen to strengthen. Waiting would be a bet against our own view. The JPY bought here is also a long-JPY position, so it counts towards the JPY exposure cap in section 6.7.",
+  "**CNY early (Wed 2 to Thu 3 Dec, 2 tickets of CNH 500,000).** The research expects the yuan to strengthen into December on exporter conversion, so buying early fixes the cost; two fixings spread the risk of one bad print.",
+  "**EUR spread over the window (5 tickets, finished by Mon 7 Dec).** The research expects EUR/USD flat to lower (stay in USD), so spreading the reserve purchase is defensible: one or two tickets early to fix part of the cost, the rest after the US jobs report (Fri 4 Dec, 20:30) and on Monday, never left to Tuesday morning.",
   "**Every ticket** is tagged PRIMARY with its timing reason and compared with the D3 benchmark. Every ticket is a USD leg (the platform has no cross trades), and if the platform spread changes during the day, trade when it is narrowest.",
 ]));
 
@@ -425,17 +430,17 @@ body.push(table(
 ));
 
 body.push(h2("6.8 How the transactions add up"));
-body.push(plain("The case asks for at least 15 speculative trades. Our four ideas produce about 11 to 19 orders, so we aim for at least 15 separate entries, each with a reason. We never place a trade just to reach the number."));
+body.push(plain("The case asks for at least 15 speculative trades, and the lecturer now asks for as many as possible, based on our strategy and analysis, until 12:00 ICT on Tuesday 8 December. So 15 is a floor: we take every valid zone entry and planned exit in the cards' direction, but never a trade only to raise the count."));
 body.push(spacer(60));
 body.push(table(
   ["Block", "Planned orders", "Count"],
   [
-    ["Hedging block", "CNY 4, JPY 4, EUR 2", `${tickets} (tagged PRIMARY)`],
+    ["Hedging block", "EUR 5, CNY 2, JPY 4", `${tickets} (tagged PRIMARY)`],
     ["T1 CNY", "1 to 2 entries, 1 to 2 exits", "2 to 4"],
     ["T2 JPY", "2 to 4 entries, 1 to 2 exits", "3 to 6"],
     ["T3 EUR", "Two or three event trades, each with an entry and an exit", "4 to 6"],
     ["T4 AUD", "Entry and exit after the RBA decision", "2 to 3"],
-    ["Speculative total", "Before any reserve trades", "11 to 19; the target is at least 18, for a margin above 15"],
+    ["Speculative total", "Before any reserve trades", "11 to 19 at the base plan; aim for 25 or more by trading every valid zone, since the lecturer asks for as many as possible"],
   ],
   [2300, 4800, 2538],
 ));
@@ -444,7 +449,7 @@ body.push(p("Whether exits count towards the 15 is unconfirmed (Q16). Until the 
 
 body.push(h2("6.9 Why this should score well, and its weak points"));
 body.push(...bullets([
-  "**Criterion 1 (interlinkages):** each thesis runs from a global driver (the US rate path and the strong dollar, the energy shock) through a national policy response (BoJ, ECB, RBA, PBoC) to a local result (Corporation 3's cost of CNY, JPY and EUR).",
+  "**Criterion 1 (interlinkages):** each thesis runs from a global driver (the US rate path and the strong dollar, the energy shock) through a national policy response (BoJ, ECB, RBA, PBoC) to a local result (Corporation 5's cost of its EUR reserve and its CNY and JPY payments).",
   "**Criterion 2 (strategy):** every position names its ASM2 evidence, its theory, the expectation priced at entry and its risk rule, and states where the theory may fail. The technical zones make the risk rules concrete and can be tested against our own fills.",
   "**Criterion 3 (performance):** the event rule (D5) and the separate hedging and speculative blocks make the event's P&L effect measurable from the exports.",
   "**Weak points to discuss:** the window is about seven trading days, so most moves will be noise against a three-month view (random-walk evidence, Cheung et al. 2019); the JPY thesis fights positive carry; the CNY thesis depends on reported fixing behaviour that is not yet verified; and the default set may not match our ASM2 pairs.",
@@ -458,7 +463,7 @@ body.push(table(
   ["ID", "Decision", "Default proposed"],
   [
     ["D1", "Pairs and number of theses", "Two or three theses, each built on a named macro analysis from a member's ASM2; transactions are entries, additions and exits within them"],
-    ["D2", "Primary-task method", "Fewest tickets the limits allow (10 at 20 November rates), direct USD legs, each tagged PRIMARY with the timing reason; timing proposed in section 6.6"],
+    ["D2", "Primary-task method", "Fewest tickets the limits allow (11 for case 5: EUR 5, CNY 2, JPY 4), direct USD legs, each tagged PRIMARY with the timing reason; timing proposed in section 6.6"],
     ["D3", "Cost measure and benchmark", "Total USD paid including fees and average rate per currency, against buying everything at the first ask after the reset; state the fee assumption"],
     ["D4", "Risk rules", "Values proposed in section 6.7: loss limits per thesis and in total, exposure caps per currency and for net USD, stops and targets in every note"],
     ["D5", "Event selection rule", "The one event inside our window with the largest price move in a traded pair or the largest P&L change, and with a dated expectation available"],
@@ -482,7 +487,7 @@ body.push(table(
     ["Q16", "What counts as one speculative transaction? Do closing orders and primary deals count towards the 15?", "Trade count"],
     ["Q17", "Does the USD 10 fee apply, and how is \"lowest possible cost\" assessed?", "The primary-task arithmetic and benchmark"],
     ["Q18", "Is the primary task assessed, and under which criterion?", "Where to spend words"],
-    ["Q22", "The platform trades the yuan as CNH (offshore), not CNY: does buying CNH meet the CNY reserve requirement?", "Whether the CNY leg of the primary task is met"],
+    ["Q22", "The platform trades the yuan as CNH (offshore), not CNY: does buying CNH meet the CNY 1,000,000 supplier payment?", "Whether the CNY leg of the primary task is met"],
   ],
   [600, 5600, 3438],
 ));

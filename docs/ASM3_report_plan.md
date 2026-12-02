@@ -1,5 +1,7 @@
 # ASM3 report plan
 
+> **2 December 2026: the case changed to Practical case 5 (Corporation 5, Europe; `brief/ASM3_trading_case5_EUR-CNY-JPY.md`): EUR reserve of at least USD 250,000, CNY 1,000,000 and JPY 50,000,000; trading ends 12:00 ICT on Tuesday 8 December; the lecturer asks for as many transactions as possible.** Mentions of case 3, Corporation 3, the CNY reserve or EUR 100,000 below are superseded and are revised at the planning stage after trading.
+
 Version 1.2, 1 December 2026 (planning stage; updated after research run 1, section 12, and the peer-sample review, section 8). Lock each answer once the team agrees; change a locked answer only on new evidence, and record why in `docs/decisions_log.md`.
 
 ## 0. Status and strength of this plan

@@ -30,7 +30,7 @@ Where they differ: Claude ranks the daily fix first, ChatGPT ranks exporters' co
 | Risk sentiment, intervention, other | Daily fix set weaker than models (6.7080 vs estimate 6.6601 on 30 Nov, 479 pips; 6.7069 vs 6.6574 on 1 Dec, 495 pips, the strongest fix since July 2022; the 18 Nov figure from the AI sessions was not found and is withdrawn): the PBoC is slowing CNY gains. FX deposit reserve ratio raised 4% to 6% from 15 Nov (tightens onshore USD liquidity, supports CNY). Exporters converting USD receipts (SAFE net sales) push CNY stronger. US-China truce runs to 10 Jan 2027 (an extension is reported once, unconfirmed); proposed US tariff on China 20%, 40% only if the truce lapses | Fixings VERIFIED (E18); reserve ratio VERIFIED (E19); truce VERIFIED (E17); exporter conversion: Reuters via Business Recorder, 30 Nov 2026. Band rule: PBoC Public Announcement [2014] No. 5 |
 
 ## 3. Local, national and global chain (one line each)
-- Local: Corporation 3 needs about USD 250,000 of CNY for the reserve; if CNY is expected to strengthen, buying it early costs less, so the primary purchase is a hedge done first.
+- Local: Corporation 5 (case 5, Europe; from 2 Dec 2026) must pay a Chinese supplier CNY 1,000,000 (2 tickets of CNH 500,000, about USD 150,000); if CNY is expected to strengthen, buying it early costs less, so the primary purchase is a hedge done first.
 - National: the PBoC lets CNY rise only slowly (weak fixes, 2% band), while exporters' conversion of USD earnings and the higher FX reserve ratio push it stronger.
 - Global: the Fed path and the broad dollar set the outside pressure; a hawkish Fed or a truce breakdown would lift USD/CNY.
 
@@ -52,7 +52,7 @@ CIP 3-month forward about 6.6167 (−0.71% from spot; US bill 4.18% discount, 4.
 | Item | Rule |
 |---|---|
 | Pair and direction | Buy CNH (sell USD). On StockTrak: CNH/USD, buy CNH. FRED's USD/CNY is onshore and only approximates it |
-| Size per ticket (inside the deal limit) | CNH 500,000 (deal maximum, about USD 75,000). Primary reserve: 4 tickets early (about USD 300,000, at least 5%). Speculative T1: up to 2 tickets |
+| Size per ticket (inside the deal limit) | CNH 500,000 (deal maximum, about USD 75,000). Primary (case 5): CNY 1,000,000 for the supplier, 2 tickets early (about USD 150,000). Speculative T1: up to 2 tickets |
 | Buy zone (card direction only) and tools that agree | FRED USD/CNY 6.6728 to 6.6881 (Fibonacci 38.2 to 61.8% of the latest leg, with EMA 20 below EMA 50) = TradingView CNH/USD 0.14903 to 0.14945. **Redraw before trading**: if the latest price (about 6.654 on 27 Nov, *AI, unverified*) sits beyond the zone toward the target, do not chase; wait for a new pull-back or skip |
 | ATR (14, daily) used for the stop | 1.0 ATR buffer on FRED close-only data; 0.5 ATR on TradingView daily candles |
 | Reward to risk (at least 1.5 to 1) | 2.6 at the zone mid-point on the 23 Nov drawing; recompute with the app's "Today's price" before each entry |
@@ -74,3 +74,4 @@ CIP 3-month forward about 6.6167 (−0.71% from spot; US bill 4.18% discount, 4.
 | 1 Dec 2026 | v1 drafted: CNY stronger, modestly; central 6.64 (3 months) | Two AI forecasts (Claude Sonnet 5.5, ChatGPT Thinking) agree on the centre; FRED DEXCHUS 23 Nov 6.6643 (E01b) |
 | 2 Dec 2026 | No change of view. Trading ends with the class on Tue 8 Dec, so the FOMC and US CPI fall after the window: they matter only as positioning; the in-window catalysts are the daily fixing and the US jobs report (4 Dec, 20:30) | Author, 2 Dec (class day); BLS CPI schedule |
 | 2 Dec 2026, 08:40 | No change of view. Facts checked by a research run (`docs/ASM3_pair_outlook_20261202.md`): PBoC rate, fixings of 30 Nov and 1 Dec, reserve ratio, PMIs and truce verified; the 18 Nov fixing withdrawn (not found); tariffs corrected (China 20%, 40% if the truce lapses). The run's own view agrees (buy CNH, medium confidence; 3-month central 6.60, forward about 6.61) | Evidence rows E12 to E23 |
+| 2 Dec 2026, 09:40 | No change of view. Case changed to Practical case 5 (Corporation 5, Europe): the CNY need is now CNY 1,000,000 for a supplier (2 tickets), not a 5% reserve. Trading ends 12:00 ICT Tue 8 Dec | Case 5 file and lecturer's announcement, 2 Dec 2026 |

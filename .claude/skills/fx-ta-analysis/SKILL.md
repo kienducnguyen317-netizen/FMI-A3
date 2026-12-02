@@ -5,7 +5,7 @@ description: Use for ASM3 FX trading: card-led macro check, buy and sell zones f
 
 # FX zone analysis (ASM3 trading: macro first, technical zones second)
 
-Five-phase workflow for the BAFI3182 ASM3 team repository (Practical case 3, Corporation 3). It follows the team plan (`docs/ASM2_ASM3_team_plan.docx`, sections 5.2 and 6, Appendices C and D) and the tools in `trading/`:
+Five-phase workflow for the BAFI3182 ASM3 team repository (Practical case 5, Corporation 5, located in Europe; trading ends 12:00 ICT on Tue 8 December 2026). It follows the team plan (`docs/ASM2_ASM3_team_plan.docx`, sections 5.2 and 6, Appendices C and D) and the tools in `trading/`:
 
 - `trading/fx_ta/fx_ta.py`: the zone engine (Claude runs this; `--fred` downloads the pair's FRED series first).
 - `trading/app/`: the RStudio Shiny app with the same rules, for members (parity tested by `trading/app/tests_parity.R`).
@@ -61,7 +61,7 @@ Research and process support for a university simulation, not investment advice.
 ## Phase 0 - Card, calendar and data check
 1. Read the member's card for the pair (`cards/<initials>_<PAIR>.md`), including its change log. Record the card ID, the direction for the non-USD currency (`foreign_up` or `foreign_down`), the invalidation level and the dated catalysts.
 2. Translate the direction into screen terms for each convention in use: on USD/JPY and USD/CNY the foreign currency strengthening means the number goes **down**; on EUR/USD, GBP/USD, AUD/USD and on TradingView's CNH/USD it means the number goes **up**.
-3. List releases in the next 48 hours from the card and the team plan calendar (US jobs, RBA, FOMC, US CPI, PBoC fixing at about 08:15 ICT). If one is within 30 minutes, the verdict is `Wait` whatever the chart shows.
+3. List releases in the next 48 hours from the card and the team plan calendar (US jobs Fri 4 Dec 20:30, China trade and the RBA on Tue 8 Dec at about 10:00 and 10:30, PBoC fixing at about 08:15 ICT; trading ends 12:00 ICT Tue 8 Dec). If one is within 30 minutes, the verdict is `Wait` whatever the chart shows.
 4. If the price has passed the card's invalidation level, stop: the card must be updated (new dated change-log entry) before any new trade. Verdict `Stay out`.
 5. Data age: FRED's last value can be a week old. The verdict from the tool uses the last bar; ask for today's price from TradingView or the platform before any `Enter`.
 
@@ -134,7 +134,9 @@ From the report's plan (or the member's own levels, checked the same way):
 | USD legs only | Every ticket buys or sells one currency against USD; a switch between two non-USD currencies costs two tickets |
 | Event rule | No entry within 30 minutes before a scheduled release |
 
-**Required purchases come first.** The case's CNY (at least USD 250,000), JPY 50,000,000 and EUR 100,000 are hedges of known needs, not speculation. If the card expects that currency to strengthen, buy the required amount early (over the first fixings or days, fewest tickets the deal limits allow) and say so: waiting for a better price would be a bet against the card. If the card expects it to weaken, spreading the purchases across the window is defensible. Tag these PRIMARY; they never wait for a technical zone.
+**Trade count.** The case sets at least 15 speculative transactions, and the lecturer asks for as many as possible based on the strategy and analysis (2 December 2026). Look for every valid zone entry and planned exit in the card's direction, smaller tickets included, but never place a trade the card and zone do not support only to raise the count; each trade still needs its note.
+
+**Required purchases come first.** Case 5's EUR reserve (the local currency, at least USD 250,000 worth: about EUR 235,000 in 5 tickets, 4 of 50,000 and 1 of 35,000, to stay above USD 250,000 if the euro dips), CNY 1,000,000 (2 tickets of CNH 500,000) and JPY 50,000,000 (4 tickets: 15m, 15m, 15m, 5m) are hedges of known needs, not speculation. If the card expects that currency to strengthen, buy the required amount early (over the first fixings or days, fewest tickets the deal limits allow) and say so: waiting for a better price would be a bet against the card. If the card expects it to weaken, spreading the purchases across the window is defensible. Tag these PRIMARY; they never wait for a technical zone.
 
 **Never chase.** If price is outside the zone in the card's direction, test reward to risk at the current price with the same stop and target. It almost always fails; say so with the numbers (a two-column table: buy now against buy in zone) and keep the verdict `Wait for zone`. Prefer an entry at or below the 50% level: at the zone's near edge the target is closer and the stop further, and 1.5 to 1 often fails.
 
@@ -191,7 +193,7 @@ Stop 6.69280 | Target 6.64800 | Reward to risk 2.6 | Risk about USD 159
 Fill and time come from the platform; the card ID and one-line driver come from the member's card. Levels are given in the pair's market convention (USD/CNY here); add the CNH/USD conversion only if the member asks. If the brief or the plan's decision D6 requires the trigger event, add one line: `Trigger: <event, date>`.
 **Required purchase (PRIMARY):**
 ```
-PRIMARY 1/4 (CNY reserve) | BUY CNY 500,000 vs USD | <date, time> | fill <rate>
+PRIMARY 1/2 (CNY supplier payment) | BUY CNH 500,000 vs USD | <date, time> | fill <rate>
 Reason for timing: card expects CNY strength, so buying early fixes the USD cost; benchmark: first ask after the reset
 ```
 **Exit (Take profit, Trim or Close):** the tag of the trade it closes (`closes SPEC n`), how many tickets, fill, P&L as shown by the platform, the reason (target reached, RSI stretched at 1R or more, stop reached, card invalidated, event risk) and the new stop on any tickets left.

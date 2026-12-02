@@ -4,19 +4,21 @@ Usage:  python3 output/tools/tradelog_check.py [trade-log-dir]
 
 Reads every CSV in the folder (one file per member; files starting with _ are ignored).
 Never invents data: it only validates and counts what the members entered.
-Checks: required fields, tags, sides, deal limits (Practical case 3), duplicate IDs,
-primary-task progress (CNY reserve, JPY 50,000,000, EUR 100,000) and the speculative count.
+Checks: required fields, tags, sides, deal limits (Practical case 5), duplicate IDs,
+primary-task progress (EUR reserve of at least 5% of the account, CNY 1,000,000, JPY 50,000,000) and the speculative count.
 Exit code 1 if any ERROR is found.
 """
 import csv, glob, os, sys
 from collections import defaultdict
 
-LIMITS = {  # deal amount in the currency named, per transaction (Practical case 3)
+LIMITS = {  # deal amount in the currency named, per transaction (Practical case 5, same limits as case 3)
     'CNY': (100_000, 500_000), 'GBP': (10_000, 50_000), 'JPY': (5_000_000, 15_000_000),
     'EUR': (10_000, 50_000), 'AUD': (10_000, 100_000)}
 ACCOUNT_USD = 5_000_000
-PRIMARY_TARGETS = {'JPY': 50_000_000, 'EUR': 100_000}   # currency units to buy
-CNY_RESERVE_USD = 0.05 * ACCOUNT_USD                    # at least 5% of USD 5m, valued in USD
+# Practical case 5 (Corporation 5, Europe; announced 2 Dec 2026): EUR is the local currency
+PRIMARY_TARGETS = {'CNY': 1_000_000, 'JPY': 50_000_000}   # currency units to buy (CNH counts as CNY)
+RESERVE_CCY = 'EUR'
+RESERVE_USD = 0.05 * ACCOUNT_USD                          # at least 5% of USD 5m, valued in USD
 TAGS = {'PRIMARY', 'SPEC'}
 SIDES = {'BUY', 'SELL'}  # buy and sell only, no SHORT or COVER (author, 2 Dec 2026)
 REQ_ALL = ['id', 'date_ict', 'time_ict', 'member', 'tag', 'pair', 'side', 'deal_ccy', 'amount', 'price', 'usd_value', 'fee_usd', 'macro_driver']
@@ -77,21 +79,21 @@ def main():
     spec_open = [r for r in spec if not r.get('closes_id')]
     print(f'Trades logged: {len(rows)} (PRIMARY {len(prim)}, SPEC {len(spec)})')
     print(f'SPEC orders: {len(spec)} (of which opening orders {len(spec_open)}); need 15 (open question 16: whether closing orders count)')
-    if len(spec) < 15: print(f'  {15 - len(spec)} more speculative transactions needed at the case minimum')
+    if len(spec) < 15: print(f'  {15 - len(spec)} more speculative transactions needed at the case minimum (the lecturer asks for as many as the strategy supports)')
 
-    bought = defaultdict(float); usd_cny = 0.0; tickets = defaultdict(int)
+    bought = defaultdict(float); usd_res = 0.0; tickets = defaultdict(int)
     for r in prim:
         if r.get('side', '').upper() != 'BUY': continue
         c = r.get('deal_ccy', '').upper(); a = num(r.get('amount')) or 0
         bought[c] += a; tickets[c] += 1
-        if c == 'CNY': usd_cny += num(r.get('usd_value')) or 0
+        if c == RESERVE_CCY: usd_res += num(r.get('usd_value')) or 0
     print('Primary task progress (BUY tickets tagged PRIMARY):')
     for c, t in PRIMARY_TARGETS.items():
         flag = 'met' if bought[c] >= t else f'short by {t - bought[c]:,.0f}'
         over = f' (over by {bought[c] - t:,.0f}: nothing should be bought beyond the requirement)' if bought[c] > t else ''
         print(f'  {c}: {bought[c]:,.0f} of {t:,.0f} in {tickets[c]} ticket(s): {flag}{over}')
-    flag = 'met' if usd_cny >= CNY_RESERVE_USD else f'short by USD {CNY_RESERVE_USD - usd_cny:,.0f}'
-    print(f'  CNY reserve: USD {usd_cny:,.0f} of USD {CNY_RESERVE_USD:,.0f} (5% of the account) in {tickets["CNY"]} ticket(s): {flag}')
+    flag = 'met' if usd_res >= RESERVE_USD else f'short by USD {RESERVE_USD - usd_res:,.0f}'
+    print(f'  {RESERVE_CCY} reserve (local currency): USD {usd_res:,.0f} of USD {RESERVE_USD:,.0f} (5% of the account) in {tickets[RESERVE_CCY]} ticket(s): {flag}')
 
     fees = sum(num(r.get('fee_usd')) or 0 for r in rows)
     print(f'Fees logged: USD {fees:,.2f} (fee rule unconfirmed, open question 17)')

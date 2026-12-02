@@ -123,7 +123,7 @@ function note(lines) {
 const body = [];
 body.push(new Paragraph({ spacing: { before: 0, after: 60 }, children: [new TextRun({ text: "BAFI3182 ASM3", font: FONT, size: 20, color: "595959", bold: true })] }));
 body.push(new Paragraph({ spacing: { before: 0, after: 80 }, children: [new TextRun({ text: "Trading week guide", font: FONT, size: 40, bold: true, color: NAVY })] }));
-body.push(p("Wednesday 2 December to the end of our Week 7 class on Tuesday 8 December (class end time to confirm): about five trading days. The short version of the team plan (`docs/ASM2_ASM3_team_plan.docx`) for use at the screen: rules, the daily workflow, the event calendar and what to ask Claude. Values marked **proposed** are the plan's proposals until the team agrees them (decisions D1 to D8). Where this guide and the plan differ, the plan and the brief win.", { run: { size: 20, color: "595959" }, after: 160 }));
+body.push(p("Practical case 5 (Corporation 5, Europe). Wednesday 2 December to **12:00 ICT on Tuesday 8 December** (lecturer's announcement): about five trading days. The short version of the team plan (`docs/ASM2_ASM3_team_plan.docx`) for use at the screen: rules, the daily workflow, the event calendar and what to ask Claude. Values marked **proposed** are the plan's proposals until the team agrees them (decisions D1 to D8). Where this guide and the plan differ, the plan and the brief win.", { run: { size: 20, color: "595959" }, after: 160 }));
 
 // 1
 body.push(h1("1. The week at a glance"));
@@ -132,10 +132,10 @@ body.push(table(
   [
     ["Wed 2 Dec", "Reset at 8 a.m. (to confirm). First official Claude run creates each member's trade-log CSV. Start the required purchases: JPY and CNY", "PBoC fixing about 08:15"],
     ["Thu 3 Dec", "Required purchases continue. Speculative trades only in a zone", "Fixing 08:15"],
-    ["Fri 4 Dec", "Finish the required purchases (second EUR ticket after the jobs report). Cut or close what you do not want to hold through the release", "US jobs report 20:30"],
+    ["Fri 4 Dec", "JPY and CNY required purchases done; EUR tickets after the jobs report. Cut or close what you do not want to hold through the release", "US jobs report 20:30"],
     ["Sat 5 to Sun 6 Dec", "Review the week: P&L by script, cards still valid? Plan Week 7", "None"],
-    ["Mon 7 Dec", "Last full trading day: reach the speculative count (at least 15, aim 18). Decide what stays open into Tuesday", "Fixing 08:15"],
-    ["Tue 8 Dec", "Last trades well before our class ends; the AUD idea trades the RBA only if the class ends after 10:30. Trading ends at the end of the class (interviews in class)", "RBA 10:30"],
+    ["Mon 7 Dec", "Last full trading day: finish the EUR reserve; keep trading valid zones (aim for 25 or more speculative trades). Decide what stays open into Tuesday", "Fixing 08:15"],
+    ["Tue 8 Dec", "Morning only: China trade (about 10:00) and the RBA (10:30), then last trades well before **12:00 ICT, when trading ends**", "China trade 10:00; RBA 10:30"],
     ["Right after the class", "Final exports of Trade Notes and Transaction history, unchanged, to `data/exports/`", "Choose the one event (D5)"],
   ],
   [1700, 5638, 2300],
@@ -150,7 +150,7 @@ body.push(...bullets([
   "**Deal limits per ticket:** CNY (CNH) 100,000 to 500,000; JPY 5 million to 15 million; EUR 10,000 to 50,000; GBP 10,000 to 50,000; AUD 10,000 to 100,000. One ticket normally uses the maximum.",
   "**Fee:** assume USD 10 per ticket each way until the lecturer confirms.",
   "**A trade note on every transaction,** including required purchases and every close, written in the platform's Trade Notes box before Place Order. The Trade Notes export is a submitted file.",
-  "**At least 15 speculative trades; aim for 18.** With about five trading days that is three to four a day across the team, so start on Wednesday. Never place a trade only to reach the count.",
+  "**As many speculative trades as the strategy supports; at least 15.** The lecturer asks for as many transactions as possible, based on our strategy and analysis, so take every valid zone entry and planned exit; aim for 25 or more across the team (five or more a day). Never place a trade the card and zone do not support only to raise the count, and do not leave trades to the last hours.",
   "**Loss limits (proposed):** USD 10,000 per idea; USD 25,000 for all speculation (then stop and review as a team). JPY exposure at most 15% of the account including the required yen; any other currency at most 10%; net USD short at most 15%.",
   "**Every trade has its stop and target written before the click.** A stop is never moved further away.",
   "**No chasing:** buy only inside the zone. No new position in the 30 minutes before a scheduled release unless the card says why.",
@@ -158,15 +158,15 @@ body.push(...bullets([
 ]));
 
 // 3
-body.push(h1("3. Required purchases (finish by Friday 4 December, proposed)"));
+body.push(h1("3. Required purchases, case 5 (finish by Monday 7 December, proposed)"));
 body.push(table(
   ["Currency", "Need", "Tickets", "When", "Tag and note"],
   [
-    ["JPY", "JPY 50,000,000 for the supplier", "4 (15m, 15m, 15m, 5m)", "Wed 2 to Thu 3 Dec; USD/JPY is near 161, where Japan and the US intervened in July, and the research expects the yen to strengthen", "PRIMARY n/4 (JPY payment); reason for the timing"],
-    ["CNY (CNH)", "At least 5% of the account, about USD 250,000 (about CNH 1.67m)", "4 of CNH 500,000 (about USD 300,000)", "Spread over the first fixings, Wed 2 to Fri 4 Dec, so one bad fixing does not set the price", "PRIMARY n/4 (CNY reserve); time against the 08:15 fixing"],
-    ["EUR", "EUR 100,000 for the lease", "2 of EUR 50,000", "One early; one after the US jobs report (Fri 4 Dec 20:30)", "PRIMARY n/2 (EUR lease)"],
+    ["JPY (leases in Japan)", "JPY 50,000,000 (about USD 311,000)", "4 (15m, 15m, 15m, 5m)", "Wed 2 to Thu 3 Dec; USD/JPY is near 161, where Japan and the US intervened in July, and the research expects the yen to strengthen", "PRIMARY n/4 (JPY lease); reason for the timing"],
+    ["CNY (supplier in China)", "CNY 1,000,000 (about USD 150,000)", "2 of CNH 500,000", "Wed 2 to Thu 3 Dec, over two fixings; the research expects the yuan to strengthen", "PRIMARY n/2 (CNY supplier); time against the 08:15 fixing"],
+    ["EUR (reserve, local currency)", "At least USD 250,000: EUR 235,000 (about USD 256,000)", "5 (4 of 50,000, 1 of 35,000)", "Spread: one or two early, the rest after the US jobs report (Fri 4 Dec 20:30) and on Mon 7 Dec; the research expects EUR flat to lower", "PRIMARY n/5 (EUR reserve); check the total stays above USD 250,000"],
   ],
-  [1100, 2100, 1700, 3038, 1700],
+  [1500, 2100, 1700, 2738, 1600],
 ));
 body.push(p("Benchmark (D3): total USD paid including fees and the average rate per currency, against buying everything at the first ask after the reset. Required purchases skip the zone check; they follow the card's timing."));
 
@@ -178,21 +178,21 @@ body.push(table(
   [
     ["T1 CNY (USD/CNY card, KN)", "Buy CNH. Medium confidence; window 6.62 to 6.68; 3 months 6.60", "2 tickets of CNH 500,000", "Required CNY first. T1 only on a pull-back into a zone redrawn on the current chart. Wrong if the fixing returns above 6.7100 for two sessions or CNH trades above 6.70"],
     ["T2 JPY", "Buy JPY, small. Low to medium confidence; window 157.0 to 162.5", "1 to 2 tickets of JPY 15m (cut from 4)", "Near 161, where the US and Japan intervened on 31 July. Wrong if USD/JPY holds above 162 for two days with no action"],
-    ["T3 EUR", "Stay in USD. Medium confidence; window 1.080 to 1.098", "Required EUR only", "Second required EUR ticket after payrolls (Fri 4 Dec 20:30). Revisit if payrolls are below about 50K or EUR/USD closes above 1.100"],
-    ["T4 AUD", "Stay in USD. Medium confidence; window 0.655 to 0.668", "0 (up to 3 tickets only on a hawkish RBA)", "RBA hold priced for Tue 8 Dec 10:30; buy AUD only on a hawkish surprise and only if our class ends after 10:30"],
+    ["T3 EUR", "Stay in USD. Medium confidence; window 1.080 to 1.098", "Required EUR reserve only (5 tickets)", "Spread the EUR reserve tickets; most after payrolls (Fri 4 Dec 20:30). Revisit a speculative EUR buy if payrolls are below about 50K or EUR/USD closes above 1.100"],
+    ["T4 AUD", "Stay in USD. Medium confidence; window 0.655 to 0.668", "0 (up to 3 tickets only on a hawkish RBA)", "RBA hold priced for Tue 8 Dec 10:30 (inside the window, which ends 12:00); buy AUD only on a hawkish surprise and sell before 12:00"],
     ["GBP", "Stay in USD. Medium confidence; window 1.292 to 1.316", "0", "A BoE hike is priced more firmly than economists expect, so the surprise risk runs against GBP"],
     ["Reserve", "New idea after new information", "USD 250,000", "Released only by team agreement, recorded in the decisions log"],
   ],
   [1700, 2700, 1900, 3338],
 ));
-body.push(p("**Counting to 15 with fewer ideas.** With EUR, GBP and AUD on hold, the speculative trades come mostly from CNH and JPY entries and exits, plus any trade the payrolls result opens. Never place a trade only to reach the count; if the count falls short, record the reason (whether exits count is lecturer question Q16)."));
+body.push(p("**Trading as much as the strategy supports.** With EUR, GBP and AUD on hold, most speculative trades come from CNH and JPY: several smaller entries inside each zone, partial exits at targets, and re-entries on new pull-backs, plus any trade the payrolls result or the RBA opens. Each needs its own note. Never place a trade only to raise the count."));
 body.push(table(
   ["Idea", "Direction", "Maximum", "How it is traded"],
   [
     ["T1 CNY (USD/CNY card, KN)", "CNY stronger, modestly", "2 tickets of CNH 500,000", "Only on a pull-back into the zone; the old 23 Nov zone is stale, so redraw on the current chart"],
     ["T2 JPY", "Yen stronger (USD/JPY lower)", "4 tickets of JPY 15m", "Scale in on USD/JPY strength near 160; one stop for the whole idea; take profit in steps on a sharp fall"],
     ["T3 EUR", "Modestly long EUR; trade US data surprises", "6 tickets of EUR 50,000", "Small start; add or cut after each US release by its surprise against consensus"],
-    ["T4 AUD", "Only a hawkish RBA surprise (AUD up)", "3 tickets of AUD 100,000", "No position before Tue 8 Dec 10:30; buy AUD only on a hawkish surprise and only if our class ends after 10:30; sell before it ends. A dovish result: stay out"],
+    ["T4 AUD", "Only a hawkish RBA surprise (AUD up)", "3 tickets of AUD 100,000", "No position before Tue 8 Dec 10:30; buy AUD only on a hawkish surprise and sell before 12:00 ICT the same day. A dovish result: stay out"],
     ["Reserve", "New idea after new information (for example GBP)", "USD 250,000", "Released only by team agreement, recorded in the decisions log"],
   ],
   [2000, 2300, 1900, 3438],
@@ -267,7 +267,7 @@ body.push(p("Claude never places trades and never logs from memory: it records o
 
 // 8
 body.push(h1("8. Event calendar"));
-body.push(p("Check the consensus and market pricing the day before each event; the expected column was gathered on 2 December. Write the actual against the expected straight after each release, with a screenshot of the price at that time: this is the evidence for the event we analyse (D5). Trading ends with our class on Tue 8 Dec, so only the US jobs report, the RBA (if the class ends after 10:30) and unscheduled events can be the analysed event. The FOMC and CPI come after; they matter only as what the market was positioning for."));
+body.push(p("Check the consensus and market pricing the day before each event; the expected column was gathered on 2 December. Write the actual against the expected straight after each release, with a screenshot of the price at that time: this is the evidence for the event we analyse (D5). Trading ends at 12:00 ICT on Tue 8 Dec, so the US jobs report, China's trade data and the RBA decision (both on the morning of 8 Dec) and unscheduled events can be the analysed event. The FOMC and CPI come after; they matter only as what the market was positioning for."));
 body.push(table(["Event", "When (ICT)", "In our window?", "Expected (as at 2 Dec)", "What would surprise"], EVENTS, [1750, 1250, 1250, 2700, 2688]));
 body.push(spacer(60));
 body.push(p("**Unscheduled risks, any day:** Japanese intervention near USD/JPY 160 (warnings three times in 2026, joint US and Japan intervention in the summer; no position against the yen near 160 without a stop); China's Politburo meeting and Central Economic Work Conference (early to mid December, dates not announced) and China's November trade and CPI data (dates to check)."));
@@ -285,7 +285,7 @@ body.push(note([
 ]));
 body.push(spacer(60));
 body.push(note([
-  "**Required purchase:** `PRIMARY 1/4 (CNY reserve) | BUY CNH 500,000 vs USD | <date, time> | fill <rate>` and one line: `Reason for timing: card expects CNY strength, so buying early fixes the USD cost`",
+  "**Required purchase:** `PRIMARY 1/2 (CNY supplier) | BUY CNH 500,000 vs USD | <date, time> | fill <rate>` and one line: `Reason for timing: card expects CNY strength, so buying early fixes the USD cost`",
   "**Exit:** which trade it closes (`closes SPEC n`), tickets, fill, P&L shown by the platform, the reason (target, stop, card changed, RSI stretched, event risk) and the new stop on anything left.",
 ]));
 body.push(spacer(60));
@@ -294,8 +294,8 @@ body.push(p("Example levels are illustrative. Fill and time always come from the
 // 10
 body.push(h1("10. When trading ends"));
 body.push(...numbered([
-  "Last trades well before the class ends: heavy traffic can block orders.",
-  "Check with the log checker: required purchases complete, at least 15 speculative trades, every transaction noted.",
+  "Last trades well before 12:00 ICT on Tue 8 Dec, when trading ends: heavy traffic can block orders.",
+  "Check with the log checker: required purchases complete (EUR reserve of at least USD 250,000, CNY 1,000,000, JPY 50,000,000), at least 15 speculative trades and as many more as the strategy supported, every transaction noted.",
   "Open speculative positions: close anything we do not want valued at the end price (whether positions must be closed is lecturer question Q1).",
   "Data owner exports Trade Notes and Transaction history, unchanged, to `data/exports/` and pushes them. A missing export costs 20% of the total score.",
   "Everyone: last trade-log rows and screenshots pushed; pull requests merged.",

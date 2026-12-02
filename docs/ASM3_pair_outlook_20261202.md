@@ -4,6 +4,9 @@
 
 Constraint applied: **buy and sell only.** Each verdict is to buy the foreign currency against USD, to stay in USD, or to sell what we hold. Zones, entries and stops still come from the app (`trading/app/`) and TradingView, not from this file.
 
+## Case 5 update (2 December 2026, 09:40 ICT)
+The team's real case is Practical case 5 (Corporation 5, Europe), and trading ends at 12:00 ICT on Tuesday 8 December. The verdicts below do not change, but the required purchases do: a EUR reserve worth at least USD 250,000 (about EUR 235,000 in 5 tickets), CNY 1,000,000 (2 tickets of CNH 500,000) and JPY 50,000,000 (4 tickets). The research supports buying the JPY and CNY early and spreading the EUR reserve, mostly after US payrolls. The RBA decision (10:30) and China's trade data (about 10:00) on 8 December now fall inside the window, so T4 AUD can trade a hawkish RBA surprise before 12:00. The lecturer asks for as many transactions as possible: 15 speculative trades is a floor.
+
 ## Verdicts at a glance
 
 | Pair | Verdict for the window (to the end of class, Tue 8 Dec) | Confidence | Window range | 3-month central (80% range) | Forward (3M, CIP) |
