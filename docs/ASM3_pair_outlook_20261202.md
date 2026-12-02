@@ -17,6 +17,18 @@ The team's real case is Practical case 5 (Corporation 5, Europe), and trading en
 | GBP/USD | **Stay in USD** | Medium | 1.292 to 1.316 | 1.295 (1.240 to 1.350) | about 1.304 to 1.306 |
 | AUD/USD | **Stay in USD** (revisit only if the class ends after 10:30 on 8 Dec and the RBA is hawkish) | Medium | 0.655 to 0.668 | 0.655 (0.618 to 0.695) | about 0.6605 |
 
+**Which option to select in the app (step 4, "What the view card says"):**
+
+| Outlook verdict | App pair | Select |
+|---|---|---|
+| Buy CNH | USDCNY | CNY gets stronger (USD/CNY number DOWN): buy CNY (close later with Sell) |
+| Buy JPY, small | USDJPY | JPY gets stronger (USD/JPY number DOWN): buy JPY (close later with Sell) |
+| Stay in USD | EURUSD | EUR gets weaker (EUR/USD number DOWN): do not buy EUR; sell speculative EUR you hold, never the required purchase |
+| Stay in USD | GBPUSD | GBP gets weaker (GBP/USD number DOWN): do not buy GBP; sell speculative GBP you hold |
+| Stay in USD (until a hawkish RBA surprise on 8 Dec; then switch to "AUD gets stronger") | AUDUSD | AUD gets weaker (AUD/USD number DOWN): do not buy AUD; sell speculative AUD you hold |
+
+"Stay in USD" also covers a sideways market; "gets weaker" is the closest option because it gives the right action (no new buy). Required purchases (EUR reserve, CNY 1,000,000, JPY 50,000,000) do not wait for the app's verdict: buy them on the plan's timing.
+
 Spot levels at writing: USD/CNH about 6.655 (30 Nov), USD/JPY 160.8 to 161.0 (1 to 2 Dec), EUR/USD 1.0885 (1 Dec), GBP/USD about 1.30 to 1.307 (1 to 2 Dec), AUD/USD 0.661 to 0.662 (2 Dec, after GDP).
 
 ## The dollar side (shared by all five)
