@@ -145,6 +145,7 @@ body.push(table(
 body.push(h1("2. Rules that do not change"));
 body.push(...bullets([
   "**Every trade is against USD.** There are no cross trades: EUR to JPY takes two tickets and two fees.",
+  "**The four platform buttons:** card says the currency gets **stronger** → **Buy** it (close later with **Sell**). Card says it gets **weaker** → **Short** it (close later with **Cover**). Sell only closes a currency you already hold. Check the action on the Review Order screen before placing.",
   "**The platform's yuan is CNH, quoted CNH/USD** (about 0.15; a higher number means a stronger yuan). FRED's USD/CNY is onshore and only approximates it; final levels come from TradingView's CNH chart and the StockTrak quote. The tools flip CNH/USD prices automatically.",
   "**Deal limits per ticket:** CNY (CNH) 100,000 to 500,000; JPY 5 million to 15 million; EUR 10,000 to 50,000; GBP 10,000 to 50,000; AUD 10,000 to 100,000. One ticket normally uses the maximum.",
   "**Fee:** assume USD 10 per ticket each way until the lecturer confirms.",

@@ -19,6 +19,7 @@ Five-phase workflow for the BAFI3182 ASM3 team repository (Practical case 3, Cor
 - **Every trade is against USD:** the platform has no cross trades, so a switch between two non-USD currencies takes two tickets and two fees.
 - **StockTrak's yuan is CNH (offshore), quoted CNH/USD (about 0.149).** It stands for the case's CNY. FRED's USD/CNY is onshore history only; final yuan levels and today's price come from TradingView CNHUSD and StockTrak. A CNH/USD price typed into the app or `--price` is flipped automatically (1 / price).
 - **Quote direction:** FRED and the team plan use market convention (USD/CNY, USD/JPY, EUR/USD, GBP/USD, AUD/USD). The TradingView chart linked from StockTrak for the yuan is CNH/USD (dollars per offshore yuan), the flip of USD/CNY: on it, number **up** means the yuan is stronger. Always state which convention a level is in.
+- **Platform buttons (say them, not "sell"):** StockTrak has Buy, Sell, Short and Cover. Card says the currency gets stronger → **Buy** it (close later with **Sell**). Card says it gets weaker → **Short** it (close later with **Cover**); "Sell" only closes or reduces a currency you already hold. Every verdict, trade note and trade-log `side` uses these four words (BUY, SELL, SHORT, COVER), always about the non-USD currency.
 
 Phases:
 - **Phase 0 - Card, calendar and data check.** **Never skip it.** No card, no direction: Phase 1 may describe levels, but every verdict is `Stay out`.

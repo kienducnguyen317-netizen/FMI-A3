@@ -653,17 +653,18 @@ body.push(h2("C.1 Reading a currency pair"));
 body.push(p("A pair such as **EUR/USD 1.0981** means one euro costs 1.0981 US dollars. The first currency (EUR) is the **base**; the second (USD) is the **quote**. When the number goes **up**, the first currency has become **stronger**."));
 body.push(p("**USD/JPY 158.76** means one dollar costs 158.76 yen. Here the dollar comes first, so when the number goes **down**, the **yen** has become stronger. This is the most common beginner mistake: if you expect the yen (or the yuan) to strengthen, you want USD/JPY (or USD/CNY) to **fall**."));
 body.push(table(
-  ["What we expect", "What the number on screen should do", "What we do"],
+  ["What we expect", "What the number on screen should do", "StockTrak button"],
   [
-    ["Euro gets stronger", "EUR/USD goes up", "Buy EUR with USD"],
-    ["Yen gets stronger", "USD/JPY goes down", "Buy JPY with USD"],
-    ["Yuan gets stronger", "USD/CNY goes down", "Buy CNY with USD"],
-    ["Australian dollar gets weaker", "AUD/USD goes down", "Sell AUD (only if we hold some, or if the platform allows a short); otherwise stay out"],
-    ["Pound gets stronger", "GBP/USD goes up", "Buy GBP with USD"],
+    ["Euro gets stronger", "EUR/USD goes up", "Buy EUR (close later with Sell)"],
+    ["Yen gets stronger", "USD/JPY goes down", "Buy JPY (close later with Sell)"],
+    ["Yuan gets stronger", "USD/CNY goes down", "Buy CNH (close later with Sell)"],
+    ["Australian dollar gets weaker", "AUD/USD goes down", "Short AUD (close later with Cover)"],
+    ["Pound gets stronger", "GBP/USD goes up", "Buy GBP (close later with Sell)"],
   ],
   [3000, 3300, 3338],
 ));
 body.push(spacer(40));
+body.push(p("**Buy, Sell, Short, Cover.** StockTrak has four buttons. **Buy** a currency you expect to strengthen and **Sell** it to close. **Short** a currency you expect to weaken and **Cover** it to close. Sell does not open a bet against a currency: it only closes or reduces one you hold. Check the action on the Review Order screen before placing."));
 body.push(p("**The platform's yuan is CNH.** StockTrak trades offshore yuan (CNH), quoted as CNH/USD (about 0.1496 US dollars per yuan), the flip of USD/CNY (about 6.68 yuan per dollar): 1 ÷ 0.1496 ≈ 6.68. On CNH/USD the number going **up** means the yuan is stronger. The team treats CNH as the case's CNY (to confirm with the lecturer, Q22). The team's app flips a CNH/USD price automatically."));
 body.push(p("**Every trade is against USD.** The platform does not trade one non-USD currency directly for another, so to go from yen to euro you sell yen for dollars and then buy euro: two tickets and two fees."));
 body.push(p("Holding a currency because you expect it to rise is being **long** that currency. Selling a currency you do not hold, expecting it to fall, is being **short**. Whether the platform allows shorts is an open question for the lecturer (Q13), so the plan mostly uses longs in non-USD currencies, which is the same as being short USD."));

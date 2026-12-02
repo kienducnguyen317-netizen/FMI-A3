@@ -227,11 +227,11 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
     if (pair == "USDCNY") res$warnings <- c(res$warnings, "USD/CNY is managed around the fixing: judge zones by distance from the fixing first.")
   }
   res$verdict <- if (!res$confluence_ok || rr < MIN_RR || rsi_block) "Wait" else if (res$in_zone)
-    paste0(if (foreign_up) "Enter: buy " else "Enter: sell ", P$foreign, if (!res$trend_agrees) " (half size)" else "") else "Wait for zone"
+    paste0(if (foreign_up) "Enter: buy " else "Enter: short ", P$foreign, if (!res$trend_agrees) " (half size)" else "") else "Wait for zone"
   res
 }
 
-zone_word_up <- function(r) sprintf("%s %s", if (r$view == "foreign_up") "BUY" else "SELL", r$foreign)
+zone_word_up <- function(r) sprintf("%s %s", if (r$view == "foreign_up") "BUY" else "SHORT", r$foreign)
 price_vs_zone_text <- function(r) {
   if (is.null(r$leg)) return("no zone")
   pz <- r$price_vs_zone
@@ -247,7 +247,7 @@ figures_block <- function(r, pos = NULL) {
          sprintf("generated: %s", r$generated),
          sprintf("pair: %s/%s (%s per 1 %s)", b, q, q, b),
          sprintf("card_view: %s %s (%s %s; screen %s)", r$foreign, if (r$view == "foreign_up") "stronger" else "weaker",
-                 if (r$view == "foreign_up") "buy" else "sell", r$foreign, r$screen_direction),
+                 if (r$view == "foreign_up") "buy" else "short", r$foreign, r$screen_direction),
          sprintf("data: %s | bars %d | last_bar %s | data_age_days %d", if (isTRUE(r$close_only)) "close only (FRED/H.10)" else "OHLC",
                  r$bars, format(as.Date(r$last_bar)), r$data_age_days),
          sprintf("last_close: %s", f(r$last_close)),
@@ -285,7 +285,7 @@ report_md <- function(r, pos = NULL) {
          sprintf("## Verdict: %s", r$verdict), "",
          sprintf("Price used: %s (%s); it is %s.", f(r$price_used), r$price_source, price_vs_zone_text(r)), "",
          "## Market picture", "| Figure | Value |", "|---|---|",
-         row("Card view", sprintf("%s %s (%s %s; screen %s)", r$foreign, if (r$view == "foreign_up") "stronger" else "weaker", if (r$view == "foreign_up") "buy" else "sell", r$foreign, r$screen_direction)),
+         row("Card view", sprintf("%s %s (%s %s; screen %s)", r$foreign, if (r$view == "foreign_up") "stronger" else "weaker", if (r$view == "foreign_up") "buy" else "short", r$foreign, r$screen_direction)),
          row("Last close", f(r$last_close)), row("EMA 20 / EMA 50", paste(f(r$ema20), "/", f(r$ema50))),
          row("Trend", sprintf("%s (%s with the card)", r$trend, if (r$trend_agrees) "agrees" else "does not agree")),
          row("ATR (14)", paste(f(r$atr14), "(a normal day's move)")), row("RSI (14)", sprintf("%.1f", r$rsi14)), "")
@@ -368,4 +368,4 @@ review_position <- function(r, side, entry, stop, target, tickets, price, card_v
                       if (is.na(R)) "check the stop is on the losing side of the entry" else sprintf("%.1fR so far", R)),
       sprintf("Keep the %d ticket(s); stop stays at %s.", tickets, f(stop)))
 }
-zone_word_core <- function(r) sprintf("%s %s", if (r$view == "foreign_up") "buy" else "sell", r$foreign)
+zone_word_core <- function(r) sprintf("%s %s", if (r$view == "foreign_up") "buy" else "short", r$foreign)
