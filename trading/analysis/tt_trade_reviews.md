@@ -20,3 +20,5 @@
 **Departure from the plan (if any).** None in size or timing. Whether the StockTrak notes show the drafted 18:39 time and 0.00620 rate is to be confirmed; the figures above are from the platform.
 
 **Next check.** US payrolls, Fri 4 Dec 20:30 ICT.
+
+**Added 2026-12-02 19:00 ICT (files saved after the entry above).** Zone report: `trading/analysis/ta/tt_USDJPY_20261202_1828.md`. Screenshots (cropped): `data/screenshots/tt_20261202_1830_USDJPY.png`, `data/screenshots/tt_20261202_1851_transactionhistory.png`.
