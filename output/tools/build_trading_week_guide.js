@@ -162,7 +162,7 @@ body.push(h1("3. Required purchases (finish by Friday 4 December, proposed)"));
 body.push(table(
   ["Currency", "Need", "Tickets", "When", "Tag and note"],
   [
-    ["JPY", "JPY 50,000,000 for the supplier", "4 (15m, 15m, 15m, 5m)", "Wed 2 to Thu 3 Dec; the yen looks cheap near 159 to 160 and our view expects it to strengthen", "PRIMARY n/4 (JPY payment); reason for the timing"],
+    ["JPY", "JPY 50,000,000 for the supplier", "4 (15m, 15m, 15m, 5m)", "Wed 2 to Thu 3 Dec; USD/JPY is near 161, where Japan and the US intervened in July, and the research expects the yen to strengthen", "PRIMARY n/4 (JPY payment); reason for the timing"],
     ["CNY (CNH)", "At least 5% of the account, about USD 250,000 (about CNH 1.67m)", "4 of CNH 500,000 (about USD 300,000)", "Spread over the first fixings, Wed 2 to Fri 4 Dec, so one bad fixing does not set the price", "PRIMARY n/4 (CNY reserve); time against the 08:15 fixing"],
     ["EUR", "EUR 100,000 for the lease", "2 of EUR 50,000", "One early; one after the US jobs report (Fri 4 Dec 20:30)", "PRIMARY n/2 (EUR lease)"],
   ],
@@ -171,7 +171,21 @@ body.push(table(
 body.push(p("Benchmark (D3): total USD paid including fees and the average rate per currency, against buying everything at the first ask after the reset. Required purchases skip the zone check; they follow the card's timing."));
 
 // 4
-body.push(h1("4. The speculative ideas (proposed; each member's card decides)"));
+body.push(h1("4. The speculative ideas and the research verdicts (2 December)"));
+body.push(p("Verdicts from the research run of 2 December (`docs/ASM3_pair_outlook_20261202.md`; evidence rows E12 to E33). The card still decides each trade, and the app's zone decides the price. Buy and sell only: a currency we expect to weaken means staying in USD."));
+body.push(table(
+  ["Idea", "Verdict (to Tue 8 Dec)", "Maximum", "How it is traded"],
+  [
+    ["T1 CNY (USD/CNY card, KN)", "Buy CNH. Medium confidence; window 6.62 to 6.68; 3 months 6.60", "2 tickets of CNH 500,000", "Required CNY first. T1 only on a pull-back into a zone redrawn on the current chart. Wrong if the fixing returns above 6.7100 for two sessions or CNH trades above 6.70"],
+    ["T2 JPY", "Buy JPY, small. Low to medium confidence; window 157.0 to 162.5", "1 to 2 tickets of JPY 15m (cut from 4)", "Near 161, where the US and Japan intervened on 31 July. Wrong if USD/JPY holds above 162 for two days with no action"],
+    ["T3 EUR", "Stay in USD. Medium confidence; window 1.080 to 1.098", "Required EUR only", "Second required EUR ticket after payrolls (Fri 4 Dec 20:30). Revisit if payrolls are below about 50K or EUR/USD closes above 1.100"],
+    ["T4 AUD", "Stay in USD. Medium confidence; window 0.655 to 0.668", "0 (up to 3 tickets only on a hawkish RBA)", "RBA hold priced for Tue 8 Dec 10:30; buy AUD only on a hawkish surprise and only if our class ends after 10:30"],
+    ["GBP", "Stay in USD. Medium confidence; window 1.292 to 1.316", "0", "A BoE hike is priced more firmly than economists expect, so the surprise risk runs against GBP"],
+    ["Reserve", "New idea after new information", "USD 250,000", "Released only by team agreement, recorded in the decisions log"],
+  ],
+  [1700, 2700, 1900, 3338],
+));
+body.push(p("**Counting to 15 with fewer ideas.** With EUR, GBP and AUD on hold, the speculative trades come mostly from CNH and JPY entries and exits, plus any trade the payrolls result opens. Never place a trade only to reach the count; if the count falls short, record the reason (whether exits count is lecturer question Q16)."));
 body.push(table(
   ["Idea", "Direction", "Maximum", "How it is traded"],
   [

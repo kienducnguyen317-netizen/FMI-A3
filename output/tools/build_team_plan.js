@@ -340,6 +340,15 @@ body.push(table(
 ));
 body.push(spacer(40));
 body.push(p("**Fit with our members' ASM2 pairs.** The default set uses CNY (the author's ASM2 pair) and the three case currencies plus AUD, because AUD has the only central bank decision inside the window. If a member's ASM2 pair is GBP/USD or another pair, that member's card replaces the closest thesis here. Two to three theses are enough; four is the maximum."));
+body.push(note([
+  "**Research update, 2 December 2026** (`docs/ASM3_pair_outlook_20261202.md`; evidence rows E12 to E33). Verdicts for the window to Tue 8 Dec, buy and sell only:",
+  "**T1 CNY: buy CNH** (medium). Exporter conversion and a fixing that still edges lower; the PBoC slows the move but does not reverse it. 3 months: 6.60 (forward about 6.61).",
+  "**T2 JPY: buy JPY, small** (low to medium). USD/JPY about 161, where the US and Japan intervened on 31 July; carry favours USD, so the size is cut to 1 to 2 tickets. 3 months: 155.",
+  "**T3 EUR: stay in USD** (medium). The ECB hike is fully priced and inflation is falling; the US-German 2-year gap is about 169bp. Required EUR only.",
+  "**T4 AUD: stay in USD** (medium). RBA hold priced; Q3 GDP missed. Buy only on a hawkish surprise, and only if our class ends after 10:30 on 8 Dec.",
+  "**GBP: stay in USD** (medium). A BoE hike is priced more firmly than economists expect.",
+  "The December Fed hike is about 98 to 99% priced, so US payrolls (Fri 4 Dec, 20:30 ICT, consensus +90K) are the main event inside the window.",
+]));
 
 body.push(h2("6.5 Technical layer: buy and sell zones"));
 body.push(plain(["The economy tells us **which way** to trade. The chart tells us **at what price**.", "We wait for the price to come back to an area where it has turned before (a zone), trade there, and decide in advance where we give up (the stop) and where we take profit (the target). Appendix C.6 walks through one complete example with numbers.", "All of this can be drawn for free on TradingView, which has a built-in Fibonacci tool. The free daily history from FRED (one rate per day) can be loaded into the team's app for a first check."]));
