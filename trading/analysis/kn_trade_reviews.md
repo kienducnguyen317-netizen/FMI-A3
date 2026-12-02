@@ -11,3 +11,11 @@ Dated assessments of kn's own trades, written at the time and never edited after
 **Why PRIMARY and not SPEC.** The EUR reserve (at least USD 250,000 in the local currency, case 5) is required, so the trend decides the timing of the purchases, not whether they are made. The team plan spreads EUR 235,000 over five tickets to Monday 7 December, mostly after US payrolls (`docs/decisions_log.md`, 2 December 2026). A speculative EUR buy would have failed the rules: no card expects EUR to strengthen, the pair outlook says stay in USD on EUR, shorting is not allowed, and the zone's leg ended in April 2025.
 
 **Departure from the plan.** Two tickets were bought before payrolls against a plan of one. If EUR/USD falls to about 1.075 before the second ticket would otherwise have been bought, the early ticket costs about USD 500 more than waiting (EUR 50,000 × about 0.010).
+
+## 2026-12-02 19:17: USD/CNH forecast review (KN-USDCNY-v1): Weakened
+
+**Check.** The author's restated view (card change log, 16:30) was checked against TradingView CNHUSD at 19:17 ICT (`data/screenshots/kn_20261202_1917_USDCNH.png`, indicative ICE data). No invalidation trigger was hit: CNH/USD 0.14967 is USD/CNH 6.6814, below the 6.70 trigger, and no daily close above the card stop (6.6928). The fixing and reserve-ratio triggers could not be checked for 2 December (no new fixing or announcement supplied).
+
+**Why Weakened, not Holds.** The yuan lost about 0.27% between nn's PRIMARY fill (0.15008 = 6.6631, 16:45) and 19:17, leaving the price 0.17% from the card stop and 0.28% from the 6.70 trigger. TradingView shows CNH/USD −0.15% over one month, which does not support the "fifth monthly gain" claim (unverified either way: calendar month against rolling month). No driver has turned on the evidence available; the price is close to the triggers.
+
+**Effect.** The required CNY purchase is not affected: it is a hedge of a known payment and the card still points to a stronger yuan, so kn buys the second CNH 500,000 ticket now (PRIMARY 2 of 2). No speculative entry or add while the view is Weakened.
