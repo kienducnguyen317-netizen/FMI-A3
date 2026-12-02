@@ -33,7 +33,7 @@ All five are Federal Reserve H.10 noon buying rates in New York, daily, updated 
 
 **Limits of FRED data, and how the tools handle them**
 - One rate per day (noon New York), no high or low: the app runs in close-only mode, so ATR is the average daily close-to-close move, swings use closes, and the stop buffer is 1.0 ATR instead of 0.5.
-- Updated weekly (the Fed H.10 release), so the last value can be several days old: the app warns when the last bar is more than 3 days old. Check today's price on TradingView's free live chart or on the platform, and draw the final zone there with TradingView's Fibonacci tool.
+- Updated weekly on Mondays with about a week's lag (the Monday 30 November update ends on 23 November), so the last value is up to two weeks old: the app warns when the last bar is more than 3 days old. **Fill the gap in box 4a**: type each trading day's close after FRED's last date (YYYY-MM-DD price, one per line, from TradingView's daily chart or StockTrak; CNH/USD prices are flipped), so recent swings count in the zone. Added days are close-only and are reported as `added_closes` in the Report block. Check today's price on TradingView's free live chart or on the platform, and draw the final zone there with TradingView's Fibonacci tool.
 - FRED is an official source (Federal Reserve), so the same file can back rate figures in the report (log them in `docs/ASM3_evidence_log.md`).
 
 The loader also reads full OHLC files (Dukascopy, Stooq, Investing.com, TradingView exports) if one becomes available.

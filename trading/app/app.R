@@ -68,6 +68,7 @@ ui <- fluidPage(
       checkboxInput("invert", "File is quoted the other way round (auto-detected for USD/JPY and USD/CNY)", FALSE),
       radioButtons("view", "3. What the view card says", view_label("USDJPY")),
       tags$hr(),
+      textAreaInput("closes", "4a. Recent daily closes (FRED is about a week behind). One per line, YYYY-MM-DD price, for each trading day after FRED's last date, from TradingView's daily chart (hover the candle) or StockTrak. CNH/USD prices are flipped automatically", "", rows = 4, placeholder = "2026-11-24 6.6590\n2026-11-25 6.6550"),
       numericInput("price_now", "4. Today's price (from TradingView or StockTrak; blank = FRED's last close). A CNH/USD or JPY/USD price such as 0.1496 is flipped automatically", NA),
       numericInput("entry", "Entry price (blank = 50% Fibonacci level)", NA),
       conditionalPanel("input.pair == 'USDCNY'",
@@ -148,7 +149,7 @@ server <- function(input, output, session) {
   data <- reactive({
     path <- if (!is.null(fred_path())) fred_path() else if (!is.null(input$csv)) input$csv$datapath else if (!is.null(input$demo) && nzchar(input$demo)) input$demo else NULL
     validate(need(!is.null(path), "Load a CSV export (or pick a demo file) to start."))
-    tryCatch(load_ohlc(path, input$pair, if (isTRUE(input$invert)) TRUE else NA), error = function(e) validate(need(FALSE, conditionMessage(e))))
+    tryCatch(append_closes(load_ohlc(path, input$pair, if (isTRUE(input$invert)) TRUE else NA), input$pair, input$closes), error = function(e) validate(need(FALSE, conditionMessage(e))))
   })
   res <- reactive({
     tryCatch(analyse(data(), input$pair, input$view, entry = input$entry, k = input$k, lookback = input$lookback,

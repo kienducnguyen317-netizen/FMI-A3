@@ -113,6 +113,40 @@ def load_ohlc(path, pair=None, invert=None):
     return out
 
 
+def append_closes(df, pair, txt):
+    """FRED (Fed H.10) updates weekly with about a week's lag, so members add the recent daily closes by hand
+    (TradingView daily close or the StockTrak quote): "YYYY-MM-DD price", separated by new lines or ';'.
+    Prices below 1 on a USD-base pair (CNH/USD, JPY/USD) are flipped. Only dates after the last bar are added."""
+    if not txt or not str(txt).strip():
+        return df
+    import re
+    pair = pair.upper().replace("/", "")
+    usd_base = PAIRS[pair][1]
+    attrs = dict(df.attrs)
+    last = df["time"].iloc[-1]
+    rows = {}
+    for x in [t.strip() for t in re.split(r"[\n;]+", str(txt)) if t.strip()]:
+        m = re.match(r"^(\d{4}-\d{2}-\d{2})[ ,=\t]+([0-9.]+)$", x)
+        if not m:
+            raise SystemExit(f"Could not read the added close: '{x}' (use YYYY-MM-DD price)")
+        d = pd.Timestamp(m.group(1))
+        v = float(m.group(2))
+        if usd_base and v < 1:
+            v = 1 / v
+        if d > last:
+            rows[d] = v
+    if not rows:
+        return df
+    ds = sorted(rows)
+    closes = [rows[d] for d in ds]
+    opens = [df["close"].iloc[-1]] + closes[:-1]
+    add = pd.DataFrame({"time": ds, "open": opens, "high": closes, "low": closes, "close": closes})
+    out = pd.concat([df[["time", "open", "high", "low", "close"]], add], ignore_index=True)
+    out.attrs.update(attrs)
+    out.attrs["added"] = {"n": len(ds), "from": str(ds[0].date()), "to": str(ds[-1].date()), "base_last": str(last.date())}
+    return out
+
+
 # ---------------- indicators ----------------
 def ema(x, n):
     out = [math.nan] * len(x)
@@ -265,6 +299,10 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
     if df.attrs.get("close_only"):
         res["close_only"] = True
         res["warnings"].append("Close-only data (one rate per day, FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher and the stop buffer is 1.0 ATR instead of 0.5. Draw the final levels on the live TradingView chart.")
+    ad = df.attrs.get("added")
+    res["added_closes"] = int(ad["n"]) if ad else 0
+    if ad:
+        res["warnings"].append(f"{ad['n']} recent close(s) added by hand ({ad['from']} to {ad['to']}) after the file's last bar ({ad['base_last']}). They come from TradingView or StockTrak, not FRED, so small source differences are possible; those days count as close-only bars.")
     age = (datetime.now() - df["time"].iloc[last].to_pydatetime()).days
     res["data_age_days"] = age
     if price_now is not None and usd_base and price_now < 1:     # typed as CNH/USD (0.149) or JPY/USD: flip to USD/CNY or USD/JPY
@@ -390,7 +428,7 @@ def figures_block(r, pos=None):
          f"generated: {r['generated_utc']} UTC",
          f"pair: {b}/{q} ({q} per 1 {b})",
          f"card_view: {r['foreign']} {'stronger' if r['view']=='foreign_up' else 'weaker'} ({('buy ' if r['view']=='foreign_up' else 'sell (exit only) ') + r['foreign']}; screen {r['screen_direction']})",
-         f"data: {'close only (FRED/H.10)' if r.get('close_only') else 'OHLC'} | bars {r['bars']} | last_bar {r['last_bar'][:10]} | data_age_days {r['data_age_days']}",
+         f"data: {'close only (FRED/H.10)' if r.get('close_only') else 'OHLC'} | bars {r['bars']} | last_bar {r['last_bar'][:10]} | data_age_days {r['data_age_days']} | added_closes {r.get('added_closes', 0)}",
          f"last_close: {f(r['last_close'])}",
          f"price_used: {f(r['price_used'])} ({r['price_source']})",
          f"trend: {r['trend']} | ema20 {f(r['ema20'])} | ema50 {f(r['ema50'])} | agrees_with_card {'yes' if r['trend_agrees'] else 'no'}",
@@ -582,6 +620,7 @@ def main():
     ap.add_argument("--view", required=True, choices=["foreign_up", "foreign_down"])
     ap.add_argument("--entry", type=float)
     ap.add_argument("--price", type=float, help="today's price from TradingView or StockTrak (the verdict uses it)")
+    ap.add_argument("--closes", help="recent daily closes after the last bar (FRED lags about a week), for example '2026-11-24 6.66;2026-11-25 6.65'; CNH/USD prices are flipped")
     ap.add_argument("--position", help="review a held position: long|short,entry,stop,target,tickets (long = bought the non-USD currency)")
     ap.add_argument("--k", type=int, default=3, help="pivot bars each side")
     ap.add_argument("--lookback", type=int, default=120, help="bars used for S/R zones")
@@ -601,6 +640,7 @@ def main():
     if not a.csv:
         raise SystemExit("Give --csv or --fred")
     df = load_ohlc(a.csv, a.pair, True if a.invert else None)
+    df = append_closes(df, a.pair, a.closes)
     r = analyse(df, a.pair, a.view, a.entry, a.k, a.lookback, a.fixing, price_now=a.price)
     pos = None
     if a.position:

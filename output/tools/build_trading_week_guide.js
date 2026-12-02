@@ -215,7 +215,7 @@ body.push(...numbered([
 body.push(h2("Before each trade (about 10 minutes)"));
 body.push(...numbered([
   "Read your card: direction, the level that proves it wrong, the next event.",
-  "Run the app (`trading/app/app.R`): pair, Download from FRED, the card's direction, today's price from TradingView or StockTrak. Copy the block from the Report tab.",
+  "Run the app (`trading/app/app.R`): pair, Download from FRED, the card's direction. FRED updates on Mondays and ends about a week earlier (the 30 Nov update stops at 23 Nov), so in box 4a type each missing day's close from TradingView's daily chart (hover the candle; `YYYY-MM-DD price`, one per line), then today's price in box 4. Copy the block from the Report tab.",
   "Draw the Fibonacci retracement on TradingView's live chart from the start to the end of the last completed move; the zone is 0.382 to 0.618. Look for a second tool in the zone (an old turning point or EMA 20/50). Take a screenshot (camera icon).",
   "Upload the block, the screenshot and your trade-log CSV to Claude (section 7) and read the verdict. Go ahead only on **Enter** (or a required purchase).",
   "Post the trade in the team chat and check Order History.",

@@ -5,4 +5,4 @@ Python twin of the RStudio app (`trading/app/`), for Claude sessions and anyone 
 ```
 python3 trading/fx_ta/fx_ta.py --csv trading/charts/USDJPY_daily_20261202.csv --pair USDJPY --view foreign_up --out trading/analysis/ta --png
 ```
-`--view foreign_up` means the non-USD currency strengthens (EUR/USD up, or USD/JPY down). Options: `--entry`, `--fixing` (USD/CNY), `--k`, `--lookback`, `--json`. Output: a Markdown report, JSON and a chart PNG named `<PAIR>_<yyyymmdd_hhmm>`.
+`--view foreign_up` means the non-USD currency strengthens (EUR/USD up, or USD/JPY down). Options: `--entry`, `--price` (today's price), `--closes "2026-11-24 6.6600;2026-11-25 6.6550"` (the daily closes after FRED's last date: FRED updates on Mondays with about a week's lag; CNH/USD prices are flipped), `--fixing` (USD/CNY), `--k`, `--lookback`, `--json`. Output: a Markdown report, JSON and a chart PNG named `<PAIR>_<yyyymmdd_hhmm>`.

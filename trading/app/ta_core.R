@@ -63,6 +63,30 @@ load_ohlc <- function(path, pair = NULL, invert = NA) {
   out
 }
 
+# FRED (Fed H.10) updates weekly with about a week's lag, so members add the recent daily closes by hand
+# (TradingView daily close or the StockTrak quote), one per line: "YYYY-MM-DD price". Prices below 1 on a
+# USD-base pair (CNH/USD, JPY/USD) are flipped. Only dates after the file's last bar are added.
+append_closes <- function(df, pair, txt) {
+  if (is.null(txt) || is.na(txt) || !nzchar(trimws(txt))) return(df)
+  P <- PAIRS[[pair]]; ats <- attributes(df)[c("close_only", "inverted", "title")]
+  parts <- trimws(unlist(strsplit(txt, "[\n;]+"))); parts <- parts[nzchar(parts)]
+  last <- df$time[nrow(df)]; add <- NULL
+  for (x in parts) {
+    m <- regmatches(x, regexec("^(\\d{4}-\\d{2}-\\d{2})[ ,=\t]+([0-9.]+)$", x))[[1]]
+    if (length(m) != 3) stop("Could not read the added close: '", x, "' (use YYYY-MM-DD price)")
+    d <- as.POSIXct(m[2], format = "%Y-%m-%d", tz = "UTC"); v <- as.numeric(m[3])
+    if (isTRUE(P$usd_base) && v < 1) v <- 1 / v
+    if (d > last) add <- rbind(add, data.frame(time = d, open = v, high = v, low = v, close = v))
+  }
+  if (is.null(add)) return(df)
+  add <- add[order(add$time), ]; add <- add[!duplicated(add$time, fromLast = TRUE), ]
+  add$open <- c(df$close[nrow(df)], head(add$close, -1))
+  out <- rbind(df[, c("time", "open", "high", "low", "close")], add); rownames(out) <- NULL
+  for (k in names(ats)) attr(out, k) <- ats[[k]]
+  attr(out, "added") <- list(n = nrow(add), from = as.Date(add$time[1]), to = as.Date(add$time[nrow(add)]), base_last = as.Date(last))
+  out
+}
+
 ema <- function(x, n) {
   out <- rep(NA_real_, length(x)); if (length(x) < n) return(out)
   a <- 2 / (n + 1); prev <- mean(x[1:n]); out[n] <- prev
@@ -166,6 +190,10 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
   if (grepl("CNH|OFFSHORE", ttl)) res$warnings <- c(res$warnings, "Offshore yuan (CNH) data: close to, but not the same as, the onshore CNY the platform trades. Check levels against the platform price.")
   if (isTRUE(attr(df, "close_only"))) { res$close_only <- TRUE
     res$warnings <- c(res$warnings, "Close-only data (one rate per day, FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher and the stop buffer is 1.0 ATR instead of 0.5. Draw the final levels on the live TradingView chart.") }
+  ad <- attr(df, "added")
+  res$added_closes <- if (is.null(ad)) 0L else as.integer(ad$n)
+  if (!is.null(ad)) res$warnings <- c(res$warnings, sprintf("%d recent close(s) added by hand (%s to %s) after the file's last bar (%s). They come from TradingView or StockTrak, not FRED, so small source differences are possible; those days count as close-only bars.",
+                                                            ad$n, format(ad$from), format(ad$to), format(ad$base_last)))
   age <- as.integer(floor(as.numeric(difftime(Sys.time(), df$time[n], units = "days"))))
   res$data_age_days <- age
   if (!is.null(price_now) && !is.na(price_now) && P$usd_base && price_now < 1) {   # typed as CNH/USD (0.149) or JPY/USD
@@ -252,8 +280,8 @@ figures_block <- function(r, pos = NULL) {
          sprintf("pair: %s/%s (%s per 1 %s)", b, q, q, b),
          sprintf("card_view: %s %s (%s %s; screen %s)", r$foreign, if (r$view == "foreign_up") "stronger" else "weaker",
                  if (r$view == "foreign_up") "buy" else "sell (exit only)", r$foreign, r$screen_direction),
-         sprintf("data: %s | bars %d | last_bar %s | data_age_days %d", if (isTRUE(r$close_only)) "close only (FRED/H.10)" else "OHLC",
-                 r$bars, format(as.Date(r$last_bar)), r$data_age_days),
+         sprintf("data: %s | bars %d | last_bar %s | data_age_days %d | added_closes %d", if (isTRUE(r$close_only)) "close only (FRED/H.10)" else "OHLC",
+                 r$bars, format(as.Date(r$last_bar)), r$data_age_days, r$added_closes),
          sprintf("last_close: %s", f(r$last_close)),
          sprintf("price_used: %s (%s)", f(r$price_used), r$price_source),
          sprintf("trend: %s | ema20 %s | ema50 %s | agrees_with_card %s", r$trend, f(r$ema20), f(r$ema50), if (r$trend_agrees) "yes" else "no"),
