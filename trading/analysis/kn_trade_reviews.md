@@ -31,3 +31,7 @@ The 19:17 entry compared two different price sources: nn's StockTrak fill (CNH/U
 **Why now.** The card expects a stronger yuan and the forecast held at the 19:20 check, so waiting would have been a bet against the card; no release was due within 30 minutes. The two tickets were bought one pip apart on the platform's quote.
 
 **Timestamp correction.** The 19:17 correction entry above is headed 19:35 but was written at 19:20 ICT (commit d4683e5). The content stands.
+
+## 2026-12-02 19:40: correction to the EUR reserve entry (KN-001, KN-002)
+
+The StockTrak Transaction History (`data/screenshots/kn_20261202_1925_StockTrak_transactionhistory.png`) confirms both EUR tickets: 12/01/2026 22:17, EUR 50,000 at 1.08542, amount -54,271.00; 12/01/2026 22:18, EUR 50,000 at 1.08527, amount -54,263.50; commission -10 each. The platform shows US Eastern time, so the buys were at 10:17 and 10:18 ICT on 2 December; kn confirms buying at about 10 a.m. The times are therefore confirmed, no longer inferred. The prices in the first EUR entry (1.0854 and 1.0853) are the 4-decimal roundings of 1.08542 and 1.08527; the 5-decimal fills apply. The platform trade notes are rewritten in case 5 wording (EUR reserve in the local currency, not a lease payment) and follow the four-line format.
