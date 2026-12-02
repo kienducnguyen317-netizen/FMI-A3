@@ -107,8 +107,11 @@ def load_ohlc(path, pair=None, invert=None):
     out = out.dropna(subset=["time", "high", "low", "close"]).sort_values("time").reset_index(drop=True)
     out = out[["time", "open", "high", "low", "close"]]
     # inverted quotes (for example CNH/USD 0.14 or JPY/USD 0.0063 instead of USD/CNY 7.0 or USD/JPY 158)
+    usd_base = bool(pair and PAIRS.get(pair.upper().replace("/", ""), (None, False))[1])
+    if usd_base:
+        invert = bool(out["close"].median() < 1)   # USD/JPY and USD/CNY are always above 1: the scale decides, not the flag
     if invert is None:
-        invert = bool(pair and PAIRS.get(pair.upper().replace("/", ""), (None, False))[1] and out["close"].median() < 1)
+        invert = False
     if invert:
         o, h, l, c = 1 / out["open"], 1 / out["low"], 1 / out["high"], 1 / out["close"]
         out = out.assign(open=o, high=h, low=l, close=c)
@@ -123,15 +126,26 @@ def av_symbols(pair):
     return [("USD", "CNH"), ("USD", "CNY")] if pair == "USDCNY" else [(pair[:3], pair[3:])]   # StockTrak trades CNH
 
 
+def split_keys(x):
+    if isinstance(x, (list, tuple)):
+        x = ",".join(x)
+    out = []
+    for k in re.split(r"[,;\s]+", x or ""):
+        if k and k not in out:
+            out.append(k)
+    return out
+
+
 def av_key(typed=""):
+    """Several keys may be given; the next one is tried when one reaches its daily limit."""
     if typed and typed.strip():
-        return typed.strip()
+        return split_keys(typed)
     if os.environ.get("ALPHAVANTAGE_API_KEY"):
-        return os.environ["ALPHAVANTAGE_API_KEY"]
+        return split_keys(os.environ["ALPHAVANTAGE_API_KEY"])
     if os.path.exists(AV_KEY_FILE):
         with open(AV_KEY_FILE, encoding="utf-8") as f:
-            return f.readline().strip()
-    return ""
+            return split_keys(f.read())
+    return []
 
 
 def av_check(path):
@@ -144,19 +158,23 @@ def av_check(path):
     return m.group(2) if m else first
 
 
-def av_fetch(pair, key, dest):
+def av_fetch(pair, keys, dest):
     import urllib.request
-    if not key:
+    keys = split_keys(keys)
+    if not keys:
         raise SystemExit("No Alpha Vantage key: get a free one at https://www.alphavantage.co/support/#api-key")
     msg = None
-    for fr, to in av_symbols(pair):
-        urllib.request.urlretrieve(AV_URL.format(fr, to, key), dest)
-        msg = av_check(dest)
-        if msg is None:
-            return {"path": dest, "symbol": f"{fr}/{to}"}
-        if not re.search(r"Invalid API call|symbol", msg, re.I):
-            break
-    raise SystemExit(f"Alpha Vantage: {msg}")
+    for ki, key in enumerate(keys, 1):
+        for fr, to in av_symbols(pair):
+            urllib.request.urlretrieve(AV_URL.format(fr, to, key), dest)
+            msg = av_check(dest)
+            if msg is None:
+                return {"path": dest, "symbol": f"{fr}/{to}", "key_no": ki}
+            if not re.search(r"Invalid API call|symbol", msg, re.I):
+                break                      # limit or key problem: try the next key
+        if re.search(r"Invalid API call|symbol", msg, re.I) and not re.search(r"apikey", msg, re.I):
+            break                          # the symbol is not served
+    raise SystemExit(f"Alpha Vantage ({len(keys)} key(s) tried): {msg}")
 
 
 def merge_recent(base, recent, source):
@@ -165,6 +183,16 @@ def merge_recent(base, recent, source):
     add = recent[recent["time"] > last][["time", "open", "high", "low", "close"]].copy()
     if add.empty:
         return base
+    lastc = base["close"].iloc[-1]
+    ratio = add["close"].median() / lastc
+    if ratio < 0.8 or ratio > 1.25:
+        if abs((1 / add["close"]).median() / lastc - 1) < 0.2:
+            o, h, l, c = 1 / add["open"], 1 / add["low"], 1 / add["high"], 1 / add["close"]
+            add = add.assign(open=o, high=h, low=l, close=c)
+            source += " (flipped to match the file)"
+        else:
+            raise SystemExit(f"The recent prices (about {add['close'].median():.4f}) do not match the file's last close ({lastc:.4f}): "
+                             "check the pair and the 'quoted the other way round' box.")
     add.iloc[0, add.columns.get_loc("open")] = base["close"].iloc[-1]
     attrs = dict(base.attrs)
     out = pd.concat([base[["time", "open", "high", "low", "close"]], add], ignore_index=True)

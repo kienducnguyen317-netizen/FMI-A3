@@ -22,11 +22,14 @@ av_symbols <- function(pair) {
   if (pair == "USDCNY") list(c("USD", "CNH"), c("USD", "CNY")) else list(c(b, q))   # StockTrak trades CNH
 }
 av_url <- function(from, to, key) sprintf("https://www.alphavantage.co/query?function=FX_DAILY&from_symbol=%s&to_symbol=%s&outputsize=compact&datatype=csv&apikey=%s", from, to, key)
+# Several keys may be given (typed separated by commas or spaces, one per line in the key file, or comma-separated in
+# the environment variable); the next key is tried when one reaches its daily limit.
+split_keys <- function(x) { k <- trimws(unlist(strsplit(paste(x, collapse = ","), "[,;[:space:]]+"))); unique(k[nzchar(k)]) }
 av_key <- function(typed = "") {
-  if (nzchar(trimws(typed))) return(trimws(typed))
-  k <- Sys.getenv("ALPHAVANTAGE_API_KEY"); if (nzchar(k)) return(k)
-  if (file.exists(AV_KEY_FILE)) return(trimws(readLines(AV_KEY_FILE, warn = FALSE)[1]))
-  ""
+  if (nzchar(trimws(typed))) return(split_keys(typed))
+  k <- Sys.getenv("ALPHAVANTAGE_API_KEY"); if (nzchar(k)) return(split_keys(k))
+  if (file.exists(AV_KEY_FILE)) return(split_keys(readLines(AV_KEY_FILE, warn = FALSE)))
+  character()
 }
 # A reply that is JSON instead of CSV carries the service's message (rate limit, bad key, unknown symbol).
 av_check <- function(path) {
@@ -35,21 +38,33 @@ av_check <- function(path) {
   m <- regmatches(first, regexec('"(Note|Information|Error Message)"\\s*:\\s*"([^"]*)', first))[[1]]
   if (length(m) == 3) m[3] else first
 }
-av_fetch <- function(pair, key, dest) {
-  if (!nzchar(key)) stop("No Alpha Vantage key: get a free one at https://www.alphavantage.co/support/#api-key")
+av_fetch <- function(pair, keys, dest) {
+  keys <- split_keys(keys)
+  if (!length(keys)) stop("No Alpha Vantage key: get a free one at https://www.alphavantage.co/support/#api-key")
   msg <- NULL
-  for (sy in av_symbols(pair)) {
-    utils::download.file(av_url(sy[1], sy[2], key), dest, quiet = TRUE, mode = "wb")
-    msg <- av_check(dest)
-    if (is.null(msg)) return(list(path = dest, symbol = paste0(sy[1], "/", sy[2])))
-    if (!grepl("Invalid API call|symbol", msg, ignore.case = TRUE)) break   # rate limit or key problem: stop trying
+  for (ki in seq_along(keys)) {
+    for (sy in av_symbols(pair)) {
+      utils::download.file(av_url(sy[1], sy[2], keys[ki]), dest, quiet = TRUE, mode = "wb")
+      msg <- av_check(dest)
+      if (is.null(msg)) return(list(path = dest, symbol = paste0(sy[1], "/", sy[2]), key_no = ki))
+      if (!grepl("Invalid API call|symbol", msg, ignore.case = TRUE)) break   # limit or key problem: try the next key
+    }
+    if (grepl("Invalid API call|symbol", msg, ignore.case = TRUE) && !grepl("apikey", msg, ignore.case = TRUE)) break  # symbol not served
   }
-  stop("Alpha Vantage: ", msg)
+  stop("Alpha Vantage (", length(keys), " key(s) tried): ", msg)
 }
 # Appends the recent bars dated after the base file's last bar; the base keeps its own history and flags.
 merge_recent <- function(base, recent, source) {
   last <- base$time[nrow(base)]; add <- recent[recent$time > last, c("time", "open", "high", "low", "close")]
   if (!nrow(add)) return(base)
+  ratio <- stats::median(add$close) / base$close[nrow(base)]
+  if (ratio < 0.8 || ratio > 1.25) {
+    if (abs(stats::median(1 / add$close) / base$close[nrow(base)] - 1) < 0.2) {
+      o <- 1 / add$open; h <- 1 / add$low; l <- 1 / add$high; c <- 1 / add$close
+      add$open <- o; add$high <- h; add$low <- l; add$close <- c; source <- paste(source, "(flipped to match the file)")
+    } else stop(sprintf("The recent prices (about %.4f) do not match the file's last close (%.4f): check the pair and the 'quoted the other way round' box.",
+                        stats::median(add$close), base$close[nrow(base)]))
+  }
   add$open[1] <- base$close[nrow(base)]       # FRED is close-only: start the first added bar from FRED's close
   ats <- attributes(base)[c("close_only", "inverted", "title")]
   out <- rbind(base[, c("time", "open", "high", "low", "close")], add); rownames(out) <- NULL
@@ -99,7 +114,9 @@ load_ohlc <- function(path, pair = NULL, invert = NA) {
   out <- out[stats::complete.cases(out[, c("time", "high", "low", "close")]), ]
   out <- out[order(out$time), c("time", "open", "high", "low", "close")]
   rownames(out) <- NULL
-  if (is.na(invert)) invert <- !is.null(pair) && isTRUE(PAIRS[[pair]]$usd_base) && stats::median(out$close) < 1
+  usd_base <- !is.null(pair) && isTRUE(PAIRS[[pair]]$usd_base)
+  if (usd_base) invert <- stats::median(out$close) < 1     # USD/JPY and USD/CNY are always above 1: the scale decides, not the box
+  if (is.na(invert)) invert <- FALSE
   if (invert) {
     o <- 1 / out$open; h <- 1 / out$low; l <- 1 / out$high; c <- 1 / out$close
     out$open <- o; out$high <- h; out$low <- l; out$close <- c

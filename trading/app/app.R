@@ -61,8 +61,8 @@ ui <- fluidPage(
       p(class = "small", "Fed H.10 noon rates, one per day, updated weekly. Needs internet; the file is also saved to trading/charts/ if the app runs inside the repository."),
       uiOutput("fred_link"),
       tags$b("1b. Fill FRED's one-week gap automatically (Alpha Vantage, free key)"),
-      passwordInput("av_key", "Alpha Vantage key (blank = the key saved on this computer)", ""),
-      checkboxInput("av_remember", "Remember the key on this computer (home folder, never the repository)", FALSE),
+      passwordInput("av_key", "Alpha Vantage key(s), separated by commas: the next is used when one reaches its daily limit (blank = the keys saved on this computer)", ""),
+      checkboxInput("av_remember", "Remember the key(s) on this computer (home folder, never the repository)", FALSE),
       actionButton("av", "Get the recent daily prices"),
       uiOutput("av_status"),
       p(class = "small", "Free key (email only): ", tags$a(href = "https://www.alphavantage.co/support/#api-key", target = "_blank", "alphavantage.co/support/#api-key"),
@@ -72,7 +72,7 @@ ui <- fluidPage(
                                           c("(none)" = "", setNames(demo_files, basename(demo_files)))),
       selectInput("pair", "2. Pair", names(PAIRS), selected = "USDJPY"),
       conditionalPanel("input.pair == 'USDCNY'", p(class = "small", "StockTrak trades the yuan as CNH (offshore). FRED's history is onshore CNY, close but not identical: confirm levels on TradingView CNHUSD and the StockTrak quote.")),
-      checkboxInput("invert", "File is quoted the other way round (auto-detected for USD/JPY and USD/CNY)", FALSE),
+      checkboxInput("invert", "File is quoted the other way round (for EUR, GBP or AUD files only; USD/JPY and USD/CNY, FRED and Alpha Vantage are detected automatically: leave unticked)", FALSE),
       radioButtons("view", "3. What the view card says", view_label("USDJPY")),
       tags$hr(),
       textAreaInput("closes", "4a. Only if step 1b is not used: recent daily closes typed by hand. One per line, YYYY-MM-DD price, for each trading day after the last date, from TradingView's daily chart (hover the candle) or StockTrak. CNH/USD prices are flipped automatically", "", rows = 4, placeholder = "2026-11-24 6.6590\n2026-11-25 6.6550"),
@@ -157,7 +157,7 @@ server <- function(input, output, session) {
   observeEvent(input$pair, { av_path(NULL); av_sym(NULL) }, ignoreInit = TRUE)
   observeEvent(input$av, {
     pair <- input$pair; key <- av_key(input$av_key)
-    if (isTRUE(input$av_remember) && nzchar(trimws(input$av_key))) { writeLines(trimws(input$av_key), AV_KEY_FILE); Sys.chmod(AV_KEY_FILE, "600") }
+    if (isTRUE(input$av_remember) && nzchar(trimws(input$av_key))) { writeLines(split_keys(input$av_key), AV_KEY_FILE); Sys.chmod(AV_KEY_FILE, "600") }
     dest <- tempfile(fileext = ".csv")
     got <- tryCatch(av_fetch(pair, key, dest), error = function(e) { showNotification(conditionMessage(e), type = "error", duration = 12); NULL })
     if (is.null(got)) return()
@@ -167,7 +167,7 @@ server <- function(input, output, session) {
       file.copy(dest, keep, overwrite = TRUE)
     }
     av_path(got$path); av_sym(got$symbol)
-    showNotification(sprintf("Alpha Vantage %s loaded: the bars after FRED's last date are added.", got$symbol), duration = 8)
+    showNotification(sprintf("Alpha Vantage %s loaded with key %d of %d: the bars after FRED's last date are added.", got$symbol, got$key_no, length(key)), duration = 8)
   })
   output$av_status <- renderUI({
     if (is.null(av_path())) return(NULL)
