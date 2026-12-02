@@ -145,7 +145,7 @@ body.push(table(
 body.push(h1("2. Rules that do not change"));
 body.push(...bullets([
   "**Every trade is against USD.** There are no cross trades: EUR to JPY takes two tickets and two fees.",
-  "**The four platform buttons:** card says the currency gets **stronger** → **Buy** it (close later with **Sell**). Card says it gets **weaker** → **Short** it (close later with **Cover**). Sell only closes a currency you already hold. Check the action on the Review Order screen before placing.",
+  "**Buy and sell only, no shorting.** Card says the currency gets **stronger** → **Buy** it, later **Sell** it to close. Card says it gets **weaker** → no new trade; only **Sell** speculative holdings of it. Never sell the required purchases. A stronger-dollar view means staying in USD.",
   "**The platform's yuan is CNH, quoted CNH/USD** (about 0.15; a higher number means a stronger yuan). FRED's USD/CNY is onshore and only approximates it; final levels come from TradingView's CNH chart and the StockTrak quote. The tools flip CNH/USD prices automatically.",
   "**Deal limits per ticket:** CNY (CNH) 100,000 to 500,000; JPY 5 million to 15 million; EUR 10,000 to 50,000; GBP 10,000 to 50,000; AUD 10,000 to 100,000. One ticket normally uses the maximum.",
   "**Fee:** assume USD 10 per ticket each way until the lecturer confirms.",
@@ -178,7 +178,7 @@ body.push(table(
     ["T1 CNY (USD/CNY card, KN)", "CNY stronger, modestly", "2 tickets of CNH 500,000", "Only on a pull-back into the zone; the old 23 Nov zone is stale, so redraw on the current chart"],
     ["T2 JPY", "Yen stronger (USD/JPY lower)", "4 tickets of JPY 15m", "Scale in on USD/JPY strength near 160; one stop for the whole idea; take profit in steps on a sharp fall"],
     ["T3 EUR", "Modestly long EUR; trade US data surprises", "6 tickets of EUR 50,000", "Small start; add or cut after each US release by its surprise against consensus"],
-    ["T4 AUD", "The RBA surprise, either way", "3 tickets of AUD 100,000", "No position before Tue 8 Dec 10:30; trade the surprise only if our class ends after 10:30, and exit before it ends; otherwise drop T4"],
+    ["T4 AUD", "Only a hawkish RBA surprise (AUD up)", "3 tickets of AUD 100,000", "No position before Tue 8 Dec 10:30; buy AUD only on a hawkish surprise and only if our class ends after 10:30; sell before it ends. A dovish result: stay out"],
     ["Reserve", "New idea after new information (for example GBP)", "USD 250,000", "Released only by team agreement, recorded in the decisions log"],
   ],
   [2000, 2300, 1900, 3438],
@@ -192,6 +192,7 @@ body.push(table(
     ["Enter", "Price inside the zone in the card's direction; at least two tools agree; reward to risk at least 1.5; RSI not stretched", "Place one ticket, note, log"],
     ["Wait", "Right direction, but price is outside the zone", "Do nothing; Claude gives a one-line watch level"],
     ["Skip / Stay out", "Card invalid, RSI above 70 or below 30, or a release within 30 minutes", "Do nothing"],
+    ["No new trade (buy only)", "The card says the currency gets weaker: we cannot short", "Sell speculative holdings of it (inside the zone if possible); never the required purchases"],
     ["Close", "Card invalid or opposite, or the stop is hit", "Close all of it"],
     ["Take profit", "Target hit", "Close half; stop to entry"],
     ["Trim", "Up at least 1R and RSI stretched", "Close a third; stop to entry"],

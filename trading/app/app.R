@@ -13,11 +13,11 @@ view_label <- function(pair) {
   P <- PAIRS[[pair]]; f <- P$foreign
   up <- if (P$usd_base) "number DOWN" else "number UP"; dn <- if (P$usd_base) "number UP" else "number DOWN"
   setNames(c("foreign_up", "foreign_down"),
-           c(sprintf("%s gets stronger (%s/%s %s): bet on %s. StockTrak: Buy %s, close later with Sell", f, substr(pair, 1, 3), substr(pair, 4, 6), up, f, f),
-             sprintf("%s gets weaker (%s/%s %s): bet against %s. StockTrak: Short %s, close later with Cover", f, substr(pair, 1, 3), substr(pair, 4, 6), dn, f, f)))
+           c(sprintf("%s gets stronger (%s/%s %s): buy %s (close later with Sell)", f, substr(pair, 1, 3), substr(pair, 4, 6), up, f),
+             sprintf("%s gets weaker (%s/%s %s): do not buy %s; sell speculative %s you hold, never the required purchase (buy-only rule)", f, substr(pair, 1, 3), substr(pair, 4, 6), dn, f, f)))
 }
 
-zone_word <- function(r) sprintf("%s %s", if (r$view == "foreign_up") "BUY" else "SHORT", r$foreign)
+zone_word <- function(r) sprintf("%s %s", if (r$view == "foreign_up") "BUY" else "SELL (exit)", r$foreign)
 quote_title <- function(pair) {
   P <- PAIRS[[pair]]; b <- substr(pair, 1, 3); q <- substr(pair, 4, 6)
   sprintf("%s/%s (%s per 1 %s)", b, q, q, b)
@@ -81,7 +81,7 @@ ui <- fluidPage(
       uiOutput("verdict"),
       tabsetPanel(
         tabPanel("Chart", plotlyOutput("chart", height = "720px"),
-                 p(class = "small", "Yellow band: the entry zone, BUY or SHORT (Fibonacci 38.2 to 61.8%), labelled with its range. Grey bands: support and resistance areas (labelled on the left). Dashed lines: ENTRY (black), STOP (red), TARGET (green), each labelled with its price on the right. Use the camera icon to save a screenshot for the trade note.")),
+                 p(class = "small", "Yellow band: the BUY zone, or the SELL (exit) zone when the card says the currency gets weaker (Fibonacci 38.2 to 61.8%), labelled with its range. Grey bands: support and resistance areas (labelled on the left). Dashed lines: ENTRY (black), STOP (red), TARGET (green), each labelled with its price on the right. Use the camera icon to save a screenshot for the trade note.")),
         tabPanel("Plan", br(), fluidRow(column(6, tableOutput("plan")), column(6, h4("Tools that agree"), uiOutput("tools"), h4("Warnings"), uiOutput("warnings"))),
                  tags$hr(), h4("Check your own levels"),
                  fluidRow(column(3, numericInput("m_entry", "Entry", NA)), column(3, numericInput("m_stop", "Stop", NA)),
@@ -245,7 +245,7 @@ server <- function(input, output, session) {
 
   output$pos_side_ui <- renderUI({
     f <- PAIRS[[input$pair]]$foreign
-    radioButtons("pos_side", "Position", setNames(c("1", "-1"), c(paste0("I bought ", f, " (StockTrak Buy; long ", f, ")"), paste0("I shorted ", f, " (StockTrak Short; short ", f, ")"))))
+    radioButtons("pos_side", "Position", setNames(c("1", "-1"), c(paste0("I bought ", f, " (the only way in: buy-only rule)"))))
   })
   output$pos_verdict <- renderUI({
     r <- res(); req(input$pos_side, input$pos_entry, input$pos_stop, input$pos_target, input$pos_tickets)

@@ -347,10 +347,14 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
         if pair == "USDCNY":
             res["warnings"].append("USD/CNY is managed around the fixing: judge zones by distance from the fixing first.")
 
-    if not res["confluence_ok"] or rr < MIN_RR or rsi_block:
+    if not foreign_up:
+        # buy-only rule (author, 2 Dec 2026): no shorting, so a weaker-currency card means no new trade, only exits
+        res["verdict"] = (f"Exit: sell speculative {foreign} you hold (no new trade: buy only)" if in_zone
+                          else f"No new trade (buy only): sell speculative {foreign} you hold, best inside the zone")
+    elif not res["confluence_ok"] or rr < MIN_RR or rsi_block:
         res["verdict"] = "Wait"
     elif in_zone:
-        res["verdict"] = f"Enter: buy {foreign}" if foreign_up else f"Enter: short {foreign}"
+        res["verdict"] = f"Enter: buy {foreign}"
         if not res["trend_agrees"]:
             res["verdict"] += " (half size)"
     else:
@@ -363,7 +367,7 @@ def dp(pip):
 
 
 def zone_word(r):
-    return ("BUY " if r["view"] == "foreign_up" else "SHORT ") + r["foreign"]
+    return ("BUY " if r["view"] == "foreign_up" else "SELL (exit) ") + r["foreign"]
 
 
 def price_vs_zone_text(r):
@@ -385,7 +389,7 @@ def figures_block(r, pos=None):
          "report_version: 1",
          f"generated: {r['generated_utc']} UTC",
          f"pair: {b}/{q} ({q} per 1 {b})",
-         f"card_view: {r['foreign']} {'stronger' if r['view']=='foreign_up' else 'weaker'} ({('buy ' if r['view']=='foreign_up' else 'short ') + r['foreign']}; screen {r['screen_direction']})",
+         f"card_view: {r['foreign']} {'stronger' if r['view']=='foreign_up' else 'weaker'} ({('buy ' if r['view']=='foreign_up' else 'sell (exit only) ') + r['foreign']}; screen {r['screen_direction']})",
          f"data: {'close only (FRED/H.10)' if r.get('close_only') else 'OHLC'} | bars {r['bars']} | last_bar {r['last_bar'][:10]} | data_age_days {r['data_age_days']}",
          f"last_close: {f(r['last_close'])}",
          f"price_used: {f(r['price_used'])} ({r['price_source']})",
@@ -426,7 +430,7 @@ def report_md(r, pos=None):
          f"Price used: {f(r['price_used'])} ({r['price_source']}); it is {price_vs_zone_text(r)}.", "",
          "## Market picture",
          "| Figure | Value |", "|---|---|",
-         f"| Card view | {r['foreign']} {'stronger' if r['view']=='foreign_up' else 'weaker'} ({('buy ' if r['view']=='foreign_up' else 'short ') + r['foreign']}; screen {r['screen_direction']}) |",
+         f"| Card view | {r['foreign']} {'stronger' if r['view']=='foreign_up' else 'weaker'} ({('buy ' if r['view']=='foreign_up' else 'sell (exit only) ') + r['foreign']}; screen {r['screen_direction']}) |",
          f"| Last close | {f(r['last_close'])} |",
          f"| EMA 20 / EMA 50 | {f(r['ema20'])} / {f(r['ema50'])} |",
          f"| Trend | {r['trend']} ({'agrees' if r['trend_agrees'] else 'does not agree'} with the card) |",
@@ -493,7 +497,7 @@ def plot_png(df, r, path, bars=120):
     ax.plot(range(len(d)), ema(c, 20)[off:], color="#1565C0", lw=1, label="EMA20")
     ax.plot(range(len(d)), ema(c, 50)[off:], color="#6A1B9A", lw=1, label="EMA50")
     p_ = dp(PAIRS[r["pair"]][3])
-    word = ("BUY " if r["view"] == "foreign_up" else "SHORT ") + r["foreign"]
+    word = ("BUY " if r["view"] == "foreign_up" else "SELL (exit) ") + r["foreign"]
     for z in r["zones"]:
         ax.axhspan(z["low"], z["high"], color="#90A4AE", alpha=0.25)
         ax.text(0.5, z["high"], f"{'Support' if z['kind']=='support' else 'Resistance'} {z['low']:.{p_}f}-{z['high']:.{p_}f}",
@@ -564,7 +568,7 @@ def review_position(r, side, entry, stop, target, tickets, price, card_valid=Tru
             and r["fib_zone"][0] <= price <= r["fib_zone"][1] and R > -0.5 and tickets < 4):
         add_loss = loss_stop + (-per(price, stop)) + 2 * FEE
         if add_loss <= LOSS_LIMIT:
-            word = ("buy " if r["view"] == "foreign_up" else "short ") + foreign
+            word = ("buy " if r["view"] == "foreign_up" else "sell (exit only) ") + foreign
             return out("Add", f"Price {f(price)} is back inside the {word} zone ({f(r['fib_zone'][0])} to {f(r['fib_zone'][1])}), the card still holds and the stop is unchanged.",
                        f"Add 1 ticket at about {f(price)} (planned scaling, not averaging down); keep the stop at {f(stop)}. Loss at the stop for the whole thesis becomes about USD {add_loss:,.0f}.")
     held = "check the stop is on the losing side of the entry" if math.isnan(R) else f"{R:.1f}R so far"

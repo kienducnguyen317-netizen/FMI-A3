@@ -18,7 +18,7 @@ ACCOUNT_USD = 5_000_000
 PRIMARY_TARGETS = {'JPY': 50_000_000, 'EUR': 100_000}   # currency units to buy
 CNY_RESERVE_USD = 0.05 * ACCOUNT_USD                    # at least 5% of USD 5m, valued in USD
 TAGS = {'PRIMARY', 'SPEC'}
-SIDES = {'BUY', 'SELL', 'SHORT', 'COVER'}
+SIDES = {'BUY', 'SELL'}  # buy and sell only, no SHORT or COVER (author, 2 Dec 2026)
 REQ_ALL = ['id', 'date_ict', 'time_ict', 'member', 'tag', 'pair', 'side', 'deal_ccy', 'amount', 'price', 'usd_value', 'fee_usd', 'macro_driver']
 REQ_SPEC = ['thesis', 'asm2_link', 'trigger_source', 'expectation_priced', 'stop', 'target', 'size_pct_account']
 
@@ -58,7 +58,7 @@ def main():
             errors.append(f'{where}: duplicate id {r["id"]}')
         seen.add(r.get('id'))
         if tag not in TAGS: errors.append(f'{where}: tag must be PRIMARY or SPEC')
-        if side not in SIDES: errors.append(f'{where}: side must be BUY, SELL, SHORT or COVER')
+        if side not in SIDES: errors.append(f'{where}: side must be BUY or SELL (no shorting)')
         amt = num(r.get('amount'))
         if amt is None: errors.append(f'{where}: amount is not a number')
         elif ccy in LIMITS:
