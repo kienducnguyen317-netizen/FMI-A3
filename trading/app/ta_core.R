@@ -13,6 +13,51 @@ FEE <- 10; LOSS_LIMIT <- 10000; MIN_RR <- 1.5
 FRED <- c(USDCNY = "DEXCHUS", USDJPY = "DEXJPUS", EURUSD = "DEXUSEU", GBPUSD = "DEXUSUK", AUDUSD = "DEXUSAL")
 fred_url <- function(pair) sprintf("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s", FRED[[pair]])
 
+# ---- Alpha Vantage (free key, FX_DAILY): fills FRED's one-week gap with real daily open/high/low/close ----
+# Free keys: 25 requests a day, 5 a minute, last 100 daily bars (outputsize=compact). The key is kept outside
+# the repository: environment variable ALPHAVANTAGE_API_KEY or the file ~/.alphavantage_key.
+AV_KEY_FILE <- file.path(path.expand("~"), ".alphavantage_key")
+av_symbols <- function(pair) {
+  b <- substr(pair, 1, 3); q <- substr(pair, 4, 6)
+  if (pair == "USDCNY") list(c("USD", "CNH"), c("USD", "CNY")) else list(c(b, q))   # StockTrak trades CNH
+}
+av_url <- function(from, to, key) sprintf("https://www.alphavantage.co/query?function=FX_DAILY&from_symbol=%s&to_symbol=%s&outputsize=compact&datatype=csv&apikey=%s", from, to, key)
+av_key <- function(typed = "") {
+  if (nzchar(trimws(typed))) return(trimws(typed))
+  k <- Sys.getenv("ALPHAVANTAGE_API_KEY"); if (nzchar(k)) return(k)
+  if (file.exists(AV_KEY_FILE)) return(trimws(readLines(AV_KEY_FILE, warn = FALSE)[1]))
+  ""
+}
+# A reply that is JSON instead of CSV carries the service's message (rate limit, bad key, unknown symbol).
+av_check <- function(path) {
+  first <- trimws(paste(readLines(path, n = 6, warn = FALSE), collapse = " "))
+  if (!startsWith(first, "{")) return(NULL)
+  m <- regmatches(first, regexec('"(Note|Information|Error Message)"\\s*:\\s*"([^"]*)', first))[[1]]
+  if (length(m) == 3) m[3] else first
+}
+av_fetch <- function(pair, key, dest) {
+  if (!nzchar(key)) stop("No Alpha Vantage key: get a free one at https://www.alphavantage.co/support/#api-key")
+  msg <- NULL
+  for (sy in av_symbols(pair)) {
+    utils::download.file(av_url(sy[1], sy[2], key), dest, quiet = TRUE, mode = "wb")
+    msg <- av_check(dest)
+    if (is.null(msg)) return(list(path = dest, symbol = paste0(sy[1], "/", sy[2])))
+    if (!grepl("Invalid API call|symbol", msg, ignore.case = TRUE)) break   # rate limit or key problem: stop trying
+  }
+  stop("Alpha Vantage: ", msg)
+}
+# Appends the recent bars dated after the base file's last bar; the base keeps its own history and flags.
+merge_recent <- function(base, recent, source) {
+  last <- base$time[nrow(base)]; add <- recent[recent$time > last, c("time", "open", "high", "low", "close")]
+  if (!nrow(add)) return(base)
+  add$open[1] <- base$close[nrow(base)]       # FRED is close-only: start the first added bar from FRED's close
+  ats <- attributes(base)[c("close_only", "inverted", "title")]
+  out <- rbind(base[, c("time", "open", "high", "low", "close")], add); rownames(out) <- NULL
+  for (k in names(ats)) attr(out, k) <- ats[[k]]
+  attr(out, "added") <- list(n = nrow(add), from = as.Date(add$time[1]), to = as.Date(add$time[nrow(add)]), base_last = as.Date(last), source = source)
+  out
+}
+
 num <- function(x) suppressWarnings(as.numeric(gsub("[^0-9.eE-]", "", gsub(",", "", as.character(x)))))
 
 read_any <- function(path) {
@@ -83,7 +128,9 @@ append_closes <- function(df, pair, txt) {
   add$open <- c(df$close[nrow(df)], head(add$close, -1))
   out <- rbind(df[, c("time", "open", "high", "low", "close")], add); rownames(out) <- NULL
   for (k in names(ats)) attr(out, k) <- ats[[k]]
-  attr(out, "added") <- list(n = nrow(add), from = as.Date(add$time[1]), to = as.Date(add$time[nrow(add)]), base_last = as.Date(last))
+  prev <- attr(df, "added")
+  attr(out, "added") <- if (is.null(prev)) list(n = nrow(add), from = as.Date(add$time[1]), to = as.Date(add$time[nrow(add)]), base_last = as.Date(last), source = "typed by hand (TradingView or StockTrak)") else
+    list(n = prev$n + nrow(add), from = prev$from, to = as.Date(add$time[nrow(add)]), base_last = prev$base_last, source = paste(prev$source, "and typed by hand"))
   out
 }
 
@@ -192,8 +239,8 @@ analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = 
     res$warnings <- c(res$warnings, "Close-only data (one rate per day, FRED or Fed H.10): ATR is the average daily close-to-close move and swings use closes, so zones are rougher and the stop buffer is 1.0 ATR instead of 0.5. Draw the final levels on the live TradingView chart.") }
   ad <- attr(df, "added")
   res$added_closes <- if (is.null(ad)) 0L else as.integer(ad$n)
-  if (!is.null(ad)) res$warnings <- c(res$warnings, sprintf("%d recent close(s) added by hand (%s to %s) after the file's last bar (%s). They come from TradingView or StockTrak, not FRED, so small source differences are possible; those days count as close-only bars.",
-                                                            ad$n, format(ad$from), format(ad$to), format(ad$base_last)))
+  if (!is.null(ad)) res$warnings <- c(res$warnings, sprintf("%d recent bar(s) added (%s to %s) after the file's last bar (%s), from %s. They are not FRED data, so small source differences are possible (CNH against onshore CNY, different closing times).",
+                                                            ad$n, format(ad$from), format(ad$to), format(ad$base_last), ad$source))
   age <- as.integer(floor(as.numeric(difftime(Sys.time(), df$time[n], units = "days"))))
   res$data_age_days <- age
   if (!is.null(price_now) && !is.na(price_now) && P$usd_base && price_now < 1) {   # typed as CNH/USD (0.149) or JPY/USD

@@ -4,3 +4,7 @@
 __pycache__/
 node_modules/
 .env
+
+# API keys never go in the repository
+.alphavantage_key
+*.key

@@ -38,6 +38,11 @@ FEE = 10.0
 FRED = {"USDCNY": "DEXCHUS", "USDJPY": "DEXJPUS", "EURUSD": "DEXUSEU", "GBPUSD": "DEXUSUK", "AUDUSD": "DEXUSAL"}
 FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}"
 LOSS_LIMIT = 10_000.0
+# Alpha Vantage (free key, FX_DAILY): fills FRED's one-week gap with real daily open/high/low/close.
+# Free keys: 25 requests a day, 5 a minute, last 100 daily bars. Key from ALPHAVANTAGE_API_KEY or ~/.alphavantage_key.
+AV_URL = ("https://www.alphavantage.co/query?function=FX_DAILY&from_symbol={}&to_symbol={}"
+          "&outputsize=compact&datatype=csv&apikey={}")
+AV_KEY_FILE = os.path.join(os.path.expanduser("~"), ".alphavantage_key")
 MIN_RR = 1.5
 
 
@@ -113,6 +118,62 @@ def load_ohlc(path, pair=None, invert=None):
     return out
 
 
+def av_symbols(pair):
+    pair = pair.upper().replace("/", "")
+    return [("USD", "CNH"), ("USD", "CNY")] if pair == "USDCNY" else [(pair[:3], pair[3:])]   # StockTrak trades CNH
+
+
+def av_key(typed=""):
+    if typed and typed.strip():
+        return typed.strip()
+    if os.environ.get("ALPHAVANTAGE_API_KEY"):
+        return os.environ["ALPHAVANTAGE_API_KEY"]
+    if os.path.exists(AV_KEY_FILE):
+        with open(AV_KEY_FILE, encoding="utf-8") as f:
+            return f.readline().strip()
+    return ""
+
+
+def av_check(path):
+    """A JSON reply instead of CSV carries the service's message (rate limit, bad key, unknown symbol)."""
+    with open(path, encoding="utf-8", errors="replace") as f:
+        first = " ".join(f.readline().strip() for _ in range(6)).strip()
+    if not first.startswith("{"):
+        return None
+    m = re.search(r'"(Note|Information|Error Message)"\s*:\s*"([^"]*)', first)
+    return m.group(2) if m else first
+
+
+def av_fetch(pair, key, dest):
+    import urllib.request
+    if not key:
+        raise SystemExit("No Alpha Vantage key: get a free one at https://www.alphavantage.co/support/#api-key")
+    msg = None
+    for fr, to in av_symbols(pair):
+        urllib.request.urlretrieve(AV_URL.format(fr, to, key), dest)
+        msg = av_check(dest)
+        if msg is None:
+            return {"path": dest, "symbol": f"{fr}/{to}"}
+        if not re.search(r"Invalid API call|symbol", msg, re.I):
+            break
+    raise SystemExit(f"Alpha Vantage: {msg}")
+
+
+def merge_recent(base, recent, source):
+    """Appends the recent bars dated after the base file's last bar; the base keeps its history and flags."""
+    last = base["time"].iloc[-1]
+    add = recent[recent["time"] > last][["time", "open", "high", "low", "close"]].copy()
+    if add.empty:
+        return base
+    add.iloc[0, add.columns.get_loc("open")] = base["close"].iloc[-1]
+    attrs = dict(base.attrs)
+    out = pd.concat([base[["time", "open", "high", "low", "close"]], add], ignore_index=True)
+    out.attrs.update(attrs)
+    out.attrs["added"] = {"n": len(add), "from": str(add["time"].iloc[0].date()), "to": str(add["time"].iloc[-1].date()),
+                          "base_last": str(last.date()), "source": source}
+    return out
+
+
 def append_closes(df, pair, txt):
     """FRED (Fed H.10) updates weekly with about a week's lag, so members add the recent daily closes by hand
     (TradingView daily close or the StockTrak quote): "YYYY-MM-DD price", separated by new lines or ';'.
@@ -143,7 +204,11 @@ def append_closes(df, pair, txt):
     add = pd.DataFrame({"time": ds, "open": opens, "high": closes, "low": closes, "close": closes})
     out = pd.concat([df[["time", "open", "high", "low", "close"]], add], ignore_index=True)
     out.attrs.update(attrs)
-    out.attrs["added"] = {"n": len(ds), "from": str(ds[0].date()), "to": str(ds[-1].date()), "base_last": str(last.date())}
+    prev = attrs.get("added")
+    out.attrs["added"] = ({"n": len(ds), "from": str(ds[0].date()), "to": str(ds[-1].date()), "base_last": str(last.date()),
+                           "source": "typed by hand (TradingView or StockTrak)"} if not prev else
+                          {"n": prev["n"] + len(ds), "from": prev["from"], "to": str(ds[-1].date()), "base_last": prev["base_last"],
+                           "source": prev["source"] + " and typed by hand"})
     return out
 
 
@@ -302,7 +367,7 @@ def analyse(df, pair, view, entry=None, k=3, lookback=120, fixing=None, band=0.0
     ad = df.attrs.get("added")
     res["added_closes"] = int(ad["n"]) if ad else 0
     if ad:
-        res["warnings"].append(f"{ad['n']} recent close(s) added by hand ({ad['from']} to {ad['to']}) after the file's last bar ({ad['base_last']}). They come from TradingView or StockTrak, not FRED, so small source differences are possible; those days count as close-only bars.")
+        res["warnings"].append(f"{ad['n']} recent bar(s) added ({ad['from']} to {ad['to']}) after the file's last bar ({ad['base_last']}), from {ad['source']}. They are not FRED data, so small source differences are possible (CNH against onshore CNY, different closing times).")
     age = (datetime.now() - df["time"].iloc[last].to_pydatetime()).days
     res["data_age_days"] = age
     if price_now is not None and usd_base and price_now < 1:     # typed as CNH/USD (0.149) or JPY/USD: flip to USD/CNY or USD/JPY
@@ -620,6 +685,9 @@ def main():
     ap.add_argument("--view", required=True, choices=["foreign_up", "foreign_down"])
     ap.add_argument("--entry", type=float)
     ap.add_argument("--price", type=float, help="today's price from TradingView or StockTrak (the verdict uses it)")
+    ap.add_argument("--recent", action="store_true", help="fill FRED's gap with Alpha Vantage FX_DAILY bars (free key: ALPHAVANTAGE_API_KEY, ~/.alphavantage_key or --av-key)")
+    ap.add_argument("--av-key", default="", help="Alpha Vantage key (better: the environment variable or ~/.alphavantage_key)")
+    ap.add_argument("--recent-csv", help="merge a saved Alpha Vantage FX_DAILY CSV instead of downloading")
     ap.add_argument("--closes", help="recent daily closes after the last bar (FRED lags about a week), for example '2026-11-24 6.66;2026-11-25 6.65'; CNH/USD prices are flipped")
     ap.add_argument("--position", help="review a held position: long|short,entry,stop,target,tickets (long = bought the non-USD currency)")
     ap.add_argument("--k", type=int, default=3, help="pivot bars each side")
@@ -640,6 +708,16 @@ def main():
     if not a.csv:
         raise SystemExit("Give --csv or --fred")
     df = load_ohlc(a.csv, a.pair, True if a.invert else None)
+    if a.recent or a.recent_csv:
+        pr = a.pair.upper().replace("/", "")
+        if a.recent_csv:
+            rp, sym = a.recent_csv, "saved file " + os.path.basename(a.recent_csv)
+        else:
+            os.makedirs("trading/charts", exist_ok=True)
+            got = av_fetch(pr, av_key(a.av_key), f"trading/charts/{pr}_AV-FX_DAILY_daily_{datetime.now():%Y%m%d}.csv")
+            rp, sym = got["path"], got["symbol"]
+            print(f"Downloaded Alpha Vantage {sym} to {rp}", file=sys.stderr)
+        df = merge_recent(df, load_ohlc(rp, pr), f"Alpha Vantage FX_DAILY ({sym})")
     df = append_closes(df, a.pair, a.closes)
     r = analyse(df, a.pair, a.view, a.entry, a.k, a.lookback, a.fixing, price_now=a.price)
     pos = None

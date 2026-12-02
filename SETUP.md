@@ -8,7 +8,7 @@
 5. **Connect GitHub to Claude** at claude.ai/code and authorise the Claude GitHub App for the repository.
 6. **Check your skills.** The skills are bundled in `.claude/skills/`. In a new session type `/` and confirm report-instructions, report-planner, first-draft, cite-audit, refine and fx-ta-analysis are listed.
 7. **Set up the cloud environment's network access.** The Default environment blocks most sites. Ask the first session to create a personal environment for this repository that allows the official sites the assignment needs (for example the central bank, statistics office, regulator and journal hosts). Record below which hosts work and which fail, so no session wastes time on them.
-8. **Set up the trading tools on your own laptop** (R, RStudio, the zone finder app, TradingView): team plan Appendix D.1. Clone the repository with GitHub Desktop rather than downloading a ZIP, so files you save reach GitHub.
+8. **Set up the trading tools on your own laptop** (R, RStudio, the zone finder app, TradingView, a free Alpha Vantage key from https://www.alphavantage.co/support/#api-key kept outside the repository): team plan Appendix D.1. Clone the repository with GitHub Desktop rather than downloading a ZIP, so files you save reach GitHub.
 
 ## Network access (fill after the first session)
 

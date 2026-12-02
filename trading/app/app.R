@@ -60,6 +60,13 @@ ui <- fluidPage(
       actionButton("fred", "1. Download the pair's daily rates from FRED (free)", class = "btn-primary"),
       p(class = "small", "Fed H.10 noon rates, one per day, updated weekly. Needs internet; the file is also saved to trading/charts/ if the app runs inside the repository."),
       uiOutput("fred_link"),
+      tags$b("1b. Fill FRED's one-week gap automatically (Alpha Vantage, free key)"),
+      passwordInput("av_key", "Alpha Vantage key (blank = the key saved on this computer)", ""),
+      checkboxInput("av_remember", "Remember the key on this computer (home folder, never the repository)", FALSE),
+      actionButton("av", "Get the recent daily prices"),
+      uiOutput("av_status"),
+      p(class = "small", "Free key (email only): ", tags$a(href = "https://www.alphavantage.co/support/#api-key", target = "_blank", "alphavantage.co/support/#api-key"),
+        ". 25 requests a day: one click per pair per session is enough. Adds the real daily open, high, low and close after FRED's last date (USD/CNH for the yuan)."),
       fileInput("csv", "...or load a CSV you saved", accept = ".csv"),
       if (length(demo_files)) selectInput("demo", "...or a demo file (synthetic, not market data)",
                                           c("(none)" = "", setNames(demo_files, basename(demo_files)))),
@@ -68,7 +75,7 @@ ui <- fluidPage(
       checkboxInput("invert", "File is quoted the other way round (auto-detected for USD/JPY and USD/CNY)", FALSE),
       radioButtons("view", "3. What the view card says", view_label("USDJPY")),
       tags$hr(),
-      textAreaInput("closes", "4a. Recent daily closes (FRED is about a week behind). One per line, YYYY-MM-DD price, for each trading day after FRED's last date, from TradingView's daily chart (hover the candle) or StockTrak. CNH/USD prices are flipped automatically", "", rows = 4, placeholder = "2026-11-24 6.6590\n2026-11-25 6.6550"),
+      textAreaInput("closes", "4a. Only if step 1b is not used: recent daily closes typed by hand. One per line, YYYY-MM-DD price, for each trading day after the last date, from TradingView's daily chart (hover the candle) or StockTrak. CNH/USD prices are flipped automatically", "", rows = 4, placeholder = "2026-11-24 6.6590\n2026-11-25 6.6550"),
       numericInput("price_now", "4. Today's price (from TradingView or StockTrak; blank = FRED's last close). A CNH/USD or JPY/USD price such as 0.1496 is flipped automatically", NA),
       numericInput("entry", "Entry price (blank = 50% Fibonacci level)", NA),
       conditionalPanel("input.pair == 'USDCNY'",
@@ -146,10 +153,38 @@ server <- function(input, output, session) {
     fred_path(dest)
   })
   observeEvent(input$csv, fred_path(NULL))
+  av_path <- reactiveVal(NULL); av_sym <- reactiveVal(NULL)
+  observeEvent(input$pair, { av_path(NULL); av_sym(NULL) }, ignoreInit = TRUE)
+  observeEvent(input$av, {
+    pair <- input$pair; key <- av_key(input$av_key)
+    if (isTRUE(input$av_remember) && nzchar(trimws(input$av_key))) { writeLines(trimws(input$av_key), AV_KEY_FILE); Sys.chmod(AV_KEY_FILE, "600") }
+    dest <- tempfile(fileext = ".csv")
+    got <- tryCatch(av_fetch(pair, key, dest), error = function(e) { showNotification(conditionMessage(e), type = "error", duration = 12); NULL })
+    if (is.null(got)) return()
+    charts <- file.path(app_dir, "..", "charts")
+    if (dir.exists(charts)) {
+      keep <- file.path(charts, sprintf("%s_AV-FX_DAILY_daily_%s.csv", pair, format(Sys.Date(), "%Y%m%d")))
+      file.copy(dest, keep, overwrite = TRUE)
+    }
+    av_path(got$path); av_sym(got$symbol)
+    showNotification(sprintf("Alpha Vantage %s loaded: the bars after FRED's last date are added.", got$symbol), duration = 8)
+  })
+  output$av_status <- renderUI({
+    if (is.null(av_path())) return(NULL)
+    ad <- attr(data(), "added")
+    p(class = "small", style = "color:#375623", if (is.null(ad)) sprintf("Alpha Vantage %s loaded; no bars newer than the base file.", av_sym()) else
+      sprintf("%d recent bar(s) added, %s to %s (%s).", ad$n, format(ad$from), format(ad$to), av_sym()))
+  })
   data <- reactive({
     path <- if (!is.null(fred_path())) fred_path() else if (!is.null(input$csv)) input$csv$datapath else if (!is.null(input$demo) && nzchar(input$demo)) input$demo else NULL
-    validate(need(!is.null(path), "Load a CSV export (or pick a demo file) to start."))
-    tryCatch(append_closes(load_ohlc(path, input$pair, if (isTRUE(input$invert)) TRUE else NA), input$pair, input$closes), error = function(e) validate(need(FALSE, conditionMessage(e))))
+    if (is.null(path) && !is.null(av_path())) path <- av_path()      # Alpha Vantage alone: last 100 daily bars
+    validate(need(!is.null(path), "Download FRED (step 1), get the recent prices (step 1b), load a CSV, or pick a demo file to start."))
+    tryCatch({
+      df <- load_ohlc(path, input$pair, if (isTRUE(input$invert)) TRUE else NA)
+      if (!is.null(av_path()) && !identical(path, av_path()))
+        df <- merge_recent(df, load_ohlc(av_path(), input$pair), sprintf("Alpha Vantage FX_DAILY (%s)", av_sym()))
+      append_closes(df, input$pair, input$closes)
+    }, error = function(e) validate(need(FALSE, conditionMessage(e))))
   })
   res <- reactive({
     tryCatch(analyse(data(), input$pair, input$view, entry = input$entry, k = input$k, lookback = input$lookback,
