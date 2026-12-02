@@ -191,26 +191,25 @@ Verdict words (only these): **Enter: buy X** or **Enter: sell X** (add "half siz
 ---
 
 ## Trade note (every transaction)
-Give the note as a short block the member pastes into the platform's trade note field, then the matching `trading/trade-log/<initials>.csv` row, which Phase 4 appends once the member confirms it. The note follows decision D6 in the plan, shortened to four lines (author decision, 1 December 2026); the trade-log row still carries the full D6 fields. For a `Wait` or `Stay out` verdict give no note; give a one-line "watch" instead (the level and event to wait for).
+Give the note as one line the member pastes into the platform's trade note field, then the matching `trading/trade-log/<initials>.csv` row, which Phase 4 appends once the member confirms it. **StockTrak accepts at most 300 characters per note, and a note can only be added, never edited or deleted** (author decision, 2 December 2026). Write every note as one line with ` | ` separators, count its characters, and show the count in brackets after the block; if it is over 300, shorten the "Why" part first (abbreviate: k for thousand, >= , <, vs). The trade-log row still carries the full D6 fields, so detail that does not fit goes there. For a `Wait` or `Stay out` verdict give no note; give a one-line "watch" instead (the level and event to wait for).
 
-**Entry (keep it to four lines: the trade, why, the entry, the exit levels):**
+**Entry (SPEC):** the trade, time and fill; the card ID and one driver; the zone; stop, target and reward to risk.
 ```
-BUY CNY 500,000 vs USD | 2026-12-02 09:40 ICT | fill 6.6820
-Why: kn-USDCNY-v1: CNY expected to strengthen (managed appreciation)
-Entry: pullback into 6.67275-6.68805 (Fibonacci + EMA50)
-Stop 6.69280 | Target 6.64800 | Reward to risk 2.6 | Risk about USD 159
+SPEC 1 | BUY CNH 500,000 vs USD | 2026-12-02 09:40 ICT | fill 0.14966 | Why: KN-USDCNY-v1, CNY stronger (managed appreciation) | Zone 6.6728-6.6881 (Fib+EMA50) | Stop 6.6928 | Target 6.6480 | RR 2.6
 ```
-Fill and time come from the platform; the card ID and one-line driver come from the member's card. Levels are given in the pair's market convention (USD/CNY here); add the CNH/USD conversion only if the member asks. If the brief or the plan's decision D6 requires the trigger event, add one line: `Trigger: <event, date>`.
+Fill and time come from the platform; the card ID and driver come from the member's card. State the fill in the platform's quote (CNH/USD, JPY/USD) and levels in the pair's market convention (USD/CNY), as in the example. Add `Trigger: <event, date>` only if it fits.
+
 **Required purchase (PRIMARY):**
 ```
-PRIMARY 1/2 (CNY supplier payment) | BUY CNH 500,000 vs USD | <date, time> | fill <rate>
-Reason for timing: card expects CNY strength, so buying early fixes the USD cost; benchmark: first ask after the reset
+PRIMARY 1/2 CNY supplier payment (case 5) | BUY CNH 500,000 vs USD | <date> <time> ICT | fill <rate> | Why: card expects CNY strength; buying early fixes the USD cost
 ```
-**Exit (Take profit, Trim or Close):** the tag of the trade it closes (`closes SPEC n`), how many tickets, fill, P&L as shown by the platform, the reason (target reached, RSI stretched at 1R or more, stop reached, card invalidated, event risk) and the new stop on any tickets left.
+**Exit (Take profit, Trim or Close):** `closes SPEC n`, tickets, fill, P&L as shown by the platform, the reason (target, RSI stretched at 1R or more, stop, card invalidated, event risk) and the stop on any tickets left, in one line under 300 characters.
 
-**Add:** a new SPEC entry note that names the position it adds to (`adds to SPEC n`), the zone it was placed in, and the thesis loss at the unchanged stop. A closing order is a transaction and needs its own note whether or not it counts towards the 15 (open question Q16).
+**Add:** a SPEC entry note that names `adds to SPEC n`, the zone and the thesis loss at the unchanged stop. A closing order is a transaction and needs its own note whether or not it counts towards the 15 (open question Q16).
 
-Rules for every note: written at the time of the trade, never reconstructed later; fill and time from the platform; every claim the report will make about the trade must be traceable to this note.
+**Correction:** a wrong note cannot be edited, so add a new note on the same trade starting `CORRECTION (supersedes earlier notes) | ` followed by the full corrected note, still within 300 characters. The report states that the last CORRECTION note on a trade is the one that stands.
+
+Rules for every note: written at the time of the trade, never reconstructed later; fill and time from the platform (check them against the order confirmation before saving, since a saved note cannot be changed); every claim the report will make about the trade must be traceable to this note.
 
 ## Log (memory between sessions)
 
