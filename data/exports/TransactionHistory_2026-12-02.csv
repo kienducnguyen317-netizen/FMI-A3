@@ -1,0 +1,9 @@
+Symbol,TransactionType,CompanyName,Exchange,Quantity,FXRate,Currency,SecurityType,Price,Amount,CreateDate
+CNH/USD,Market - Buy,Chinese Yuan Renminbi,FX,500000,1.00,USD,CashSpots,$0.1501,"-$75,044.0000",12/02/2026 - 07:25
+JPY/USD,Market - Buy,Japanese Yen,FX,5000000,1.00,USD,CashSpots,$0.0062,"-$30,979.5000",12/02/2026 - 06:49
+JPY/USD,Market - Buy,Japanese Yen,FX,15000000,1.00,USD,CashSpots,$0.0062,"-$92,946.0000",12/02/2026 - 06:48
+JPY/USD,Market - Buy,Japanese Yen,FX,15000000,1.00,USD,CashSpots,$0.0062,"-$92,952.3000",12/02/2026 - 06:48
+JPY/USD,Market - Buy,Japanese Yen,FX,15000000,1.00,USD,CashSpots,$0.0062,"-$92,971.9500",12/02/2026 - 06:46
+CNH/USD,Market - Buy,Chinese Yuan Renminbi,FX,500000,1.00,USD,CashSpots,$0.1501,"-$75,038.0000",12/02/2026 - 04:45
+EUR/USD,Market - Buy,Euro,FX,50000,1.00,USD,CashSpots,$1.0853,"-$54,263.5000",12/01/2026 - 22:18
+EUR/USD,Market - Buy,Euro,FX,50000,1.00,USD,CashSpots,$1.0854,"-$54,271.0000",12/01/2026 - 22:17
