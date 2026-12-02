@@ -1,0 +1,13 @@
+# Trade reviews: kn (Nguyen Duc Kien)
+
+Dated assessments of kn's own trades, written at the time and never edited afterwards (a later view is a new dated entry). Fills come from the platform export; levels come from the zone report named in each entry. Material for the report (hedging against speculation, timing of required purchases) and for the Week 7 interview.
+
+## 2026-12-02: EUR reserve tickets KN-001 and KN-002 (PRIMARY)
+
+**Trades:** two buys of EUR 50,000 against USD at 10:17 and 10:18 ICT (platform time 12/01/2026 22:17 and 22:18, read as US Eastern) at 1.0854 and 1.0853, USD 108,534.50 in total plus USD 20 fees (`data/exports/TransactionHistory_2026-12-01.csv`; `trade-log/kn.csv`).
+
+**Entry quality.** The price was not a bad entry. The buys were at about 1.0853, near the bottom of the buy-EUR zone (61.8% retracement at 1.08245; zone 1.08245 to 1.10855), with RSI(14) at 27.9, stretched to the downside. The downtrend (EMA20 1.10099 below EMA50 1.11513) says more weakness is possible, not certain. Source: `trading/analysis/ta/EURUSD_20261202.md` (FRED DEXUSEU plus Alpha Vantage closes to 1 December 2026; today's price entered as 1.08520).
+
+**Why PRIMARY and not SPEC.** The EUR reserve (at least USD 250,000 in the local currency, case 5) is required, so the trend decides the timing of the purchases, not whether they are made. The team plan spreads EUR 235,000 over five tickets to Monday 7 December, mostly after US payrolls (`docs/decisions_log.md`, 2 December 2026). A speculative EUR buy would have failed the rules: no card expects EUR to strengthen, the pair outlook says stay in USD on EUR, shorting is not allowed, and the zone's leg ended in April 2025.
+
+**Departure from the plan.** Two tickets were bought before payrolls against a plan of one. If EUR/USD falls to about 1.075 before the second ticket would otherwise have been bought, the early ticket costs about USD 500 more than waiting (EUR 50,000 × about 0.010).
