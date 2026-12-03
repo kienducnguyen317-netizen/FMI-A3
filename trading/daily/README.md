@@ -23,6 +23,7 @@ Generated files are never edited by hand: rerun the script. Forecasts and team r
 
 ## Start-of-day routine (kn says "begin trading day", after the 08:15 PBoC fixing)
 1. Pull `main`.
+   If today's `<DDMMYYYY>_daily_forecast.md` already exists as a **DRAFT** (items carried in the evening before), complete that file rather than starting a new one: keep the carried-in items in section 2 with their outcome and remove the DRAFT status line.
 2. Supply the morning inputs: the PBoC fixing and its estimate, release results against consensus, headlines (central bank comments, intervention warnings, US-China trade), and current prices (StockTrak or the app) if you have them.
 3. Claude writes today's `<DDMMYYYY>/<DDMMYYYY>_daily_forecast.md` from the latest forecast (prompt 1a, template `_daily_forecast_template.md`): Holds / Weakened / Invalidated per pair, triggers, events in ICT, required purchases still missing, the team chat summary.
 4. Run `python3 output/tools/tradelog_check.py`; review every open position (stop, target, move-stop rule).
