@@ -163,6 +163,11 @@ server <- function(input, output, session) {
     pair <- input$pair; key <- av_key(input$av_key)
     if (isTRUE(input$av_remember) && nzchar(trimws(input$av_key))) { writeLines(split_keys(input$av_key), AV_KEY_FILE); Sys.chmod(AV_KEY_FILE, "600") }
     dest <- tempfile(fileext = ".csv")
+    saved <- file.path(app_dir, "..", "charts", sprintf("%s_AV-FX_DAILY_daily_%s.csv", pair, format(Sys.Date(), "%Y%m%d")))
+    if (file.exists(saved) && is.null(av_check(saved))) {          # already downloaded today: no request used
+      av_path(saved); av_sym(if (pair == "USDCNY") "USD/CNH or CNY, saved today" else "saved today")
+      showNotification("Using today's saved Alpha Vantage file for this pair (no request used).", duration = 6); return()
+    }
     got <- tryCatch(av_fetch(pair, key, dest), error = function(e) { showNotification(conditionMessage(e), type = "error", duration = 12); NULL })
     if (is.null(got)) return()
     charts <- file.path(app_dir, "..", "charts")

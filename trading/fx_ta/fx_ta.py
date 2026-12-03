@@ -157,6 +157,10 @@ def av_key(typed=""):
     return split_keys(k)
 
 
+AV_IP_MSG = ("Alpha Vantage: two keys in a row are at their daily limit, so this network (IP address) has probably used its free quota; "
+             "more keys from the same connection will not help. Use today's saved file, type the price from StockTrak, or try another network.")
+
+
 def av_today():
     return datetime.utcnow().strftime("%Y-%m-%d")
 
@@ -202,7 +206,10 @@ def av_fetch(pair, keys, dest):
     if not keys:
         raise SystemExit("No Alpha Vantage key: get a free one at https://www.alphavantage.co/support/#api-key")
     msg = None
+    lim = 0
     for ki, key in enumerate(keys, 1):
+        if lim >= 2:
+            raise SystemExit(AV_IP_MSG + " Last reply: " + str(msg))
         for fr, to in av_symbols(pair):
             urllib.request.urlretrieve(AV_URL.format(fr, to, key), dest)
             msg = av_check(dest)
@@ -210,6 +217,7 @@ def av_fetch(pair, keys, dest):
                 return {"path": dest, "symbol": f"{fr}/{to}", "key_no": ki, "keys_n": len(keys)}
             if av_is_limit(msg):
                 av_mark_spent(key)
+                lim += 1
                 break                      # this key is at its limit: next key
             if not re.search(r"Invalid API call|symbol", msg, re.I):
                 break                      # bad key: next key
@@ -240,7 +248,10 @@ def av_live(pair, keys):
     if not keys:
         raise SystemExit("No Alpha Vantage key")
     msg = None
+    lim = 0
     for key in keys:
+        if lim >= 2:
+            raise SystemExit(AV_IP_MSG + " Last reply: " + str(msg))
         for fr, to in av_symbols(pair):
             txt = urllib.request.urlopen(AV_LIVE_URL.format(fr, to, key), timeout=20).read().decode("utf-8", "replace")
             x = parse_live(txt)
@@ -251,6 +262,7 @@ def av_live(pair, keys):
             msg = m.group(2) if m else txt[:200]
             if av_is_limit(msg):
                 av_mark_spent(key)
+                lim += 1
                 break
             if not re.search(r"Invalid API call|symbol", msg, re.I):
                 break

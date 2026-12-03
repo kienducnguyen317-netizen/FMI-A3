@@ -37,6 +37,7 @@ av_key <- function(typed = "") {
   for (f in AV_TEAM_FILES) if (file.exists(f)) { k <- c(k, split_keys(readLines(f, warn = FALSE))); break }
   unique(k)
 }
+AV_IP_MSG <- "Alpha Vantage: two keys in a row are at their daily limit, so this network (IP address) has probably used its free quota; more keys from the same connection will not help. Use today's saved file (step 3 reuses it automatically), type the price from StockTrak in step 5, or try from another network (for example a phone hotspot)."
 av_today <- function() format(as.POSIXct(Sys.time(), tz = "UTC"), "%Y-%m-%d")
 av_spent <- function() {
   if (!file.exists(AV_SPENT_FILE)) return(character())
@@ -56,13 +57,14 @@ av_check <- function(path) {
 av_fetch <- function(pair, keys, dest) {
   keys <- av_order(keys)
   if (!length(keys)) stop("No Alpha Vantage key: get a free one at https://www.alphavantage.co/support/#api-key")
-  msg <- NULL
+  msg <- NULL; lim <- 0
   for (ki in seq_along(keys)) {
+    if (lim >= 2) stop(AV_IP_MSG, " Last reply: ", msg)
     for (sy in av_symbols(pair)) {
       utils::download.file(av_url(sy[1], sy[2], keys[ki]), dest, quiet = TRUE, mode = "wb")
       msg <- av_check(dest)
       if (is.null(msg)) return(list(path = dest, symbol = paste0(sy[1], "/", sy[2]), key_no = ki, keys_n = length(keys)))
-      if (av_is_limit(msg)) { av_mark_spent(keys[ki]); break }              # this key is at its limit: next key
+      if (av_is_limit(msg)) { av_mark_spent(keys[ki]); lim <- lim + 1; break }   # this key is at its limit: next key
       if (!grepl("Invalid API call|symbol", msg, ignore.case = TRUE)) break  # bad key: next key
     }
     if (!av_is_limit(msg) && grepl("Invalid API call|symbol", msg, ignore.case = TRUE) && !grepl("apikey", msg, ignore.case = TRUE)) break  # symbol not served
@@ -81,13 +83,14 @@ parse_live <- function(txt) {
 }
 av_live <- function(pair, keys) {
   keys <- av_order(keys); if (!length(keys)) stop("No Alpha Vantage key")
-  msg <- NULL
+  msg <- NULL; lim <- 0
   for (ki in seq_along(keys)) for (sy in av_symbols(pair)) {
+    if (lim >= 2) stop(AV_IP_MSG, " Last reply: ", msg)
     f <- tempfile(fileext = ".json"); utils::download.file(av_live_url(sy[1], sy[2], keys[ki]), f, quiet = TRUE, mode = "wb")
     txt <- paste(readLines(f, warn = FALSE), collapse = " "); x <- parse_live(txt)
     if (!is.null(x)) { x$symbol <- paste0(sy[1], "/", sy[2]); x$key_no <- ki; x$keys_n <- length(keys); return(x) }
     msg <- av_check(f); if (is.null(msg)) msg <- substr(txt, 1, 200)
-    if (av_is_limit(msg)) { av_mark_spent(keys[ki]); break }
+    if (av_is_limit(msg)) { av_mark_spent(keys[ki]); lim <- lim + 1; break }
     if (!grepl("Invalid API call|symbol", msg, ignore.case = TRUE)) break
   }
   stop("Alpha Vantage live rate (", length(keys), " key(s) tried, all at their limit or refused): ", msg)
