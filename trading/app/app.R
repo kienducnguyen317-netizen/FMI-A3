@@ -67,7 +67,7 @@ ui <- fluidPage(
       actionButton("av", "3. Get the recent daily prices (fills FRED's one-week gap)", class = "btn-primary"),
       uiOutput("av_status"),
       checkboxInput("av_only", "Use only the recent prices from step 3 (last 100 days, real open/high/low/close). For the yuan this gives the offshore CNH chart that StockTrak trades, instead of FRED's onshore CNY", FALSE),
-      p(class = "small", "Alpha Vantage, free: the team keys in trading/alphavantage_keys.txt are used unless you type your own below. 25 requests a day per key: one click per pair per session. Adds the real daily open, high, low and close after FRED's last date (USD/CNH for the yuan)."),
+      p(class = "small", "Alpha Vantage, free: every key is tried in turn (your own first, then the five team keys in trading/alphavantage_keys.txt); a key at its 25-a-day limit is skipped until the next day (UTC). One click per pair per session is enough. Adds the real daily open, high, low and close after FRED's last date (USD/CNH for the yuan)."),
       passwordInput("av_key", "Own Alpha Vantage key(s), optional, separated by commas", ""),
       checkboxInput("av_remember", "Remember my key(s) on this computer (home folder, never the repository)", FALSE),
       fileInput("csv", "...instead of step 2, load a CSV you saved", accept = ".csv"),
