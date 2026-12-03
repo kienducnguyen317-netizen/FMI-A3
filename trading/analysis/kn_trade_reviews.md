@@ -63,3 +63,16 @@ The same session added the corrected notes for NN-001 (21:10:36), TT-002 (21:11:
 **What to test in the report.** Whether an expectations-based event trade (intervention risk not priced) beat the zone rules; how close the fill (0.0062181) was to the expected price (0.00621881).
 
 **Next check.** Daily close against 0.006173; MoF comments; US payrolls Fri 20:30 ICT (a strong print could push USD/JPY through 162).
+
+## 2026-12-03 09:45: KN-004 exit levels in USD order totals
+
+The platform's order screen shows an Estimated Order Total in USD, so the exit levels for KN-004 (JPY 7,500,000) are also given as order totals (JPY 7,500,000 × JPY/USD, before the USD 10 fee on each side):
+
+| Level | Order total (USD) | JPY/USD | Action |
+|---|---|---|---|
+| Bought | 46,635.68 | 0.0062181 | Platform fill (the screen rounds the price to 0.00622; the amount gives the exact rate) |
+| Target | 47,250.00 | 0.006300 | Sell all 7,500,000 (one ticket cannot be split: the JPY minimum is 5,000,000) |
+| Move the stop to entry | 46,972.50 | 0.006263 | At +1R; the stop becomes a daily close at or below 46,635.68 |
+| Stop | 46,296.30 | 0.006173 | Sell all on a daily close at or below (the outlook's USD/JPY 162 trigger) |
+
+P&L before fees: about +614 at the target, about −339 at the stop. A check of the sell screen at about 09:40 showed an Estimated Order Total of USD 46,626.98 (about flat; unclear whether the fee is already deducted): no exit signal, position held.
