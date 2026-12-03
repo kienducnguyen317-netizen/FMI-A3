@@ -107,6 +107,7 @@ Required purchases do not wait for the app's verdict: the EUR reserve's last 3 t
 | Thu 3 Dec about 08:15 | PBoC fixing | Estimate 6.6606 (Newsquawk); prior 6.7079 | CNH, AUD |
 | Thu 3 Dec 22:00 | US ISM services (Nov) | 54.7 (outlook) | All |
 | Fri 4 Dec 20:30 | **US payrolls (Nov)** | +90K; private +86K (Reuters); unemployment 4.1% | All (main event) |
+| **Sat 5 Dec 05:00 to Mon 7 Dec 05:00** | **FX market closed for the weekend** (17:00 Fri to 17:00 Sun New York); no exit until the reopen, so a post-payrolls position is held over the weekend; spreads wide around the reopen; StockTrak's own order hours not confirmed | n/a | All |
 | Mon 7 Dec (time to confirm) | BoE Governor Bailey speech; China Nov FX reserves | n/a | GBP; CNH |
 | Tue 8 Dec about 10:00 and 10:30 | China Nov trade; RBA decision | Prior USD 105.3bn; hold at 4.85% | CNH, AUD |
 

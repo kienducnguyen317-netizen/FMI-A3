@@ -15,6 +15,7 @@
 ### 2. Other events carried in
 - US ISM services (November), 22:00 ICT on 3 December, consensus 54.7 (team outlook calendar): record the result against consensus.
 - US November payrolls, **Fri 4 December 20:30 ICT**, consensus +90K, unemployment 4.1% (team outlook): the main event of the window; the EUR reserve (USD 141,465.50 still to buy, about 3 tickets) is planned after it.
+- **FX market closed Sat 5 Dec 05:00 to Mon 7 Dec 05:00 ICT** (17:00 Fri to 17:00 Sun New York): payrolls land about 8.5 hours before the close, so any position held after payrolls (KN-004, EUR tickets) cannot be exited until Monday 05:00 ICT; include the closure row in section 6.
 
 ## Sources (accessed 3 December 2026, about 19:00 ICT; all secondary, check primaries tomorrow)
 - FXStreet (2026) *Japan's Katayama and US Treasury Bessent to hold online talks on Thursday*, 3 December. https://www.fxstreet.com/news/japans-katayama-and-us-treasury-bessent-to-hold-online-talks-on-thursday-202612030208

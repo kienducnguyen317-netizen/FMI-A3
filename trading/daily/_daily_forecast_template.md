@@ -66,6 +66,8 @@ Required purchases do not wait for the app's verdict: <what is still due and whe
 
 | When | Event | Consensus or prior | Pairs |
 |---|---|---|---|
+<!-- Keep this standing row while the window spans a weekend, in date order: -->
+| **Sat 5 Dec 05:00 to Mon 7 Dec 05:00** | **FX market closed for the weekend** (17:00 Fri to 17:00 Sun New York); no exit until the reopen, so a post-payrolls position is held over the weekend; spreads wide around the reopen; StockTrak's own order hours not confirmed | n/a | All |
 
 ## 7. Required purchases and trade count (`tradelog_check.py`, <time>)
 - EUR reserve: <USD x of 250,000>; CNY: <x of 1,000,000>; JPY: <x of 50,000,000>
