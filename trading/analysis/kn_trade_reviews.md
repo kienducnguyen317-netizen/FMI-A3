@@ -51,3 +51,15 @@ Source: Trade Notes export `data/exports/TradeNotes_12_1_2026_1.csv` (NoteCreate
 | KN-002 (10:18) | 21:09:56 | "PRIMARY 2/5 EUR reserve (case 5) \| BUY EUR 50,000 vs USD \| 2026-12-02 10:18 ICT \| fill 1.08527 \| Why: 2nd ticket bought before payrolls vs plan of 1; last 3 (EUR 135k) after payrolls, by 7 Dec \| No zone (PRIMARY)" | Correct; no CORRECTION prefix |
 
 The same session added the corrected notes for NN-001 (21:10:36), TT-002 (21:11:25) and TT-004 (21:11:47); they match the texts drafted for nn and tt, without the CORRECTION prefix; nn and tt record them in their own files. On every corrected trade the most recent note (latest NoteCreateDate) is the correct one, so the report can state that the latest note on a trade stands. The trade-log rows KN-001 and KN-002 are unchanged (append only).
+
+## 2026-12-03 09:24: SPEC 1, KN-004: buy JPY 7,500,000 (event entry)
+
+**Trade:** buy JPY 7,500,000 against USD at 09:24 ICT (platform 12/02/2026 21:24 New York), USD 46,635.68 plus USD 10 (exact rate 0.0062181 JPY/USD, USD/JPY 160.82; the screen shows 0.00622). Source: `data/screenshots/kn_20261203_0924_StockTrak_KN-004.png`.
+
+**Thesis.** Team outlook (OUTLOOK-USDJPY-20261202, held at the 3 Dec 08:05 review): above USD/JPY 160 the yen's fall is capped by a demonstrated joint intervention policy, and when Tokyo acts the move is large and fast. Carry favours USD, so the size is small.
+
+**Why outside the zone rules.** The zone tool's buy-JPY zone (0.006254 to 0.006351) had failed: price was beyond its stop, the leg ended 58 bars earlier, and the trend filter was against the card. A pullback zone cannot time an intervention bet, so the author chose an event entry at half size instead of waiting (decision log, 3 Dec). Stop: a daily close below 0.006173 (the outlook's USD/JPY 162 trigger); target 0.006300 (50% of the 23 Oct to 2 Dec move on TradingView); reward to risk 1.81; loss at the stop about USD 339, gain at the target about USD 614.
+
+**What to test in the report.** Whether an expectations-based event trade (intervention risk not priced) beat the zone rules; how close the fill (0.0062181) was to the expected price (0.00621881).
+
+**Next check.** Daily close against 0.006173; MoF comments; US payrolls Fri 20:30 ICT (a strong print could push USD/JPY through 162).
