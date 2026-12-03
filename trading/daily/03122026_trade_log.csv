@@ -1,0 +1,2 @@
+date_ict,time_ict,time_ny,id,member,tag,thesis,symbol,side,qty,price_paid,rate_exact,usd_amount,fee_usd,stop,target,status,closes_id,card_or_driver,note_latest,note_created_ict,notes_on_trade,check,screenshot
+2026-12-03,09:24,12/02/2026 21:24,KN-004,kn,SPEC,JPY-1 intervention event,JPY/USD,BUY,7500000,0.00622,0.0062181,46635.68,10,0.006173,0.006300,OPEN,,OUTLOOK-USDJPY-20261202 (team outlook; kn's ASM2 pair is USD/CNY),,,0,no trade note in the exports,data/screenshots/kn_20261203_0924_StockTrak_KN-004.png
