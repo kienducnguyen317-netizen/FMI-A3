@@ -62,6 +62,7 @@ Formal academic register, third person, no contractions, plain formal vocabulary
 Direct and concise. No preamble.
 
 ## Working rules
+- **Trading-day phrases (kn):** "begin trading day" means load `fx-ta-analysis` and run its morning forecast review (today's `trading/daily/<DDMMYYYY>/<DDMMYYYY>_daily_forecast.md` from the latest one, after the 08:15 fixing, plus the log check and an open-position review); "end of trading day" (or "end of day") means run the end-of-day routine in `trading/daily/README.md`. Both use today's date in ICT, pull main first and push to `main`.
 - **Drafts:** write in Markdown as `draft/ASM3_draft_vN.md`. A saved version is never edited: a change makes the next version. File names for audits, critiques, Stage 2 records and trims are in `draft/README.md`; add each new version to its version log and a section to `draft/ASM3_notes.md`.
 - **State:** after every stage or decision, update `STATUS.md` (current state) and record decisions in `docs/decisions_log.md`. Do not add dated state entries to this file.
 - Never overwrite files in `brief/` or `data/`; write edited copies alongside or in `output/`.

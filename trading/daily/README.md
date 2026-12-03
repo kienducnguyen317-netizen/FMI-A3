@@ -19,7 +19,14 @@ trading/daily/
 
 Generated files are never edited by hand: rerun the script. Forecasts and team reviews are never edited after they are pushed; a later view is a new file (`_<hhmm>`). Members keep writing their own running files (one writer per file): `trading/trade-log/<initials>.csv`, `trading/analysis/ta_log_<initials>.csv`, `trading/analysis/<initials>_trade_reviews.md`. Screenshots and the Excel exports stay in `data/` (records are never moved); the daily files link to them.
 
-## End-of-day routine (kn, after the last trade of the day)
+## Start-of-day routine (kn says "begin trading day", after the 08:15 PBoC fixing)
+1. Pull `main`.
+2. Supply the morning inputs: the PBoC fixing and its estimate, release results against consensus, headlines (central bank comments, intervention warnings, US-China trade), and current prices (StockTrak or the app) if you have them.
+3. Claude writes today's `<DDMMYYYY>/<DDMMYYYY>_daily_forecast.md` from the latest forecast (prompt 1a, template `_daily_forecast_template.md`): Holds / Weakened / Invalidated per pair, triggers, events in ICT, required purchases still missing, the team chat summary.
+4. Run `python3 output/tools/tradelog_check.py`; review every open position (stop, target, move-stop rule).
+5. Push to `main`; post the summary in the team chat. If a verdict changed, each member adds a dated line to their own card's change log before trading on it.
+
+## End-of-day routine (kn, after the last trade of the day) (kn says "end of trading day")
 
 1. Screenshot the StockTrak Transaction History screen (`data/screenshots/<initials>_<yyyymmdd_hhmm>_StockTrak_transactionhistory.png`) and the **portfolio page** (`..._StockTrak_portfolio.png`, for the day's portfolio value).
 2. Add the day's new fills to `trading/platform/transaction_history.csv` from the screen (5-decimal price, exact USD amount; New York time as shown).
