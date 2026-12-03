@@ -196,9 +196,9 @@ Give the note as one line the member pastes into the platform's trade note field
 
 **Entry (SPEC):** the trade, time and fill; the card ID and one driver; the zone; stop, target and reward to risk.
 ```
-SPEC 1 | BUY CNH 500,000 vs USD | 2026-12-02 09:40 ICT | fill 0.14966 | Why: KN-USDCNY-v1, CNY stronger (managed appreciation) | Zone 6.6728-6.6881 (Fib+EMA50) | Stop 6.6928 | Target 6.6480 | RR 2.6
+SPEC 1 | BUY CNH 500,000 vs USD | 2026-12-02 09:40 ICT | fill 0.14966 | Why: KN-USDCNY-v1, CNY stronger (managed appreciation) | Zone 0.14952-0.14986 (Fib+EMA50) | Stop 0.14941 | Target 0.15042 | RR 2.6
 ```
-Fill and time come from the platform; the card ID and driver come from the member's card. State the fill in the platform's quote (CNH/USD, JPY/USD) and levels in the pair's market convention (USD/CNY), as in the example. Add `Trigger: <event, date>` only if it fits.
+Fill and time come from the platform; the card ID and driver come from the member's card. State the fill **and every level** in the platform's quote (CNH/USD, JPY/USD; EUR/USD, GBP/USD and AUD/USD are the same either way), so the note matches the screen the member trades on (author, 3 December 2026); on CNH/USD and JPY/USD a stronger foreign currency means the number goes **up**. Convert the tool's USD/CNY or USD/JPY levels with 1 / price and give the market-convention level only if the member asks. Add `Trigger: <event, date>` only if it fits.
 
 **Required purchase (PRIMARY):**
 ```
