@@ -80,3 +80,14 @@ P&L before fees: about +614 at the target, about −339 at the stop. A check of 
 **Move the stop to entry (rule, added at kn's request).** Once the trade is 1R in profit (order total 46,972.50, about USD +337, the same distance as the risk to the stop), the stop is raised from 46,296.30 to the entry, 46,635.68. From then on a fall back to entry closes the trade at about break-even (minus the two USD 10 fees) instead of a loss of about USD 339, and the target (47,250.00) stays in place. The stop only ever moves towards profit, never away from it. StockTrak does not move it automatically: kn checks the order total at each daily close, with a TradingView alert at JPY/USD 0.006263 as the reminder.
 
 _Correction (10:31): the entry above was written at 10:30 ICT, not 09:45, and the sell-screen check time was not recorded (it was between 09:24 and 10:30)._
+
+## 2026-12-03 20:45: KN-004 held through the Katayama-Bessent call (non-trade decision)
+
+**Decision: Hold, no add** (two checks, written up at 20:45 ICT).
+
+- **About 19:00 ICT:** the sell screen showed an expected order total of USD 46,750.50 (JPY/USD about 0.0062334, USD/JPY about 160.4): +USD 114.82 before fees, 0.34R. Not at the move-stop level (46,972.50) or the target (47,250.00), and no trim signal, so Hold.
+- **Event:** a virtual call between Japan's Finance Minister Katayama and US Treasury Secretary Bessent was reported for about 14:00 GMT, 21:00 ICT on 3 Dec (Reuters via FXStreet, 3 Dec). kn expected a statement on US intervention on the yen; no official statement or intervention was found by about 19:00 ICT. News of the call had already pulled USD/JPY from about 161.47 to the mid-160s (secondary reports). MUFG expects action only after the Fed on 9 Dec. The call is the catalyst the trade was entered for, so the position is held through it with the stop unchanged; no add, because the position is already half size.
+- **20:42 ICT portfolio screen:** JPY 57,500,000 at market value USD 358,529.18 (JPY/USD 0.0062353, USD/JPY about 160.4), so KN-004's share is about USD 46,764.68, +USD 129.00 before fees, 0.38R (derived from the screen's market value; the screen shows prices to 2 decimals only).
+- **Carried forward:** the call's outcome, ISM services (22:00 ICT) and the weekend closure (Sat 05:00 to Mon 05:00 ICT, after payrolls) are in `trading/daily/04122026/04122026_daily_forecast.md` (DRAFT).
+
+**Trade note to fix:** the platform note on KN-004 (export `data/exports/TradeNotes_12_2_2026.csv`) says "fill 0.00621881", which was the expected price on the order screen; the fill is 0.0062181 (USD 46,635.68 / 7,500,000). Add a CORRECTION note (text in the 3 Dec team review).
