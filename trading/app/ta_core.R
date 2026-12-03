@@ -253,6 +253,10 @@ usd_value <- function(pair, amt, rate) if (PAIRS[[pair]]$usd_base) amt / rate el
 pnl_usd <- function(pair, amt, side, entry, exit) side * (usd_value(pair, amt, exit) - usd_value(pair, amt, entry))
 dp <- function(pair) if (PAIRS[[pair]]$pip == 0.01) 3 else 5
 fmt <- function(x, pair) formatC(x, format = "f", digits = dp(pair))
+# StockTrak quotes the yuan and the yen per US dollar the other way round: CNH/USD and JPY/USD (1 / market price).
+platform_dp <- function(pair) if (pair == "USDJPY") 7 else 5
+platform_name <- function(pair) if (pair == "USDJPY") "JPY/USD" else "CNH/USD"
+fmt_platform <- function(x, pair) formatC(1 / x, format = "f", digits = platform_dp(pair))
 
 analyse <- function(df, pair, view, entry = NA, k = 3, lookback = 120, fixing = NA, band = 0.02, price_now = NA) {
   P <- PAIRS[[pair]]; if (is.null(P)) stop("Unknown pair")
@@ -380,6 +384,12 @@ figures_block <- function(r, pos = NULL) {
     L <- c(L, sprintf("leg: %s (%s) -> %s (%s) | %d trading days | %d bars since its end", f(lg$start), lg$start_date, f(lg$end), lg$end_date, lg$bars, lg$bars_since_end),
            sprintf("fib: 38.2 %s | 50.0 %s | 61.8 %s", f(r$fib[["38.2"]]), f(r$fib[["50.0"]]), f(r$fib[["61.8"]])),
            sprintf("zone: %s %s to %s", zone_word_up(r), f(r$fib_zone[1]), f(r$fib_zone[2])),
+           if (isTRUE(PAIRS[[r$pair]]$usd_base) && !is.null(r$plan)) {
+             g <- function(x) fmt_platform(x, r$pair); z <- sort(1 / r$fib_zone)
+             sprintf("on_stocktrak (%s, higher = %s stronger): zone %s to %s | entry %s | stop %s | target %s | price_used %s",
+                     platform_name(r$pair), r$foreign, formatC(z[1], format = "f", digits = platform_dp(r$pair)), formatC(z[2], format = "f", digits = platform_dp(r$pair)),
+                     g(r$plan$entry), g(r$plan$stop), g(r$plan$target), g(r$price_used))
+           } else NULL,
            sprintf("price_vs_zone: %s", price_vs_zone_text(r)),
            sprintf("tools_agreeing: %d (%s)", length(r$tools), paste(r$tools, collapse = "; ")),
            sprintf("plan: entry %s | stop %s (%s ATR beyond 61.8%%) | target %s | ext127 %s | ext162 %s | reward_to_risk %.2f",

@@ -15,6 +15,8 @@ Finds buy and sell zones, stops and targets for one pair, in the direction the m
 
 ## Getting data (free: FRED plus Alpha Vantage)
 
+**StockTrak view (yuan and yen).** For USD/CNY and USD/JPY the box **Show the chart and levels as on StockTrak** (ticked by default) draws the chart in CNH/USD or JPY/USD, so the line goes **up** when the yuan or yen strengthens, as on the platform. The banner adds an "On StockTrak" line, and the Report block an `on_stocktrak` line, with the zone, entry, stop, target and price used in the platform's quote. The analysis itself still runs in market convention (USD/CNY, USD/JPY), so the rest of the block is unchanged.
+
 **Yuan: CNH chart.** FRED's USD/CNY is the onshore rate. After step 3, tick **Use only the recent prices from step 3** to analyse the last 100 days of offshore USD/CNH (real open, high, low and close), the rate StockTrak trades. 100 days is enough for the 10 to 40 day leg, EMA 50, ATR and RSI. `fx_ta.py` does the same with `--av-only --recent`.
 
 Leave **File is quoted the other way round** unticked for FRED and Alpha Vantage: USD/JPY and USD/CNY are detected from their scale, and Alpha Vantage bars are matched to the file's scale automatically. The box is only for an EUR, GBP or AUD file quoted per US dollar.

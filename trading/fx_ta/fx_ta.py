@@ -574,6 +574,7 @@ def figures_block(r, pos=None):
         L += [f"leg: {f(lg['start'])} ({lg['start_date']}) -> {f(lg['end'])} ({lg['end_date']}) | {lg['bars']} trading days | {lg['bars_since_end']} bars since its end",
               f"fib: 38.2 {f(r['fib']['38.2'])} | 50.0 {f(r['fib']['50.0'])} | 61.8 {f(r['fib']['61.8'])}",
               f"zone: {zone_word(r)} {f(r['fib_zone'][0])} to {f(r['fib_zone'][1])}",
+              *([(lambda dpp, nm: f"on_stocktrak ({nm}, higher = {r['foreign']} stronger): zone {min(1/r['fib_zone'][0], 1/r['fib_zone'][1]):.{dpp}f} to {max(1/r['fib_zone'][0], 1/r['fib_zone'][1]):.{dpp}f} | entry {1/pl['entry']:.{dpp}f} | stop {1/pl['stop']:.{dpp}f} | target {1/pl['target']:.{dpp}f} | price_used {1/r['price_used']:.{dpp}f}")(7 if r['pair'] == 'USDJPY' else 5, 'JPY/USD' if r['pair'] == 'USDJPY' else 'CNH/USD')] if PAIRS[r['pair']][1] and pl else []),
               f"price_vs_zone: {price_vs_zone_text(r)}",
               f"tools_agreeing: {len(r['tools_agreeing'])} ({'; '.join(r['tools_agreeing'])})",
               f"plan: entry {f(pl['entry'])} | stop {f(pl['stop'])} ({pl['stop_buffer_atr']} ATR beyond 61.8%) | target {f(pl['target'])} | ext127 {f(r['targets']['t2_127'])} | ext162 {f(r['targets']['t3_162'])} | reward_to_risk {pl['reward_to_risk']:.2f}",

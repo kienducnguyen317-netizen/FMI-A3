@@ -58,6 +58,8 @@ ui <- fluidPage(
   sidebarLayout(
     sidebarPanel(width = 3,
       selectInput("pair", "1. Pair", names(PAIRS), selected = "USDJPY"),
+      conditionalPanel("input.pair == 'USDCNY' || input.pair == 'USDJPY'",
+        checkboxInput("show_platform", "Show the chart and levels as on StockTrak (CNH/USD, JPY/USD: higher = the yuan or yen stronger)", TRUE)),
       conditionalPanel("input.pair == 'USDCNY'", p(class = "small", "StockTrak trades the yuan as CNH (offshore). FRED's history is onshore CNY, close but not identical. For a CNH chart, do step 3 and tick 'Use only the recent prices' (100 days of USD/CNH). Final levels: TradingView CNHUSD and the StockTrak quote.")),
       actionButton("fred", "2. Download the pair's daily history from FRED (free)", class = "btn-primary"),
       p(class = "small", "Fed H.10 noon rates, one per day, updated on Mondays about a week behind. Saved to trading/charts/ when the app runs inside the repository."),
@@ -216,15 +218,23 @@ server <- function(input, output, session) {
               fmt(r$plan$stop, r$pair), fmt(r$plan$target, r$pair), r$plan$rr)
     div(class = paste("verdict", cls), paste("Verdict:", r$verdict),
         span(class = "small", sprintf("  (price used %s: %s; data to %s)", fmt(r$price_used, r$pair), r$price_source, format(as.Date(r$last_bar)))),
-        div(style = "font-size:16px;margin-top:6px", zl))
+        div(style = "font-size:16px;margin-top:6px", zl),
+        if (isTRUE(PAIRS[[r$pair]]$usd_base) && !is.null(r$leg)) {
+          z <- sort(1 / r$fib_zone); g <- function(x) fmt_platform(x, r$pair); q <- function(x) formatC(x, format = "f", digits = platform_dp(r$pair))
+          div(style = "font-size:16px;margin-top:4px", sprintf("On StockTrak (%s): zone %s to %s   |   Entry %s   |   Stop %s   |   Target %s   |   Price used %s",
+                                                              platform_name(r$pair), q(z[1]), q(z[2]), g(r$plan$entry), g(r$plan$stop), g(r$plan$target), g(r$price_used)))
+        })
   })
 
   output$chart <- renderPlotly({
     df <- data(); r <- res(); n <- nrow(df); s <- max(1, n - input$bars + 1); d <- df[s:n, ]
+    flip <- isTRUE(input$show_platform) && isTRUE(PAIRS[[r$pair]]$usd_base)
+    fl <- function(y) if (flip) 1 / y else y
+    if (flip) { o <- d; d$open <- 1 / o$open; d$close <- 1 / o$close; d$high <- 1 / o$low; d$low <- 1 / o$high }
     shapes <- list()
-    band <- function(lo, hi, col, op) list(type = "rect", xref = "paper", x0 = 0, x1 = 1, y0 = lo, y1 = hi, yref = "y",
+    band <- function(lo, hi, col, op) list(type = "rect", xref = "paper", x0 = 0, x1 = 1, y0 = fl(lo), y1 = fl(hi), yref = "y",
                                            fillcolor = col, opacity = op, line = list(width = 0), layer = "below")
-    hline <- function(y, col) list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = y, y1 = y, yref = "y",
+    hline <- function(y, col) list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = fl(y), y1 = fl(y), yref = "y",
                                    line = list(color = col, dash = "dash", width = 1))
     if (nrow(r$zones)) for (i in seq_len(nrow(r$zones))) shapes[[length(shapes) + 1]] <- band(r$zones$low[i], r$zones$high[i], "#90A4AE", 0.3)
     if (!is.null(r$leg)) {
@@ -232,9 +242,9 @@ server <- function(input, output, session) {
       shapes <- c(shapes, list(hline(r$plan$entry, "#000000"), hline(r$plan$stop, "#C62828"), hline(r$plan$target, "#2E7D32")))
     }
     if (!is.null(r$fixing)) shapes <- c(shapes, list(hline(r$fixing$fixing, "#1565C0")))
-    f <- function(x) fmt(x, r$pair)
+    f <- function(x) if (flip) fmt_platform(x, r$pair) else fmt(x, r$pair)
     lab <- function(y, text, col, xa = 0.995, anchor = "right", ya = "bottom", size = 12, bold = TRUE, bg = "rgba(255,255,255,0.85)")
-      list(x = xa, xref = "paper", y = y, yref = "y", xanchor = anchor, yanchor = ya, showarrow = FALSE,
+      list(x = xa, xref = "paper", y = fl(y), yref = "y", xanchor = anchor, yanchor = ya, showarrow = FALSE,
            text = if (bold) paste0("<b>", text, "</b>") else text, font = list(color = col, size = size), bgcolor = bg)
     ann <- list()
     if (nrow(r$zones)) for (i in seq_len(nrow(r$zones)))
@@ -254,10 +264,10 @@ server <- function(input, output, session) {
                                    line = list(color = "#263238", width = 1.5)) else
       plot_ly(d, x = ~time, type = "candlestick", open = ~open, high = ~high, low = ~low, close = ~close, name = r$pair,
                   increasing = list(line = list(color = "#2E7D32")), decreasing = list(line = list(color = "#C62828")))) |>
-      add_lines(x = d$time, y = r$ema20_series[s:n], name = "EMA20", line = list(color = "#1565C0", width = 1), inherit = FALSE) |>
-      add_lines(x = d$time, y = r$ema50_series[s:n], name = "EMA50", line = list(color = "#6A1B9A", width = 1), inherit = FALSE) |>
+      add_lines(x = d$time, y = fl(r$ema20_series[s:n]), name = "EMA20", line = list(color = "#1565C0", width = 1), inherit = FALSE) |>
+      add_lines(x = d$time, y = fl(r$ema50_series[s:n]), name = "EMA50", line = list(color = "#6A1B9A", width = 1), inherit = FALSE) |>
       layout(shapes = shapes, annotations = ann, xaxis = list(rangeslider = list(visible = FALSE)),
-             yaxis = list(title = quote_title(r$pair)))
+             yaxis = list(title = if (flip) sprintf("%s (USD per 1 %s, as on StockTrak; higher = %s stronger)", platform_name(r$pair), r$foreign, r$foreign) else quote_title(r$pair)))
     p2 <- plot_ly(x = d$time, y = r$rsi_series[s:n], type = "scatter", mode = "lines", name = "RSI14", line = list(color = "#455A64")) |>
       layout(yaxis = list(range = c(0, 100), title = "RSI (14)"),
              shapes = list(list(type = "line", xref = "paper", x0 = 0, x1 = 1, y0 = 70, y1 = 70, line = list(color = "#B0BEC5")),
