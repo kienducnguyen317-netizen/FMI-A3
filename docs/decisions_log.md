@@ -78,3 +78,4 @@ Numbers refer to `brief/BAFI3182_assignment_expectations.md`. Ask early; record 
 
 ## Team facts to record (author supplies)
 Team name; members (names and IDs); campus (SGS or HN; the course code BAFI3182 is the SGS code); tutorial lecturer; team account lead; who wrote which section (also needed for the peer review form); the team's Week 7 class day and time (decides which scheduled events fall inside the window); the author's ASM2 pair (USD/CNY, stated in the expectations brief).
+| 3 Dec 2026 | The 2 December forecast record | Leave 2 Dec without a forecast file; or save the team outlook as written on 2 Dec | Saved verbatim as `trading/daily/02122026/02122026_daily_forecast.md` (author upload), with a header note that its `docs/daily_reviews/` prompt paths are superseded; `docs/ASM3_pair_outlook_20261202.md` stays the maintained copy | Every trading day has its forecast file, and the 2 Dec verdicts the first trades followed are on record as they stood |

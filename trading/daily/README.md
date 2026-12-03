@@ -5,7 +5,7 @@ Each trading day has its own folder, named with the date as **DDMMYYYY** (for ex
 ```
 trading/daily/
   README.md  _daily_forecast_template.md  overall_summary.md
-  02122026/  02122026_team_review.md  02122026_trade_log.csv  02122026_trade_reviews.md
+  02122026/  02122026_daily_forecast.md  02122026_team_review.md  02122026_trade_log.csv  02122026_trade_reviews.md
   03122026/  03122026_daily_forecast.md  03122026_trade_log.csv  03122026_trade_reviews.md  03122026_team_review.md
 ```
 
@@ -67,6 +67,7 @@ In a Claude session, "end of day" runs steps 2 to 8 once the screenshots and exp
 | `docs/daily_reviews/README.md` | this file |
 | `trading/daily/<DDMMYYYY>_*` (flat, 3 Dec, briefly) | `trading/daily/<DDMMYYYY>/<DDMMYYYY>_*` |
 | `trading/analysis/team_daily_review.md` | standing notes: this file; 2 Dec entry: `trading/daily/02122026/02122026_team_review.md` |
+| `docs/ASM3_pair_outlook_20261202.md` (as written 2 Dec; uploaded by kn on 3 Dec) | copy kept as `trading/daily/02122026/02122026_daily_forecast.md`; the outlook itself stays in `docs/` |
 | `trading/analysis/daily/ASM3_trading_day_<yyyymmdd>.md` and `output/tools/daily_digest.py` | replaced by the generated files above and `output/tools/daily_build.py` |
 
 The forecast files moved here keep their original text, so the prompts inside `03122026/03122026_daily_forecast.md` still name `docs/daily_reviews/`; use `trading/daily/` (the template has the current prompts).
