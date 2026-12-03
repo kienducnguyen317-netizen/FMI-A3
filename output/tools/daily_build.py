@@ -8,6 +8,10 @@ Writes (generated; rerun instead of editing):
                                              trade-log row and the latest platform trade note on that trade
   trading/daily/<DDMMYYYY>/<DDMMYYYY>_trade_reviews.md  the day's analyses (ta_log rows, zone reports) and every member's
                                              trade-review entries for the day, trades and non-trade decisions
+  trading/daily/<DDMMYYYY>/<DDMMYYYY>_trade_log_primary.csv    every PRIMARY fill to the end of that day, with running totals
+                                             against the case 5 requirement (EUR reserve USD 250,000; CNY 1,000,000; JPY 50,000,000)
+  trading/daily/<DDMMYYYY>/<DDMMYYYY>_trade_log_speculate.csv  every SPEC position opened to the end of that day: entry, stop,
+                                             target and the 1R move-stop level as rates and as USD order totals, closes, P&L, status
   trading/daily/overall_summary.md           one line per trading day plus window totals
 Reads only: trading/platform/transaction_history.csv, trading/trade-log/*.csv, data/exports/TradeNotes*.csv,
 trading/analysis/ta_log_*.csv, trading/analysis/ta/*.md, trading/analysis/*_trade_reviews.md,
@@ -143,6 +147,89 @@ def build_trade_log(day, fills, mrows, notes):
     return path, out
 
 
+def write_csv(path, cols, rows):
+    with open(path, 'w', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, fieldnames=cols)
+        w.writeheader(); w.writerows(rows)
+
+
+def build_primary(day, fills, mrows):
+    """PRIMARY fills to the end of `day`, with running totals per currency against the case 5 requirement."""
+    need = {'EUR': ('USD', 250_000), 'CNH': ('CNH', 1_000_000), 'CNY': ('CNY', 1_000_000), 'JPY': ('JPY', 50_000_000)}
+    cols = ['date_ict', 'time_ict', 'id', 'member', 'ccy', 'side', 'qty', 'rate_exact', 'usd_amount', 'fee_usd', 'ticket_no',
+            'cum_qty', 'cum_usd', 'cum_fees_usd', 'avg_rate', 'required', 'remaining', 'progress']
+    out, run = [], {}
+    for i in sorted((i for i, p in enumerate(fills) if p['ict'].date() <= day and mrows.get(i, {}).get('tag') == 'PRIMARY'),
+                    key=lambda i: fills[i]['ict']):
+        p, m = fills[i], mrows[i]
+        sign = 1 if p['side'] == 'BUY' else -1
+        q, u, f, n = run.get(p['ccy'], (0, 0, 0, 0))
+        q, u, f, n = q + sign * p['qty'], u + sign * p['usd'], f + p['fee'], n + 1
+        run[p['ccy']] = (q, u, f, n)
+        unit, req = need.get(p['ccy'], ('', 0))
+        done = u if unit == 'USD' else q
+        rem = max(0, req - done)
+        out.append({'date_ict': p['ict'].strftime('%Y-%m-%d'), 'time_ict': p['ict'].strftime('%H:%M'), 'id': m['id'], 'member': m['member'],
+                    'ccy': p['ccy'], 'side': p['side'], 'qty': f"{p['qty']:.0f}", 'rate_exact': f"{p['rate']:.7f}",
+                    'usd_amount': f"{p['usd']:.2f}", 'fee_usd': f"{p['fee']:g}", 'ticket_no': n, 'cum_qty': f"{q:.0f}",
+                    'cum_usd': f"{u:.2f}", 'cum_fees_usd': f"{f:g}", 'avg_rate': f"{u / q:.7f}" if q else '',
+                    'required': f"{unit} {req:,}", 'remaining': f"{unit} {rem:,.2f}" if unit == 'USD' else f"{unit} {rem:,.0f}",
+                    'progress': 'COMPLETE' if rem == 0 else f"{done / req:.0%}"})
+    dmy = day.strftime('%d%m%Y')
+    path = os.path.join(DAILY, dmy, f"{dmy}_trade_log_primary.csv")
+    write_csv(path, cols, out)
+    return path, run
+
+
+def build_speculate(day, fills, mrows, notes):
+    """Every SPEC position opened to the end of `day`, with its closes to that day. Levels come from the member's log row;
+    USD order totals are qty x level; the move-stop level is entry + (entry - stop), the skill's 1R rule (Phase 3)."""
+    upto = [i for i, p in enumerate(fills) if p['ict'].date() <= day and mrows.get(i, {}).get('tag') == 'SPEC']
+    opens = [i for i in upto if not mrows[i].get('closes_id')]
+    closes = {}
+    for i in upto:
+        c = mrows[i].get('closes_id')
+        if c:
+            closes.setdefault(c, []).append(i)
+    cols = ['id', 'member', 'thesis', 'ccy', 'opened_ict', 'qty', 'entry_rate', 'entry_usd', 'stop_rate', 'stop_usd',
+            'move_stop_at_rate', 'move_stop_at_usd', 'target_rate', 'target_usd', 'rr', 'qty_closed', 'qty_open', 'close_ids',
+            'exit_avg_rate', 'exit_usd', 'realised_pnl_usd', 'fees_usd', 'status', 'watch', 'note_latest']
+    out = []
+    for i in sorted(opens, key=lambda i: fills[i]['ict']):
+        p, m = fills[i], mrows[i]
+        q, er = p['qty'], p['rate']
+        try:
+            st, tg = num(m['stop']), num(m['target'])
+        except ValueError:
+            st = tg = None
+        cl = closes.get(m['id'], [])
+        qc = sum(fills[j]['qty'] for j in cl)
+        xu = sum(fills[j]['usd'] for j in cl)
+        fees = p['fee'] + sum(fills[j]['fee'] for j in cl)
+        pnl = xu - er * qc if qc else None
+        qo = q - qc
+        ms = er + (er - st) if st else None
+        status = 'CLOSED' if qo <= 0 else ('PARTLY CLOSED' if qc else 'OPEN')
+        usd = lambda r, k=None: f"{(k if k is not None else qo) * r:.2f}" if r else ''
+        n = notes.get(i)
+        out.append({'id': m['id'], 'member': m['member'], 'thesis': m.get('thesis', ''), 'ccy': p['ccy'],
+                    'opened_ict': p['ict'].strftime('%Y-%m-%d %H:%M'), 'qty': f"{q:.0f}", 'entry_rate': f"{er:.7f}",
+                    'entry_usd': f"{p['usd']:.2f}", 'stop_rate': m.get('stop', ''), 'stop_usd': usd(st, q),
+                    'move_stop_at_rate': f"{ms:.7f}" if ms else '', 'move_stop_at_usd': usd(ms, q),
+                    'target_rate': m.get('target', ''), 'target_usd': usd(tg, q),
+                    'rr': f"{(tg - er) / (er - st):.2f}" if st and tg and er != st else '',
+                    'qty_closed': f"{qc:.0f}", 'qty_open': f"{qo:.0f}", 'close_ids': ' '.join(mrows[j]['id'] for j in cl),
+                    'exit_avg_rate': f"{xu / qc:.7f}" if qc else '', 'exit_usd': f"{xu:.2f}" if qc else '',
+                    'realised_pnl_usd': f"{pnl:.2f}" if pnl is not None else '', 'fees_usd': f"{fees:g}", 'status': status,
+                    'watch': '' if status == 'CLOSED' else
+                             f"sell if {p['ccy']}/USD <= {m.get('stop', '')} (stop) or >= {m.get('target', '')} (target); at {ms:.7f} move stop to entry {er:.7f}" if ms else '',
+                    'note_latest': n['text'] if n else ''})
+    dmy = day.strftime('%d%m%Y')
+    path = os.path.join(DAILY, dmy, f"{dmy}_trade_log_speculate.csv")
+    write_csv(path, cols, out)
+    return path, out
+
+
 def sections(path, pattern):
     text = open(path, encoding='utf-8').read()
     parts = re.split(r'(?m)^(## .*)$', text)
@@ -250,12 +337,19 @@ def main():
     notes = attach_notes(fills, trade_notes())
     p1, trades = build_trade_log(day, fills, mrows, notes)
     p2, n_an = build_reviews(day, trades)
+    p4, prim = build_primary(day, fills, mrows)
+    p5, spec = build_speculate(day, fills, mrows, notes)
     p3 = build_overall(fills, mrows)
     bad = [t for t in trades if t['check'] != 'OK']
     print(f"{rel(p1)}: {len(trades)} trades ({len(bad)} to check)")
     for t in bad:
         print(f"  CHECK {t['id'] or t['symbol']} {t['time_ict']}: {t['check']}")
     print(f"{rel(p2)}: {n_an} analyses")
+    print(f"{rel(p4)}: " + '; '.join(f"{c} {q:,.0f} for USD {u:,.2f} ({n} tickets)" for c, (q, u, f, n) in sorted(prim.items())))
+    print(f"{rel(p5)}: {len(spec)} SPEC positions, {sum(1 for x in spec if x['status'] != 'CLOSED')} open")
+    for x in spec:
+        if x['status'] != 'CLOSED':
+            print(f"  {x['id']} {x['ccy']} {int(x['qty_open']):,}: stop USD {x['stop_usd']}, move stop at USD {x['move_stop_at_usd']}, target USD {x['target_usd']}")
     print(rel(p3))
     tr = os.path.join(DAILY, arg, f"{arg}_team_review.md")
     if not os.path.exists(tr):

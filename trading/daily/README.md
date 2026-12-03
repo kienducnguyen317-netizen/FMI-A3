@@ -5,14 +5,16 @@ Each trading day has its own folder, named with the date as **DDMMYYYY** (for ex
 ```
 trading/daily/
   README.md  _daily_forecast_template.md  overall_summary.md
-  02122026/  02122026_daily_forecast.md  02122026_team_review.md  02122026_trade_log.csv  02122026_trade_reviews.md
-  03122026/  03122026_daily_forecast.md  03122026_trade_log.csv  03122026_trade_reviews.md  03122026_team_review.md
+  02122026/  02122026_daily_forecast.md  02122026_team_review.md  02122026_trade_log.csv  02122026_trade_log_primary.csv  02122026_trade_log_speculate.csv  02122026_trade_reviews.md
+  03122026/  03122026_daily_forecast.md  03122026_trade_log.csv  03122026_trade_log_primary.csv  03122026_trade_log_speculate.csv  03122026_trade_reviews.md  03122026_team_review.md
 ```
 
 | File | When | Written by | Contents |
 |---|---|---|---|
 | `<DDMMYYYY>/<DDMMYYYY>_daily_forecast.md` | Beginning of day, before 08:30 ICT | Reviewer (kn), with prompt 1a of the previous forecast | Forecast review of all five pairs in the format of `_daily_forecast_template.md` (prompts, inputs, per-pair status and triggers, app options, cards, events, required purchases, team chat summary, unverified items, sources). One forecast per day, written after the 08:15 fixing; a later review the same day (only if a trigger is hit) adds `_<hhmm>`, and the day keeps only the version that stands (superseded versions are removed and stay in git history) |
 | `<DDMMYYYY>/<DDMMYYYY>_trade_log.csv` | End of day | **Generated** (`daily_build.py`) | Every platform fill of the day in ICT, joined with the member's trade-log row and the latest platform trade note (the Transaction History and Trade Notes in one table), with a check column |
+| `<DDMMYYYY>/<DDMMYYYY>_trade_log_primary.csv` | End of day | **Generated** (`daily_build.py`) | Every PRIMARY fill to the end of that day, in time order, with ticket number, running quantity, USD and fees, average rate, the case 5 requirement (EUR reserve USD 250,000; CNY 1,000,000; JPY 50,000,000), what remains and progress (COMPLETE when met) |
+| `<DDMMYYYY>/<DDMMYYYY>_trade_log_speculate.csv` | End of day | **Generated** (`daily_build.py`) | Every SPEC position opened to the end of that day, one row per opening trade: entry, stop, 1R move-stop level (entry + (entry - stop), skill Phase 3) and target, each as a platform-quote rate and as a USD order total (quantity x rate, to compare with StockTrak's Estimated Order Total), reward to risk, closes (`closes_id`), exit rate and USD, realised P&L before fees, fees, status (OPEN, PARTLY CLOSED, CLOSED) and a one-line watch instruction. Levels come from the member's log row; P&L is the platform USD amounts, never a live price |
 | `<DDMMYYYY>/<DDMMYYYY>_trade_reviews.md` | End of day | **Generated** (`daily_build.py`) | The day's trades, every analysis and verdict (Wait and Stay out included), zone reports and screenshots, and every member's trade-review entries: trades and important non-trade decisions |
 | `<DDMMYYYY>/<DDMMYYYY>_team_review.md` | End of day | kn (team lead) | The team's performance today (template below) |
 | `overall_summary.md` | Updated every end of day | **Generated** (`daily_build.py`) | One line per day (trades, PRIMARY, SPEC, SPEC count to date, fees, portfolio value from the team review) and totals |
@@ -33,7 +35,7 @@ Generated files are never edited by hand: rerun the script. Forecasts and team r
 3. Download both Excel exports (Trade Notes and Transaction History) into `data/exports/`, unchanged, with the date in the file name.
 4. Run `python3 output/tools/team_log.py` and `python3 output/tools/tradelog_check.py` (both must report no mismatch or error).
 5. Check that every member has recorded the day's important non-trade decisions (a skipped or delayed trade, an avoided chase, a position held through a release, a forecast weakened) in their own `trading/analysis/<initials>_trade_reviews.md`.
-6. Run `python3 output/tools/daily_build.py <DDMMYYYY>`: it writes `<DDMMYYYY>/<DDMMYYYY>_trade_log.csv`, `<DDMMYYYY>/<DDMMYYYY>_trade_reviews.md` and `overall_summary.md`, and lists anything to check (for example a trade with no platform note yet).
+6. Run `python3 output/tools/daily_build.py <DDMMYYYY>`: it writes `<DDMMYYYY>/<DDMMYYYY>_trade_log.csv`, `_trade_log_primary.csv`, `_trade_log_speculate.csv`, `<DDMMYYYY>/<DDMMYYYY>_trade_reviews.md` and `overall_summary.md`, and lists anything to check (for example a trade with no platform note yet).
 7. Write `<DDMMYYYY>/<DDMMYYYY>_team_review.md` (template below), including a line `**Portfolio value:** USD <value> at <time> ICT (screenshot <file>)` so the overall summary can pick it up.
 8. Push to `main`.
 

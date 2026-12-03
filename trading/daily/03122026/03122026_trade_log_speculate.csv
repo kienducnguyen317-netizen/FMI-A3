@@ -1,0 +1,2 @@
+id,member,thesis,ccy,opened_ict,qty,entry_rate,entry_usd,stop_rate,stop_usd,move_stop_at_rate,move_stop_at_usd,target_rate,target_usd,rr,qty_closed,qty_open,close_ids,exit_avg_rate,exit_usd,realised_pnl_usd,fees_usd,status,watch,note_latest
+KN-004,kn,JPY-1 intervention event,JPY,2026-12-03 09:24,7500000,0.0062181,46635.68,0.006173,46297.50,0.0062632,46973.86,0.006300,47250.00,1.82,0,7500000,,,,,10,OPEN,sell if JPY/USD <= 0.006173 (stop) or >= 0.006300 (target); at 0.0062632 move stop to entry 0.0062181,
