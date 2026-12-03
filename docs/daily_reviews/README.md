@@ -1,14 +1,17 @@
 # Daily forecast reviews
 
-One file per review: `ASM3_daily_review_<yyyymmdd>.md` (a second review the same day: `ASM3_daily_review_<yyyymmdd>_<hhmm>.md`). Written each morning before 08:30 ICT by the reviewer for the group (KN), with the prompt at the top of `docs/ASM3_pair_outlook_20261202.md`. A file is never edited after it is pushed: a later view is a new file. The latest file's verdicts override the outlook's table until a new outlook is written.
+One file per review: `ASM3_daily_review_<yyyymmdd>.md` (a second review the same day: `ASM3_daily_review_<yyyymmdd>_<hhmm>.md`). Written each morning before 08:30 ICT by the reviewer for the group (KN). A file is never edited after it is pushed: a later view is a new file. The latest file's verdicts override the outlook's table until a new outlook is written.
 
-Each file contains:
-1. Header: date and time (ICT), reviewer, inputs used (fixing and estimate, releases against consensus, headlines, prices with their source and time).
-2. Per-pair table: pair; forecast status (Holds / Weakened / Invalidated); reason with a dated source; nearest trigger and how close it is; verdict and the app option (step 4); what the team holds in it (from `trading/trade-log/`).
-3. Today's events (ICT) with consensus.
-4. Required purchases still missing (log checker).
-5. Which option to select in the app (step 4): a table with columns App pair, Verdict today, Select (the exact wording of the app option).
-6. Forecast cards for today: one short card per pair (verdict and confidence, direction, drivers, window range and 3-month level, what would prove it wrong, catalysts with ICT times, team holdings), written so a member can paste it as the forecast item of the trade prompt.
-7. Five-line summary for the team chat.
+**Every review follows `_template.md` exactly, with the same ten sections in the same order**, so the files look alike and each one is self-contained:
+1. Prompts: 1a, the next daily review (run it from the latest file); 1b, the trade prompt for members, pointing to the cards in section 5
+2. Inputs used
+3. Per-pair review table, and changes from the previous review
+4. Which option to select in the app (step 4)
+5. Forecast cards for today (paste the pair's card into prompt 1b)
+6. Today's events (ICT)
+7. Required purchases and trade count
+8. Team chat summary (five lines)
+9. Unverified
+10. Sources
 
-Anything unverified is marked; no figure is invented. If a verdict changes, each member adds a dated line to their own card's change log before trading on it.
+Because each file carries its own prompts, cards and triggers, the next review only needs the latest file and the trade logs; the outlook (`docs/ASM3_pair_outlook_20261202.md`) is opened only if a figure is missing. `ASM3_daily_review_20261203.md` and `_0915.md` came before the template; `_0930.md` combines them in the standard format.
