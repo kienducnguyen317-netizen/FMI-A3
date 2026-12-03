@@ -6,7 +6,7 @@
 
 **1a. Next daily review** (reviewer, every morning before 08:30 ICT; one message; fill in item 4)
 1. GitHub link (https://github.com/kienducnguyen317-netizen/FMI-A3/tree/main)
-2. "Skill: /fx-ta-analysis; I am kn; daily forecast review for the group, all five pairs (USD/CNH, USD/JPY, EUR/USD, GBP/USD, AUD/USD); pull main first; start from the latest `<DDMMYYYY>_daily_forecast*.md` in `trading/daily/` (it holds the verdicts, triggers and cards; open `docs/ASM3_pair_outlook_20261202.md` only if a figure is missing) and the team trade logs in `trading/trade-log/`; check each pair's drivers and 'wrong if' triggers against the news below and, if web search is available, primary sources dated today; write a new file `trading/daily/<DDMMYYYY>_daily_forecast.md` (add `_<hhmm>` if one exists for today; never overwrite) following `trading/daily/_daily_forecast_template.md` exactly, including these prompts with today's date; push only that new file, straight to main"
+2. "Skill: /fx-ta-analysis; I am kn; daily forecast review for the group, all five pairs (USD/CNH, USD/JPY, EUR/USD, GBP/USD, AUD/USD); pull main first; start from the latest `<DDMMYYYY>_daily_forecast*.md` in the latest day folder `trading/daily/<DDMMYYYY>/` (it holds the verdicts, triggers and cards; open `docs/ASM3_pair_outlook_20261202.md` only if a figure is missing) and the team trade logs in `trading/trade-log/`; check each pair's drivers and 'wrong if' triggers against the news below and, if web search is available, primary sources dated today; write a new file `trading/daily/<DDMMYYYY>/<DDMMYYYY>_daily_forecast.md` (add `_<hhmm>` if one exists for today; never overwrite) following `trading/daily/_daily_forecast_template.md` exactly, including these prompts with today's date; push only that new file, straight to main"
 3. "Mark anything unverified; never invent a figure; keep every section of the template, in order."
 4. What happened since the last review: the morning PBoC fixing and its estimate; release results against consensus (eg: payrolls +60K vs +90K); headlines (central bank comments, Japanese intervention warnings, US-China trade); current prices if available (app step 5 or StockTrak)
 
@@ -14,7 +14,7 @@
 1. GitHub link (https://github.com/kienducnguyen317-netizen/FMI-A3/tree/main)
 2. "Skill: /fx-ta-analysis; I am <initials> (kn/tt/nn/pn); review my open positions (if available); fetch, edit and push files named with my initials only (kn/tt/nn/pn), straight to main"
 3. Copy block for Claude (from the app's Report tab, one per pair; app step 4 as in section 4 of this file)
-4. Forecast card: paste the pair's card from section 5 of this file (`trading/daily/<this file>`)
+4. Forecast card: paste the pair's card from section 5 of this file (`trading/daily/<DDMMYYYY>/<this file>`)
 5. TradingView Fibonacci screenshot (daily chart, 1D)
 6. Buy purpose (Buy for reserve / hedge / speculate)
 

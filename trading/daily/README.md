@@ -1,13 +1,20 @@
 # Daily trading files (2 to 8 December 2026)
 
-Every file for a trading day starts with the date as **DDMMYYYY** (for example `03122026_`), so one day's files sit together. The window lies inside December 2026, so this order is also date order.
+Each trading day has its own folder, named with the date as **DDMMYYYY** (for example `03122026/`), and every file inside also starts with the date (`03122026_daily_forecast.md`), so a file keeps its date when it is shared on its own. The window lies inside December 2026, so the folders sort in date order. This README, the forecast template and `overall_summary.md` stay at the top.
+
+```
+trading/daily/
+  README.md  _daily_forecast_template.md  overall_summary.md
+  02122026/  02122026_team_review.md  02122026_trade_log.csv  02122026_trade_reviews.md
+  03122026/  03122026_daily_forecast.md (+ _0915, _0930)  03122026_trade_log.csv  03122026_trade_reviews.md  ...
+```
 
 | File | When | Written by | Contents |
 |---|---|---|---|
-| `<DDMMYYYY>_daily_forecast.md` | Beginning of day, before 08:30 ICT | Reviewer (kn), with prompt 1a of the previous forecast | Forecast review of all five pairs in the format of `_daily_forecast_template.md` (prompts, inputs, per-pair status and triggers, app options, cards, events, required purchases, team chat summary, unverified items, sources). A later review the same day adds `_<hhmm>` (`03122026_daily_forecast_0915.md`) |
-| `<DDMMYYYY>_trade_log.csv` | End of day | **Generated** (`daily_build.py`) | Every platform fill of the day in ICT, joined with the member's trade-log row and the latest platform trade note (the Transaction History and Trade Notes in one table), with a check column |
-| `<DDMMYYYY>_trade_reviews.md` | End of day | **Generated** (`daily_build.py`) | The day's trades, every analysis and verdict (Wait and Stay out included), zone reports and screenshots, and every member's trade-review entries: trades and important non-trade decisions |
-| `<DDMMYYYY>_team_review.md` | End of day | kn (team lead) | The team's performance today (template below) |
+| `<DDMMYYYY>/<DDMMYYYY>_daily_forecast.md` | Beginning of day, before 08:30 ICT | Reviewer (kn), with prompt 1a of the previous forecast | Forecast review of all five pairs in the format of `_daily_forecast_template.md` (prompts, inputs, per-pair status and triggers, app options, cards, events, required purchases, team chat summary, unverified items, sources). A later review the same day adds `_<hhmm>` (`03122026/03122026_daily_forecast_0915.md`) |
+| `<DDMMYYYY>/<DDMMYYYY>_trade_log.csv` | End of day | **Generated** (`daily_build.py`) | Every platform fill of the day in ICT, joined with the member's trade-log row and the latest platform trade note (the Transaction History and Trade Notes in one table), with a check column |
+| `<DDMMYYYY>/<DDMMYYYY>_trade_reviews.md` | End of day | **Generated** (`daily_build.py`) | The day's trades, every analysis and verdict (Wait and Stay out included), zone reports and screenshots, and every member's trade-review entries: trades and important non-trade decisions |
+| `<DDMMYYYY>/<DDMMYYYY>_team_review.md` | End of day | kn (team lead) | The team's performance today (template below) |
 | `overall_summary.md` | Updated every end of day | **Generated** (`daily_build.py`) | One line per day (trades, PRIMARY, SPEC, SPEC count to date, fees, portfolio value from the team review) and totals |
 
 Generated files are never edited by hand: rerun the script. Forecasts and team reviews are never edited after they are pushed; a later view is a new file (`_<hhmm>`). Members keep writing their own running files (one writer per file): `trading/trade-log/<initials>.csv`, `trading/analysis/ta_log_<initials>.csv`, `trading/analysis/<initials>_trade_reviews.md`. Screenshots and the Excel exports stay in `data/` (records are never moved); the daily files link to them.
@@ -19,18 +26,18 @@ Generated files are never edited by hand: rerun the script. Forecasts and team r
 3. Download both Excel exports (Trade Notes and Transaction History) into `data/exports/`, unchanged, with the date in the file name.
 4. Run `python3 output/tools/team_log.py` and `python3 output/tools/tradelog_check.py` (both must report no mismatch or error).
 5. Check that every member has recorded the day's important non-trade decisions (a skipped or delayed trade, an avoided chase, a position held through a release, a forecast weakened) in their own `trading/analysis/<initials>_trade_reviews.md`.
-6. Run `python3 output/tools/daily_build.py <DDMMYYYY>`: it writes `<DDMMYYYY>_trade_log.csv`, `<DDMMYYYY>_trade_reviews.md` and `overall_summary.md`, and lists anything to check (for example a trade with no platform note yet).
-7. Write `<DDMMYYYY>_team_review.md` (template below), including a line `**Portfolio value:** USD <value> at <time> ICT (screenshot <file>)` so the overall summary can pick it up.
+6. Run `python3 output/tools/daily_build.py <DDMMYYYY>`: it writes `<DDMMYYYY>/<DDMMYYYY>_trade_log.csv`, `<DDMMYYYY>/<DDMMYYYY>_trade_reviews.md` and `overall_summary.md`, and lists anything to check (for example a trade with no platform note yet).
+7. Write `<DDMMYYYY>/<DDMMYYYY>_team_review.md` (template below), including a line `**Portfolio value:** USD <value> at <time> ICT (screenshot <file>)` so the overall summary can pick it up.
 8. Push to `main`.
 
 In a Claude session, "end of day" runs steps 2 to 8 once the screenshots and exports are uploaded.
 
-## Team review template (`<DDMMYYYY>_team_review.md`)
+## Team review template (`<DDMMYYYY>/<DDMMYYYY>_team_review.md`)
 
 ```
 # Team review: <Weekday d Month yyyy> (day <n> of 5)
 **Portfolio value:** USD <value> at <time> ICT (screenshot <file>)
-**Trades today:** <n> (PRIMARY <n>, SPEC <n> opening / <n> closing); team_log.py <OK / mismatches>; table in <DDMMYYYY>_trade_log.csv
+**Trades today:** <n> (PRIMARY <n>, SPEC <n> opening / <n> closing); team_log.py <OK / mismatches>; table in <DDMMYYYY>/<DDMMYYYY>_trade_log.csv
 **Primary task:** EUR <USD x of 250,000>; CNY <x of 1,000,000>; JPY <x of 50,000,000>; cost and fees
 **Speculative:** <count to date> of 15; open positions with stop, target and progress (R)
 **Forecasts against outcome:** each pair's morning status and what happened; any trigger hit
@@ -53,12 +60,13 @@ In a Claude session, "end of day" runs steps 2 to 8 once the screenshots and exp
 
 | Old path | New path |
 |---|---|
-| `docs/daily_reviews/ASM3_daily_review_20261203.md` | `trading/daily/03122026_daily_forecast.md` |
-| `docs/daily_reviews/ASM3_daily_review_20261203_0915.md` | `trading/daily/03122026_daily_forecast_0915.md` |
-| `docs/daily_reviews/ASM3_daily_review_20261203_0930.md` | `trading/daily/03122026_daily_forecast_0930.md` |
+| `docs/daily_reviews/ASM3_daily_review_20261203.md` | `trading/daily/03122026/03122026_daily_forecast.md` |
+| `docs/daily_reviews/ASM3_daily_review_20261203_0915.md` | `trading/daily/03122026/03122026_daily_forecast_0915.md` |
+| `docs/daily_reviews/ASM3_daily_review_20261203_0930.md` | `trading/daily/03122026/03122026_daily_forecast_0930.md` |
 | `docs/daily_reviews/_template.md` | `trading/daily/_daily_forecast_template.md` |
 | `docs/daily_reviews/README.md` | this file |
-| `trading/analysis/team_daily_review.md` | standing notes: this file; 2 Dec entry: `trading/daily/02122026_team_review.md` |
+| `trading/daily/<DDMMYYYY>_*` (flat, 3 Dec, briefly) | `trading/daily/<DDMMYYYY>/<DDMMYYYY>_*` |
+| `trading/analysis/team_daily_review.md` | standing notes: this file; 2 Dec entry: `trading/daily/02122026/02122026_team_review.md` |
 | `trading/analysis/daily/ASM3_trading_day_<yyyymmdd>.md` and `output/tools/daily_digest.py` | replaced by the generated files above and `output/tools/daily_build.py` |
 
-The forecast files moved here keep their original text, so the prompts inside `03122026_daily_forecast*.md` still name `docs/daily_reviews/`; use `trading/daily/` (the template has the current prompts).
+The forecast files moved here keep their original text, so the prompts inside `03122026/03122026_daily_forecast*.md` still name `docs/daily_reviews/`; use `trading/daily/` (the template has the current prompts).

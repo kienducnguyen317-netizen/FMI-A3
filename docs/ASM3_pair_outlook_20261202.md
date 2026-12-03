@@ -6,7 +6,7 @@ Constraint applied: **buy and sell only.** Each verdict is to buy the foreign cu
 
 ## Daily forecast review (KN, for the group, every morning before 08:30 ICT)
 
-Run **prompt 1a in the latest `<DDMMYYYY>_daily_forecast*.md` in `trading/daily/`** (each review carries the prompts, the app-option table and the forecast cards, in the standard format of `trading/daily/_daily_forecast_template.md`). Members use prompt 1b in the same file and paste their pair's card from its section 5. This outlook is the starting point; the latest daily review overrides its verdicts.
+Run **prompt 1a in the latest `<DDMMYYYY>_daily_forecast*.md` in the latest day folder `trading/daily/<DDMMYYYY>/`** (each review carries the prompts, the app-option table and the forecast cards, in the standard format of `trading/daily/_daily_forecast_template.md`). Members use prompt 1b in the same file and paste their pair's card from its section 5. This outlook is the starting point; the latest daily review overrides its verdicts.
 
 ## Case 5 update (2 December 2026, 09:40 ICT)
 The team's real case is Practical case 5 (Corporation 5, Europe), and trading ends at 12:00 ICT on Tuesday 8 December. The verdicts below do not change, but the required purchases do: a EUR reserve worth at least USD 250,000 (about EUR 235,000 in 5 tickets), CNY 1,000,000 (2 tickets of CNH 500,000) and JPY 50,000,000 (4 tickets). The research supports buying the JPY and CNY early and spreading the EUR reserve, mostly after US payrolls. The RBA decision (10:30) and China's trade data (about 10:00) on 8 December now fall inside the window, so T4 AUD can trade a hawkish RBA surprise before 12:00. The lecturer asks for as many transactions as possible: 15 speculative trades is a floor.
