@@ -53,7 +53,9 @@ def main():
     for r in rows:
         where = r['_src']
         tag = r.get('tag', '').upper(); side = r.get('side', '').upper(); ccy = r.get('deal_ccy', '').upper()
-        for k in REQ_ALL + (REQ_SPEC if tag == 'SPEC' else []):
+        # A closing order (closes_id set) has no stop or target of its own: they belong to the trade it closes.
+        req_spec = [k for k in REQ_SPEC if not (r.get('closes_id') and k in ('stop', 'target'))]
+        for k in REQ_ALL + (req_spec if tag == 'SPEC' else []):
             if not r.get(k):
                 errors.append(f'{where}: missing {k}')
         if r.get('id') in seen:
