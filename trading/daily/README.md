@@ -6,12 +6,12 @@ Each trading day has its own folder, named with the date as **DDMMYYYY** (for ex
 trading/daily/
   README.md  _daily_forecast_template.md  overall_summary.md
   02122026/  02122026_team_review.md  02122026_trade_log.csv  02122026_trade_reviews.md
-  03122026/  03122026_daily_forecast.md (+ _0915, _0930)  03122026_trade_log.csv  03122026_trade_reviews.md  ...
+  03122026/  03122026_daily_forecast.md  03122026_trade_log.csv  03122026_trade_reviews.md  03122026_team_review.md
 ```
 
 | File | When | Written by | Contents |
 |---|---|---|---|
-| `<DDMMYYYY>/<DDMMYYYY>_daily_forecast.md` | Beginning of day, before 08:30 ICT | Reviewer (kn), with prompt 1a of the previous forecast | Forecast review of all five pairs in the format of `_daily_forecast_template.md` (prompts, inputs, per-pair status and triggers, app options, cards, events, required purchases, team chat summary, unverified items, sources). A later review the same day adds `_<hhmm>` (`03122026/03122026_daily_forecast_0915.md`) |
+| `<DDMMYYYY>/<DDMMYYYY>_daily_forecast.md` | Beginning of day, before 08:30 ICT | Reviewer (kn), with prompt 1a of the previous forecast | Forecast review of all five pairs in the format of `_daily_forecast_template.md` (prompts, inputs, per-pair status and triggers, app options, cards, events, required purchases, team chat summary, unverified items, sources). One forecast per day, written after the 08:15 fixing; a later review the same day (only if a trigger is hit) adds `_<hhmm>`, and the day keeps only the version that stands (superseded versions are removed and stay in git history) |
 | `<DDMMYYYY>/<DDMMYYYY>_trade_log.csv` | End of day | **Generated** (`daily_build.py`) | Every platform fill of the day in ICT, joined with the member's trade-log row and the latest platform trade note (the Transaction History and Trade Notes in one table), with a check column |
 | `<DDMMYYYY>/<DDMMYYYY>_trade_reviews.md` | End of day | **Generated** (`daily_build.py`) | The day's trades, every analysis and verdict (Wait and Stay out included), zone reports and screenshots, and every member's trade-review entries: trades and important non-trade decisions |
 | `<DDMMYYYY>/<DDMMYYYY>_team_review.md` | End of day | kn (team lead) | The team's performance today (template below) |
@@ -60,13 +60,13 @@ In a Claude session, "end of day" runs steps 2 to 8 once the screenshots and exp
 
 | Old path | New path |
 |---|---|
-| `docs/daily_reviews/ASM3_daily_review_20261203.md` | `trading/daily/03122026/03122026_daily_forecast.md` |
-| `docs/daily_reviews/ASM3_daily_review_20261203_0915.md` | `trading/daily/03122026/03122026_daily_forecast_0915.md` |
-| `docs/daily_reviews/ASM3_daily_review_20261203_0930.md` | `trading/daily/03122026/03122026_daily_forecast_0930.md` |
+| `docs/daily_reviews/ASM3_daily_review_20261203.md` (08:05) | removed 3 Dec: superseded by the 09:30 review; kept in git history (commit 15b5121) |
+| `docs/daily_reviews/ASM3_daily_review_20261203_0915.md` (09:15) | removed 3 Dec: superseded by the 09:30 review; kept in git history (commit 15b5121) |
+| `docs/daily_reviews/ASM3_daily_review_20261203_0930.md` (09:30, the day's standing forecast) | `trading/daily/03122026/03122026_daily_forecast.md` |
 | `docs/daily_reviews/_template.md` | `trading/daily/_daily_forecast_template.md` |
 | `docs/daily_reviews/README.md` | this file |
 | `trading/daily/<DDMMYYYY>_*` (flat, 3 Dec, briefly) | `trading/daily/<DDMMYYYY>/<DDMMYYYY>_*` |
 | `trading/analysis/team_daily_review.md` | standing notes: this file; 2 Dec entry: `trading/daily/02122026/02122026_team_review.md` |
 | `trading/analysis/daily/ASM3_trading_day_<yyyymmdd>.md` and `output/tools/daily_digest.py` | replaced by the generated files above and `output/tools/daily_build.py` |
 
-The forecast files moved here keep their original text, so the prompts inside `03122026/03122026_daily_forecast*.md` still name `docs/daily_reviews/`; use `trading/daily/` (the template has the current prompts).
+The forecast files moved here keep their original text, so the prompts inside `03122026/03122026_daily_forecast.md` still name `docs/daily_reviews/`; use `trading/daily/` (the template has the current prompts).
