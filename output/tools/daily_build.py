@@ -8,10 +8,10 @@ Writes (generated; rerun instead of editing):
                                              trade-log row and the latest platform trade note on that trade
   trading/daily/<DDMMYYYY>/<DDMMYYYY>_trade_reviews.md  the day's analyses (ta_log rows, zone reports) and every member's
                                              trade-review entries for the day, trades and non-trade decisions
-  trading/daily/<DDMMYYYY>/<DDMMYYYY>_trade_log_primary.csv    every PRIMARY fill to the end of that day, with running totals
-                                             against the case 5 requirement (EUR reserve USD 250,000; CNY 1,000,000; JPY 50,000,000)
-  trading/daily/<DDMMYYYY>/<DDMMYYYY>_trade_log_speculate.csv  every SPEC position opened to the end of that day: entry, stop,
-                                             target and the 1R move-stop level as rates and as USD order totals, closes, P&L, status
+  trading/daily/trade_log_primary.csv        every PRIMARY fill in the window so far, with running totals against the case 5
+                                             requirement (EUR reserve USD 250,000; CNY 1,000,000; JPY 50,000,000)
+  trading/daily/trade_log_speculate.csv      every SPEC position so far: entry, stop, target and the 1R move-stop level as rates
+                                             and as USD order totals, closes, P&L, status
   trading/daily/overall_summary.md           one line per trading day plus window totals
 Reads only: trading/platform/transaction_history.csv, trading/trade-log/*.csv, data/exports/TradeNotes*.csv,
 trading/analysis/ta_log_*.csv, trading/analysis/ta/*.md, trading/analysis/*_trade_reviews.md,
@@ -154,7 +154,7 @@ def write_csv(path, cols, rows):
 
 
 def build_primary(day, fills, mrows):
-    """PRIMARY fills to the end of `day`, with running totals per currency against the case 5 requirement."""
+    """PRIMARY fills up to the end of `day` (all fills when day is the window end), with running totals per currency against the case 5 requirement."""
     need = {'EUR': ('USD', 250_000), 'CNH': ('CNH', 1_000_000), 'CNY': ('CNY', 1_000_000), 'JPY': ('JPY', 50_000_000)}
     cols = ['date_ict', 'time_ict', 'id', 'member', 'ccy', 'side', 'qty', 'rate_exact', 'usd_amount', 'fee_usd', 'ticket_no',
             'cum_qty', 'cum_usd', 'cum_fees_usd', 'avg_rate', 'required', 'remaining', 'progress']
@@ -175,8 +175,7 @@ def build_primary(day, fills, mrows):
                     'cum_usd': f"{u:.2f}", 'cum_fees_usd': f"{f:g}", 'avg_rate': f"{u / q:.7f}" if q else '',
                     'required': f"{unit} {req:,}", 'remaining': f"{unit} {rem:,.2f}" if unit == 'USD' else f"{unit} {rem:,.0f}",
                     'progress': 'COMPLETE' if rem == 0 else f"{done / req:.0%}"})
-    dmy = day.strftime('%d%m%Y')
-    path = os.path.join(DAILY, dmy, f"{dmy}_trade_log_primary.csv")
+    path = os.path.join(DAILY, 'trade_log_primary.csv')
     write_csv(path, cols, out)
     return path, run
 
@@ -224,8 +223,7 @@ def build_speculate(day, fills, mrows, notes):
                     'watch': '' if status == 'CLOSED' else
                              f"sell if {p['ccy']}/USD <= {m.get('stop', '')} (stop) or >= {m.get('target', '')} (target); at {ms:.7f} move stop to entry {er:.7f}" if ms else '',
                     'note_latest': n['text'] if n else ''})
-    dmy = day.strftime('%d%m%Y')
-    path = os.path.join(DAILY, dmy, f"{dmy}_trade_log_speculate.csv")
+    path = os.path.join(DAILY, 'trade_log_speculate.csv')
     write_csv(path, cols, out)
     return path, out
 
@@ -337,8 +335,8 @@ def main():
     notes = attach_notes(fills, trade_notes())
     p1, trades = build_trade_log(day, fills, mrows, notes)
     p2, n_an = build_reviews(day, trades)
-    p4, prim = build_primary(day, fills, mrows)
-    p5, spec = build_speculate(day, fills, mrows, notes)
+    p4, prim = build_primary(WINDOW[-1], fills, mrows)
+    p5, spec = build_speculate(WINDOW[-1], fills, mrows, notes)
     p3 = build_overall(fills, mrows)
     bad = [t for t in trades if t['check'] != 'OK']
     print(f"{rel(p1)}: {len(trades)} trades ({len(bad)} to check)")
