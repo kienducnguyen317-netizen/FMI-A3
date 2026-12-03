@@ -76,3 +76,5 @@ The platform's order screen shows an Estimated Order Total in USD, so the exit l
 | Stop | 46,296.30 | 0.006173 | Sell all on a daily close at or below (the outlook's USD/JPY 162 trigger) |
 
 P&L before fees: about +614 at the target, about −339 at the stop. A check of the sell screen at about 09:40 showed an Estimated Order Total of USD 46,626.98 (about flat; unclear whether the fee is already deducted): no exit signal, position held.
+
+_Correction (10:31): the entry above was written at 10:30 ICT, not 09:45, and the sell-screen check time was not recorded (it was between 09:24 and 10:30)._
