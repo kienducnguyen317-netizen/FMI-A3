@@ -58,12 +58,13 @@ ui <- fluidPage(
   sidebarLayout(
     sidebarPanel(width = 3,
       selectInput("pair", "1. Pair", names(PAIRS), selected = "USDJPY"),
-      conditionalPanel("input.pair == 'USDCNY'", p(class = "small", "StockTrak trades the yuan as CNH (offshore). FRED's history is onshore CNY, close but not identical: confirm levels on TradingView CNHUSD and the StockTrak quote.")),
+      conditionalPanel("input.pair == 'USDCNY'", p(class = "small", "StockTrak trades the yuan as CNH (offshore). FRED's history is onshore CNY, close but not identical. For a CNH chart, do step 3 and tick 'Use only the recent prices' (100 days of USD/CNH). Final levels: TradingView CNHUSD and the StockTrak quote.")),
       actionButton("fred", "2. Download the pair's daily history from FRED (free)", class = "btn-primary"),
       p(class = "small", "Fed H.10 noon rates, one per day, updated on Mondays about a week behind. Saved to trading/charts/ when the app runs inside the repository."),
       uiOutput("fred_link"),
       actionButton("av", "3. Get the recent daily prices (fills FRED's one-week gap)", class = "btn-primary"),
       uiOutput("av_status"),
+      checkboxInput("av_only", "Use only the recent prices from step 3 (last 100 days, real open/high/low/close). For the yuan this gives the offshore CNH chart that StockTrak trades, instead of FRED's onshore CNY", FALSE),
       p(class = "small", "Alpha Vantage, free: the team keys in trading/alphavantage_keys.txt are used unless you type your own below. 25 requests a day per key: one click per pair per session. Adds the real daily open, high, low and close after FRED's last date (USD/CNH for the yuan)."),
       passwordInput("av_key", "Own Alpha Vantage key(s), optional, separated by commas", ""),
       checkboxInput("av_remember", "Remember my key(s) on this computer (home folder, never the repository)", FALSE),
@@ -191,11 +192,12 @@ server <- function(input, output, session) {
   })
   data <- reactive({
     path <- if (!is.null(fred_path())) fred_path() else if (!is.null(input$csv)) input$csv$datapath else if (!is.null(input$demo) && nzchar(input$demo)) input$demo else NULL
-    if (is.null(path) && !is.null(av_path())) path <- av_path()      # Alpha Vantage alone: last 100 daily bars
+    if ((is.null(path) || isTRUE(input$av_only)) && !is.null(av_path())) path <- av_path()      # Alpha Vantage alone: last 100 daily bars (CNH for the yuan)
     validate(need(!is.null(path), "Choose the pair (step 1), then download FRED (step 2) and get the recent prices (step 3), or load a CSV or a demo file."))
     tryCatch({
       df <- load_ohlc(path, input$pair, if (isTRUE(input$invert)) TRUE else NA)
-      if (!is.null(av_path()) && !identical(path, av_path()))
+      if (isTRUE(input$av_only) && !is.null(av_path())) { path <- av_path(); df <- load_ohlc(path, input$pair, NA) }
+      if (!isTRUE(input$av_only) && !is.null(av_path()) && !identical(path, av_path()))
         df <- merge_recent(df, load_ohlc(av_path(), input$pair), sprintf("Alpha Vantage FX_DAILY (%s)", av_sym()))
       append_closes(df, input$pair, input$closes)
     }, error = function(e) validate(need(FALSE, conditionMessage(e))))

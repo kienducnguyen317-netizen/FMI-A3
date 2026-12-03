@@ -759,6 +759,7 @@ def main():
     ap.add_argument("--recent", action="store_true", help="fill FRED's gap with Alpha Vantage FX_DAILY bars (free key: ALPHAVANTAGE_API_KEY, ~/.alphavantage_key or --av-key)")
     ap.add_argument("--live", action="store_true", help="use the live Alpha Vantage rate as today's price (one request)")
     ap.add_argument("--av-key", default="", help="Alpha Vantage key (better: the environment variable or ~/.alphavantage_key)")
+    ap.add_argument("--av-only", action="store_true", help="analyse only the Alpha Vantage bars (last 100 days; USD/CNH for the yuan) instead of FRED; needs --recent or --recent-csv")
     ap.add_argument("--recent-csv", help="merge a saved Alpha Vantage FX_DAILY CSV instead of downloading")
     ap.add_argument("--closes", help="recent daily closes after the last bar (FRED lags about a week), for example '2026-11-24 6.66;2026-11-25 6.65'; CNH/USD prices are flipped")
     ap.add_argument("--position", help="review a held position: long|short,entry,stop,target,tickets (long = bought the non-USD currency)")
@@ -777,9 +778,9 @@ def main():
         a.csv = a.csv or f"trading/charts/{a.pair.upper()}_FRED-{sid}_daily_{datetime.now():%Y%m%d}.csv"
         urllib.request.urlretrieve(FRED_URL.format(sid), a.csv)
         print(f"Downloaded FRED {sid} to {a.csv}", file=sys.stderr)
-    if not a.csv:
-        raise SystemExit("Give --csv or --fred")
-    df = load_ohlc(a.csv, a.pair, True if a.invert else None)
+    if not a.csv and not (a.av_only and (a.recent or a.recent_csv)):
+        raise SystemExit("Give --csv or --fred (or --av-only with --recent / --recent-csv)")
+    df = load_ohlc(a.csv, a.pair, True if a.invert else None) if a.csv else None
     if a.recent or a.recent_csv:
         pr = a.pair.upper().replace("/", "")
         if a.recent_csv:
@@ -789,7 +790,7 @@ def main():
             got = av_fetch(pr, av_key(a.av_key), f"trading/charts/{pr}_AV-FX_DAILY_daily_{datetime.now():%Y%m%d}.csv")
             rp, sym = got["path"], got["symbol"]
             print(f"Downloaded Alpha Vantage {sym} to {rp}", file=sys.stderr)
-        df = merge_recent(df, load_ohlc(rp, pr), f"Alpha Vantage FX_DAILY ({sym})")
+        df = load_ohlc(rp, pr) if a.av_only else merge_recent(df, load_ohlc(rp, pr), f"Alpha Vantage FX_DAILY ({sym})")
     df = append_closes(df, a.pair, a.closes)
     if a.live and a.price is None:
         lv = av_live(a.pair, av_key(a.av_key))

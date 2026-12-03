@@ -15,6 +15,8 @@ Finds buy and sell zones, stops and targets for one pair, in the direction the m
 
 ## Getting data (free: FRED plus Alpha Vantage)
 
+**Yuan: CNH chart.** FRED's USD/CNY is the onshore rate. After step 3, tick **Use only the recent prices from step 3** to analyse the last 100 days of offshore USD/CNH (real open, high, low and close), the rate StockTrak trades. 100 days is enough for the 10 to 40 day leg, EMA 50, ATR and RSI. `fx_ta.py` does the same with `--av-only --recent`.
+
 Leave **File is quoted the other way round** unticked for FRED and Alpha Vantage: USD/JPY and USD/CNY are detected from their scale, and Alpha Vantage bars are matched to the file's scale automatically. The box is only for an EUR, GBP or AUD file quoted per US dollar.
 FRED gives the long official history (close only, about a week behind). Alpha Vantage fills the last week with real daily open, high, low and close (free key). TradingView's export needs a paid plan, and its terms forbid automated collection, so the tools never read TradingView.
 
