@@ -67,6 +67,7 @@ The card's view is the member's own judgement; Claude checks it against evidence
 4. Expectation and surprise: say whether the latest release was a surprise against what was priced, and in which direction for the currency.
 5. If the view changed and the member agrees, append one dated line to the card's change log (date and time ICT, the change, the reason and source); never edit an earlier line. Push as in Phase 4, step 4.
 6. End with a short table: driver, status (unchanged / turned / unverified), source and date; then the forecast verdict and what it means for open and planned trades.
+7. **Group daily review** (one member, every morning): do steps 1 to 6 for all five pairs, read every member's trade log for holdings, run the log checker for required purchases still missing, and append one dated `Daily review` section at the bottom of the latest `docs/ASM3_pair_outlook_*.md` (per-pair table, today's events with consensus, a five-line team-chat summary). Push only that file. Never edit an earlier section or another member's card: a changed verdict is reported, and each member updates their own card.
 
 ## Phase 0 - Card, calendar and data check
 1. Read the member's card for the pair (`cards/<initials>_<PAIR>.md`), including its change log. Record the card ID, the direction for the non-USD currency (`foreign_up` or `foreign_down`), the invalidation level and the dated catalysts.

@@ -4,6 +4,17 @@
 
 Constraint applied: **buy and sell only.** Each verdict is to buy the foreign currency against USD, to stay in USD, or to sell what we hold. Zones, entries and stops still come from the app (`trading/app/`) and TradingView, not from this file.
 
+## Daily forecast review (KN, for the group, every morning before 08:30 ICT)
+
+Paste this into a Claude session, filling in item 4 (one message). The result is appended as a dated section at the bottom of this file and posted to the team chat. Earlier sections are never edited.
+
+1. GitHub link (https://github.com/kienducnguyen317-netizen/FMI-A3/tree/main)
+2. "Skill: /fx-ta-analysis; I am kn; daily forecast review for the group, all five pairs (USD/CNH, USD/JPY, EUR/USD, GBP/USD, AUD/USD); pull main first; read `docs/ASM3_pair_outlook_20261202.md` (verdicts, triggers, latest daily review), the cards in `cards/` and the team trade logs in `trading/trade-log/`; check each pair's drivers and 'what would prove it wrong' triggers against the news below and, if web search is available, primary sources dated today; append a dated 'Daily review' section at the bottom of the outlook file; push only that file, straight to main"
+3. "For each pair give: Holds / Weakened / Invalidated, the reason with a dated source, how close the nearest trigger is, any change to the verdict and to the app option (step 4), and what the team holds in it. Then: today's events (ICT) with consensus, required purchases still missing (log checker), and a five-line summary for the team chat. Mark anything unverified; never invent a figure."
+4. What happened since the last review: the morning PBoC fixing and its estimate; release results against consensus (eg: payrolls +60K vs +90K); headlines (central bank comments, Japanese intervention warnings, US-China trade); current prices if you have them (app step 5 or StockTrak)
+
+Then post the five-line summary in the team chat. If a verdict changes, each member adds a dated line to their own card's change log before trading on it.
+
 ## Case 5 update (2 December 2026, 09:40 ICT)
 The team's real case is Practical case 5 (Corporation 5, Europe), and trading ends at 12:00 ICT on Tuesday 8 December. The verdicts below do not change, but the required purchases do: a EUR reserve worth at least USD 250,000 (about EUR 235,000 in 5 tickets), CNY 1,000,000 (2 tickets of CNH 500,000) and JPY 50,000,000 (4 tickets). The research supports buying the JPY and CNY early and spreading the EUR reserve, mostly after US payrolls. The RBA decision (10:30) and China's trade data (about 10:00) on 8 December now fall inside the window, so T4 AUD can trade a hawkish RBA surprise before 12:00. The lecturer asks for as many transactions as possible: 15 speculative trades is a floor.
 
@@ -75,3 +86,7 @@ Times for ADP, ISM and China trade come from secondary calendars; payrolls, RBA 
 - Japanese intervention is a policy choice, not a level rule: the JPY view rests on the reaction shown in April and July, not a guarantee.
 - US 2-year and gilt yields differ across aggregators by up to about 15bp; the direction is consistent.
 - No dated CNH-CNY spread or options skew was found; SAFE's November settlement data come mid-December, after the window.
+
+## Daily reviews (appended, newest at the bottom)
+
+Each entry: date and time (ICT), reviewer, per-pair table (pair, forecast status, reason and source, nearest trigger, verdict and app option, team holdings), today's events, required purchases missing, the team-chat summary.
