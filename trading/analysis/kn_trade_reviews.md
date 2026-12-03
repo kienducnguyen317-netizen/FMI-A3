@@ -77,4 +77,6 @@ The platform's order screen shows an Estimated Order Total in USD, so the exit l
 
 P&L before fees: about +614 at the target, about −339 at the stop. A check of the sell screen at about 09:40 showed an Estimated Order Total of USD 46,626.98 (about flat; unclear whether the fee is already deducted): no exit signal, position held.
 
+**Move the stop to entry (rule, added at kn's request).** Once the trade is 1R in profit (order total 46,972.50, about USD +337, the same distance as the risk to the stop), the stop is raised from 46,296.30 to the entry, 46,635.68. From then on a fall back to entry closes the trade at about break-even (minus the two USD 10 fees) instead of a loss of about USD 339, and the target (47,250.00) stays in place. The stop only ever moves towards profit, never away from it. StockTrak does not move it automatically: kn checks the order total at each daily close, with a TradingView alert at JPY/USD 0.006263 as the reminder.
+
 _Correction (10:31): the entry above was written at 10:30 ICT, not 09:45, and the sell-screen check time was not recorded (it was between 09:24 and 10:30)._
