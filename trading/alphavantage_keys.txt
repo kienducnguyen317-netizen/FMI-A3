@@ -1,5 +1,8 @@
 # Team Alpha Vantage keys (free), one per line; the next is used when one reaches its 25-a-day limit.
 # Shared on purpose by the author (2 Dec 2026), who accepted the risk of a public repository.
-# A key typed in the app or saved on a member's own computer is used first.
+# Every key is tried in turn: own keys (typed, environment, saved) first, then these; a key that reports its daily limit is skipped for the rest of that day (UTC).
 KZ7N5803KZDL6FJ1
 66BWYQJVO4NQKXX8
+G18L5ILQ822A6ZRZ
+ZOXRFEC7AR762GK0
+10UNEY2NYOA1SVX7

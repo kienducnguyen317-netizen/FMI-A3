@@ -25,15 +25,27 @@ av_url <- function(from, to, key) sprintf("https://www.alphavantage.co/query?fun
 # Several keys may be given (typed separated by commas or spaces, one per line in the key file, or comma-separated in
 # the environment variable); the next key is tried when one reaches its daily limit.
 split_keys <- function(x) { x <- x[!grepl("^\\s*#", x)]; k <- trimws(unlist(strsplit(paste(x, collapse = ","), "[,;[:space:]]+"))); unique(k[nzchar(k)]) }
-# Team keys shared in the repository (author decision, 2 Dec 2026): used only when no key is typed or saved locally.
+# Team keys shared in the repository (author decision, 2 Dec 2026). All keys form one pool, tried in order:
+# typed in the app, the environment variable, the key saved on this computer, then the team file.
 AV_TEAM_FILES <- c("../alphavantage_keys.txt", "trading/alphavantage_keys.txt", "../../trading/alphavantage_keys.txt")
+AV_SPENT_FILE <- file.path(path.expand("~"), ".alphavantage_spent.txt")   # "yyyy-mm-dd key" lines: keys at their daily limit
 av_key <- function(typed = "") {
-  if (nzchar(trimws(typed))) return(split_keys(typed))
-  k <- Sys.getenv("ALPHAVANTAGE_API_KEY"); if (nzchar(k)) return(split_keys(k))
-  if (file.exists(AV_KEY_FILE)) return(split_keys(readLines(AV_KEY_FILE, warn = FALSE)))
-  for (f in AV_TEAM_FILES) if (file.exists(f)) return(split_keys(readLines(f, warn = FALSE)))
-  character()
+  k <- character()
+  if (nzchar(trimws(typed))) k <- c(k, split_keys(typed))
+  e <- Sys.getenv("ALPHAVANTAGE_API_KEY"); if (nzchar(e)) k <- c(k, split_keys(e))
+  if (file.exists(AV_KEY_FILE)) k <- c(k, split_keys(readLines(AV_KEY_FILE, warn = FALSE)))
+  for (f in AV_TEAM_FILES) if (file.exists(f)) { k <- c(k, split_keys(readLines(f, warn = FALSE))); break }
+  unique(k)
 }
+av_today <- function() format(as.POSIXct(Sys.time(), tz = "UTC"), "%Y-%m-%d")
+av_spent <- function() {
+  if (!file.exists(AV_SPENT_FILE)) return(character())
+  x <- readLines(AV_SPENT_FILE, warn = FALSE); x <- x[startsWith(x, av_today())]
+  sub("^\\S+\\s+", "", x)
+}
+av_mark_spent <- function(key) try(cat(av_today(), " ", key, "\n", sep = "", file = AV_SPENT_FILE, append = TRUE), silent = TRUE)
+av_is_limit <- function(msg) grepl("rate limit|requests per day|per minute|premium|higher API call frequency|Thank you for using", msg, ignore.case = TRUE)
+av_order <- function(keys) { keys <- split_keys(keys); sp <- av_spent(); c(keys[!keys %in% sp], keys[keys %in% sp]) }   # spent keys last
 # A reply that is JSON instead of CSV carries the service's message (rate limit, bad key, unknown symbol).
 av_check <- function(path) {
   first <- trimws(paste(readLines(path, n = 6, warn = FALSE), collapse = " "))
@@ -42,19 +54,20 @@ av_check <- function(path) {
   if (length(m) == 3) m[3] else first
 }
 av_fetch <- function(pair, keys, dest) {
-  keys <- split_keys(keys)
+  keys <- av_order(keys)
   if (!length(keys)) stop("No Alpha Vantage key: get a free one at https://www.alphavantage.co/support/#api-key")
   msg <- NULL
   for (ki in seq_along(keys)) {
     for (sy in av_symbols(pair)) {
       utils::download.file(av_url(sy[1], sy[2], keys[ki]), dest, quiet = TRUE, mode = "wb")
       msg <- av_check(dest)
-      if (is.null(msg)) return(list(path = dest, symbol = paste0(sy[1], "/", sy[2]), key_no = ki))
-      if (!grepl("Invalid API call|symbol", msg, ignore.case = TRUE)) break   # limit or key problem: try the next key
+      if (is.null(msg)) return(list(path = dest, symbol = paste0(sy[1], "/", sy[2]), key_no = ki, keys_n = length(keys)))
+      if (av_is_limit(msg)) { av_mark_spent(keys[ki]); break }              # this key is at its limit: next key
+      if (!grepl("Invalid API call|symbol", msg, ignore.case = TRUE)) break  # bad key: next key
     }
-    if (grepl("Invalid API call|symbol", msg, ignore.case = TRUE) && !grepl("apikey", msg, ignore.case = TRUE)) break  # symbol not served
+    if (!av_is_limit(msg) && grepl("Invalid API call|symbol", msg, ignore.case = TRUE) && !grepl("apikey", msg, ignore.case = TRUE)) break  # symbol not served
   }
-  stop("Alpha Vantage (", length(keys), " key(s) tried): ", msg)
+  stop("Alpha Vantage (", length(keys), " key(s) tried, all at their limit or refused): ", msg)
 }
 # Live rate (Alpha Vantage CURRENCY_EXCHANGE_RATE): one request; returns the rate in the pair's market convention
 # (USD/CNH for the yuan, falling back to CNY), with bid, ask and the time it was last refreshed (UTC).
@@ -67,16 +80,17 @@ parse_live <- function(txt) {
        time = g("Last Refreshed"), tz = g("Time Zone"))
 }
 av_live <- function(pair, keys) {
-  keys <- split_keys(keys); if (!length(keys)) stop("No Alpha Vantage key")
+  keys <- av_order(keys); if (!length(keys)) stop("No Alpha Vantage key")
   msg <- NULL
   for (ki in seq_along(keys)) for (sy in av_symbols(pair)) {
     f <- tempfile(fileext = ".json"); utils::download.file(av_live_url(sy[1], sy[2], keys[ki]), f, quiet = TRUE, mode = "wb")
     txt <- paste(readLines(f, warn = FALSE), collapse = " "); x <- parse_live(txt)
-    if (!is.null(x)) { x$symbol <- paste0(sy[1], "/", sy[2]); return(x) }
+    if (!is.null(x)) { x$symbol <- paste0(sy[1], "/", sy[2]); x$key_no <- ki; x$keys_n <- length(keys); return(x) }
     msg <- av_check(f); if (is.null(msg)) msg <- substr(txt, 1, 200)
+    if (av_is_limit(msg)) { av_mark_spent(keys[ki]); break }
     if (!grepl("Invalid API call|symbol", msg, ignore.case = TRUE)) break
   }
-  stop("Alpha Vantage live rate: ", msg)
+  stop("Alpha Vantage live rate (", length(keys), " key(s) tried, all at their limit or refused): ", msg)
 }
 # Appends the recent bars dated after the base file's last bar; the base keeps its own history and flags.
 merge_recent <- function(base, recent, source) {

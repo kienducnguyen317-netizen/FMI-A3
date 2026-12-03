@@ -171,7 +171,7 @@ server <- function(input, output, session) {
       file.copy(dest, keep, overwrite = TRUE)
     }
     av_path(got$path); av_sym(got$symbol)
-    showNotification(sprintf("Alpha Vantage %s loaded with key %d of %d: the bars after FRED's last date are added.", got$symbol, got$key_no, length(key)), duration = 8)
+    showNotification(sprintf("Alpha Vantage %s loaded with key %d of %d: the bars after FRED's last date are added.", got$symbol, got$key_no, got$keys_n), duration = 8)
   })
   live_info <- reactiveVal(NULL)
   observeEvent(input$pair, live_info(NULL), ignoreInit = TRUE)
@@ -183,7 +183,7 @@ server <- function(input, output, session) {
   })
   output$live_status <- renderUI({
     x <- live_info(); if (is.null(x)) return(NULL)
-    p(class = "small", style = "color:#375623", sprintf("%s %s at %s %s (fetched %s ICT)%s", x$symbol, format(x$rate, nsmall = 4), x$time, x$tz, x$fetched,
+    p(class = "small", style = "color:#375623", sprintf("%s %s at %s %s (fetched %s ICT, key %d of %d)%s", x$symbol, format(x$rate, nsmall = 4), x$time, x$tz, x$fetched, x$key_no, x$keys_n,
       if (!is.na(x$bid) && !is.na(x$ask)) sprintf("; bid %s, ask %s", format(x$bid, nsmall = 4), format(x$ask, nsmall = 4)) else ""))
   })
   output$av_status <- renderUI({

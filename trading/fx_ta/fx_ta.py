@@ -140,19 +140,50 @@ def split_keys(x):
     return out
 
 
+AV_SPENT_FILE = os.path.join(os.path.expanduser("~"), ".alphavantage_spent.txt")   # "yyyy-mm-dd key": keys at their daily limit
+
+
 def av_key(typed=""):
-    """Several keys may be given; the next one is tried when one reaches its daily limit."""
+    """All keys form one pool, tried in order: typed, environment, saved on this computer, then the team file."""
+    k = []
     if typed and typed.strip():
-        return split_keys(typed)
+        k += split_keys(typed)
     if os.environ.get("ALPHAVANTAGE_API_KEY"):
-        return split_keys(os.environ["ALPHAVANTAGE_API_KEY"])
-    if os.path.exists(AV_KEY_FILE):
-        with open(AV_KEY_FILE, encoding="utf-8") as f:
-            return split_keys(f.read())
-    if os.path.exists(AV_TEAM_FILE):
-        with open(AV_TEAM_FILE, encoding="utf-8") as f:
-            return split_keys(f.read())
-    return []
+        k += split_keys(os.environ["ALPHAVANTAGE_API_KEY"])
+    for fp in (AV_KEY_FILE, AV_TEAM_FILE):
+        if os.path.exists(fp):
+            with open(fp, encoding="utf-8") as f:
+                k += split_keys(f.read())
+    return split_keys(k)
+
+
+def av_today():
+    return datetime.utcnow().strftime("%Y-%m-%d")
+
+
+def av_spent():
+    if not os.path.exists(AV_SPENT_FILE):
+        return []
+    with open(AV_SPENT_FILE, encoding="utf-8") as f:
+        return [l.split(None, 1)[1].strip() for l in f if l.startswith(av_today()) and len(l.split()) > 1]
+
+
+def av_mark_spent(key):
+    try:
+        with open(AV_SPENT_FILE, "a", encoding="utf-8") as f:
+            f.write(f"{av_today()} {key}\n")
+    except OSError:
+        pass
+
+
+def av_is_limit(msg):
+    return bool(re.search(r"rate limit|requests per day|per minute|premium|higher API call frequency|Thank you for using", msg or "", re.I))
+
+
+def av_order(keys):
+    keys = split_keys(keys)
+    sp = set(av_spent())
+    return [k for k in keys if k not in sp] + [k for k in keys if k in sp]
 
 
 def av_check(path):
@@ -167,7 +198,7 @@ def av_check(path):
 
 def av_fetch(pair, keys, dest):
     import urllib.request
-    keys = split_keys(keys)
+    keys = av_order(keys)
     if not keys:
         raise SystemExit("No Alpha Vantage key: get a free one at https://www.alphavantage.co/support/#api-key")
     msg = None
@@ -176,12 +207,15 @@ def av_fetch(pair, keys, dest):
             urllib.request.urlretrieve(AV_URL.format(fr, to, key), dest)
             msg = av_check(dest)
             if msg is None:
-                return {"path": dest, "symbol": f"{fr}/{to}", "key_no": ki}
+                return {"path": dest, "symbol": f"{fr}/{to}", "key_no": ki, "keys_n": len(keys)}
+            if av_is_limit(msg):
+                av_mark_spent(key)
+                break                      # this key is at its limit: next key
             if not re.search(r"Invalid API call|symbol", msg, re.I):
-                break                      # limit or key problem: try the next key
-        if re.search(r"Invalid API call|symbol", msg, re.I) and not re.search(r"apikey", msg, re.I):
+                break                      # bad key: next key
+        if not av_is_limit(msg) and re.search(r"Invalid API call|symbol", msg, re.I) and not re.search(r"apikey", msg, re.I):
             break                          # the symbol is not served
-    raise SystemExit(f"Alpha Vantage ({len(keys)} key(s) tried): {msg}")
+    raise SystemExit(f"Alpha Vantage ({len(keys)} key(s) tried, all at their limit or refused): {msg}")
 
 
 AV_LIVE_URL = "https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency={}&to_currency={}&apikey={}"
@@ -202,7 +236,7 @@ def parse_live(txt):
 def av_live(pair, keys):
     """Live rate (Alpha Vantage CURRENCY_EXCHANGE_RATE) in the pair's market convention (USD/CNH for the yuan)."""
     import urllib.request
-    keys = split_keys(keys)
+    keys = av_order(keys)
     if not keys:
         raise SystemExit("No Alpha Vantage key")
     msg = None
@@ -215,6 +249,9 @@ def av_live(pair, keys):
                 return x
             m = re.search(r'"(Note|Information|Error Message)"\s*:\s*"([^"]*)', txt)
             msg = m.group(2) if m else txt[:200]
+            if av_is_limit(msg):
+                av_mark_spent(key)
+                break
             if not re.search(r"Invalid API call|symbol", msg, re.I):
                 break
     raise SystemExit(f"Alpha Vantage live rate: {msg}")
