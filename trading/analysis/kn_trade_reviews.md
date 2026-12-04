@@ -100,3 +100,11 @@ _Correction (10:31): the entry above was written at 10:30 ICT, not 09:45, and th
 - **Position:** +USD 74.92 before fees against entry 46,635.68; **+0.22R** (1R = USD 339.38). Below the move-stop level (46,972.50) and the target (47,250.00); far above the stop (46,296.30, daily close). Phase 3 verdict: **Hold**, stop unchanged.
 - **Event:** payrolls −6K against +86K to +90K, unemployment 4.0%, revisions −78K (BLS, 4 Dec). The dollar fell against the euro (EUR/USD 1.08434 on StockTrak, from about 1.0800 before the release), but USD/JPY barely moved (about 160.4 on 3 Dec evening to 160.56): the miss helped the yen thesis less than expected, which the report can note as a limit of the rate-differential argument when markets still price a Fed hike next week.
 - **Weekend:** the order total is above the proposed hold level (about USD 46,466, −0.5R), so under the weekend rule (kn to confirm) the position would be held over the weekend; final check at about 04:30 ICT Sat.
+
+## 2026-12-05 04:21: KN-004 weekend check (non-trade decision; trading day 5 Dec)
+
+**Decision: Hold over the weekend** (weekend rule, `docs/decisions_log.md`, 4 Dec).
+
+- **Last StockTrak check (kn, about 22:35 ICT 4 Dec):** sell-screen order total USD 46,679 (+USD 43.32 before fees, +0.13R), USD 213 above the hold line (USD 46,466). StockTrak offers no stop order type (kn, 4 Dec), so the exit cannot be automated.
+- **Public quotes after the release (secondary, intraday, not StockTrak):** USD/JPY about 160.50 to 160.58 after payrolls (FinScans; TipRanks; New York afternoon update, 4 Dec), far below the 162 cut-off and below the about 161.4 level that would put the order total at the hold line. No New York closing quote found.
+- kn was not available at 04:20; under the rule's default the position is held through the weekend close (05:00 ICT Sat) and reviewed at the Monday reopen (05:00 ICT, 7 Dec) from the sell-screen order total. Stop USD 46,296.30 (daily close), move stop to entry at 46,972.50, target 47,250.00 unchanged.
