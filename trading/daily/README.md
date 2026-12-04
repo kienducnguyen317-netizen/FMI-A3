@@ -19,6 +19,8 @@ trading/daily/
 | `<DDMMYYYY>/<DDMMYYYY>_team_review.md` | End of day | kn (team lead) | The team's performance today (template below) |
 | `overall_summary.md` | Updated every end of day | **Generated** (`daily_build.py`) | One line per day (trades, PRIMARY, SPEC, SPEC count to date, fees, portfolio value from the team review) and totals |
 
+**Evening sessions (author, 4 December 2026):** a session that starts in the evening and runs to the weekend close is logged under the next day's folder. The payrolls session from 20:00 ICT on Friday 4 December is logged as `05122026/`; `daily_build.py` (`SESSION_STARTS`) collects its fills, analyses and review entries there, and every log keeps the true ICT date and time.
+
 Generated files are never edited by hand: rerun the script. Forecasts and team reviews are never edited after they are pushed; a later view is a new file (`_<hhmm>`). Members keep writing their own running files (one writer per file): `trading/trade-log/<initials>.csv`, `trading/analysis/ta_log_<initials>.csv`, `trading/analysis/<initials>_trade_reviews.md`. Screenshots and the Excel exports stay in `data/` (records are never moved); the daily files link to them.
 
 ## Start-of-day routine (kn says "begin trading day", after the 08:15 PBoC fixing)

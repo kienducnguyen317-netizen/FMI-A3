@@ -26,6 +26,26 @@ NY, ICT = ZoneInfo('America/New_York'), ZoneInfo('Asia/Ho_Chi_Minh')
 DAILY = os.path.join(ROOT, 'trading', 'daily')
 WINDOW = [date(2026, 12, 2) + timedelta(days=i) for i in range(7)]  # 2 to 8 Dec 2026
 rel = lambda p: os.path.relpath(p, ROOT)
+# Evening sessions logged under the next trading day's folder (author, 4 Dec 2026): from the start time (ICT)
+# to midnight, fills, analyses and review entries belong to the given day. The payrolls session on Friday
+# 4 Dec from 20:00 ICT (release 20:30; weekend close 05:00 Sat) is logged as 5 Dec. Fills keep their true
+# ICT date and time in every log; only the day folder they are collected into changes.
+SESSION_STARTS = {date(2026, 12, 5): datetime(2026, 12, 4, 20, 0, tzinfo=ICT)}
+
+
+def tday(ict):
+    """Trading day a moment in ICT belongs to."""
+    for d, start in SESSION_STARTS.items():
+        if start <= ict < datetime(d.year, d.month, d.day, tzinfo=ICT) + timedelta(days=1):
+            return d
+    return ict.date()
+
+
+def tday_str(d, t='00:00'):
+    try:
+        return tday(datetime.strptime(f"{d} {t or '00:00'}", '%Y-%m-%d %H:%M').replace(tzinfo=ICT))
+    except ValueError:
+        return None
 num = lambda x: float(str(x).replace(',', '').replace('$', '').strip())
 
 
@@ -112,7 +132,7 @@ def attach_notes(fills, notes):
 
 
 def build_trade_log(day, fills, mrows, notes):
-    idx = [i for i, p in enumerate(fills) if p['ict'].date() == day]
+    idx = [i for i, p in enumerate(fills) if tday(p['ict']) == day]
     cols = ['date_ict', 'time_ict', 'time_ny', 'id', 'member', 'tag', 'thesis', 'symbol', 'side', 'qty', 'price_paid', 'rate_exact',
             'usd_amount', 'fee_usd', 'stop', 'target', 'status', 'closes_id', 'card_or_driver', 'note_latest', 'note_created_ict',
             'notes_on_trade', 'check', 'screenshot']
@@ -159,7 +179,7 @@ def build_primary(day, fills, mrows):
     cols = ['date_ict', 'time_ict', 'id', 'member', 'ccy', 'side', 'qty', 'rate_exact', 'usd_amount', 'fee_usd', 'ticket_no',
             'cum_qty', 'cum_usd', 'cum_fees_usd', 'avg_rate', 'required', 'remaining', 'progress']
     out, run = [], {}
-    for i in sorted((i for i, p in enumerate(fills) if p['ict'].date() <= day and mrows.get(i, {}).get('tag') == 'PRIMARY'),
+    for i in sorted((i for i, p in enumerate(fills) if tday(p['ict']) <= day and mrows.get(i, {}).get('tag') == 'PRIMARY'),
                     key=lambda i: fills[i]['ict']):
         p, m = fills[i], mrows[i]
         sign = 1 if p['side'] == 'BUY' else -1
@@ -183,7 +203,7 @@ def build_primary(day, fills, mrows):
 def build_speculate(day, fills, mrows, notes):
     """Every SPEC position opened to the end of `day`, with its closes to that day. Levels come from the member's log row;
     USD order totals are qty x level; the move-stop level is entry + (entry - stop), the skill's 1R rule (Phase 3)."""
-    upto = [i for i, p in enumerate(fills) if p['ict'].date() <= day and mrows.get(i, {}).get('tag') == 'SPEC']
+    upto = [i for i, p in enumerate(fills) if tday(p['ict']) <= day and mrows.get(i, {}).get('tag') == 'SPEC']
     opens = [i for i in upto if not mrows[i].get('closes_id')]
     closes = {}
     for i in upto:
@@ -250,7 +270,7 @@ def build_reviews(day, trades):
     rows = []
     for f in sorted(glob.glob(os.path.join(ROOT, 'trading', 'analysis', 'ta_log_*.csv'))):
         if 'template' not in f:
-            rows += [r for r in read_csv(f) if r.get('date_ict') == iso]
+            rows += [r for r in read_csv(f) if tday_str(r.get('date_ict'), r.get('time_ict')) == day]
     rows.sort(key=lambda r: r['time_ict'])
     if rows:
         L += ['| Time | Member | Pair | Card | Zone | Entry / stop / target | RR | Verdict | Note |', '|---|---|---|---|---|---|---|---|---|']
@@ -273,7 +293,10 @@ def build_reviews(day, trades):
         if os.path.basename(f).startswith('_'):
             continue
         who = os.path.basename(f).split('_')[0]
-        for h, b in sections(f, rf'## {iso}'):
+        for h, b in sections(f, r'## \d{4}-\d{2}-\d{2}'):
+            m = re.match(r'(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?', h)
+            if not m or tday_str(m.group(1), m.group(2)) != day:
+                continue
             found = True
             L += [f"### {who}: {h}", '', b, '']
     if not found:
@@ -292,7 +315,7 @@ def build_overall(fills, mrows):
          '|---|---|---|---|---|---|---|---|']
     spec_total = fee_total = 0
     for day in WINDOW:
-        idx = [i for i, p in enumerate(fills) if p['ict'].date() == day]
+        idx = [i for i, p in enumerate(fills) if tday(p['ict']) == day]
         dmy = day.strftime('%d%m%Y')
         files = sorted(os.path.basename(f) for f in glob.glob(os.path.join(DAILY, dmy, f'{dmy}_*')))
         if not idx and not files:
