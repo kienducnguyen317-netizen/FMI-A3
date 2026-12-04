@@ -125,6 +125,12 @@ Read the headline payrolls number and the unemployment rate at 20:30; act from a
 
 **Before the weekend close (decide at about 04:30 ICT Sat; the close is 05:00):** KN-004 cannot be exited from 05:00 Sat to 05:00 Mon. Suggested rule (kn to confirm): **hold over the weekend if the order total is at or above about USD 46,466 (−0.5R)**, because the card holds and Tokyo's intervention risk is the thesis; **close** if it is below that, or if USD/JPY is above 162, so a weekend gap cannot take it far through the stop.
 
+**Ask Claude (paste into a Claude Code session; one message each):**
+1. **At about 20:35 ICT (result in):** "Skill: /fx-ta-analysis; I am kn; payrolls result: <headline, e.g. +120K> vs +90K, unemployment <x.x>% vs 4.1%, revisions <if shown>; StockTrak now: EUR/USD <rate>, JPY/USD <rate>, CNH/USD <rate>; KN-004 sell-screen order total USD <amount>. Apply the payrolls plan in `trading/daily/04122026/04122026_daily_forecast.md` (section 6): which row applies, the forecast review for each pair (Holds / Weakened / Invalidated), Phase 3 for KN-004, how many EUR reserve tickets to buy now, and a trade note for each order."
+2. **After each fill:** "I am kn; log this trade" plus the Transaction History screenshot (or the fill: time, side, amount, price, USD amount, fee).
+3. **At about 04:30 ICT Sat (before the weekend close):** "Skill: /fx-ta-analysis; I am kn; weekend check for KN-004: sell-screen order total USD <amount>, USD/JPY <rate>; apply the weekend rule in the 4 Dec forecast (section 6) and give the verdict; if Close, the trade note."
+4. **At end of day:** "I am kn, end of trading day" with the Transaction History and portfolio screenshots and both exports.
+
 **After acting:** send the StockTrak confirmation for each fill (log rows, trade notes), and add the result to tonight's team review (payrolls against consensus is the window's main event and a candidate for the report's significant event).
 
 ## 7. Required purchases and trade count (`tradelog_check.py`, 4 Dec 06:30)
