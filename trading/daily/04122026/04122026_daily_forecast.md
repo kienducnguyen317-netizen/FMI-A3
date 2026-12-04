@@ -107,12 +107,12 @@ Required purchases do not wait for the app's verdict: the EUR reserve's last 3 t
 |---|---|---|---|
 | Fri 4 Dec about 08:15 | PBoC fixing: **6.7050** (TMGM) | Prior 6.7052 (3 Dec); estimate not found | CNH, AUD |
 | Fri 4 Dec (times not found) | Three ECB speakers | n/a | EUR |
-| Fri 4 Dec 20:30 | **US payrolls (Nov)** | **+90K** (prior +165K); private +86K (Reuters); unemployment 4.1% | All (main event) |
+| Fri 4 Dec 20:00 to 20:30 | No new entries (30-minute rule before payrolls) | n/a | All |
+| **Fri 4 Dec 20:30** (08:30 New York; BLS Employment Situation) | **US payrolls (Nov)**; spreads widen around the release, so wait about 15 minutes (to about 20:45) before placing the EUR reserve tickets; about 8.5 hours remain to the weekend close | **+90K** (prior +165K); private +86K (Reuters); unemployment 4.1%. Strong: above about 150K (USD up; trips the CNH trigger). Weak: below about 50K with unemployment at 4.3% or more (USD down; invalidates the EUR view) | All (main event) |
 | **Sat 5 Dec 05:00 to Mon 7 Dec 05:00** | **FX market closed for the weekend** (17:00 Fri to 17:00 Sun New York); no exit until the reopen, so a post-payrolls position is held over the weekend; spreads wide around the reopen; StockTrak's own order hours not confirmed | n/a | All |
 | Mon 7 Dec (time to confirm) | BoE Governor Bailey speech; China Nov FX reserves | n/a | GBP; CNH |
 | Tue 8 Dec about 10:00 and 10:30 | China Nov trade; RBA decision | Prior USD 105.3bn; hold at 4.85% | CNH, AUD |
 
-No entry within 30 minutes before payrolls (from 20:00 ICT).
 
 ## 7. Required purchases and trade count (`tradelog_check.py`, 4 Dec 06:30)
 - EUR reserve: **USD 108,534 of 250,000; short by USD 141,466** (about EUR 135,000 in 3 tickets, after payrolls, by Mon 7 Dec); CNY: 1,000,000 of 1,000,000 (met); JPY: 50,000,000 of 50,000,000 (met). Fees to date USD 110 (USD 10 assumed per ticket).
