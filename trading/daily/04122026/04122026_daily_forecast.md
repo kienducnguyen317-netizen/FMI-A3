@@ -23,7 +23,7 @@
 7. Go ahead only on **Enter** (or a required purchase). After the fill: "Log this trade" with the StockTrak confirmation and the trade note. **Check that the app's step 4 option matches section 4 below before reading any verdict** (3 Dec: a speculative EUR buy was made with "EUR stronger" selected while the card said Stay in USD; closed at a cost of USD 139).
 
 ## 2. Inputs used
-- **PBoC fixing:** 3 Dec **6.7052**, from 6.7079, the strongest fixing since July 2022, but about **446 pips weaker than the estimate** of 6.6606 (FXStreet; investingLive, 3 Dec; estimate Newsquawk). Onshore CNY 6.6614 and offshore CNH 6.6596 after the fix (investingLive, 3 Dec). **The 4 Dec fixing was not available in any source reached at 08:25 ICT:** check it before trading CNH.
+- **PBoC fixing:** 3 Dec **6.7052**, from 6.7079, the strongest fixing since July 2022, but about **446 pips weaker than the estimate** of 6.6606 (FXStreet; investingLive, 3 Dec; estimate Newsquawk). Onshore CNY 6.6614 and offshore CNH 6.6596 after the fix (investingLive, 3 Dec). **4 Dec fixing: 6.7050**, from 6.7052, a 2-pip move, the strongest fixing since July 2022 (TMGM, 4 Dec; added at 08:45 ICT from kn's link). Estimate not found.
 - **Carried in from 3 Dec: Katayama-Bessent call (21:00 ICT, 3 Dec): held, words only.** A US Treasury readout (as reported by FXStreet, 3 Dec) says they exchanged views on Japan's yen outlook and currency market developments; **no intervention and no joint statement.** A claim that Katayama warned of intervention after the call comes only from FinScans (AI-generated): unverified. USD/JPY about 160.42 after the call, from 161.48 on 2 Dec (FXStreet). Outcome for the author's expectation of a press release on US intervention: no such release.
 - **Carried in from 3 Dec: US ISM services (Nov), 22:00 ICT: 55.8 against about 54.5** (outlook 54.7): a beat, USD-positive (ISM via PR Newswire, 3 Dec). New orders 61.9 (highest since December 2021); **employment 48.9, back in contraction**; prices 68.5 (from 73).
 - **Dollar:** DXY above 105.00 for the first time since March 2025 on Fed hike expectations and the ISM beat (FXStreet; FinScans, 3 Dec).
@@ -37,7 +37,7 @@
 
 | Pair | Status (Holds / Weakened / Invalidated) | Reason (dated source) | Nearest trigger and distance | Verdict | Team holds |
 |---|---|---|---|---|---|
-| USD/CNH | **Holds** (watch) | Fixing 6.7052 on 3 Dec, strongest since July 2022: the downward drift resumed after 2 Dec's weaker fix; gap to estimate about 446 pips, below the 550 trigger; CNH 6.6596 (CNH/USD 0.15016) (FXStreet; investingLive, 3 Dec) | Fixing above 6.7100 for two sessions: 3 Dec is **48 pips** below. **Payrolls above about 150K with DXY above 105: DXY is now above 105, so a strong payrolls print tonight completes this trigger** | Buy CNH, in the zone only (kn's zone: CNH/USD 0.14961 or lower; price about 0.15016, above it) | CNH 1,000,000 PRIMARY (NN-001, KN-003); no SPEC |
+| USD/CNH | **Holds** (watch) | Fixing 6.7052 on 3 Dec, strongest since July 2022: the downward drift resumed after 2 Dec's weaker fix; gap to estimate about 446 pips, below the 550 trigger; CNH 6.6596 (CNH/USD 0.15016) (FXStreet; investingLive, 3 Dec) | Fixing above 6.7100 for two sessions: 4 Dec (6.7050) is **50 pips** below. **Payrolls above about 150K with DXY above 105: DXY is now above 105, so a strong payrolls print tonight completes this trigger** | Buy CNH, in the zone only (kn's zone: CNH/USD 0.14961 or lower; price about 0.15016, above it) | CNH 1,000,000 PRIMARY (NN-001, KN-003); no SPEC |
 | USD/JPY | **Holds** | Call held with no action, but USD/JPY eased from 161.48 to about 160.42; Tokyo's stance unchanged; analysts put the intervention danger zone at 162 to 163 (FXStreet, 3 Dec) | Above 162 for two days with no action: about **1.0%** above 160.42 | Buy JPY, small; no add before payrolls | JPY 50,000,000 PRIMARY (TT-001 to TT-004); **SPEC JPY 7,500,000 (KN-004), OPEN, about +0.34R** |
 | EUR/USD | **Holds** (strengthened) | Sixth weekly loss, lowest since April 2025 (1.0800 to 1.0830); DXY above 105; ISM beat (FXStreet; TMGM, 3 Dec) | Close above 1.100: about **1.7%** away. Payrolls below about 50K with unemployment at 4.3% or more: tonight | Stay in USD; reserve tickets 3 to 5 after payrolls | EUR 100,000 PRIMARY (KN-001, KN-002); PN-001 closed by KN-005 (−USD 139) |
 | GBP/USD | **Holds** (strengthened) | Below 1.3000, 19-month low after seven straight losses (Tradingpedia, 3 Dec) | Close above 1.316: about **1.5%** away | Stay in USD | None |
@@ -65,7 +65,7 @@ Required purchases do not wait for the app's verdict: the EUR reserve's last 3 t
 - Direction: CNH stronger, so USD/CNH falls and StockTrak's CNH/USD rises.
 - Drivers: exporters' year-end conversion of dollars; the PBoC fixing drifting lower (6.7052 on 3 Dec, strongest since July 2022) although set far weaker than models; FX deposit reserve ratio raised to 6%.
 - Window range to Tue 8 Dec: 6.62 to 6.68 (CNH/USD 0.1497 to 0.1511). 3 months: 6.60.
-- Wrong if: the fixing is above 6.7100 for two sessions (3 Dec was 48 pips below); the gap to estimates passes about 550 pips (3 Dec about 446); CNH trades above 6.70; the reserve ratio goes to 8%; **payrolls above about 150K with DXY above 105 (DXY already above 105)**.
+- Wrong if: the fixing is above 6.7100 for two sessions (4 Dec 6.7050, 50 pips below); the gap to estimates passes about 550 pips (3 Dec about 446); CNH trades above 6.70; the reserve ratio goes to 8%; **payrolls above about 150K with DXY above 105 (DXY already above 105)**.
 - Catalysts (ICT): fixing about 08:15 daily; US payrolls Fri 4 Dec 20:30; China FX reserves Mon 7 Dec; China trade Tue 8 Dec about 10:00.
 - Team holds: CNH 1,000,000 PRIMARY; no speculative CNH (buy only at CNH/USD 0.14961 or lower, stop 0.14923, target 0.15057).
 
@@ -105,7 +105,7 @@ Required purchases do not wait for the app's verdict: the EUR reserve's last 3 t
 
 | When | Event | Consensus or prior | Pairs |
 |---|---|---|---|
-| Fri 4 Dec about 08:15 | PBoC fixing | Prior 6.7052 (3 Dec); not yet seen at 08:25 | CNH, AUD |
+| Fri 4 Dec about 08:15 | PBoC fixing: **6.7050** (TMGM) | Prior 6.7052 (3 Dec); estimate not found | CNH, AUD |
 | Fri 4 Dec (times not found) | Three ECB speakers | n/a | EUR |
 | Fri 4 Dec 20:30 | **US payrolls (Nov)** | **+90K** (prior +165K); private +86K (Reuters); unemployment 4.1% | All (main event) |
 | **Sat 5 Dec 05:00 to Mon 7 Dec 05:00** | **FX market closed for the weekend** (17:00 Fri to 17:00 Sun New York); no exit until the reopen, so a post-payrolls position is held over the weekend; spreads wide around the reopen; StockTrak's own order hours not confirmed | n/a | All |
@@ -120,15 +120,17 @@ No entry within 30 minutes before payrolls (from 20:00 ICT).
 
 ## 8. Team chat summary (five lines)
 1. All five verdicts hold: buy CNH (in zone, 0.14961 or lower), buy JPY small; stay in USD on EUR, GBP and AUD. Set the app's step 4 to match section 4 before any trade.
-2. Katayama-Bessent call: talk, no intervention; USD/JPY about 160.4. KN-004 held, about +0.34R; stop USD 46,296.30, move stop at 46,972.50.
+2. Fixing 6.7050 (from 6.7052), 50 pips below the 6.7100 trigger. Katayama-Bessent call: talk, no intervention; USD/JPY about 160.4. KN-004 held, about +0.34R; stop USD 46,296.30, move stop at 46,972.50.
 3. ISM services 55.8 vs 54.5 (beat), DXY above 105; EUR at its lowest since April 2025, GBP below 1.30.
 4. Payrolls tonight 20:30 ICT (+90K): a strong print (above about 150K) would trip the CNH trigger (DXY already above 105). No entries from 20:00; weekend close 05:00 Sat.
 5. To do: EUR reserve 3 tickets after payrolls; speculative count 3 of 15, so each member brings one card-led setup today.
 
 ## 9. Unverified
-The 4 Dec fixing (not found at 08:25); Newsquawk's 3 Dec estimate (6.6606); the FinScans claim that Katayama warned of intervention after the call; ECB speaker names and times; the Bailey speech date and time; all secondary-source prices (no StockTrak prices this morning).
+The 4 Dec fixing's estimate (the fixing itself, 6.7050, is from one secondary source, TMGM); Newsquawk's 3 Dec estimate (6.6606); the FinScans claim that Katayama warned of intervention after the call; ECB speaker names and times; the Bailey speech date and time; all secondary-source prices (no StockTrak prices this morning).
 
-## 10. Sources (accessed 3 Dec 2026, about 19:00 ICT, and 4 Dec 2026, 06:30 to 08:25 ICT)
+## 10. Sources (accessed 3 Dec 2026, about 19:00 ICT, and 4 Dec 2026, 06:30 to 08:45 ICT)
+- [TMGM: PBOC sets USD/CNY reference rate at 6.7050 vs. 6.7052 previous](https://www.tmgm.com/en-eu/analysis/market-news/article/pboc-sets-usd-cny-reference-rate-at-67050-vs-67052-previous-202612040115)
+- [FXStreet: Chinese Yuan: resilience defies yield gap (Societe Generale)](https://fxstreet.com/news/chinese-yuan-resilience-defies-yield-gap-societe-generale-202612031852)
 - [FXStreet: PBOC sets USD/CNY reference rate at 6.7052 vs. 6.7079 previous](https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67052-vs-67079-previous-202612030115)
 - [investingLive: PBOC sets yuan fixing at 6.7052, strongest since July 2022](https://investinglive.com/forex/pboc-sets-yuan-fixing-at-6-7052-strongest-since-july-2022)
 - [Newsquawk: PBoC expected to set yuan midpoint at 6.6606 (prev. 6.7079)](https://newsquawk.com/headlines/pboc-is-expected-to-set-yuan-midpoint-at-66606-prev-67079)
