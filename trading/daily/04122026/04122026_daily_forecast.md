@@ -114,6 +114,19 @@ Required purchases do not wait for the app's verdict: the EUR reserve's last 3 t
 | Tue 8 Dec about 10:00 and 10:30 | China Nov trade; RBA decision | Prior USD 105.3bn; hold at 4.85% | CNH, AUD |
 
 
+### At 20:30 ICT: what to do (payrolls plan)
+Read the headline payrolls number and the unemployment rate at 20:30; act from about **20:45** once spreads settle. Required purchases are never sold; every transaction gets a trade note and a log row.
+
+| Result (against +90K, 4.1%) | USD | EUR reserve (3 tickets, about EUR 135,000; USD 141,465.50 to buy) | CNH | KN-004 (JPY 7,500,000) |
+|---|---|---|---|---|
+| **Strong:** above about 150K, or unemployment 4.0% or lower | Up | EUR cheaper and the card holds: buy **2 tickets (EUR 50,000 each) tonight** after 20:45, the last (EUR 35,000) on Monday after 06:00 ICT (spreading is defensible when the card expects EUR weaker) | **CNH trigger met** (payrolls above 150K with DXY above 105): view **Invalidated**: no new CNH buys; the required CNH 1,000,000 is kept. Each member's card gets a dated change-log line | Likely pushed towards the stop: check the order total; **close** on a daily close at or below USD 46,296.30 |
+| **In line:** about 60K to 150K, unemployment 4.1% to 4.2% | Little change | Buy **2 tickets tonight** after 20:45, the last on Monday (plan as written) | No trigger: Wait for zone (CNH/USD 0.14961 or lower) | **Hold**; apply the levels below |
+| **Weak:** below about 50K with unemployment 4.3% or more | Down | **EUR view Invalidated** (EUR expected to rise): buy **all 3 tickets tonight** after 20:45 (EUR 50,000, 50,000 and 35,000) so the reserve does not get dearer; no speculative EUR until the card is updated | CNH view helped; price moves up away from the buy zone: Wait for zone (no chase) | Likely helped: at USD 46,972.50 or more **move the stop to entry** (46,635.68); at USD 47,250.00 or more **sell all** (take profit) |
+
+**Before the weekend close (decide at about 04:30 ICT Sat; the close is 05:00):** KN-004 cannot be exited from 05:00 Sat to 05:00 Mon. Suggested rule (kn to confirm): **hold over the weekend if the order total is at or above about USD 46,466 (−0.5R)**, because the card holds and Tokyo's intervention risk is the thesis; **close** if it is below that, or if USD/JPY is above 162, so a weekend gap cannot take it far through the stop.
+
+**After acting:** send the StockTrak confirmation for each fill (log rows, trade notes), and add the result to tonight's team review (payrolls against consensus is the window's main event and a candidate for the report's significant event).
+
 ## 7. Required purchases and trade count (`tradelog_check.py`, 4 Dec 06:30)
 - EUR reserve: **USD 108,534 of 250,000; short by USD 141,466** (about EUR 135,000 in 3 tickets, after payrolls, by Mon 7 Dec); CNY: 1,000,000 of 1,000,000 (met); JPY: 50,000,000 of 50,000,000 (met). Fees to date USD 110 (USD 10 assumed per ticket).
 - Speculative transactions: **3** (2 opening: KN-004, PN-001; 1 closing: KN-005) of at least 15; 12 more needed with three trading days left (today, Mon 7 Dec, Tue 8 Dec morning).
