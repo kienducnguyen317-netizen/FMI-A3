@@ -80,8 +80,10 @@ def main():
     spec = [r for r in rows if r.get('tag', '').upper() == 'SPEC']
     spec_open = [r for r in spec if not r.get('closes_id')]
     print(f'Trades logged: {len(rows)} (PRIMARY {len(prim)}, SPEC {len(spec)})')
-    print(f'SPEC orders: {len(spec)} (of which opening orders {len(spec_open)}); need 15 (open question 16: whether closing orders count)')
-    if len(spec) < 15: print(f'  {15 - len(spec)} more speculative transactions needed at the case minimum (the lecturer asks for as many as the strategy supports)')
+    # Author decision (5 Dec 2026): every transaction counts towards the case's 15; PRIMARY and SPEC are labels for purpose only.
+    print(f'Transactions towards the 15: {len(rows)} (all trades count; author decision 5 Dec; PRIMARY/SPEC is a purpose label)')
+    if len(rows) < 15: print(f'  {15 - len(rows)} more needed at the case minimum (the lecturer asks for as many as the strategy supports)')
+    print(f'SPEC orders: {len(spec)} (of which opening orders {len(spec_open)})')
 
     bought = defaultdict(float); usd_res = 0.0; tickets = defaultdict(int)
     for r in prim:
