@@ -27,7 +27,9 @@ Add any later trades (7 and 8 Dec), report sections and other tasks to your line
 
 ---
 
-## 2. Our strategy in plain words
+## 2. Our strategy and the starting picture
+
+### Our strategy in plain words
 
 **Macro first, chart second.**
 1. Each currency has a **view card**: a one-page forecast built from our ASM2 analysis (interest rates, central bank policy, inflation, trade). The card decides **which currency and which direction**. Example: the CNH card says the yuan should get stronger, so we may only *buy* CNH.
@@ -37,9 +39,7 @@ Add any later trades (7 and 8 Dec), report sections and other tasks to your line
 
 **Why this order?** Exchange rates over days are driven by news and interest rate expectations; charts alone have weak evidence. So the macro view sets the direction, and the chart is used as an execution and risk tool.
 
----
-
-## 2a. The starting picture: why most cards said "the dollar is strong"
+### The starting picture: why most cards said "the dollar is strong"
 
 Start every answer about our views here: **going into the trading week the US dollar was strong and still rising**, and most of our cards follow from that.
 
@@ -77,9 +77,52 @@ Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (the dollar side;
 
 "Stay in USD" means: no buying that currency, because we cannot short it; the only way to express "dollar stronger" is to keep our dollars.
 
+**How to explain any currency against the dollar.** A currency gets stronger against the dollar when money has a reason to move into it: a higher interest rate than the dollar (or one rising faster), a central bank that wants it stronger, or companies that must buy it. It gets weaker when the dollar offers more on all three. A key point: **what is already expected is already in the price.** A hike everyone expects does not move the currency; only a *surprise* does (expectations and surprise). So for each pair, compare the two sides and ask what could surprise.
+
+### USD/CNH: yuan expected to get **stronger** against the dollar (medium confidence)
+- **Year-end conversion:** Chinese exporters earn dollars all year and convert many of them into yuan in December and January (bonuses, wages, year-end accounts). That is real buying of yuan, so the yuan usually rises at this time of year. It was heading for a fifth monthly gain.
+- **The PBoC lets it rise, slowly:** the yuan is a **managed float**: each morning at 08:15 ICT the PBoC sets a "fixing" and the yuan trades in a band around it. The fixing was moving lower (stronger yuan): 6.7069 on 1 Dec, the strongest since July 2022. But it was set about 480 to 500 pips *weaker* than models expected: Beijing allows the rise but **brakes** it, it does not reverse it.
+- **Other signals:** the FX deposit reserve ratio went from 4% to 6% on 15 Nov (a tool to slow a rising yuan, so it confirms the trend); bank forecasts and the forward both point to about 6.60 to 6.62 in three months.
+- **Why interest rates do not decide this one:** Chinese rates are far below US rates, so interest parity would say a weaker yuan. In a managed float the central bank sets the path, and the rate gap shows up only as a small carry cost (about 0.05% for a week).
+- **Wrong if:** the fixing goes back above 6.7100 for two sessions, it is set more than about 550 pips weaker than expected, CNH trades above 6.70, or payrolls beat strongly with DXY above 105.
+- **During the week:** on 7 Dec the fixing came in weaker (6.7073 against 6.7050 on Friday, about 410 pips weaker than expected), so the view was **Weakened**: still buy, but one small ticket only, no adds.
+
+### USD/JPY: yen expected to get **stronger** against the dollar, but only a small bet (low to medium confidence)
+- **Why the yen was weak:** **carry.** US rates about 4.3% against about 1.2 to 1.4% in yen. Investors borrow cheap yen and hold dollars, which pushes USD/JPY up. That had taken it back to about 161.
+- **Why we still expected it to get stronger:** 160 is the level where Japan **intervened** (sold dollars, bought yen), jointly with the US Treasury on 31 July, the first US participation since 1998. When Tokyo acts, the move is big and fast (160.72 to about 155 in April 2026). So the payoff is **asymmetric**: above 160 the yen probably cannot get much weaker, but it can get a lot stronger. A **BoJ hike to 1.50% on 18 Dec** was also expected by 61 of 71 economists, which would narrow the rate gap.
+- **Why small:** if nothing happens, carry slowly works against us. Intervention is a policy choice, not a rule.
+- **Wrong if:** USD/JPY stays above 162 for two days with no action and no sharper warnings, or BoJ sources point to January.
+- **During the week:** the US-Japan call on 3 Dec gave words, not action; USD/JPY eased to about 160.4 after the payrolls miss. The view **strengthened** after payrolls (a weaker dollar helps the yen).
+
+### EUR/USD: euro expected to stay flat or get **weaker** against the dollar: Stay in USD (medium, then low to medium confidence)
+- **Rate gap favours the dollar:** the US 2-year yield was about 169 basis points above Germany's. Money earns more in dollars.
+- **The ECB hike is old news:** a hike to 2.75% on 17 Dec was about 98% priced (all 71 economists in the Reuters poll), so it cannot lift the euro unless the ECB signals more. Euro-area inflation fell to 3.7% (core 2.4%) and Bloomberg Economics saw December as the last hike: the next surprise was more likely to be dovish.
+- **The Fed side was still rising:** a Fed hike on 9 Dec was 98 to 99% priced, and strong US data kept more hikes possible.
+- **Wrong if:** payrolls below about 50K *and* unemployment at 4.3% or more, EUR/USD closes above 1.100, or the ECB points to another hike in early 2027.
+- **During the week:** payrolls came in at −6K (the first half of the trigger) but unemployment fell to 4.0% (not 4.3%), so the view was **Weakened, not Invalidated**: still Stay in USD. kn's condition for changing it: a second day of dollar weakness (EUR/USD above 1.0834 at about 16:00 on 7 Dec).
+
+### GBP/USD: pound expected to stay flat or get **weaker**: Stay in USD (medium confidence)
+- **The hike is priced, but may not come:** markets priced about 85% for a BoE hike to 4.25% on 17 Dec, but most economists in the Reuters poll expected a **hold**, and Deputy Governor Breeden called a hike "possible rather than inevitable". So the surprise risk ran **against** sterling: if the BoE holds, the pound falls.
+- **The UK economy is cooling:** pay growth and job vacancies were softening, which makes a hike less likely.
+- **Carry is about neutral**, so there is no rate reason to hold pounds instead of dollars. The pound was at a 19 to 20 month low.
+- **Wrong if:** GBP/USD closes above 1.316, or MPC members line up behind a December hike while US payrolls disappoint.
+- **During the week:** payrolls met the US half of the trigger, but the pound barely moved (1.29993, near its low), so **Weakened**, still Stay in USD.
+
+### AUD/USD: Australian dollar expected to stay flat or get **weaker**: Stay in USD until the RBA (medium confidence)
+- **No help from the RBA:** a hold at 4.85% on Tue 8 Dec (10:30 ICT) was about 97 to 100% priced, and all eight banks tracked expected a hold. No surprise, no move.
+- **Weak data at home:** Q3 GDP missed (0.3% q/q, 1.9% y/y against 0.5% and 2.1% expected).
+- **Weak demand from China:** Australia sells iron ore and coal to China, so the AUD follows China's economy. China's manufacturing PMI was 49.4 (below 50 means shrinking).
+- **Carry favours AUD only slightly**, not enough to beat the dollar's momentum.
+- **Wrong if:** the RBA hikes or brings back a tightening bias, or a strong China trade figure plus a payrolls miss lifts AUD above 0.668. This is the only "Stay in USD" pair we planned to buy inside the window, on a hawkish RBA surprise, closed by 11:45 Tue.
+- **During the week:** **Weakened** after payrolls (a weaker dollar helps AUD), but still below the 0.668 trigger.
+
+Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (pair notes and "the dollar side"), `trading/daily/05122026/05122026_daily_forecast.md` and `trading/daily/07122026/07122026_daily_forecast.md`.
+
 ---
 
-## 4. Our trades, one line each
+## 4. Our trades and the reasoning behind each
+
+### Our trades, one line each
 
 **Required purchases (all done by 4 Dec):**
 
@@ -100,13 +143,11 @@ Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (the dollar side;
 
 **Portfolio:** USD 5,000,405.15 at Friday's close (+0.01%).
 
----
-
-## 4a. The reasoning behind each trade
+### The reasoning behind each trade
 
 For each trade: **what**, **why** (the macro reason from the card), **why then** (timing), **how much and why that size**, **the risk plan**, **what happened** and **the concept it shows**. The member who placed it should be able to say all of this without notes. Results use Friday's close (4 Dec) unless stated; on-paper figures are derived from the StockTrak positions screen.
 
-### EUR reserve, first two tickets: KN-001 and KN-002 (kn, Wed 2 Dec 10:17 and 10:18, EUR 50,000 each at 1.08542 and 1.08527)
+#### EUR reserve, first two tickets: KN-001 and KN-002 (kn, Wed 2 Dec 10:17 and 10:18, EUR 50,000 each at 1.08542 and 1.08527)
 - **Why:** Case 5 requires a reserve of at least USD 250,000 in EUR, the company's home currency. It is a required purchase (a hedge of a known need), so it happens whatever our view.
 - **Why then, and why only part:** the EUR card said the euro would **weaken** against the dollar (Fed hike priced, euro at its lowest since April 2025). When you expect a currency to get cheaper, you **spread** the purchase: the plan was five tickets to Monday 7 Dec, mostly after payrolls. The euro was already stretched downwards (RSI 27.9, below 30) and in a downtrend (EMA 20 below EMA 50).
 - **Departure:** kn bought **two** tickets before payrolls against a plan of **one**.
@@ -114,7 +155,7 @@ For each trade: **what**, **why** (the macro reason from the card), **why then**
 - **Note:** a buy-EUR zone was cited for them at first, but that zone report had no card behind it and was withdrawn the same day (kn's trade reviews, 2 Dec 19:55): required purchases do not need a zone.
 - **Concept:** hedging a known payment; timing a purchase when the forecast says the currency will weaken.
 
-### CNY supplier payment: NN-001 (nn, 2 Dec 16:45, CNH 500,000 at 0.15008) and KN-003 (kn, 2 Dec 19:25, CNH 500,000 at 0.15009)
+#### CNY supplier payment: NN-001 (nn, 2 Dec 16:45, CNH 500,000 at 0.15008) and KN-003 (kn, 2 Dec 19:25, CNH 500,000 at 0.15009)
 - **Why:** Case 5 requires CNY 1,000,000 for a Chinese supplier. StockTrak's yuan is CNH (offshore), so we bought CNH.
 - **Why early:** both members' CNY cards said the yuan would **strengthen** (PBoC letting the fixing drift lower, exporters converting dollars at year end, reserve ratio raised to 6% to slow, not reverse, gains). If the yuan is expected to rise, waiting makes the payment **dearer**, so buying early fixes the USD cost. Waiting would have been a bet against our own card.
 - **Size:** the fewest tickets the limits allow: 2 × CNH 500,000 (the maximum per ticket), so only USD 20 in fees. The two fills were one pip apart. Total USD 150,082.
@@ -122,7 +163,7 @@ For each trade: **what**, **why** (the macro reason from the card), **why then**
 - **What happened:** the yuan drifted slightly weaker by Friday (CNH/USD 0.149941): about **−USD 141** on paper. The view was early, not wrong: the PBoC braked the yuan on 7 Dec (weaker fixing).
 - **Concept:** hedging with a forecast (buy early when you expect appreciation); managed float (the PBoC fixing).
 
-### JPY lease payments: TT-001 to TT-004 (tt, 2 Dec 18:46 to 18:49, JPY 15m + 15m + 15m + 5m at USD/JPY about 161.3 to 161.4)
+#### JPY lease payments: TT-001 to TT-004 (tt, 2 Dec 18:46 to 18:49, JPY 15m + 15m + 15m + 5m at USD/JPY about 161.3 to 161.4)
 - **Why:** Case 5 requires JPY 50,000,000 for lease payments in Japan.
 - **Why early:** the team outlook said the yen would **strengthen** from here: USD/JPY above 160 is where Japan intervened before (jointly with the US in July 2026), so the downside for the yen looked capped and a sharp yen rally was possible. Buying early fixes the cost before any intervention.
 - **Size:** the fewest tickets: three of JPY 15,000,000 (the maximum) and one of 5,000,000 (the minimum) to make exactly 50,000,000. Total USD 309,849.75.
@@ -130,7 +171,7 @@ For each trade: **what**, **why** (the macro reason from the card), **why then**
 - **What happened:** the yen was a little stronger by Friday (JPY/USD 0.0062218 against an average cost of 0.0061970): about **+USD 1,240** on paper (derived).
 - **Concept:** hedging; central bank intervention; the asymmetric payoff (limited downside above 160, large upside if Tokyo acts).
 
-### Speculative yen: KN-004 (kn, Thu 3 Dec 09:24, buy JPY 7,500,000 at JPY/USD 0.0062181, USD 46,635.68)
+#### Speculative yen: KN-004 (kn, Thu 3 Dec 09:24, buy JPY 7,500,000 at JPY/USD 0.0062181, USD 46,635.68)
 - **Why:** the same yen view as above, as a speculative bet: Japan's finance minister and the US Treasury Secretary were due to talk about the yen that night (21:00), and the market had not priced an intervention.
 - **Why outside the zone rule:** the chart tool's buy zone had already failed (price past its stop, an old leg, trend against the card). A pullback zone cannot time an intervention, so kn chose an **event entry** and recorded the exception in the decisions log (3 Dec).
 - **Size:** **half size** (JPY 7,500,000; the per-ticket range is 5 to 15 million), because carry (US rates about 3 points above Japan's) works against holding yen.
@@ -138,20 +179,20 @@ For each trade: **what**, **why** (the macro reason from the card), **why then**
 - **What happened:** the call was words only, no intervention. USD/JPY eased from about 161.5 to 160.4, then payrolls barely moved it. The trade sat between +0.08R and +0.38R; held through the call and over the weekend under a written rule (hold if the order total stays above about USD 46,466).
 - **Concept:** expectations and surprise (an unpriced event); carry against intervention risk; R multiples and stops on a daily close.
 
-### PN-001 and its exit KN-005 (pn bought, kn sold)
+#### PN-001 and its exit KN-005 (pn bought, kn sold)
 - **PN-001 (pn, 3 Dec 07:42, buy EUR 50,000 at 1.08376):** bought **on intuition, without a card** (confirmed by pn). The zone report behind it was run with the app set to "EUR stronger", which no card said; the team's EUR card said Stay in USD.
 - **KN-005 (kn, 3 Dec 20:54, sell EUR 50,000 at 1.08138):** the card rule says a speculative position against the card is closed. kn considered and rejected three alternatives: hold to the stop (keeps a trade the strategy does not support), re-tag it as part of the reserve (would rewrite the record) and sell a reserve ticket instead (never sell a required purchase). Sold one ticket at market.
 - **Result:** loss USD 119, **USD 139 with both fees**.
 - **Concept:** discipline and the card rule; a chart zone sets the price, never the direction.
 
-### EUR reserve, last three tickets: KN-006 to KN-008 (kn, Fri 4 Dec 20:49 to 20:51, EUR 50,000 each at about 1.0841)
+#### EUR reserve, last three tickets: KN-006 to KN-008 (kn, Fri 4 Dec 20:49 to 20:51, EUR 50,000 each at about 1.0841)
 - **Why:** to complete the reserve (USD 141,465.50 still needed) after payrolls, as planned.
 - **Why then:** payrolls came in at −6,000 against +90,000 and the euro jumped to 1.0843; kn judged the dollar was falling and bought all three before the euro got dearer, 15 minutes after the release (after spreads settled).
 - **Departure:** the plan said 2 that night and the last on Monday for an in-line or mixed result (and EUR 35,000, not 50,000, for the last ticket). See lesson 3 in section 8.
 - **What happened:** the euro gave back the spike: about **−USD 204** at Friday's close and −USD 301.50 at Monday's open on these three tickets. Reserve completed at USD 271,151 (USD 21,151 above the minimum).
 - **Concept:** expectations and surprise (first moves overshoot); following a written plan under time pressure.
 
-### Decisions not to trade (also part of the strategy)
+#### Decisions not to trade (also part of the strategy)
 - **CNH speculative, 4 Dec and 7 Dec: Wait for zone.** On 7 Dec the app said "Enter", but its price was stale and the live price was already at its stop; buying at 0.14953 gave only 1.24 to 1 (below the 1.5 minimum). The card's own stop (daily close below CNH/USD 0.14941) was kept, not widened, because the card was Weakened.
 - **EUR, GBP, AUD: no buys.** The cards said Stay in USD, and we cannot short. After payrolls, kn set a written condition for changing the EUR view (a second day of dollar weakness) instead of reacting to one day.
 
