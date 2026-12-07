@@ -1,0 +1,167 @@
+# Interview prep: the team (kn, tt, nn, pn), ASM3 FX trading
+
+Plain-language notes for the Week 7 interview, for every member (no notes allowed in the room, so read this, then practise saying it aloud). Each member must be able to explain their own contribution, the strategy and decisions, the macro and currency factors, the outcomes and the course concepts, and the report must say only what every member can defend. Every figure comes from the team's trade logs, the StockTrak screens or the daily files; the sources are named so a figure can be checked. Written 7 Dec 2026, about 11:00 ICT, before the last trading day ends (12:00 Tue 8 Dec): add the last trades and the final portfolio value afterwards.
+
+---
+
+## 1. The task in one minute
+
+- **Case 5 (Corporation 5, in Europe).** The Head of Finance received USD 5 million from a US subsidiary. At the lowest possible cost we had to:
+  1. turn at least 5% (about USD 250,000) into **EUR**, the home currency, as a reserve;
+  2. buy **CNY 1,000,000** to pay a Chinese supplier;
+  3. buy **JPY 50,000,000** for lease payments in Japan.
+- **Second task:** at least 15 transactions based on analysis of where currencies are going, with a note on every trade.
+- **Platform rules:** StockTrak, one team account, every trade is a currency against USD, **buy and sell only (no shorting)**, deal size limits per ticket (for example JPY 5 to 15 million, EUR 10,000 to 50,000), assumed fee USD 10 a ticket. StockTrak's yuan is **CNH** (offshore yuan), which stands in for CNY.
+- **Window:** official trading from the reset on Wed 2 Dec to 12:00 ICT Tue 8 Dec.
+
+**Who did what (from the trade logs; each member checks and completes their own line):**
+
+| Member | Trades placed | Other work |
+|---|---|---|
+| **kn** (team lead) | EUR reserve KN-001, KN-002, KN-006 to KN-008; CNH KN-003; speculative JPY KN-004; KN-005 (closed PN-001) | Team account; daily forecast and end-of-day reviews; trade logs and evidence in the repository (with Claude Code, named in the AI statement); CNH zone checks |
+| **tt** | JPY requirement TT-001 to TT-004 (JPY 50,000,000) | USD/JPY zone report (2 Dec 18:28) |
+| **nn** | CNH requirement NN-001 (CNH 500,000) | CNY card `nn-USDCNY-v1` |
+| **pn** | Speculative EUR PN-001 (closed by KN-005) | EUR/USD zone report (3 Dec 07:25) |
+
+Add any later trades (7 and 8 Dec), report sections and other tasks to your line before the interview; the peer review form must list the same parts.
+
+---
+
+## 2. Our strategy in plain words
+
+**Macro first, chart second.**
+1. Each currency has a **view card**: a one-page forecast built from our ASM2 analysis (interest rates, central bank policy, inflation, trade). The card decides **which currency and which direction**. Example: the CNH card says the yuan should get stronger, so we may only *buy* CNH.
+2. **Technical analysis only decides the price**: where to buy (a "zone"), where to admit we are wrong (stop) and where to take profit (target).
+3. **Required purchases (PRIMARY)** are hedges of known payments, not bets. If our view says the currency will get stronger, buy early (waiting would be a bet against our own view). These are never sold.
+4. **Speculative trades (SPEC)** only where card and zone agree, with a stop, a target and a trade note.
+
+**Why this order?** Exchange rates over days are driven by news and interest rate expectations; charts alone have weak evidence. So the macro view sets the direction, and the chart is used as an execution and risk tool.
+
+---
+
+## 3. The views for each currency (and why)
+
+| Pair | Our view | Main reason in one line |
+|---|---|---|
+| USD/CNH (yuan) | Buy CNH (yuan stronger) | Chinese exporters convert dollars at year end; the PBoC was letting its daily fixing drift lower (stronger yuan) |
+| USD/JPY (yen) | Buy JPY, small | USD/JPY above 160 is where Japan has stepped in before (intervention); BoJ hike expected 18 Dec. Small because US rates are much higher (carry favours USD) |
+| EUR/USD | Stay in USD | The Fed was expected to hike; the euro was at its lowest since April 2025 |
+| GBP/USD | Stay in USD | Pound at a 19 to 20 month low; Bank of England hike already priced |
+| AUD/USD | Stay in USD until the RBA | RBA expected to hold; China demand soft |
+
+"Stay in USD" means: no buying that currency, because we cannot short it; the only way to express "dollar stronger" is to keep our dollars.
+
+---
+
+## 4. Our trades, one line each
+
+**Required purchases (all done by 4 Dec):**
+
+| Requirement | Tickets | Total USD | Notes |
+|---|---|---|---|
+| CNY 1,000,000 | NN-001 (2 Dec 16:45, CNH/USD 0.15008) and KN-003 (2 Dec 19:25, 0.15009), CNH 500,000 each | 150,082.00 | Bought early because the card expected the yuan to strengthen |
+| JPY 50,000,000 | TT-001 to TT-004 (2 Dec 18:46 to 18:49; 15m + 15m + 15m + 5m) at USD/JPY about 161.3 to 161.4 | 309,849.75 | Bought early: yen expected to strengthen; intervention risk high |
+| EUR reserve (at least USD 250,000) | KN-001, KN-002 (2 Dec, 1.08542 and 1.08527), then KN-006, KN-007, KN-008 (4 Dec 20:49 to 20:51, about 1.0841), EUR 50,000 each | 271,151.00 | Spread out because the card expected the euro to *weaken*; last three bought after the payrolls report |
+
+**Speculative and other trades:**
+
+| Trade | What happened | Result |
+|---|---|---|
+| **KN-004**: buy JPY 7,500,000 (3 Dec 09:24, JPY/USD 0.0062181, USD 46,635.68) | Bet that Japan would defend the yen above 160 (US-Japan finance ministers' call that night). Half size because carry works against us. Stop at USD/JPY 162 (order total USD 46,296.30), target 0.0063 (USD 47,250) | Still open; about +0.1R (small profit) at the Monday reopen; held over the weekend by a written rule |
+| **PN-001**: buy EUR 50,000 (3 Dec 07:42, 1.08376) | Bought on a chart zone, but **against our EUR card** (Stay in USD): the app had the wrong view selected | Closed by kn as **KN-005** (sell 1.08138, 3 Dec 20:54): loss USD 119, USD 139 with fees |
+
+**Count:** 14 transactions by 5 Dec. The team decided all trades count towards the 15 (PRIMARY and SPEC are only our labels); counted only as SPEC, it is 3. The report states both.
+
+**Portfolio:** USD 5,000,405.15 at Friday's close (+0.01%).
+
+---
+
+## 5. The events, explained simply
+
+### The big one: US payrolls (Fri 4 Dec, 20:30 ICT)
+- **What it is:** the monthly US jobs report (Bureau of Labor Statistics). It moves the dollar because it changes what the Fed is expected to do.
+- **Expected:** about +90,000 jobs, unemployment 4.1%.
+- **Actual:** **−6,000 jobs** (jobs fell), unemployment **4.0%**, and the two previous months revised down by 78,000.
+- **Surprise:** a big miss on jobs, but unemployment actually fell: a **mixed** signal.
+- **Market reaction:** the dollar fell; EUR/USD rose from about 1.0800 to 1.0843 (StockTrak). But USD/JPY barely moved (about 160.4 to 160.6), because the market still expected a Fed hike the next week.
+- **What we did:** bought the last three EUR reserve tickets 15 minutes after the release (we wait for spreads to settle), because a weaker dollar makes the euro dearer each hour.
+- **Lessons:** our plan had rows for "strong / in line / weak" but no row for a mixed result; and buying all three tickets on the spike cost about USD 460 on paper by the close (the euro fell back to 1.0828).
+
+### The PBoC fixing (every day about 08:15 ICT)
+- China sets a **daily reference rate** for the yuan; the onshore yuan may move only 2% either side of it (a **managed float**).
+- We compare the fixing with what models expected. If it is set **weaker** than expected, Beijing is slowing the yuan's rise.
+- Through 2 to 4 Dec the fixing got stronger (6.7079, 6.7052, 6.7050: strongest since July 2022), which supported our buy-CNH card.
+- **Mon 7 Dec: 6.7073**, weaker than Friday and about 410 pips weaker than the estimate (6.6663): Beijing braking. So we marked the CNH card **Weakened**: one small ticket only, no adds.
+
+### US-Japan finance ministers' call (Thu 3 Dec, 21:00 ICT)
+- Japan's Finance Minister Katayama and US Treasury Secretary Bessent discussed the yen. It was talk only: no intervention, no joint statement. USD/JPY eased from about 161.5 to about 160.4 on the news. KN-004 was held through it.
+
+### Other data
+- **US ISM services (3 Dec):** 55.8 against 54.5 expected: stronger US economy, dollar up (DXY above 105, a 21-month high).
+- **Still to come in the window:** China trade and the RBA (Tue 8 Dec 10:00 and 10:30). After the window: the Fed decision (Thu 10 Dec 02:00 ICT, a 0.25 point hike expected) and US inflation (10 Dec).
+
+---
+
+## 6. Technical analysis, explained simply
+
+| Tool | What it is | How we used it |
+|---|---|---|
+| **Support and resistance** | Price levels where the price turned before | Confirms a zone; also blocks a target if it sits in the way |
+| **Fibonacci retracement** | After a move (a "leg"), prices often pull back 38.2%, 50% or 61.8% of it before carrying on | The 38.2 to 61.8% band is our **buy zone** in the card's direction. Drawn on TradingView from swing low to swing high (wick to wick, confirmed swings only) |
+| **EMA 20 and EMA 50** | Moving averages that weight recent prices more | Trend filter: if the 20 is below the 50 the trend is down. If the trend disagrees with the card: half size or wait |
+| **ATR** (Average True Range) | A normal day's move | Stops closer than about half an ATR are inside normal noise |
+| **RSI** | How stretched a move is (0 to 100) | No buying above 70 or selling below 30 |
+| **Reward to risk** | Possible gain divided by possible loss to the stop | At least 1.5 to 1, or no trade |
+| **R multiple** | Profit measured in units of the risk taken (1R = distance from entry to stop) | At +1R move the stop to entry (the trade can no longer lose); take profit at target |
+
+**Confluence:** a zone only counts when at least two tools agree (for example a Fibonacci level and an old support level).
+
+**Never chase:** if the price is already past the zone, buying there makes the reward to risk too small. Example (7 Dec, CNH): buying at 0.14953 gave 1.24 to 1 (fails); waiting for 0.14945 gave about 2 to 1.
+
+**Example: today's CNH check (7 Dec 10:16).** The app said "Enter", but its price was stale; TradingView showed the price already at the app's stop. Two Fibonacci drawings overlapped at CNH/USD 0.14936 to 0.14947. Our card's own stop (a daily close below 0.14941) sits inside that, so we kept the stop (a Weakened card means tighter risk, never looser) and narrowed the buy area to 0.14941 to 0.14947, one ticket of CNH 100,000.
+
+**Quote direction trap:** StockTrak shows JPY/USD and CNH/USD (dollars per yen or yuan). A **higher** number there means the yen or yuan is **stronger**; on USD/JPY or USD/CNH a stronger yen or yuan is a **lower** number. Convert with 1 / price (0.14925 CNH/USD = 6.70 USD/CNH).
+
+---
+
+## 7. Course concepts linked to our trades
+
+- **Interest rate differentials and carry:** US rates (about 4%) far above Japan's (about 1%) make holding dollars pay; that is why the yen was weak and why KN-004 was half size.
+- **Interest rate parity / forward discount:** the yuan trades at a forward discount to the dollar because Chinese rates are lower.
+- **Expectations and surprise:** prices move on the *difference* from what was expected. A Fed hike is almost fully priced, so it barely moves the dollar; payrolls at −6,000 against +90,000 did.
+- **Hedging against speculation:** the required purchases fix the cost of known payments (hedging); KN-004 is a bet on a view (speculation). We never sold a hedge to act on a view.
+- **Managed float and central bank intervention:** China's daily fixing (the PBoC leans against moves it dislikes); Japan's Finance Ministry intervening when the yen falls too fast.
+- **PPP (purchasing power parity):** a long-run anchor only; over a one-week window it does not explain moves, which is a critique point.
+
+---
+
+## 8. Lessons learned (have each one ready with its evidence)
+
+1. **Discipline matters more than the chart.** PN-001 was bought on a valid chart zone but against the card; it cost USD 139. Fix: check the app's card setting before every trade.
+2. **Plans need a rule for mixed signals.** Payrolls had a weak headline but lower unemployment; it fitted no row of our plan, and we decided from the price instead.
+3. **Timing required purchases.** Buying all three EUR tickets on the post-payrolls spike cost about USD 460 on paper by the close. Spreading purchases when the card expects the currency to weaken is cheaper on average.
+4. **Theory has limits over a week.** Payrolls moved the euro, not the yen: the rate gap still dominated. PPP explains nothing at this horizon.
+5. **Activity against cost.** With buy-only rules, USD 10 fees, deal minimums and three of five cards at "stay in USD", forcing more trades would have cost money. (Optional point for the report.)
+6. **Tools can be wrong.** The zone app said "Enter" on 7 Dec with a stale price; checking the live chart avoided a bad entry.
+
+---
+
+## 9. Likely questions and short answers
+
+- **"Why did you buy the yen and yuan early but spread the euro?"** Our cards expected the yen and yuan to strengthen, so waiting would make them dearer; the EUR card expected the euro to weaken, so spreading was cheaper on average.
+- **"Why so few speculative trades?"** We traded only where the card and a zone agreed. Buy-only rules meant three of five currencies (EUR, GBP, AUD) had no allowed trade, and fees made extra trades costly. All transactions count to 14 (team decision), 3 speculative.
+- **"What was the significant market event?"** US payrolls on 4 Dec: −6,000 against +90,000; the dollar fell, the euro rose, the yen hardly moved; we bought the last EUR reserve tickets after it.
+- **"What would you do differently?"** Add a mixed-result rule to event plans; check the card setting before every trade; spread required purchases more around big releases.
+- **"What is a stop and why on a daily close?"** The price where the idea is proven wrong. On a daily close so that a short intraday spike does not close a good trade.
+- **"How did you use ASM2?"** Each card is a member's ASM2 forecast in one page (kn's ASM2 pair was USD/CNY; each member names their own pair and the section of their ASM2 that set the view); a member without a card for a pair used the team outlook. The card decides the direction of every trade.
+- **"What did you do personally?"** Your line in the table in section 1, with one trade or decision you can explain in full (why, when, the result).
+- **"How did you use AI?"** Claude Code helped organise the repository, check sources, draft the daily reviews and trade notes from our own fills, and check the logs; every figure comes from the platform or a cited source, and the decisions were ours. It is named in the AI statement.
+
+---
+
+## 10. To update after trading ends (Tue 8 Dec)
+- KN-004's exit (or its value at 12:00) and its final R.
+- Any CNH or JPY trades on 7 and 8 Dec.
+- China trade and the RBA result (10:00 and 10:30).
+- Final portfolio value and the final transaction count.
+- Each member: your own trades and contribution in section 1.
