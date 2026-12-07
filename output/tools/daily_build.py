@@ -31,8 +31,7 @@ rel = lambda p: os.path.relpath(p, ROOT)
 # to midnight, fills, analyses and review entries belong to the given day. The payrolls session on Friday
 # 4 Dec from 20:00 ICT (release 20:30; weekend close 05:00 Sat) is logged as 5 Dec. Fills keep their true
 # ICT date and time in every log; only the day folder they are collected into changes.
-SESSION_STARTS = {date(2026, 12, 5): datetime(2026, 12, 4, 20, 0, tzinfo=ICT),
-                  date(2026, 12, 8): datetime(2026, 12, 7, 18, 0, tzinfo=ICT)}  # evening after the 07122026 team review (17:50) counts as Tuesday's session
+SESSION_STARTS = {date(2026, 12, 5): datetime(2026, 12, 4, 20, 0, tzinfo=ICT)}  # 7 Dec evening stays in 07122026 (author, 7 Dec 21:55)
 
 
 def tday(ict):
