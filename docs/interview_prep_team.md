@@ -145,8 +145,9 @@ Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (pair notes and "
 |---|---|---|
 | **KN-004**: buy JPY 7,500,000 (3 Dec 09:24, JPY/USD 0.0062181, USD 46,635.68) | Bet that Japan would defend the yen above 160 (US-Japan finance ministers' call that night). Half size because carry works against us. Stop at USD/JPY 162 (order total USD 46,296.30), target 0.0063 (USD 47,250) | Still open; about +0.1R (small profit) at the Monday reopen; held over the weekend by a written rule |
 | **PN-001**: buy EUR 50,000 (3 Dec 07:42, 1.08376) | Bought **on intuition, without a card**: the zone report was run with no card behind it (the app's view set to "EUR stronger", which no card said), and the team's EUR card said Stay in USD | Closed by kn as **KN-005** (sell 1.08138, 3 Dec 20:54): loss USD 119, USD 139 with fees |
+| **KN-009 / KN-010**: buy EUR 50,000 (7 Dec 17:21, 1.08542), sold 19:28 at 1.08712 | Pre-registered test of the dollar weakening on a second day after payrolls (16:00 check met); outside the zone rules; target at resistance 1.0872 | **+USD 85.00** before fees, +65.00 after both (+0.84R) |
 
-**Count:** 14 transactions by 5 Dec. The team decided all trades count towards the 15 (PRIMARY and SPEC are only our labels); counted only as SPEC, it is 3. The report states both.
+**Count:** 14 transactions by 5 Dec. **Update 7 Dec:** 16 transactions (KN-009 and KN-010 added). The team decided all trades count towards the 15 (PRIMARY and SPEC are only our labels); counted only as SPEC, it is 3. The report states both.
 
 **Portfolio:** USD 5,000,405.15 at Friday's close (+0.01%).
 
@@ -198,6 +199,15 @@ For each trade: **what**, **why** (the macro reason from the card), **why then**
 - **Departure:** the plan said 2 that night and the last on Monday for an in-line or mixed result (and EUR 35,000, not 50,000, for the last ticket). See lesson 3 in section 8.
 - **What happened:** the euro gave back the spike: about **−USD 204** at Friday's close and −USD 301.50 at Monday's open on these three tickets. Reserve completed at USD 271,151 (USD 21,151 above the minimum).
 - **Concept:** expectations and surprise (first moves overshoot); following a written plan under time pressure.
+
+#### EUR test trade: KN-009 and KN-010 (kn, Mon 7 Dec, buy 17:21 at 1.08542, sell 19:28 at 1.08712, EUR 50,000)
+- **Why:** kn's rule after payrolls: change the EUR view only if the dollar keeps falling on a **second day**, checked at 16:00 ICT against Friday's close (1.0834). At 16:04 StockTrak showed **1.08575**, so the card changed to "EUR stronger, short-term" (v2, 16:05).
+- **Why outside the zone rules:** the chart had no buy zone (the bounce was too small to measure a pullback from; reward to risk below 1.5). So it was run as a **pre-registered test**, written in the decisions log before the order (17:20): does the dollar keep weakening after a surprise (**drift**) or give the move back (**reversal**)?
+- **Why EUR, not GBP or AUD:** EUR passed its condition clearly (+0.22%); GBP only by noise (1.29960 against 1.2988, +0.06%, fading; the UK half of its trigger unmet); AUD not at all (0.66009 against 0.668; waits for the RBA). EUR is also Corporation 5's home currency and the payrolls effect on EUR/USD is the report's event.
+- **Size:** EUR 50,000 against EUR 10,000 pre-registered (kn's choice at the order; recorded at 17:21).
+- **Risk plan:** stop if EUR/USD falls below 1.0834 (the second-day signal fails; about −USD 101); target 1.0872, the bottom of the resistance band (section 6); otherwise valued at the 12:00 Tue lock.
+- **What happened:** the euro rose into the band; KN-010 sold at 1.08712: **+USD 85.00 before fees, +USD 65.00 after both, +0.84R.** Drift supported on day 2: **one observation, not proof.**
+- **Concept:** expectations and surprise (post-announcement drift against overshoot); a pre-registered test; support and resistance as a target.
 
 #### Decisions not to trade (also part of the strategy)
 - **CNH speculative, 4 Dec and 7 Dec: Wait for zone.** On 7 Dec the app said "Enter", but its price was stale and the live price was already at its stop; buying at 0.14953 gave only 1.24 to 1 (below the 1.5 minimum). The card's own stop (daily close below CNH/USD 0.14941) was kept, not widened, because the card was Weakened.
@@ -271,6 +281,33 @@ For each trade: **what**, **why** (the macro reason from the card), **why then**
 **7. Its limit.** Fibonacci cannot tell you which way the currency will go; it only shows where a pullback tends to pause. That is why the card sets the direction and the chart only sets the price.
 
 **One line for the interview:** "After a strong move in the direction our card expects, prices often pull back before continuing. Fibonacci 38.2 to 61.8% marks where that pullback usually pauses, so we buy there, with a stop just beyond 61.8% in case the trend has actually turned."
+
+### Support and resistance, step by step (worked on the EUR target, KN-009, 7 Dec)
+
+**1. What the app looks for.** It scans the last 100 daily candles for **turning points**: a day whose low is the lowest of the 3 days before and the 3 days after (a dip that turned up), or whose high is the highest of that 7-day window (a peak that turned down).
+
+**2. Where the 1.0872 target came from.** One turning point was a **dip to about 1.0880 around 22 Nov 2026**: a long red candle whose lower wick reached the band, followed by green, higher candles (about 1.090 to 1.097 to 27 Nov). The price bounced off that low. Then from 30 Nov to 3 Dec it **broke below** and fell to about 1.080. (Date read from the app chart `data/screenshots/kn_20261207_2013_EURUSD_appchart.webp`; the exact day is in the app's data file, not in the zone report.)
+
+**3. The band.** Markets do not turn at one exact number, so the app puts a margin of one-eighth of a normal day's move (ATR 0.00639, so about 0.0008) on each side: 1.0880 ± 0.0008 = **1.0872 to 1.0888**. "(1)" in the zone report means one turning point: a weak level.
+
+**4. Why an old low is called "resistance".** The app labels any turning point **above today's price** as resistance. A level that held the price up in November (a **floor**) becomes a **ceiling** once the price breaks below it: buyers at about 1.088 in November are happy to sell at break-even when the price returns, and that selling stalls the rise. **Old floor becomes new ceiling.**
+
+**5. Why the target was its bottom edge, not 23.6% or 38.2%.** Going up from our entry, the price meets the levels in this order:
+```
+1.0985   Fibonacci 38.2%   (2.0 ATR away; +USD 654 on EUR 50,000)
+1.0915   Fibonacci 23.6%   (1.0 ATR away; +USD 306)
+1.0888 ┐
+1.0880 │  resistance band (the 22 Nov dip ± 1/8 ATR)
+1.0872 ┘ ← target: sell as the price enters the band (+USD 89)
+1.0854   entry (KN-009)
+```
+To reach 23.6% the euro had to break through the band first, against a downtrend, with about 18 hours left. The previous falling leg (1.17133 to 1.11203) also shows weak bounces: its bounce only just reached 23.6% (1.12602) and turned down. So the honest target was **just before the first wall**.
+
+**6. What happened.** The euro rose into the band (quote 1.08744) and KN-010 sold at **1.08712** (19:28 ICT): **+USD 85.00 before fees, +USD 65.00 after both, +0.84R.**
+
+**7. Its limit.** One turning point is weak evidence; two or more touches are stronger, and a band that sits on a Fibonacci line (**confluence**) is the strongest. Here they did not coincide, so we used the nearer one.
+
+**One line for the interview:** "The app found an old turning point at about 1.0880, a November low the euro had broken below, and drew a small band around it, 1.0872 to 1.0888. An old floor often becomes a new ceiling, and it was the first obstacle above our entry, so we set the target at its bottom edge, before the Fibonacci lines higher up."
 
 **Confluence:** a zone only counts when at least two tools agree (for example a Fibonacci level and an old support level).
 
