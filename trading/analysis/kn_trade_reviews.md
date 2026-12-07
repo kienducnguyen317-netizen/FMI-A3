@@ -112,3 +112,12 @@ _Correction (10:31): the entry above was written at 10:30 ICT, not 09:45, and th
 ## 2026-12-07 06:27: KN-004 at the Monday reopen (non-trade decision)
 
 **Decision: Hold.** StockTrak quotes at 06:26 to 06:27 ICT (screen shows 12/06/2026 06:27 New York, a 12-hour clock: 18:27 Sunday New York): JPY/USD ask 0.0062234 (from a 250,000-unit buy quote, USD 1,555.86), so USD/JPY about 160.68 and KN-004's value about USD 46,675.80 at the ask (the sell screen's bid would be slightly lower): about +0.12R, between the stop (46,296.30) and the move-stop level (46,972.50). No gap: USD/JPY 160.72 at Friday's close. Other quotes: EUR/USD 1.08210 (Friday 1.08275), GBP/USD 1.29852 (1.2988), AUD/USD 0.65865, CNH/USD 0.15001 (0.149941). No pair moved more than 0.5%, so the weekend gap table needs no action. Screenshots `data/screenshots/kn_20261207_0627_StockTrak_quote_*.webp`; no orders submitted.
+
+## 2026-12-07 10:25: USD/CNH, tool Enter overridden, Wait for zone (non-trade decision: avoided chase)
+
+**Decision: Wait for zone** (zone report `trading/analysis/ta/kn_USDCNY_20261207_1016.md`; screenshot `data/screenshots/kn_20261207_1018_CNHUSD.webp`; `ta_log_kn.csv` 10:25 row).
+
+- **Why not the tool's Enter:** the app used price 0.14994 (stale); TradingView showed CNH/USD 0.14953 at 10:18 ICT, which is the tool's own stop, so its setup had already failed. Its leg (8 trading days) is also below the 10-day guideline, and its support band 0.14958 to 0.14969 had just broken after the weaker PBoC fixing (6.7073, about 410 pips weaker than the 6.6663 estimate).
+- **Card first:** the CNH view is Weakened today (`07122026_daily_forecast.md`) and is invalidated if CNH trades above 6.70 (CNH/USD 0.14925), so the stop goes just beyond that line (0.14920), not at 4 Dec's 0.14889. One ticket only.
+- **Plan (CNH/USD):** zone 0.14936 to 0.14947 (overlap of the long-leg 38.2% at 0.14946 and the short-leg 50% and 61.8% at 0.14947 and 0.14936); buy CNH 200,000 at 0.14945 or lower (prefer 0.14939); stop 0.14920; target 1 0.14994, target 2 0.15015. Reward to risk 1.96 at 0.14945 and 2.89 at 0.14939, against 1.24 if bought at 0.14953 (fails 1.5). At the stop about USD −50 plus USD 20 fees; at target 1 about USD +98.
+- **For the report:** an example of the zone tool overridden by the card (macro trigger sets the stop) and by a stale price; tests the zones as an execution and risk tool.
