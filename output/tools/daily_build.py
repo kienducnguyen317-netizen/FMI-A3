@@ -17,6 +17,7 @@ Reads only: trading/platform/transaction_history.csv, trading/trade-log/*.csv, d
 trading/analysis/ta_log_*.csv, trading/analysis/ta/*.md, trading/analysis/*_trade_reviews.md,
 trading/daily/<DDMMYYYY>/<DDMMYYYY>_team_review.md. Nothing is invented: every value is copied from those files.
 """
+import re
 import csv, glob, os, re, sys
 from datetime import datetime, date, timedelta
 from zoneinfo import ZoneInfo
@@ -218,8 +219,9 @@ def build_speculate(day, fills, mrows, notes):
         p, m = fills[i], mrows[i]
         q, er = p['qty'], p['rate']
         try:
-            st, tg = num(m['stop']), num(m['target'])
-        except ValueError:
+            lead = lambda x: num(re.match(r'\s*([0-9][0-9,.]*)', str(x)).group(1))  # level may be followed by a note in the log
+            st, tg = lead(m['stop']), lead(m['target'])
+        except (ValueError, AttributeError):
             st = tg = None
         cl = closes.get(m['id'], [])
         qc = sum(fills[j]['qty'] for j in cl)

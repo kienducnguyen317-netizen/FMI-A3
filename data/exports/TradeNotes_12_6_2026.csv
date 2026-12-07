@@ -1,0 +1,62 @@
+TradeDate,Symbol,OrderSide,NoteCreateDate,Note
+11/30/2026 1:52:29 AM,CHF/USD,Buy       ,11/30/2026 1:52:29 AM,hello
+11/30/2026 10:05:59 AM,CNH/USD,Buy       ,11/30/2026 10:05:59 AM,"usd depreciating, chinese export demand rising gradually, us-china trade resolved"
+11/30/2026 10:18:14 AM,BRL/USD,Buy       ,11/30/2026 10:18:14 AM,""President  named Bradesco veteran Luiz Carlos Trabuco to lead the finance ministry starting in January, reassuring markets on fiscal discipline  HIGH INTEREST RATES""
+11/30/2026 10:27:39 AM,BRL/USD,Sell      ,11/30/2026 10:27:38 AM,"jackpot , high interest rates, -> expect profits here"
+11/30/2026 10:57:07 AM,JPY/USD,Buy       ,11/30/2026 10:57:07 AM,JPY tend to appreciate against USD
+11/30/2026 11:02:11 AM,EUR/USD,Buy       ,11/30/2026 11:02:11 AM,EUR tend to appreciate against USD
+11/30/2026 11:06:06 AM,NZD/USD,Buy       ,11/30/2026 11:06:06 AM,NZD tend to appreciate against USD
+11/30/2026 1:08:37 PM,GBP/USD,Buy       ,11/30/2026 1:08:37 PM,GBP tend to appreciate against USD
+11/30/2026 8:09:35 PM,AUD/USD,Buy       ,11/30/2026 8:09:35 PM," AUD's higher interest rate and potential mean-reversion  neutral. slight increase"
+11/30/2026 9:16:58 PM,CAD/USD,Buy       ,11/30/2026 9:16:58 PM,.
+11/30/2026 10:27:00 PM,BRL/USD,Sell      ,11/30/2026 10:27:00 PM,.....
+11/30/2026 10:28:25 PM,EUR/USD,Buy       ,11/30/2026 10:28:25 PM,test euro
+11/30/2026 10:30:24 PM,JPY/USD,Buy       ,11/30/2026 10:30:24 PM,test Yen
+11/30/2026 10:36:07 PM,CNH/USD,Buy       ,11/30/2026 10:36:08 PM,test yuan
+11/30/2026 10:38:51 PM,PLN/USD,Buy       ,11/30/2026 10:38:51 PM,.
+11/30/2026 10:54:34 PM,CNH/USD,Buy       ,11/30/2026 10:54:35 PM,....
+11/30/2026 10:55:18 PM,SEK/USD,Buy       ,11/30/2026 10:55:18 PM,..
+11/30/2026 10:56:10 PM,CNH/USD,Buy       ,11/30/2026 10:56:10 PM,hi kien
+11/30/2026 10:56:23 PM,EUR/USD,Buy       ,11/30/2026 10:56:24 PM,test Euro
+11/30/2026 10:56:48 PM,NOK/USD,Buy       ,11/30/2026 10:56:48 PM,..
+11/30/2026 11:00:20 PM,RUB/USD,Buy       ,11/30/2026 11:00:20 PM,..........
+12/1/2026 1:01:12 AM,JPY/USD,Buy       ,12/1/2026 1:01:12 AM,....
+12/1/2026 3:20:39 AM,NOK/USD,Sell      ,12/1/2026 3:20:39 AM,....
+12/1/2026 3:22:20 AM,SEK/USD,Sell      ,12/1/2026 3:22:20 AM,..
+12/1/2026 3:22:46 AM,PLN/USD,Sell      ,12/1/2026 3:22:46 AM,gg
+12/1/2026 6:17:16 AM,JMD/USD,Buy       ,12/1/2026 6:17:17 AM,...
+12/1/2026 6:18:08 AM,GHS/USD,Buy       ,12/1/2026 6:18:08 AM,...
+12/1/2026 7:59:29 AM,EUR/USD,Sell      ,12/1/2026 7:59:29 AM,"profit lock  "
+12/1/2026 8:13:56 AM,NZD/USD,Sell      ,12/1/2026 8:13:56 AM,"profit lock  "
+12/1/2026 9:17:27 AM,AUD/USD,Buy       ,12/1/2026 9:17:27 AM,.
+12/1/2026 9:18:19 AM,AUD/USD,Sell      ,12/1/2026 9:18:19 AM,..
+12/1/2026 10:17:24 PM,EUR/USD,Buy       ,12/1/2026 10:17:24 PM,""PRIMARY 1/2 (EUR lease, France) | BUY EUR 50,000 vs USD | 2026-12-02 10:17 ICT | fill 1.08537  Reason for timing: required EUR 100,000; price 1.0852 in the lower half of the 1.0825-1.1086 zone, so bought now in the fewest tickets (2)  Benchmark: first ask after the reset; fee assumed USD 10""
+12/1/2026 10:17:24 PM,EUR/USD,Buy       ,12/2/2026 9:08:14 AM,"PRIMARY 1/5 (EUR reserve, local currency, case 5) | BUY EUR 50,000 vs USD | 2026-12-02 10:17 ICT | fill 1.08542 Reason for timing: case 5 requires a EUR reserve of at least USD 250,000; team plan spreads 5 tickets to Mon 7 Dec, mostly after payrolls Entry: no zone (PRIMARY); RSI 27.9 and EMA20 below"
+12/1/2026 10:17:24 PM,EUR/USD,Buy       ,12/2/2026 8:23:00 AM,"PRIMARY 1/5 (EUR reserve, local currency) | BUY EUR 50,000 vs USD | 2026-12-02 10:17 ICT | fill 1.08542 Reason for timing: case 5 requires a EUR reserve of at least USD 250,000; team plan spreads 5 tickets to Mon 7 Dec, mostly after payrolls Entry: inside the buy-EUR zone 1.08245-1.10855 near 61.8% "
+12/1/2026 10:18:18 PM,EUR/USD,Buy       ,12/2/2026 8:23:34 AM,"PRIMARY 2/5 (EUR reserve, local currency) | BUY EUR 50,000 vs USD | 2026-12-02 10:18 ICT | fill 1.08527 Reason for timing: second reserve ticket bought before payrolls against a plan of one; remaining 3 tickets (EUR 135,000) after payrolls, by Mon 7 Dec Entry: same zone as KN-001 (1.08245-1.10855)"
+12/1/2026 10:18:18 PM,EUR/USD,Buy       ,12/2/2026 9:08:32 AM,"PRIMARY 2/5 (EUR reserve, local currency, case 5) | BUY EUR 50,000 vs USD | 2026-12-02 10:18 ICT | fill 1.08527 Reason for timing: second reserve ticket bought before payrolls against a plan of one; remaining 3 tickets (EUR 135,000) after payrolls, by Mon 7 Dec Entry: no zone (PRIMARY); same conditi"
+12/1/2026 10:18:18 PM,EUR/USD,Buy       ,12/2/2026 9:09:56 AM,"PRIMARY 2/5 EUR reserve (case 5) | BUY EUR 50,000 vs USD | 2026-12-02 10:18 ICT | fill 1.08527 | Why: 2nd ticket bought before payrolls vs plan of 1; last 3 (EUR 135k) after payrolls, by 7 Dec | No zone (PRIMARY)"
+12/1/2026 10:18:18 PM,EUR/USD,Buy       ,12/1/2026 10:18:18 PM,""PRIMARY 2/2 (EUR lease, France) | BUY EUR 50,000 vs USD | 2026-12-02 10:17 ICT | 1.08533  Reason for timing: completes EUR 100,000 in the minimum two tickets  Benchmark: first ask after the reset; fee assumed USD 10""
+12/2/2026 4:45:30 AM,CNH/USD,Buy       ,12/2/2026 4:45:30 AM,""PRIMARY 1/2 (CNY reserve) | BUY CNY 500,000 vs USD | <2/12/16:45 ICT> | (CNH/USD; USD/CNH <1/0.14968>)  Reason for timing: card nn-USDCNY-v1 expects CNY strength (managed appreciation, year-end exporter conversion), so buying early fixes the USD cost; benchmark: first quote after the reset""
+12/2/2026 4:45:30 AM,CNH/USD,Buy       ,12/2/2026 9:10:36 AM,"PRIMARY 1/2 CNY supplier payment (case 5) | BUY CNH 500,000 vs USD | 2026-12-02 16:45 ICT | fill 0.15008 | Why: card nn-USDCNY-v1 expects CNY strength (managed appreciation, year-end exporter conversion); buying early fixes USD cost"
+12/2/2026 6:46:45 AM,JPY/USD,Buy       ,12/2/2026 6:46:45 AM,""PRIMARY 1/4 (JPY requirement, case 5) | BUY JPY 15,000,000 vs USD | 2026-12-02 18:46 ICT | fill 0.006198 JPY/USD  Reason for timing: required purchase; team outlook expects JPY strength and intervention risk is high, so buy early to fix the USD cost""
+12/2/2026 6:48:01 AM,JPY/USD,Buy       ,12/2/2026 6:48:01 AM,""PRIMARY 2/4 (JPY requirement, case 5) | BUY JPY 15,000,000 vs USD | 2026-12-02 18:47 ICT | fill 0.006198 JPY/USD  Reason for timing: required purchase; team outlook expects JPY strength and intervention risk is high, so buy early to fix the USD cost""
+12/2/2026 6:48:01 AM,JPY/USD,Buy       ,12/2/2026 9:11:25 AM,"PRIMARY 2/4 JPY lease (case 5) | BUY JPY 15,000,000 vs USD | 2026-12-02 18:48 ICT | fill 0.006197 JPY/USD | Why: required purchase; outlook expects JPY strength, intervention risk high; buy early to fix USD cost"
+12/2/2026 6:48:58 AM,JPY/USD,Buy       ,12/2/2026 6:48:58 AM,""PRIMARY 3/4 (JPY requirement, case 5) | BUY JPY 15,000,000 vs USD | 2026-12-02 18:48 ICT | fill 0.006196 JPY/USD  Reason for timing: required purchase; team outlook expects JPY strength and intervention risk is high, so buy early to fix the USD cost""
+12/2/2026 6:49:48 AM,JPY/USD,Buy       ,12/2/2026 6:49:48 AM,""PRIMARY 4/4 (JPY requirement, case 5) | BUY JPY 15,000,000 vs USD | 2026-12-02 18:49 ICT | fill 0.006196 JPY/USD  Reason for timing: required purchase; team outlook expects JPY strength and intervention risk is high, so buy early to fix the USD cost""
+12/2/2026 6:49:48 AM,JPY/USD,Buy       ,12/2/2026 9:11:47 AM,"PRIMARY 4/4 JPY lease (case 5) | BUY JPY 5,000,000 vs USD | 2026-12-02 18:49 ICT | fill 0.006196 JPY/USD | Why: completes JPY 50,000,000; outlook expects JPY strength; buy early to fix USD cost"
+12/2/2026 7:25:27 AM,CNH/USD,Buy       ,12/2/2026 7:25:27 AM,""PRIMARY 2/2 (CNY supplier payment) | BUY CNH 500,000 vs USD | 2026-12-02 19:24 ICT | fill 0.15009  Reason for timing: card KN-USDCNY-v1 expects CNY strength (forecast holds, checked 19:35), so buying now fixes the USD cost; completes CNY 1,000,000 with NN-001""
+12/2/2026 7:25:27 AM,CNH/USD,Buy       ,12/2/2026 7:45:16 AM,"PRIMARY 2/2 (CNY supplier payment) | BUY CNH 500,000 vs USD | 2026-12-02 19:25 ICT | fill 0.15009 Reason for timing: card KN-USDCNY-v1 expects CNY strength (forecast holds, checked 19:20), so buying now fixes the USD cost; completes CNY 1,000,000 with NN-001"
+12/2/2026 7:42:48 PM,EUR/USD,Buy       ,12/2/2026 7:42:48 PM,""BUY EUR 100,000 | 2026-12-03 ICT | RATE 1.08377  (EUR stronger)  Trigger: price inside the buy-EUR zone after a drop; headline ""dollar gains on Fed expectations"" works against us, so half size Zone 1.0825-1.1086 (Fib 38.2-61.8% + EMA20)""
+12/2/2026 7:42:48 PM,EUR/USD,Buy       ,12/3/2026 9:34:04 AM,"CORRECTION SPEC 2 | BUY EUR 50,000 vs USD (1 ticket; 2nd not placed) | 2026-12-03 07:42 ICT | fill 1.08376 | Why: price in buy-EUR zone 1.0825-1.1086 (Fib + EMA20), half size, trend down | Stop close <1.0779 | Target 1.1123 | Closed by SPEC 3 (card rule)"
+12/2/2026 9:24:23 PM,JPY/USD,Buy       ,12/3/2026 9:33:43 AM,"CORRECTION SPEC 1 | BUY JPY 7,500,000 vs USD | 2026-12-03 09:24 ICT | fill 0.0062181 (USD 46,635.68; 0.00621881 was the expected price) | Why: OUTLOOK-USDJPY-20261202, intervention caps yen fall above 160 | Event entry, half size | Stop close <0.006173 | Target 0.006300"
+12/2/2026 9:24:23 PM,JPY/USD,Buy       ,12/3/2026 9:33:44 AM,"CORRECTION SPEC 1 | BUY JPY 7,500,000 vs USD | 2026-12-03 09:24 ICT | fill 0.0062181 (USD 46,635.68; 0.00621881 was the expected price) | Why: OUTLOOK-USDJPY-20261202, intervention caps yen fall above 160 | Event entry, half size | Stop close <0.006173 | Target 0.006300"
+12/2/2026 9:24:23 PM,JPY/USD,Buy       ,12/2/2026 9:24:32 PM,"SPEC 1 | BUY JPY 7,500,000 vs USD | 2026-12-03 09:25 ICT | fill 0.00621881 | Why: OUTLOOK-USDJPY-20261202, intervention caps the yen fall above 160 | Event entry, half size (trend up) | Stop close <0.006173 | Target 0.006300"
+12/3/2026 8:54:52 AM,EUR/USD,Sell      ,12/3/2026 8:54:52 AM,"SPEC 3 | SELL EUR 50,000 vs USD | 2026-12-03 hh:mm ICT | fill 1.08144 | closes SPEC 2 (BUY 1.08376, 07:42) | Why: exit, card OUTLOOK-EURUSD-20261202 is Stay in USD and the buy broke it | P&L USD -116.00 | Zone report 20:46: sell spec EUR held; RSI 26"
+12/3/2026 8:54:52 AM,EUR/USD,Sell      ,12/3/2026 9:34:28 AM,"SPEC 3 | SELL EUR 50,000 vs USD | 2026-12-03 20:54 ICT | fill 1.08138 | closes SPEC 2 (BUY 1.08376, 07:42) | Why: exit, card OUTLOOK-EURUSD-20261202 is Stay in USD and the buy broke it | P&L USD -119.00 (-139.00 with fees) | Zone report 20:46: sell spec EUR held; RSI 26"
+12/4/2026 8:49:36 AM,EUR/USD,Buy       ,12/4/2026 8:49:36 AM,"KN-006 PRIMARY BUY EUR 50,000, EUR reserve ticket 3 of 5 (case task a). Quote 1.08434. Payrolls -6K vs +90K, unemployment 4.0%: USD fell, EUR/USD above 1.0800, so buy now before the reserve gets dearer. Card OUTLOOK-EURUSD-20261202 Weakened; required, never sold."
+12/4/2026 8:50:46 AM,EUR/USD,Buy       ,12/4/2026 8:50:46 AM,"KN-007 PRIMARY BUY EUR 50,000, EUR reserve ticket 4 of 5 (case task a). Quote 1.08434. Same reason as KN-006: payrolls -6K vs +90K, USD down after the release; all reserve tickets bought tonight per the 05122026 forecast. Required, never sold."
+12/4/2026 8:51:38 AM,EUR/USD,Buy       ,12/4/2026 8:51:39 AM,"KN-008 PRIMARY BUY EUR 35,000, EUR reserve ticket 5 of 5; completes the USD 250,000 reserve (case task a). Quote 1.08434. Payrolls -6K vs +90K: USD down, buy before the weekend close. Card OUTLOOK-EURUSD-20261202 Weakened; required, never sold."
+12/4/2026 8:51:38 AM,EUR/USD,Buy       ,12/4/2026 7:41:21 PM,"CORRECTION KN-008: filled BUY EUR 50,000 at 1.08404 (USD 54,202.00), not EUR 35,000. Reserve now USD 271,151 of 250,000 required (5%); USD 21,151 above the minimum. Required, never sold."
+12/7/2026 5:21:00 AM,EUR/USD,Buy       ,12/7/2026 5:21:00 AM,"SPEC test outside zone rules (pre-registered 7 Dec). Card KN-EURUSD-v2: EUR stronger, 16:00 check met. Macro: 2nd day of USD weakness after payrolls -6K. No zone (bounce 0.86 ATR), RR<1.5, RSI 26.4 oversold. Tests drift vs reversal. Entry ~1.08543; stop <1.0834; exit 1.0872 or 12:00 Tue value."
+12/7/2026 5:21:00 AM,EUR/USD,Buy       ,12/7/2026 5:43:15 AM,"SPEC test outside zone rules, pre-registered. Card KN-EURUSD-v2: 16:00 check met (1.08575>1.0834); GBP +0.06% noise, AUD<0.668. Macro: 2nd day USD weak after payrolls -6K. No zone, RR<1.5, RSI 26.4. Tests drift vs reversal. 50k vs 10k planned. Stop <1.0834; exit 1.0872 or 12:00 value."
