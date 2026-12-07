@@ -21,7 +21,7 @@ Plain-language notes for the Week 7 interview, for every member (no notes allowe
 | **kn** (team lead) | EUR reserve KN-001, KN-002, KN-006 to KN-008; CNH KN-003; speculative JPY KN-004; KN-005 (closed PN-001) | Team account; daily forecast and end-of-day reviews; trade logs and evidence in the repository (with Claude Code, named in the AI statement); CNH zone checks |
 | **tt** | JPY requirement TT-001 to TT-004 (JPY 50,000,000) | USD/JPY zone report (2 Dec 18:28) |
 | **nn** | CNH requirement NN-001 (CNH 500,000) | CNY card `nn-USDCNY-v1` |
-| **pn** | Speculative EUR PN-001 (closed by KN-005) | EUR/USD zone report (3 Dec 07:25) |
+| **pn** | Speculative EUR PN-001 (closed by KN-005) | EUR/USD zone report (3 Dec 07:25), run without a card |
 
 Add any later trades (7 and 8 Dec), report sections and other tasks to your line before the interview; the peer review form must list the same parts.
 
@@ -94,7 +94,7 @@ Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (the dollar side;
 | Trade | What happened | Result |
 |---|---|---|
 | **KN-004**: buy JPY 7,500,000 (3 Dec 09:24, JPY/USD 0.0062181, USD 46,635.68) | Bet that Japan would defend the yen above 160 (US-Japan finance ministers' call that night). Half size because carry works against us. Stop at USD/JPY 162 (order total USD 46,296.30), target 0.0063 (USD 47,250) | Still open; about +0.1R (small profit) at the Monday reopen; held over the weekend by a written rule |
-| **PN-001**: buy EUR 50,000 (3 Dec 07:42, 1.08376) | Bought on a chart zone, but **against our EUR card** (Stay in USD): the app had the wrong view selected | Closed by kn as **KN-005** (sell 1.08138, 3 Dec 20:54): loss USD 119, USD 139 with fees |
+| **PN-001**: buy EUR 50,000 (3 Dec 07:42, 1.08376) | Bought **on intuition, without a card**: the zone report was run with no card behind it (the app's view set to "EUR stronger", which no card said), and the team's EUR card said Stay in USD | Closed by kn as **KN-005** (sell 1.08138, 3 Dec 20:54): loss USD 119, USD 139 with fees |
 
 **Count:** 14 transactions by 5 Dec. The team decided all trades count towards the 15 (PRIMARY and SPEC are only our labels); counted only as SPEC, it is 3. The report states both.
 
@@ -163,7 +163,7 @@ Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (the dollar side;
 
 ## 8. Lessons learned (have each one ready with its evidence)
 
-1. **Discipline matters more than the chart.** PN-001 was bought on a valid chart zone but against the card; it cost USD 139. Fix: check the app's card setting before every trade.
+1. **No card, no trade.** PN-001 was bought on intuition: the zone report had no card behind it, and the team's EUR card (Stay in USD) said not to buy the euro at all. The chart zone looked valid, but a zone only sets the price, never the direction. It cost USD 139 (−119 plus USD 20 fees) when kn closed it under the card rule (KN-005). Fix: every trade starts from a named card (own card or the team outlook), and the app's view setting must match it before the zone is read. (Source for "intuition": kn, 7 Dec; pn to confirm.)
 2. **Plans need a rule for mixed signals.** Payrolls had a weak headline but lower unemployment; it fitted no row of our plan, and we decided from the price instead.
 3. **kn's lesson: buying all three EUR tickets in the shock instead of spreading them.** The written plan (05122026 forecast, prepared at 13:30 on 4 Dec) said: if payrolls were in line or mixed, buy **2 tickets that night and the last on Monday**; only a clearly weak result (jobs below 50,000 **and** unemployment at 4.3% or more) meant all 3 at once. The result was mixed (jobs −6,000, but unemployment fell to 4.0%), so it fitted neither row. kn chose the weak row from the price (EUR/USD jumped to 1.0843) and bought **all three tickets at 20:49 to 20:51**, 15 minutes after the release, at an average of 1.08411. The third ticket was also EUR 50,000 instead of the planned 35,000 (USD 21,151 more converted than the USD 250,000 minimum).
    - **What it cost:** the euro gave back the spike. Against the three fills (USD 162,616.50), the same EUR 150,000 was worth USD 162,412.50 at Friday's close (1.08275), **−USD 204**, and USD 162,315 at Monday's open (1.08210), **−USD 301.50**. Buying the last ticket on Monday as planned would have saved about USD 68 (EUR 35,000) to USD 97 (EUR 50,000) at Monday's open price.
