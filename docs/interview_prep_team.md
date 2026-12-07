@@ -48,6 +48,13 @@ Start every answer about our views here: **going into the trading week the US do
 - 3 Dec: DXY **above 105** for the first time since March 2025, after strong US services data.
 - 4 Dec (before payrolls): DXY **105.28, a 21-month high**.
 - 4 Dec close: DXY **104.86** after the payrolls miss, but still a **sixth weekly gain in a row**, the longest run since December 2024.
+- These DXY figures are **REPORTED** (FXStreet, TMGM and other secondary sources quoted in the team outlook and the daily forecasts), not checked against a primary source. Say "about" in the interview; the report needs a primary source for any DXY level it quotes.
+
+**Check against the Fed's broad dollar index (FRED series DTWEXBGS, downloaded by kn on 7 Dec; data to Fri 27 Nov, because FRED publishes it about a week late):** it **confirms the picture.**
+- **27 Nov: 123.99.** Its highest close of the past year was **124.10 on 25 Nov**, the highest since **10 April 2025** (125.09): so the "highest in about 20 months" story holds on the broad index too.
+- **Five weekly gains in a row** (Friday closes 30 Oct 121.67, 6 Nov 121.88, 13 Nov 122.65, 20 Nov 123.60, 27 Nov 123.99). The week to 4 Dec, the DXY's reported sixth gain, is not in the file yet.
+- **+1.9% in November** (30 Oct to 27 Nov) and **+5.2% from the 8 Sep low** (117.91).
+- One difference to know: the broad index includes the yuan and other emerging-market currencies, and the DXY does not (the euro is over half of the DXY). Both rose, so the dollar's strength was broad, not only against the euro.
 
 **Why the dollar was strong (the events before the week):**
 1. **The Fed was about to raise rates.** The Fed held at 3.75 to 4.00% on 28 October, but two members already voted for a hike. By late November markets priced a 0.25 point hike on 9 December at about 98 to 99% (CME FedWatch). Higher US rates make dollar deposits and bonds pay more, so money flows into dollars.
@@ -63,7 +70,7 @@ Start every answer about our views here: **going into the trading week the US do
 
 **The one big risk to the strong-dollar view** was the US jobs report on Fri 4 Dec. Analysts said only a very weak number could dent the dollar (ING: the dollar already "embeds a fairly rich set of positives"). It came in at −6,000; the dollar fell for one day but still finished the week higher. That is the event the report analyses (section 5).
 
-Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (the dollar side; evidence rows E12 to E33), the daily forecasts of 3 to 6 Dec in `trading/daily/`. The broad dollar index (FRED series DTWEXBGS) was not downloaded in this session: if the report quotes it, take the figure from FRED and add an evidence-log row.
+Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (the dollar side; evidence rows E12 to E33), the daily forecasts of 3 to 6 Dec in `trading/daily/`. The broad dollar index: FRED series DTWEXBGS, file `data/fetched/FRED_DTWEXBGS_to_20261127.csv` (downloaded by kn, 7 Dec), evidence-log row E34 (VERIFIED); figures computed from the file.
 
 ## 3. The views for each currency (and why)
 
