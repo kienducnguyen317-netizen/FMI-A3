@@ -39,6 +39,32 @@ Add any later trades (7 and 8 Dec), report sections and other tasks to your line
 
 ---
 
+## 2a. The starting picture: why most cards said "the dollar is strong"
+
+Start every answer about our views here: **going into the trading week the US dollar was strong and still rising**, and most of our cards follow from that.
+
+**What the dollar index shows.** The **DXY** (US Dollar Index) measures the dollar against six major currencies (mostly the euro, then the yen, pound, Canadian dollar, Swedish krona and Swiss franc). The Fed's **broad dollar index** does the same against a wider basket of trading partners, including China. When either rises, the dollar is getting stronger against most currencies at once.
+- 1 Dec: DXY about **104.7**, at its 52-week high (team outlook, 2 Dec).
+- 3 Dec: DXY **above 105** for the first time since March 2025, after strong US services data.
+- 4 Dec (before payrolls): DXY **105.28, a 21-month high**.
+- 4 Dec close: DXY **104.86** after the payrolls miss, but still a **sixth weekly gain in a row**, the longest run since December 2024.
+
+**Why the dollar was strong (the events before the week):**
+1. **The Fed was about to raise rates.** The Fed held at 3.75 to 4.00% on 28 October, but two members already voted for a hike. By late November markets priced a 0.25 point hike on 9 December at about 98 to 99% (CME FedWatch). Higher US rates make dollar deposits and bonds pay more, so money flows into dollars.
+2. **US inflation was still high.** September CPI 3.7%; October core PCE (the Fed's preferred measure) 3.3%, a three-year high. High inflation is why the Fed was hiking.
+3. **The US economy looked strong.** October payrolls were **+165,000 against 65,000 expected**, and unemployment fell to 4.1%. Strong data supports more hikes.
+4. **US yields were high.** US 2-year about 4.80 to 4.85%, 10-year above 5% (1 Dec): about 169 basis points above Germany at 2 years, and about 3 points above Japan.
+5. **Other central banks could not keep up.** The ECB and BoE hikes for 17 December were already priced; the RBA was expected to hold; the BoJ was at only 1.25%.
+
+**What that meant for the cards (remember: we can only buy, not short):**
+- **EUR, GBP, AUD: "Stay in USD".** The dollar's rate advantage was larger and still growing, so we expected these currencies to stay flat or weaken against the dollar. Since we could not short them, the way to express that view was to **keep our dollars**.
+- **JPY: "Buy JPY, small", against the dollar trend, for a specific reason.** The yen was weak because of the rate gap (carry), but above 160 Japan had already intervened (with the US in July). The bet was that Tokyo would defend that level. Small size, because the dollar trend works against it.
+- **CNH: "Buy CNH", against the dollar trend, for a local reason.** China manages its currency: the PBoC was letting the daily fixing drift stronger, and exporters convert dollars into yuan at year end. So the yuan could rise even while the dollar rose against others.
+
+**The one big risk to the strong-dollar view** was the US jobs report on Fri 4 Dec. Analysts said only a very weak number could dent the dollar (ING: the dollar already "embeds a fairly rich set of positives"). It came in at −6,000; the dollar fell for one day but still finished the week higher. That is the event the report analyses (section 5).
+
+Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (the dollar side; evidence rows E12 to E33), the daily forecasts of 3 to 6 Dec in `trading/daily/`. The broad dollar index (FRED series DTWEXBGS) was not downloaded in this session: if the report quotes it, take the figure from FRED and add an evidence-log row.
+
 ## 3. The views for each currency (and why)
 
 | Pair | Our view | Main reason in one line |
