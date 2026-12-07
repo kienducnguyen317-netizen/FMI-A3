@@ -205,9 +205,36 @@ For each trade: **what**, **why** (the macro reason from the card), **why then**
 - **Why outside the zone rules:** the chart had no buy zone (the bounce was too small to measure a pullback from; reward to risk below 1.5). So it was run as a **pre-registered test**, written in the decisions log before the order (17:20): does the dollar keep weakening after a surprise (**drift**) or give the move back (**reversal**)?
 - **Why EUR, not GBP or AUD:** EUR passed its condition clearly (+0.22%); GBP only by noise (1.29960 against 1.2988, +0.06%, fading; the UK half of its trigger unmet); AUD not at all (0.66009 against 0.668; waits for the RBA). EUR is also Corporation 5's home currency and the payrolls effect on EUR/USD is the report's event.
 - **Size:** EUR 50,000 against EUR 10,000 pre-registered (kn's choice at the order; recorded at 17:21).
-- **Risk plan:** stop if EUR/USD falls below 1.0834 (the second-day signal fails; about −USD 101); target 1.0872, the bottom of the resistance band (section 6); otherwise valued at the 12:00 Tue lock.
+- **Risk plan:** stop if EUR/USD falls below 1.0834 (the second-day signal fails; about −USD 101); target 1.0872, the bottom of the resistance band (explained below); otherwise valued at the 12:00 Tue lock.
 - **What happened:** the euro rose into the band; KN-010 sold at 1.08712: **+USD 85.00 before fees, +USD 65.00 after both, +0.84R.** Drift supported on day 2: **one observation, not proof.**
 - **Concept:** expectations and surprise (post-announcement drift against overshoot); a pre-registered test; support and resistance as a target.
+
+**How the 1.0872 target was found: support and resistance, step by step**
+
+**1. What the app looks for.** It scans the last 100 daily candles for **turning points**: a day whose low is the lowest of the 3 days before and the 3 days after (a dip that turned up), or whose high is the highest of that 7-day window (a peak that turned down).
+
+**2. Where the 1.0872 target came from.** One turning point was a **dip to about 1.0880 around 22 Nov 2026**: a long red candle whose lower wick reached the band, followed by green, higher candles (about 1.090 to 1.097 to 27 Nov). The price bounced off that low. Then from 30 Nov to 3 Dec it **broke below** and fell to about 1.080. (Date read from the app chart `data/screenshots/kn_20261207_2013_EURUSD_appchart.webp`; the exact day is in the app's data file, not in the zone report.)
+
+**3. The band.** Markets do not turn at one exact number, so the app puts a margin of one-eighth of a normal day's move (ATR 0.00639, so about 0.0008) on each side: 1.0880 ± 0.0008 = **1.0872 to 1.0888**. "(1)" in the zone report means one turning point: a weak level.
+
+**4. Why an old low is called "resistance".** The app labels any turning point **above today's price** as resistance. A level that held the price up in November (a **floor**) becomes a **ceiling** once the price breaks below it: buyers at about 1.088 in November are happy to sell at break-even when the price returns, and that selling stalls the rise. **Old floor becomes new ceiling.**
+
+**5. Why the target was its bottom edge, not 23.6% or 38.2%.** Going up from our entry, the price meets the levels in this order:
+```
+1.0985   Fibonacci 38.2%   (2.0 ATR away; +USD 654 on EUR 50,000)
+1.0915   Fibonacci 23.6%   (1.0 ATR away; +USD 306)
+1.0888 ┐
+1.0880 │  resistance band (the 22 Nov dip ± 1/8 ATR)
+1.0872 ┘ ← target: sell as the price enters the band (+USD 89)
+1.0854   entry (KN-009)
+```
+To reach 23.6% the euro had to break through the band first, against a downtrend, with about 18 hours left. The previous falling leg (1.17133 to 1.11203) also shows weak bounces: its bounce only just reached 23.6% (1.12602) and turned down. So the honest target was **just before the first wall**.
+
+**6. What happened.** The euro rose into the band (quote 1.08744) and KN-010 sold at **1.08712** (19:28 ICT): **+USD 85.00 before fees, +USD 65.00 after both, +0.84R.**
+
+**7. Its limit.** One turning point is weak evidence; two or more touches are stronger, and a band that sits on a Fibonacci line (**confluence**) is the strongest. Here they did not coincide, so we used the nearer one.
+
+**One line for the interview:** "The app found an old turning point at about 1.0880, a November low the euro had broken below, and drew a small band around it, 1.0872 to 1.0888. An old floor often becomes a new ceiling, and it was the first obstacle above our entry, so we set the target at its bottom edge, before the Fibonacci lines higher up."
 
 #### Decisions not to trade (also part of the strategy)
 - **CNH speculative, 4 Dec and 7 Dec: Wait for zone.** On 7 Dec the app said "Enter", but its price was stale and the live price was already at its stop; buying at 0.14953 gave only 1.24 to 1 (below the 1.5 minimum). The card's own stop (daily close below CNH/USD 0.14941) was kept, not widened, because the card was Weakened.
@@ -282,32 +309,7 @@ For each trade: **what**, **why** (the macro reason from the card), **why then**
 
 **One line for the interview:** "After a strong move in the direction our card expects, prices often pull back before continuing. Fibonacci 38.2 to 61.8% marks where that pullback usually pauses, so we buy there, with a stop just beyond 61.8% in case the trend has actually turned."
 
-### Support and resistance, step by step (worked on the EUR target, KN-009, 7 Dec)
-
-**1. What the app looks for.** It scans the last 100 daily candles for **turning points**: a day whose low is the lowest of the 3 days before and the 3 days after (a dip that turned up), or whose high is the highest of that 7-day window (a peak that turned down).
-
-**2. Where the 1.0872 target came from.** One turning point was a **dip to about 1.0880 around 22 Nov 2026**: a long red candle whose lower wick reached the band, followed by green, higher candles (about 1.090 to 1.097 to 27 Nov). The price bounced off that low. Then from 30 Nov to 3 Dec it **broke below** and fell to about 1.080. (Date read from the app chart `data/screenshots/kn_20261207_2013_EURUSD_appchart.webp`; the exact day is in the app's data file, not in the zone report.)
-
-**3. The band.** Markets do not turn at one exact number, so the app puts a margin of one-eighth of a normal day's move (ATR 0.00639, so about 0.0008) on each side: 1.0880 ± 0.0008 = **1.0872 to 1.0888**. "(1)" in the zone report means one turning point: a weak level.
-
-**4. Why an old low is called "resistance".** The app labels any turning point **above today's price** as resistance. A level that held the price up in November (a **floor**) becomes a **ceiling** once the price breaks below it: buyers at about 1.088 in November are happy to sell at break-even when the price returns, and that selling stalls the rise. **Old floor becomes new ceiling.**
-
-**5. Why the target was its bottom edge, not 23.6% or 38.2%.** Going up from our entry, the price meets the levels in this order:
-```
-1.0985   Fibonacci 38.2%   (2.0 ATR away; +USD 654 on EUR 50,000)
-1.0915   Fibonacci 23.6%   (1.0 ATR away; +USD 306)
-1.0888 ┐
-1.0880 │  resistance band (the 22 Nov dip ± 1/8 ATR)
-1.0872 ┘ ← target: sell as the price enters the band (+USD 89)
-1.0854   entry (KN-009)
-```
-To reach 23.6% the euro had to break through the band first, against a downtrend, with about 18 hours left. The previous falling leg (1.17133 to 1.11203) also shows weak bounces: its bounce only just reached 23.6% (1.12602) and turned down. So the honest target was **just before the first wall**.
-
-**6. What happened.** The euro rose into the band (quote 1.08744) and KN-010 sold at **1.08712** (19:28 ICT): **+USD 85.00 before fees, +USD 65.00 after both, +0.84R.**
-
-**7. Its limit.** One turning point is weak evidence; two or more touches are stronger, and a band that sits on a Fibonacci line (**confluence**) is the strongest. Here they did not coincide, so we used the nearer one.
-
-**One line for the interview:** "The app found an old turning point at about 1.0880, a November low the euro had broken below, and drew a small band around it, 1.0872 to 1.0888. An old floor often becomes a new ceiling, and it was the first obstacle above our entry, so we set the target at its bottom edge, before the Fibonacci lines higher up."
+**Support and resistance, worked example:** how the EUR target (1.0872) was found is explained with KN-009 and KN-010 in section 4.
 
 **Confluence:** a zone only counts when at least two tools agree (for example a Fibonacci level and an old support level).
 
