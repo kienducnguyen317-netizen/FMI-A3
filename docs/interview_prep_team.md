@@ -102,6 +102,59 @@ Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (the dollar side;
 
 ---
 
+## 4a. The reasoning behind each trade
+
+For each trade: **what**, **why** (the macro reason from the card), **why then** (timing), **how much and why that size**, **the risk plan**, **what happened** and **the concept it shows**. The member who placed it should be able to say all of this without notes. Results use Friday's close (4 Dec) unless stated; on-paper figures are derived from the StockTrak positions screen.
+
+### EUR reserve, first two tickets: KN-001 and KN-002 (kn, Wed 2 Dec 10:17 and 10:18, EUR 50,000 each at 1.08542 and 1.08527)
+- **Why:** Case 5 requires a reserve of at least USD 250,000 in EUR, the company's home currency. It is a required purchase (a hedge of a known need), so it happens whatever our view.
+- **Why then, and why only part:** the EUR card said the euro would **weaken** against the dollar (Fed hike priced, euro at its lowest since April 2025). When you expect a currency to get cheaper, you **spread** the purchase: the plan was five tickets to Monday 7 Dec, mostly after payrolls. The euro was already stretched downwards (RSI 27.9, below 30) and in a downtrend (EMA 20 below EMA 50).
+- **Departure:** kn bought **two** tickets before payrolls against a plan of **one**.
+- **What happened:** the euro kept falling: the later tickets (KN-006 to KN-008) were bought at about 1.0841, so these two cost about **USD 119 more** than if they had been bought at the later average (EUR 100,000 × about 0.0012). The view was right; buying early went against it.
+- **Note:** a buy-EUR zone was cited for them at first, but that zone report had no card behind it and was withdrawn the same day (kn's trade reviews, 2 Dec 19:55): required purchases do not need a zone.
+- **Concept:** hedging a known payment; timing a purchase when the forecast says the currency will weaken.
+
+### CNY supplier payment: NN-001 (nn, 2 Dec 16:45, CNH 500,000 at 0.15008) and KN-003 (kn, 2 Dec 19:25, CNH 500,000 at 0.15009)
+- **Why:** Case 5 requires CNY 1,000,000 for a Chinese supplier. StockTrak's yuan is CNH (offshore), so we bought CNH.
+- **Why early:** both members' CNY cards said the yuan would **strengthen** (PBoC letting the fixing drift lower, exporters converting dollars at year end, reserve ratio raised to 6% to slow, not reverse, gains). If the yuan is expected to rise, waiting makes the payment **dearer**, so buying early fixes the USD cost. Waiting would have been a bet against our own card.
+- **Size:** the fewest tickets the limits allow: 2 × CNH 500,000 (the maximum per ticket), so only USD 20 in fees. The two fills were one pip apart. Total USD 150,082.
+- **Check before KN-003:** kn rechecked the card at 19:17 to 19:35 (no trigger hit) and compared prices on one source only (StockTrak quotes CNH about 0.25 to 0.3% stronger than TradingView's indicative feed).
+- **What happened:** the yuan drifted slightly weaker by Friday (CNH/USD 0.149941): about **−USD 141** on paper. The view was early, not wrong: the PBoC braked the yuan on 7 Dec (weaker fixing).
+- **Concept:** hedging with a forecast (buy early when you expect appreciation); managed float (the PBoC fixing).
+
+### JPY lease payments: TT-001 to TT-004 (tt, 2 Dec 18:46 to 18:49, JPY 15m + 15m + 15m + 5m at USD/JPY about 161.3 to 161.4)
+- **Why:** Case 5 requires JPY 50,000,000 for lease payments in Japan.
+- **Why early:** the team outlook said the yen would **strengthen** from here: USD/JPY above 160 is where Japan intervened before (jointly with the US in July 2026), so the downside for the yen looked capped and a sharp yen rally was possible. Buying early fixes the cost before any intervention.
+- **Size:** the fewest tickets: three of JPY 15,000,000 (the maximum) and one of 5,000,000 (the minimum) to make exactly 50,000,000. Total USD 309,849.75.
+- **Timing check:** placed before the US ADP release at 20:15 (no entry within 30 minutes of a release). The zone report was not needed for a required purchase.
+- **What happened:** the yen was a little stronger by Friday (JPY/USD 0.0062218 against an average cost of 0.0061970): about **+USD 1,240** on paper (derived).
+- **Concept:** hedging; central bank intervention; the asymmetric payoff (limited downside above 160, large upside if Tokyo acts).
+
+### Speculative yen: KN-004 (kn, Thu 3 Dec 09:24, buy JPY 7,500,000 at JPY/USD 0.0062181, USD 46,635.68)
+- **Why:** the same yen view as above, as a speculative bet: Japan's finance minister and the US Treasury Secretary were due to talk about the yen that night (21:00), and the market had not priced an intervention.
+- **Why outside the zone rule:** the chart tool's buy zone had already failed (price past its stop, an old leg, trend against the card). A pullback zone cannot time an intervention, so kn chose an **event entry** and recorded the exception in the decisions log (3 Dec).
+- **Size:** **half size** (JPY 7,500,000; the per-ticket range is 5 to 15 million), because carry (US rates about 3 points above Japan's) works against holding yen.
+- **Risk plan:** stop on a **daily close at USD/JPY 162** (the card's "wrong if" level; order total USD 46,296.30, about USD 339 at risk); move the stop to entry at +1R (USD 46,972.50); target JPY/USD 0.0063 (USD 47,250, about USD 614): reward to risk 1.8.
+- **What happened:** the call was words only, no intervention. USD/JPY eased from about 161.5 to 160.4, then payrolls barely moved it. The trade sat between +0.08R and +0.38R; held through the call and over the weekend under a written rule (hold if the order total stays above about USD 46,466).
+- **Concept:** expectations and surprise (an unpriced event); carry against intervention risk; R multiples and stops on a daily close.
+
+### PN-001 and its exit KN-005 (pn bought, kn sold)
+- **PN-001 (pn, 3 Dec 07:42, buy EUR 50,000 at 1.08376):** bought **on intuition, without a card** (confirmed by pn). The zone report behind it was run with the app set to "EUR stronger", which no card said; the team's EUR card said Stay in USD.
+- **KN-005 (kn, 3 Dec 20:54, sell EUR 50,000 at 1.08138):** the card rule says a speculative position against the card is closed. kn considered and rejected three alternatives: hold to the stop (keeps a trade the strategy does not support), re-tag it as part of the reserve (would rewrite the record) and sell a reserve ticket instead (never sell a required purchase). Sold one ticket at market.
+- **Result:** loss USD 119, **USD 139 with both fees**.
+- **Concept:** discipline and the card rule; a chart zone sets the price, never the direction.
+
+### EUR reserve, last three tickets: KN-006 to KN-008 (kn, Fri 4 Dec 20:49 to 20:51, EUR 50,000 each at about 1.0841)
+- **Why:** to complete the reserve (USD 141,465.50 still needed) after payrolls, as planned.
+- **Why then:** payrolls came in at −6,000 against +90,000 and the euro jumped to 1.0843; kn judged the dollar was falling and bought all three before the euro got dearer, 15 minutes after the release (after spreads settled).
+- **Departure:** the plan said 2 that night and the last on Monday for an in-line or mixed result (and EUR 35,000, not 50,000, for the last ticket). See lesson 3 in section 8.
+- **What happened:** the euro gave back the spike: about **−USD 204** at Friday's close and −USD 301.50 at Monday's open on these three tickets. Reserve completed at USD 271,151 (USD 21,151 above the minimum).
+- **Concept:** expectations and surprise (first moves overshoot); following a written plan under time pressure.
+
+### Decisions not to trade (also part of the strategy)
+- **CNH speculative, 4 Dec and 7 Dec: Wait for zone.** On 7 Dec the app said "Enter", but its price was stale and the live price was already at its stop; buying at 0.14953 gave only 1.24 to 1 (below the 1.5 minimum). The card's own stop (daily close below CNH/USD 0.14941) was kept, not widened, because the card was Weakened.
+- **EUR, GBP, AUD: no buys.** The cards said Stay in USD, and we cannot short. After payrolls, kn set a written condition for changing the EUR view (a second day of dollar weakness) instead of reacting to one day.
+
 ## 5. The events, explained simply
 
 ### The big one: US payrolls (Fri 4 Dec, 20:30 ICT)
