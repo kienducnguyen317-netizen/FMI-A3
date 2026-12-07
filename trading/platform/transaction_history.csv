@@ -14,3 +14,4 @@ trade_date_ny,type,security_type,symbol,qty,price_paid,commission,amount,source
 12/04/2026 08:50,Market - Buy,Cash Spots,EUR/USD,50000,1.08418,-10,-54209.00,data/screenshots/kn_20261204_2051_StockTrak_transactionhistory.webp
 12/04/2026 08:51,Market - Buy,Cash Spots,EUR/USD,50000,1.08404,-10,-54202.00,data/screenshots/kn_20261204_2051_StockTrak_transactionhistory.webp
 12/07/2026 05:21,Market - Buy,Cash Spots,EUR/USD,50000,1.08542,-10,-54271.00,data/screenshots/kn_20261207_1721_StockTrak_transactionhistory.png (amount derived: qty x price)
+12/07/2026 07:28,Market - Sell,Cash Spots,EUR/USD,50000,1.08712,-10,54356.00,data/screenshots/kn_20261207_1928_StockTrak_transactionhistory.jpg (cropped; side and symbol confirmed by kn)
