@@ -241,6 +241,37 @@ For each trade: **what**, **why** (the macro reason from the card), **why then**
 | **Reward to risk** | Possible gain divided by possible loss to the stop | At least 1.5 to 1, or no trade |
 | **R multiple** | Profit measured in units of the risk taken (1R = distance from entry to stop) | At +1R move the stop to entry (the trade can no longer lose); take profit at target |
 
+### Fibonacci retracement, step by step (worked on our CNH chart, 7 Dec)
+
+**1. The leg.** On TradingView the yuan rose from a **low of 0.14835 (28 Sep)** to a **high of 0.15016 (2 Nov)**: a rise of 0.00181 (about 1.2%). That rise is the "leg".
+
+**2. The idea.** After a strong move, prices rarely go straight on: some traders take profit, so the price **pulls back** part of the way and then often **bounces** and continues. Fibonacci measures how far it has pulled back, as a share of the leg (each level = high − share × leg; for 50%: 0.15016 − 0.5 × 0.00181 = 0.14925).
+
+| Level | Price on the CNH chart | Meaning |
+|---|---|---|
+| 0% | 0.15016 | the high |
+| 23.6% | 0.14973 | shallow pullback; the trend is still strong |
+| **38.2%** | **0.14947** | **start of the buy zone** |
+| **50%** | **0.14925** | middle of the zone |
+| **61.8%** | **0.14904** | **last line of the zone** |
+| 78.6% | 0.14874 | deep; the trend is in doubt |
+| 100% | 0.14835 | the rise is fully undone: the view was wrong |
+
+**3. Why 38.2 to 61.8% is the buy zone.** If the card says the currency should rise, this band is the cheapest place to buy while the uptrend is still alive. Shallower, and we pay near the high; deeper, and the trend may be breaking. It is not magic: many traders watch the same lines, so orders bunch there, which is why the price often pauses at them. It works better when another tool agrees (support, an EMA): **confluence**.
+
+**4. It worked once on this chart.** About 1 Dec the long red candle fell to about **0.1490, right on the 61.8% line (0.14904)**, and bounced back to about 0.1500.
+
+**5. Three rules that go with it.**
+- **Only in the card's direction.** After a strong **rise** in a currency the card expects to keep rising, the pullback zone is a **buy zone**. After a strong **drop**, the same levels are where a bounce back up tends to stall: **resistance**, so they are **targets or exits**, not a buy zone. Example: on the JPY/USD chart (7 Dec) the leg ran down from 0.006404 (23 Oct) to 0.006195 (2 Dec), so its 23.6%, 38.2% and 50% lines (0.006244, 0.006275, 0.006299) were targets for KN-004, not places to buy more. Since we can only buy, we use the zone only after a rise in the currency the card likes.
+- **"Might", not "will".** The zone is where a bounce is more likely, not certain; sometimes the price slices straight through. So every buy has a **stop beyond 61.8%** (0.5 ATR further, on a daily close): if it closes there, the rise has turned into a fall and we exit with a small, planned loss.
+- **Wait for the price to come to the zone.** Buy when the price is *in* the zone (ideally as it starts to turn up), not while it is still above it hoping it gets there. At 16:00 on 7 Dec CNH was 0.14960 on TradingView, between 23.6% and 38.2%: still "wait".
+
+**6. Targets.** First the old high (0.15016), then the **extensions above the high**: 127.2% ≈ 0.15065 and 161.8% ≈ 0.15128 (high + share × leg above the start). Trap: TradingView's retracement tool drew a "1.618" line at 0.14723, *below* the start of the leg. That is a downside projection, not our target.
+
+**7. Its limit.** Fibonacci cannot tell you which way the currency will go; it only shows where a pullback tends to pause. That is why the card sets the direction and the chart only sets the price.
+
+**One line for the interview:** "After a strong move in the direction our card expects, prices often pull back before continuing. Fibonacci 38.2 to 61.8% marks where that pullback usually pauses, so we buy there, with a stop just beyond 61.8% in case the trend has actually turned."
+
 **Confluence:** a zone only counts when at least two tools agree (for example a Fibonacci level and an old support level).
 
 **Never chase:** if the price is already past the zone, buying there makes the reward to risk too small. Example (7 Dec, CNH): buying at 0.14953 gave 1.24 to 1 (fails); waiting for 0.14945 gave about 2 to 1.
