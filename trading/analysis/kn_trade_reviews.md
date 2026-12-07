@@ -121,3 +121,10 @@ _Correction (10:31): the entry above was written at 10:30 ICT, not 09:45, and th
 - **Card first:** the CNH view is Weakened today (`07122026_daily_forecast.md`) and is invalidated if CNH trades above 6.70 (CNH/USD 0.14925), so the stop goes just beyond that line (0.14920), not at 4 Dec's 0.14889. One ticket only.
 - **Plan (CNH/USD):** zone 0.14936 to 0.14947 (overlap of the long-leg 38.2% at 0.14946 and the short-leg 50% and 61.8% at 0.14947 and 0.14936); buy CNH 200,000 at 0.14945 or lower (prefer 0.14939); stop 0.14920; target 1 0.14994, target 2 0.15015. Reward to risk 1.96 at 0.14945 and 2.89 at 0.14939, against 1.24 if bought at 0.14953 (fails 1.5). At the stop about USD −50 plus USD 20 fees; at target 1 about USD +98.
 - **For the report:** an example of the zone tool overridden by the card (macro trigger sets the stop) and by a stale price; tests the zones as an execution and risk tool.
+
+## 2026-12-07 17:30: KN-009 entry record (EUR test trade)
+
+**Entry confirmed.** kn read the Transaction History amount column: **−54,271.00** for KN-009 (12/07/2026 05:21 New York = 17:21 ICT; Market - Buy EUR/USD 50,000 at 1.08542; commission −10). This confirms the USD value logged in `trading/trade-log/kn.csv` and `trading/platform/transaction_history.csv` as derived (50,000 × 1.08542 = 54,271.00): the value now stands as VERIFIED (kn, 7 Dec 17:30).
+
+- **Plan:** pre-registered test (decisions log 7 Dec 17:20 and 17:21): post-payrolls drift against reversal. Sell below 1.0834 (signal fails; about −USD 101) or at 1.0872 (resistance; about +USD 89); otherwise valued at the 12:00 Tue lock. Size EUR 50,000 against EUR 10,000 pre-registered (author's choice at order).
+- **Platform note:** a second note was added because the first (pasted at entry) did not state the size change or why EUR was chosen over GBP and AUD; the latest note stands.
