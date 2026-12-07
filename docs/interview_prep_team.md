@@ -358,6 +358,10 @@ To reach 23.6% the euro had to break through the band first, against a downtrend
    - **Next time:** mark old floors and ceilings before entering, and set targets at the first one in the way.
    - **Why the experiment mattered:** it was written down before the trade, so even one trade taught something about the method, not only about the result.
    - **For the report (criterion 3, third person):** "The pre-registered EUR test showed that a broken support level acted as resistance: the trade reached its target at the lower edge of the November low's band and was closed there."
+8. **Limitation: one week, so each case happened once.** Trading ran for five sessions (2 to 8 Dec), so every kind of decision was tried about once: one event entry (KN-004), one card-rule exit (PN-001 and KN-005), one post-event test (KN-009 and KN-010), one major US release (payrolls), one resistance target. A single result cannot separate a good method from luck: KN-009 reaching its target supports the drift idea and the floor-to-ceiling lesson, but it would need many repeats to show they work.
+   - **How to say it:** "Our results are single observations. They illustrate the method; they do not prove it."
+   - **What would fix it:** a longer window with the same rules repeated; or testing the zone and resistance rules on past data (the app can run on 100 days of FRED or Alpha Vantage prices) to see how often a band like 1.0872 to 1.0888 actually stopped a bounce.
+   - **For the report (criterion 3, third person):** "The five-session window allowed each type of decision to occur only once, so the outcomes illustrate the strategy rather than test it statistically; a longer period or a historical test of the zone rules would be needed to separate method from chance."
 
 ---
 
