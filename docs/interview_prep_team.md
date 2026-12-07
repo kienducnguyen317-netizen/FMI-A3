@@ -352,6 +352,12 @@ To reach 23.6% the euro had to break through the band first, against a downtrend
 4. **Theory has limits over a week.** Payrolls moved the euro, not the yen: the rate gap still dominated. PPP explains nothing at this horizon.
 5. **Activity against cost.** With buy-only rules, USD 10 fees, deal minimums and three of five cards at "stay in USD", forcing more trades would have cost money. (Optional point for the report.)
 6. **Tools can be wrong.** The zone app said "Enter" on 7 Dec with a stale price; checking the live chart avoided a bad entry.
+7. **An old floor becomes a new ceiling (from the EUR test, KN-009 and KN-010).** The target came from the app's resistance band at 1.0872 to 1.0888: a November low (about 22 Nov) that the euro broke below in early December. On 7 Dec the euro rose back into it and stalled. Asking why the target sat there showed how support turns into resistance: traders who bought at the old floor sell at break-even when the price returns, and that selling stalls the rise.
+   - **Evidence:** KN-010 sold at 1.08712 as the price entered the band (quote 1.08744): +USD 85.00 before fees, +USD 65.00 after both; app chart `data/screenshots/kn_20261207_2013_EURUSD_appchart.webp`; walkthrough in section 4 (KN-009 and KN-010).
+   - **Limit:** one touch is weak evidence, and one trade is one observation.
+   - **Next time:** mark old floors and ceilings before entering, and set targets at the first one in the way.
+   - **Why the experiment mattered:** it was written down before the trade, so even one trade taught something about the method, not only about the result.
+   - **For the report (criterion 3, third person):** "The pre-registered EUR test showed that a broken support level acted as resistance: the trade reached its target at the lower edge of the November low's band and was closed there."
 
 ---
 
