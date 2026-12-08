@@ -1,0 +1,11 @@
+KEY: CAZORZI20
+Citation: Ca' Zorzi, M. and Rubaszek, M. (2020) 'Exchange rate forecasting on a napkin', Journal of International Money and Finance, 104, article 102168. Journal version, 13 pp.
+File: priority_B/1-s2.0-S026156061830192X-main (1).pdf. Access: retrieved by the author (RMIT Library).
+Extract written 8 Dec 2026 by Claude Code from the full text the author uploaded (pdftotext). Findings paraphrased unless quoted; quotations copied exactly. Rank: peer-reviewed journal (rank 1).
+
+Data: monthly end-of-period nominal rates against the USD and CPI, 1975:1 to 2017:5, for AUD, CAD, JPY, NZD, CHF, GBP, EUR, KRW, NOK, SEK (IMF-IFS, BIS).
+Finding (abstract, quoted): real exchange rates "are mean-reverting, as implied by the Purchasing Power Parity model"; "the adjustment takes place via nominal exchange rates"; a simple calibrated model can "generate nominal exchange rate forecasts that outperform the random walk".
+Horizon: in their calibrated model only "one tenth of the required real exchange rate adjustment is achieved by the nominal exchange rate in the first 6 months, one fifth in one year, just over a third in two years and exactly half in 3 years". The literature table states that "short-horizon ER changes are dominated by noise, there is long-run ER predictability".
+Paper's stance: "the consensus view still says that exchange rates are not forecastable" (since Meese and Rogoff 1983); the paper argues that view is misleading at medium horizons.
+Use in the report (S1.Q2): PPP-based forecasts beat a random walk only over months to years; over a five-session window the predicted PPP adjustment is a tiny fraction, so a one-week directional view rests on other drivers (policy expectations), not PPP.
+Limits: monthly data; flexible-rate advanced economies only (no CNY); ends 2017.

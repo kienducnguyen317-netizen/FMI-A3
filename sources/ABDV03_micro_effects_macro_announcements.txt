@@ -1,0 +1,9 @@
+KEY: ABDV03
+Citation: Andersen, T.G., Bollerslev, T., Diebold, F.X. and Vega, C. (2003) 'Micro effects of macro announcements: real-time price discovery in foreign exchange', American Economic Review, 93(1), pp. 38-62. Journal version (JSTOR).
+File: priority_B/Andersen-MicroEffectsMacro-2003.pdf. Access: retrieved by the author. Age: base-knowledge exception (foundational announcement-effect study).
+Extract written 8 Dec 2026 by Claude Code from the full text the author uploaded (pdftotext). Findings paraphrased unless quoted; quotations copied exactly. Rank: peer-reviewed journal (rank 1).
+
+Data: five-minute USD spot quotations (Reuters via Olsen and Associates), 3 January 1992 to 30 December 1998 (2,189 days); MMS survey medians as expectations; 41 US and German announcements including nonfarm payrolls (BLS, 8:30 a.m.).
+Findings (abstract, quoted): "announcement surprises produce conditional mean jumps; hence high-frequency exchange-rate dynamics are linked to fundamentals"; "the market reacts to news in an asymmetric fashion: bad news has greater impact than good news". The text adds that conditional mean adjustments "occur quickly, effectively amounting to 'jumps'", while volatility adjusts more slowly.
+Use in the report (S2.Q4, lesson 2): the dollar's quick fall against the euro after 20:30 ICT fits the jump pattern; a weak payrolls print is "bad news", which this study finds moves rates more than good news.
+Limits: pre-euro (DM/USD, JPY/USD and others), 1990s data; surprise measured on headlines only; age exception.

@@ -1,0 +1,10 @@
+KEY: JWY22
+Citation: Jermann, U.J., Wei, B. and Yue, V.Z. (2022) 'The two-pillar policy for the RMB', Journal of Finance, 77(6), pp. 3093-3140. Journal version (JSTOR).
+File: priority_B/JERMANN-TwoPillarPolicyRMB-2022 (1).pdf. Access: retrieved by the author.
+Extract written 8 Dec 2026 by Claude Code from the full text the author uploaded (pdftotext). Findings paraphrased unless quoted; quotations copied exactly. Rank: peer-reviewed journal (rank 1).
+
+Finding (abstract, quoted): "a two-pillar policy is in place, aiming to balance exchange rate flexibility and RMB index stability via market and basket pillars. We further extend and validate the formulation that incorporates the so-called countercyclical factor."
+Pillars: the market pillar is "the closing rates of the previous business day"; the basket pillar aims "to maintain the overall stability of the RMB to the currency basket". Baseline regression of the daily change in the central parity on the two pillars, 11 December 2015 to 31 December 2020: coefficients about 0.44 to 0.47 on each pillar (CFETS basket), adjusted R2 0.77.
+Countercyclical factor: introduced in May 2017 "to dampen depreciation pressure and stabilize the currency"; it shifts weight from the market pillar toward the basket pillar, with a coefficient "set by a group of quoting banks and unknown to the public". Adding the offshore (CNH) rate "has little additional explanatory power beyond the two pillars".
+Use in the report (S1.Q3): explains why the fixing can sit far from a market-based estimate: the PBoC's formula damps the market pillar, so the gap of 400 to 500 pips to model estimates in the window is the managed part of the rate. The paper documents the factor against depreciation; the report's case (damping appreciation in December 2026) is the same mechanism in the other direction, an inference to state as such.
+Limits: sample ends 2020; the factor's coefficient is unobserved.

@@ -116,6 +116,9 @@ Download these first; Claude reads them and reports which B items are worth retr
 
 ## Already retrieved
 
+**8 Dec 2026, Priority B (journal versions, read in full):** B1, B2, B7, B8, B9, B13; B3 via its accepted manuscript C3 (published 2026, REStat 108(5), pp. 1332-1348). Extracts and index in `sources/`.
+
+
 Official pages read in run 2 as stored or live copies (open the original before citing; save a PDF or screenshot beside the extract): BLS Employment Situation November 2026 (web version); FRED DTWEXBGS to 27 November; ECB Lagarde ECON hearing 30 November; Reuters FX wrap 4 December (via Kitco); Pound Sterling Live 4 December. Located but read only as search extracts: FOMC statements of 16 September and 28 October; MoF Q3 2026 intervention table and 3 August statement; MoF note of the 3 December call; ISM Services November; PBoC 2014 band announcement.
 
 ## Replaced or unreachable

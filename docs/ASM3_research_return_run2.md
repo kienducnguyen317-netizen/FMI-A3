@@ -519,3 +519,30 @@ Each item: do not replace with the open working-paper version for a cited claim 
 | The release cooled 2027 hike expectations "slightly" (Reuters) | CME-FW, Jan and Mar 2027 tabs (E47) | **Confirmed, and small:** expected rate −1 bp (Jan) and −1.5 bp (Mar) from 1 to 7 Dec, by trimming the hawkish tail; the window's large repricing (+20 to +28 bp) came from 6 Nov to 1 Dec. Implication for the report: the surprise moved the priced path only a little, which matches the small EUR move (about +0.4%) and the flat yen; the 2-year yield fell more (−7 bp) than the front-end futures path |
 
 Still open after this pass: A4 found as a CSV (done), A7 done; consensus figures remain press-sourced (rank 4, labelled); all journal findings remain ABSTRACT ONLY until Priority C is read.
+
+---
+
+## Verification pass, Priority B (8 December 2026, Claude Code, full text of the author's uploads in `sources/priority_B/` and `sources/C3_STAV24_accepted.pdf`)
+
+The "ABSTRACT ONLY" flag is lifted for these seven papers. Extracts are in `sources/` (keys below).
+
+| Key | Abstract-based claim in this return | Full-text result |
+|---|---|---|
+| CAZORZI20 | PPP beats the random walk only at longer horizons | **Confirmed.** Monthly 1975-2017, includes EUR and JPY; calibrated PPP model beats the random walk; only a tenth of the adjustment in six months, a fifth in a year. Article number 102168 confirmed |
+| EICHEN21 | Predictability only beyond two years, regime-dependent | **Confirmed.** Beats the random walk at horizons above two years; results "distinct from" the short-horizon literature (up to one year); under China's quasi-fixed regime the real rate adjusts through inflation, not the nominal rate |
+| ABDV03 | Quick jumps; bad news larger than good | **Confirmed.** Five-minute data 1992-98; payrolls among the announcements; age exception stands |
+| GKW20 | Non-headline content moves prices; check FX coverage | **Confirmed for yields only. The paper has no exchange-rate results.** Full title: "Missing events in event studies: identifying the effects of partially measured news surprises" |
+| JWY22 | Fixing rule and counter-cyclical factor | **Confirmed.** Two pillars (previous close and basket), 2015-2020, adjusted R2 0.77; counter-cyclical factor from May 2017 against depreciation; CNH adds little beyond the pillars |
+| ADAM17 | Timing a hedge is speculation with little evidence of value | **Confirmed, with nuance:** no link between selective hedging and an information advantage; it is more common in financially constrained firms (asset substitution). Gold miners, not FX |
+| STAV26 (was STAV24) | Drift via response to past news | **Confirmed. Citation corrected:** published 2026, Review of Economics and Statistics 108(5), pp. 1332-1348. News explains 65% of quarterly FX variation (91% in US recessions; 73% for EUR/USD); 2001-2020, nine currencies including EUR and JPY |
+
+**Shortlist for the counted text (plan section 6 allows at most five research sources):**
+1. STAV26: S2.Q4, why the euro moved and kept moving (lesson 2); also qualifies the random-walk critique.
+2. CAZORZI20: S1.Q2, a five-session forecast cannot rest on PPP or rate models.
+3. JWY22: S1.Q3, the fixing as a managed brake (CNH bought early, not speculated).
+4. ADAM17: S1.Q5, early buying of a known payment is a market view inside a hedge.
+5. GKW20: lesson 1, a release is multidimensional, so a plan keyed to the headline failed (stated as an inference for FX).
+Reserve: ABDV03 (speed and sign of the reaction; age exception), EICHEN21 (horizon above two years; China regime).
+
+**Priority C:** with the five above in hand, C downloads are now optional. Still worth having: C7 (Norges Bank 2026, current EUR/USD news evidence) if lesson 2 needs a recent FX-specific source.
+

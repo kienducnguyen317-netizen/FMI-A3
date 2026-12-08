@@ -1,0 +1,9 @@
+KEY: STAV26 (was STAV24 in research return run 2)
+Citation: Stavrakeva, V. and Tang, J. (2026) 'A fundamental connection: exchange rates and macroeconomic expectations', Review of Economics and Statistics, 108(5), pp. 1332-1348. doi:10.1162/rest_a_01520. Details from the LBS Research Online cover page.
+File: C3_STAV24_accepted.pdf (authors' accepted manuscript, 72 pp.). Access: open; journal version not retrievable (decisions log 8 Dec). Page numbers in this file are not the journal's: do not quote page numbers.
+Extract written 8 Dec 2026 by Claude Code from the full text the author uploaded (pdftotext). Findings paraphrased unless quoted; quotations copied exactly. Rank: peer-reviewed journal (rank 1).
+
+Findings (abstract, quoted): "macroeconomic news can explain most variation in exchange rates at monthly and quarterly frequencies, accounting for up to 91 percent of the quarterly exchange rate variation during US recessions and 65 percent over all periods. The main driver of the reconnect is exchange rates responding to past news—a result inconsistent with the theory of uncovered interest rate parity under full information rational expectations (UIP-FIRE)." News explains "73 percent of the EUR/USD quarterly exchange rate change variation".
+Data: 2001-2020; nine currencies against the USD (CHF, JPY, EUR, GBP, CAD, AUD, NZD, NOK, SEK); surprises = actual release minus the median survey forecast.
+Use in the report (S2.Q4, S1.Q2): exchange rates are connected to macro news, and part of the response comes later (to past news), so a release can keep moving a currency for days, consistent with the euro's second weak-dollar day on 7 Dec. This qualifies the random-walk critique: rates respond to news, but the news cannot be forecast.
+Limits: monthly and quarterly, not intraday; no CNY.

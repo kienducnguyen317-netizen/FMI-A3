@@ -1,0 +1,10 @@
+KEY: ADAM17
+Citation: Adam, T.R., Fernando, C.S. and Salas, J.M. (2017) 'Why do firms engage in selective hedging? Evidence from the gold mining industry', Journal of Banking and Finance, 77, pp. 269-282. Journal version (available online 10 June 2015).
+File: priority_B/1-s2.0-S0378426615001338-main.pdf. Access: retrieved by the author.
+Extract written 8 Dec 2026 by Claude Code from the full text the author uploaded (pdftotext). Findings paraphrased unless quoted; quotations copied exactly. Rank: peer-reviewed journal (rank 1).
+
+Definition (quoted): selective hedging is "the widespread practice of managers speculating by incorporating their market views into firms' hedging programs".
+Findings (abstract, quoted): "we find no evidence that selective hedging is more prevalent among firms that are believed to possess an information advantage. In contrast, we find strong evidence that selective hedging is more prevalent among financially constrained firms, suggesting that this practice is driven by asset substitution motives." Conclusion: smaller firms speculate more, "the opposite of what we would expect" if they had an information advantage. Tested against Stulz's (1996) two conditions for value creation: private information and financial strength.
+Sample: ten years of North American gold mining firms.
+Use in the report (S1.Q5, primary task): choosing when to buy the yen and yuan was selective hedging, i.e. a market view inside a hedge; the evidence says firms rarely hold the information edge that would justify it. The team's early purchases followed its forecasts, so they were partly speculation and are judged as such.
+Limits: commodity (gold) hedging, not FX; North America.

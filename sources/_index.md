@@ -34,3 +34,16 @@ See `docs/ASM3_research_return.md`, "Verification pass 1", for the claims these 
 | PBOC-2014 | `PBOC-2014_notice_interbank_prices_band.txt` | PBC notice, 14 Jul 2014 (2% band, fixing method) | A | March 2014 widening announcement not held |
 | CME-FW | `CME-FW_fedwatch_dec2026_meeting_2026-12-08.txt` | CME FedWatch, 9 Dec 2026 meeting, as of 8 Dec 05:40 CT (now, 1 day, 1 week, 1 month) | A (market data) | 2027 meetings not captured |
 | PBOC-2015 | `PBOC-2015_central_parity_announcement.txt` | PBC announcement, 11 Aug 2015 | A | No counter-cyclical factor |
+
+## Run 2, Priority B (journal versions; uploaded by the author 8 Dec 2026; originals in `priority_B/`, read in full)
+
+| Key | File | Source | Rank | Gaps |
+|---|---|---|---|---|
+| CAZORZI20 | `CAZORZI20_exchange_rate_forecasting_napkin.txt` | Ca' Zorzi and Rubaszek (2020), JIMF 104 | 1 | Monthly data to 2017; no CNY |
+| EICHEN21 | `EICHEN21_monetary_policy_predictability.txt` | Eichenbaum, Johannsen and Rebelo (2021), REStud 88(1) | 1 | Horizons above two years only |
+| ABDV03 | `ABDV03_micro_effects_macro_announcements.txt` | Andersen et al. (2003), AER 93(1) | 1 | 1992-98; age exception |
+| GKW20 | `GKW20_missing_events_event_studies.txt` | Gürkaynak, Kısacıkoğlu and Wright (2020), AER 110(12) | 1 | Yields only, no FX |
+| JWY22 | `JWY22_two_pillar_policy_rmb.txt` | Jermann, Wei and Yue (2022), JF 77(6) | 1 | Sample to 2020 |
+| ADAM17 | `ADAM17_selective_hedging_gold_mining.txt` | Adam, Fernando and Salas (2017), JBF 77 | 1 | Gold, not FX |
+| STAV26 | `STAV26_fundamental_connection_exchange_rates.txt` | Stavrakeva and Tang (2026), REStat 108(5) (accepted manuscript) | 1 | No journal page numbers |
+

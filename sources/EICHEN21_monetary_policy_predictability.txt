@@ -1,0 +1,10 @@
+KEY: EICHEN21
+Citation: Eichenbaum, M.S., Johannsen, B.K. and Rebelo, S.T. (2021) 'Monetary policy and the predictability of nominal exchange rates', Review of Economic Studies, 88(1), pp. 192-228. Journal version (JSTOR), advance access 11 May 2020.
+File: priority_B/EICHENBAUM-MonetaryPolicyPredictability-2021.pdf. Access: retrieved by the author.
+Extract written 8 Dec 2026 by Claude Code from the full text the author uploaded (pdftotext). Findings paraphrased unless quoted; quotations copied exactly. Rank: peer-reviewed journal (rank 1).
+
+Finding (quoted): "the current RER is highly negatively correlated with future changes in the NER at horizons greater than two years. This correlation is stronger the longer the horizon." Pooled forecasts "outperform the random-walk model at all horizons greater than two years"; at four and six years by 24% and 50%.
+Scope (quoted): the results "pertain to medium and long horizons and are distinct from the voluminous literature started by Meese and Rogoff (1983) on the out-of-sample predictability of the NER at short horizons (up to one year)".
+Regime dependence: for China ("quasi-fixed exchange rate regime versus the U.S. dollar"), Hong Kong and euro-area members, the real exchange rate adjusts "overwhelmingly through predictable inflation differentials", not through the nominal rate. Key shocks in their model: foreign demand for dollar-denominated bonds.
+Sample: inflation-targeting benchmark countries, quarterly, from 1982:Q4 for Germany; data from 2008:Q4 excluded.
+Use in the report (S1.Q2, S1.Q3): exchange-rate predictability from fundamentals appears only beyond two years and depends on the monetary regime; for the managed yuan the nominal rate is not the adjustment channel, which supports treating the PBoC fixing, not a model, as the driver of CNH over the window.
