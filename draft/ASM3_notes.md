@@ -104,3 +104,7 @@ Author chose option A: a member supplies a TradingView screenshot of EUR/USD and
 ## v8: Figure 2.1 and the release-window corrections (8 December 2026)
 
 Snapshot `draft/ASM3_draft_v8.md`. Figure 2.1 built from kn's 15-minute TradingView screenshots (`output/tools/figures/fig2_1_payrolls_15m.png`; live-price tags from 8 Dec masked; axis in UTC, caption says so). The bars overturned two claims: (1) the yen did not "fail to strengthen": JPY/USD rose about 0.3% in the release bar and kept most of it (USD/JPY about 161.1 before, not 160.4); (2) the team did not buy "near the evening's high": the spike to about 1.0860 had partly reversed when KN-006 to KN-008 filled at about 1.0841, near the top of the later range. Rewritten: 2.2 (prices, explanation, interlinkage), 2.3 (KN-006 to KN-008, KN-004 now moved from about −76 to +30), lesson 2, Conclusion, 1.5, 1.3 carry (the theory worked on the release day). Added ICE and UTC to the abbreviations. Evidence row E59; E50 annotated. The open check from v7 is closed. Counted words 6,347.
+
+## v9: refine cycle 3 (8 December 2026)
+
+Snapshot `draft/ASM3_draft_v9.md`. Record `ASM3_refine_c3_stage2.md` (outcomes plus the polish notes for the trim run). Event finding restated in the ES, lesson 2 and the Conclusion; waiting rule credited (USD 284, E60); KN-004 upside sized (USD 614, E60); lessons added to the ES; price sources named in 2.2. Counted words 6,497 (ES 512). Author: polishing is deferred to the trim; the Word build is done only at the end.

@@ -38,3 +38,4 @@ Every draft and every refine step is saved here, so each change can be traced, c
 | v7 | 8 Dec 2026 | v6 plus the speed of the FX reaction merged into lessons 1 and 2 (author's lesson, reframed) | 6,082 (ES excluded) | n/a |
 | v8 | 8 Dec 2026 | v7 plus Figure 2.1 (15-minute bars) and corrections: the yen rose at the release; the team bought after the euro's spike | 6,347 (ES excluded) | n/a |
 | (critique) | 8 Dec 2026 | refine cycle 3, Stage 1 on v8 | n/a | `ASM3_refine_c3_critique.md` |
+| v9 | 8 Dec 2026 | refine cycle 3, Stage 2 | 6,497 (ES 512 excluded) | `ASM3_refine_c3_stage2.md` |
