@@ -68,7 +68,7 @@ Snapshot `draft/ASM3_draft_v2.md`. Author requests (8 Dec): screenshots of the t
 - Figures are drawn by `output/tools/figures/make_report_figures.py` from team records only.
 
 ### Word count
-Counted (Trading Strategy to References): 4,702 (v1 4,268); the two figure captions and source notes add 41. Executive Summary 413 (not counted).
+Counted (Trading Strategy to References): 4,723 (v1 4,268); the two figure captions and source notes add 41. Executive Summary 407 (not counted).
 
 ### Open items carried forward
 As v1, plus: update the glossary and abbreviations at every version (note in the draft); Figure 2.1 still needs a member's screenshot.
