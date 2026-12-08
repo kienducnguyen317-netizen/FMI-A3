@@ -25,4 +25,4 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 Report work is on branch `report-build` (author, 8 Dec).
 
 ## Next session (start here)
-Draft v2 is current (`draft/ASM3_draft_v2.md`; notes in `draft/ASM3_notes.md`). Next: cite-audit of v2 (`draft/ASM3_cite_audit_v2.md`), then refine Phase A. The author supplies the v1 open items (team facts, Figure 2.1 screenshot, consensus source, ISM and MoF readout, ECB rate, URLs and DOIs, Barber and Odean or cut). Compute every P&L and cost figure by script from the exports, never by hand.
+Draft v2 is current (`draft/ASM3_draft_v2.md`; notes in `draft/ASM3_notes.md`). Cite-audit of v2 done (`draft/ASM3_cite_audit_v2.md`). Next: refine Phase A on v2 with the audit actions; trim without asking (author, 8 Dec), then refine Phase A. The author supplies the v1 open items (team facts, Figure 2.1 screenshot, consensus source, ISM and MoF readout, ECB rate, URLs and DOIs, Barber and Odean or cut). Compute every P&L and cost figure by script from the exports, never by hand.

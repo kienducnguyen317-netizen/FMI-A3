@@ -28,3 +28,4 @@ Every draft and every refine step is saved here, so each change can be traced, c
 |---|---|---|---|---|
 | v1 | 8 Dec 2026 | first-draft (master, two critic passes) | 4,268 (ES excluded); 4,651 with ES | `ASM3_notes.md` v1 section |
 | v2 | 8 Dec 2026 | first-draft revision (author requests: process overview, FA and TA roles, figures, glossary) | 4,723 (ES excluded) | `ASM3_notes.md` v2 section |
+| (audit) | 8 Dec 2026 | cite-audit of v2 | n/a | `ASM3_cite_audit_v2.md` |

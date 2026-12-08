@@ -5,7 +5,7 @@ One file for the whole drafting history. The detailed records (cite-audits, crit
 ## Current state
 
 - **Current version:** v2 (`draft/ASM3_draft_v2.md`), first-draft master revised for a reader new to the strategy, 8 December 2026.
-- **Stage:** first-draft done. **Next:** cite-audit of v1, then refine Phase A.
+- **Stage:** cite-audit of v2 done (`draft/ASM3_cite_audit_v2.md`). **Next:** refine Phase A on v2, applying the audit; trimming follows without asking (author, 8 Dec).
 - **Waiting on the author:** team facts; cover and peer review form in `data/cover/`; Figure 2.1 screenshot; dated consensus source; ISM and MoF readout sources; ECB deposit rate source; URLs for H.10 and Ueda; DOIs for Adam et al. and Ca' Zorzi and Rubaszek; decision on Barber and Odean (read or cut).
 
 ---
@@ -72,4 +72,7 @@ Counted (Trading Strategy to References): 4,723 (v1 4,268); the two figure capti
 
 ### Open items carried forward
 As v1, plus: update the glossary and abbreviations at every version (note in the draft); Figure 2.1 still needs a member's screenshot.
+
+### Cite-audit of v2 (8 December 2026)
+Record `draft/ASM3_cite_audit_v2.md`. 18 references: 10 VERIFIED, 7 PARTIAL, 1 entry to format; no NOT FOUND, MISMATCH, CONTRADICTED or ORPHAN. Wrong DOI for Adam et al. (correct 10.1016/j.jbankfin.2015.05.006). The ECB deposit rate can be cited now from the ECB account. Retrievals R1 to R5 (Reuters 4 Dec report first). MoF amounts checked and correct (JPY billion).
 
