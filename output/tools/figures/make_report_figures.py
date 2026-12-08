@@ -122,3 +122,10 @@ fig = Image.new('RGB', (eur.width + jpy.width + gap, max(eur.height, jpy.height)
 fig.paste(eur, (0, 0)); fig.paste(jpy, (eur.width + gap, 0))
 fig.save(os.path.join(OUT, 'fig2_1_payrolls_15m.png'), dpi=(200, 200))
 print('figure written: fig2_1_payrolls_15m.png')
+
+# ---------- Figure B.1: StockTrak leaderboard at 13:35 ICT, 8 December 2026 ----------
+# Cropped from data/screenshots/kn_20261208_1335_StockTrak_leaderboard.webp to the ranking table only
+# (browser bar, account menu and side panels removed). No values are changed.
+lb = Image.open(os.path.join(ROOT, 'data', 'screenshots', 'kn_20261208_1335_StockTrak_leaderboard.webp')).convert('RGB')
+lb.crop((47, 380, 1483, 1130)).save(os.path.join(OUT, 'figB_1_leaderboard.png'), dpi=(200, 200))
+print('figure written: figB_1_leaderboard.png')
