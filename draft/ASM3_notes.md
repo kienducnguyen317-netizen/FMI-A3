@@ -80,3 +80,7 @@ Record `draft/ASM3_cite_audit_v2.md`. 18 references: 10 VERIFIED, 7 PARTIAL, 1 e
 
 Snapshot `draft/ASM3_draft_v3.md`. Record `ASM3_refine_c1_stage2.md` (every critique item and its outcome; cycle 2 critic). Counted words 5,330 (ES 442, not counted). Open items: author retrievals and confirmations listed in the record.
 
+
+## v4: refine cycle 2 (8 December 2026)
+
+Snapshot `draft/ASM3_draft_v4.md`. Record `ASM3_refine_c2_stage2.md`. Counted words 5,968 (ES 435, not counted). Added: market pricing and the asymmetric payoff for KN-004; risk as a share of the account; minimum tickets and the euro first-fill comparator (USD 204.00 saved, equal by coincidence to the KN-006 to KN-008 paper loss); zone test against the fills; USD benchmark; theory evaluations both ways. Evidence rows E54 to E57. Open: Figure 2.1, retrievals R1, R3, R4, BoJ pricing primary source, Ueda URL, ECB 2.50%, Andersen DOI, Easy Cite form, team facts. Trim only when the author says the report is ready.

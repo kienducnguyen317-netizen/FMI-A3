@@ -32,3 +32,4 @@ Every draft and every refine step is saved here, so each change can be traced, c
 | (critique) | 8 Dec 2026 | refine cycle 1, Stage 1 on v2 | n/a | `ASM3_refine_c1_critique.md` |
 | v3 | 8 Dec 2026 | refine cycle 1, Stage 2 | 5,339 (ES excluded) | `ASM3_refine_c1_stage2.md` |
 | (critique) | 8 Dec 2026 | refine cycle 2, Stage 1 on v3 | n/a | `ASM3_refine_c2_critique.md` |
+| v4 | 8 Dec 2026 | refine cycle 2, Stage 2 | 5,968 (ES excluded) | `ASM3_refine_c2_stage2.md` |
