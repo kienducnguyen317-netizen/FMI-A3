@@ -61,20 +61,13 @@ crop.save(os.path.join(OUT, 'fig1_2_kn004_zone.png'), dpi=(200, 200))
 print('figures written: fig1_1_process.png, fig1_2_kn004_zone.png')
 
 # ---------- Figure 2.1: EUR/USD and JPY/USD, 15-minute bars, around the payrolls release ----------
-# Sources: data/screenshots/kn_20261208_2153_EURUSD_15m_UTC.webp and kn_20261208_2153_JPYUSD_15m_UTC.webp
-# (TradingView, ICE indicative data, axis in UTC). Pixel scales read from the screenshots' own axis labels.
+# Sources: TradingView snapshot images (camera button, ICE indicative data, axis in UTC), saved as
+# data/screenshots/kn_20261208_2207_EURUSD_15m_UTC.webp and kn_20261208_2206_JPYUSD_15m_UTC.webp.
+# The snapshot header (account name, OHLC of the last bar) is cropped off. Pixel scales come from the images' own axis labels.
 # Fill rate and times from trading/platform/transaction_history.csv; KN-004 entry from trading/trade-log/kn.csv.
-S = 3  # upscale factor
-def panel(src, x0, x1, ax0, ax1, py, px, title, marks, mask_tags=(), mask_line=()):
+S = 2  # upscale factor
+def panel(src, x0, x1, ax0, ax1, top, bot, py, rel_x, title, marks):
     im = Image.open(os.path.join(ROOT, 'data', 'screenshots', src)).convert('RGB')
-    top, bot = 180, 1035
-    dr = ImageDraw.Draw(im)
-    for (ya, yb) in mask_tags: dr.rectangle([ax0, ya, ax1, yb], fill='white')
-    for yl in mask_line:
-        for yy in range(yl - 1, yl + 2):
-            for xx in range(x0, x1):
-                r, g, b_ = im.getpixel((xx, yy))
-                if r > 200 and g > 150 and b_ > 150 and not (r > 240 and g > 240 and b_ > 240): im.putpixel((xx, yy), (255, 255, 255))
     chart = im.crop((x0, top, x1, bot)); axis = im.crop((ax0, top, ax1, bot))
     p = Image.new('RGB', (chart.width + axis.width, chart.height), 'white')
     p.paste(chart, (0, 0)); p.paste(axis, (chart.width, 0))
@@ -82,52 +75,48 @@ def panel(src, x0, x1, ax0, ax1, py, px, title, marks, mask_tags=(), mask_line=(
     d = ImageDraw.Draw(p)
     X = lambda x: (x - x0) * S
     Y = lambda yy: (yy - top) * S
-    # release line at 13:30 UTC = 20:30 ICT
-    # TradingView centres each bar on its open time, so 13:30 UTC (20:30 ICT) is the centre of the release bar,
-    # under the axis label. The line is drawn only on background pixels, so the candle and its wick stay on top.
-    rx = X(px['13:30'])
-    for yy in range(0, Y(985)):
+    # TradingView centres each bar on its open time, so 13:30 UTC (20:30 ICT) is the centre of the release bar.
+    # The line is drawn only on background pixels, so the candle and its wick stay on top.
+    rx = int(round(X(rel_x)))
+    for yy in range(0, p.height - 70 * S):
         if (yy // 12) % 2: continue
         for xx in range(rx - 2, rx + 2):
             r, g, b_ = p.getpixel((xx, yy))
             if r > 225 and g > 225 and b_ > 225: p.putpixel((xx, yy), NAVY)
-    d.text((rx + 14, Y(200)), 'Payrolls release', font=font(44, True), fill=NAVY, anchor='lm')
-    d.text((rx + 14, Y(220)), '20:30 ICT (13:30 UTC)', font=font(40), fill=NAVY, anchor='lm')
+    d.text((rx + 14, 40), 'Payrolls release', font=font(44, True), fill=NAVY, anchor='lm')
+    d.text((rx + 14, 90), '20:30 ICT (13:30 UTC)', font=font(40), fill=NAVY, anchor='lm')
     for kind, val, xs, text, col in marks:
         yy = Y(py(val))
         if kind == 'hline':
             for xx in range(0, X(x1), 30): d.line([(xx, yy), (xx + 16, yy)], fill=col, width=4)
-            d.text((14, yy - 14), text, font=font(40, True), fill=col, anchor='lb')
+            d.text((14, yy - 14), text, font=font(38, True), fill=col, anchor='lb')
         else:
-            xx = X(xs)
+            xx = X(xs); ty = Y(py(text[2]))
             d.ellipse([xx - 16, yy - 16, xx + 16, yy + 16], outline=col, width=6)
-            ty = Y(py(text[2]))
             for ly in range(int(yy + 18), int(ty - 40)):  # leader drawn behind the candles
                 for lx in range(int(xx) - 2, int(xx) + 2):
                     r, g, b_ = p.getpixel((lx, ly))
                     if r > 225 and g > 225 and b_ > 225: p.putpixel((lx, ly), col)
-            d.text((xx - 10, ty - 10), text[0], font=font(40, True), fill=col, anchor='lm')
-            d.text((xx - 10, ty + 42), text[1], font=font(40, True), fill=col, anchor='lm')
+            d.text((xx - 10, ty - 10), text[0], font=font(38, True), fill=col, anchor='lm')
+            d.text((xx - 10, ty + 40), text[1], font=font(38, True), fill=col, anchor='lm')
     head = Image.new('RGB', (p.width, 110), 'white')
-    ImageDraw.Draw(head).text((20, 55), title, font=font(52, True), fill=NAVY, anchor='lm')
+    ImageDraw.Draw(head).text((20, 55), title, font=font(50, True), fill=NAVY, anchor='lm')
     foot = Image.new('RGB', (p.width, 70), 'white')
     ImageDraw.Draw(foot).text((20, 35), 'Chart axis in UTC; ICT = UTC + 7', font=font(36), fill=GREY, anchor='lm')
     out = Image.new('RGB', (p.width, p.height + 180), 'white')
     out.paste(head, (0, 0)); out.paste(p, (0, 110)); out.paste(foot, (0, 110 + p.height))
     return out
 
-# EUR/USD: 1.08600 at y=236, 1.08000 at y=834; 13:30 UTC at x=650, 15 minutes = 12.2 px
-e_py = lambda v: 236 + (1.08600 - v) / 0.006 * (834 - 236)
-eur = panel('kn_20261208_2153_EURUSD_15m_UTC.webp', 480, 905, 1590, 1655, e_py, {'13:30': 650},
+# EUR/USD snapshot: 1.08600 at y=136, 1.08000 at y=878; 13:30 UTC at x=1143; 15 minutes = 15.2 px
+e_py = lambda v: 136 + (1.08600 - v) / 0.006 * (878 - 136)
+eur = panel('kn_20261208_2207_EURUSD_15m_UTC.webp', 930, 1460, 1916, 1995, 62, 1128, e_py, 1143,
             'EUR/USD: the euro jumped, then gave part back',
-            [('dot', 1.08411, 650 + 19 / 15 * 12.2, ('KN-006 to KN-008 bought', '20:49 to 20:51 ICT, about 1.0841', 1.0814), (192, 0, 0))],
-            mask_tags=[(250, 350)], mask_line=[305])
-# JPY/USD: 0.006230 at y=238, 0.006210 at y=757; 13:30 UTC at x=840
-j_py = lambda v: 238 + (0.006230 - v) / 0.000020 * (757 - 238)
-jpy = panel('kn_20261208_2153_JPYUSD_15m_UTC.webp', 675, 1110, 1585, 1655, j_py, {'13:30': 841},
+            [('dot', 1.08411, 1143 + 19 / 15 * 15.2, ('KN-006 to KN-008 bought', '20:49 to 20:51 ICT, about 1.0841', 1.0813), (192, 0, 0))])
+# JPY/USD snapshot: 0.006230 at y=145, 0.006210 at y=779; 13:30 UTC at x=980.5
+j_py = lambda v: 145 + (0.006230 - v) / 0.000020 * (779 - 145)
+jpy = panel('kn_20261208_2206_JPYUSD_15m_UTC.webp', 770, 1320, 1908, 1995, 62, 1128, j_py, 980.5,
             'JPY/USD: the yen jumped and held its gain',
-            [('hline', 0.0062181, 0, 'KN-004 bought at 0.0062181 (3 Dec), held through the release', (20, 110, 60))],
-            mask_tags=[(485, 525), (695, 717)], mask_line=[497, 705])
+            [('hline', 0.0062181, 0, 'KN-004 bought at 0.0062181 (3 Dec), held through the release', (20, 110, 60))])
 gap = 40
 fig = Image.new('RGB', (eur.width + jpy.width + gap, max(eur.height, jpy.height)), 'white')
 fig.paste(eur, (0, 0)); fig.paste(jpy, (eur.width + gap, 0))

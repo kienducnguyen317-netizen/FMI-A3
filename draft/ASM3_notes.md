@@ -108,3 +108,5 @@ Snapshot `draft/ASM3_draft_v8.md`. Figure 2.1 built from kn's 15-minute TradingV
 ## v9: refine cycle 3 (8 December 2026)
 
 Snapshot `draft/ASM3_draft_v9.md`. Record `ASM3_refine_c3_stage2.md` (outcomes plus the polish notes for the trim run). Event finding restated in the ES, lesson 2 and the Conclusion; waiting rule credited (USD 284, E60); KN-004 upside sized (USD 614, E60); lessons added to the ES; price sources named in 2.2. Counted words 6,497 (ES 512). Author: polishing is deferred to the trim; the Word build is done only at the end.
+
+v9 amended in place (author's instruction, 8 Dec): Figure 2.1 rebuilt from clean TradingView snapshots (`data/screenshots/kn_20261208_2207_EURUSD_15m_UTC.webp`, `kn_20261208_2206_JPYUSD_15m_UTC.webp`; account-name header cropped off); the figure's source line now cites them. Readings unchanged (E59).
