@@ -24,4 +24,4 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 Report work is on branch `report-build` (author, 8 Dec).
 
 ## Next session (start here)
-Report pipeline, Stage 2: exemplar review (R31) against plan v2.0, then research (research map v2; S1.Q2, S2.Q1, S2.Q4 first) and the first draft (`docs/WORKFLOW.md`). Plan v2.0 is done. Compute every P&L and cost figure for the report by script from the exports, never by hand.
+Research run 2 handed to Claude chat (Research mode): prompt in `docs/handoff_research_20261208.md`; file the return as `docs/ASM3_research_return_run2.md`. Then Stage 2: exemplar review (R31) against plan v2.1, then research gaps (research map v2; S1.Q2, S2.Q1, S2.Q4 first) and the first draft (`docs/WORKFLOW.md`). Plan v2.0 is done. Compute every P&L and cost figure for the report by script from the exports, never by hand.
