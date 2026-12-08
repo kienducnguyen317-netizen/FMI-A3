@@ -1,0 +1,36 @@
+{
+  "_note": "Values for the assignment cover page and peer review form. Text in [square brackets] is a placeholder and is highlighted yellow in the built page. Rebuild with: python3 output/tools/make_cover_sheet.py",
+  "cover": {
+    "Subject Code": "[CONFIRM: BAFI3230 (HN) or BAFI3182 (SGS)]",
+    "Location & Campus": "[CONFIRM: HN or SGS]",
+    "Title of Assignment": "Assessment 3: FX Market Analysis and Trading Strategies Report",
+    "Team name": "Han01_Team5",
+    "Team members": [
+      "Nguyen Duc Kien (S4144679)",
+      "[Tung: full name (student ID)]",
+      "[Nam: full name (student ID)]",
+      "[Phuong: full name (student ID)]"
+    ],
+    "Teachers Name": "[CONFIRM: tutorial lecturer]",
+    "Assignment due date": "Friday 18 December 2026",
+    "Date of Submission": "[date of submission]",
+    "Number of pages": "[filled after the final build]",
+    "Word Count": "[filled after the final build]",
+    "AI use statement": "Claude Code (Anthropic): record keeping, trading-tool code, forecast checks against dated sources, results computed by script from the platform exports, source search and summaries, and drafting and editing. The team checked every figure and claim and revised the text. [CONFIRM: tool used for the cover image]"
+  },
+  "peer_review": {
+    "members": [
+      "Kien",
+      "Tung",
+      "Nam",
+      "Phuong"
+    ],
+    "parts": [
+      "Kien: [parts completed]",
+      "Tung: [parts completed]",
+      "Nam: [parts completed]",
+      "Phuong: [parts completed]"
+    ],
+    "contribution": 100
+  }
+}

@@ -24,6 +24,8 @@ while i < len(L):
     s = L[i].strip()
     if L[i].startswith('## '):
         blocks.append({'type': 'h1', 'text': L[i][3:].strip()})
+    elif L[i].startswith('### '):
+        blocks.append({'type': 'h2', 'text': L[i][4:].strip()})
     elif not s:
         pass
     elif s.startswith('|'):

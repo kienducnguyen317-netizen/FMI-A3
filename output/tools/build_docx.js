@@ -9,6 +9,7 @@ const {
   Document, Packer, Paragraph, TextRun, ImageRun, Table, TableRow, TableCell,
   WidthType, BorderStyle, ShadingType, AlignmentType, HeadingLevel, PageOrientation,
   Footer, PageNumber, TableLayoutType, VerticalAlign, LevelFormat, LineRuleType,
+  HorizontalPositionRelativeFrom, VerticalPositionRelativeFrom, TextWrappingType,
 } = require('docx');
 
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -126,6 +127,8 @@ function render(list, width) {
       inRefs = blk.text === 'References';
       const newPage = NEW_PAGE_HEADS.has(blk.text) || (blk.text.startsWith(NEW_PAGE_PREFIX) && !(LAND && blk.text.startsWith(LAND)));
       out.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: newPage, children: [new TextRun({ text: blk.text })] }));
+    } else if (blk.type === 'h2') {
+      out.push(new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: blk.text })] }));
     } else if (blk.type === 'p') {
       const sole = blk.runs.length === 1 && blk.runs[0].b;
       const afterTable = prev && prev.type === 'table';
@@ -159,6 +162,9 @@ const styles = {
     { id: 'Heading1', name: 'Heading 1', basedOn: 'Normal', next: 'Body', quickFormat: true,
       run: { font: FONT, size: 40, bold: true, color: ACCENT },
       paragraph: { spacing: { before: 240, after: 120 }, keepNext: true, keepLines: true, outlineLevel: 0 } },
+    { id: 'Heading2', name: 'Heading 2', basedOn: 'Normal', next: 'Body', quickFormat: true,
+      run: { font: FONT, size: 28, bold: true, color: ACCENT },
+      paragraph: { spacing: { before: 200, after: 100 }, keepNext: true, keepLines: true, outlineLevel: 1 } },
     { id: 'Body', name: 'Report Body', basedOn: 'Normal', quickFormat: true,
       run: { font: FONT, size: 24 },
       paragraph: { alignment: AlignmentType.JUSTIFIED, spacing: { before: 0, after: 160, line: 276 } } },
@@ -189,8 +195,10 @@ const landscape = { page: { size: { width: A4.width, height: A4.height, orientat
 // cover image (optional): full page, zero margins
 const cover = CFG.cover_image ? path.join(ROOT, CFG.cover_image) : null;
 const cs = cover ? pngSize(cover) : null;
-const coverH = (A4.height / 1440 - 0.09) * 96;
-const coverW = cs ? Math.round(coverH * cs.w / cs.h) : 0;
+// the image is floated behind the text at the page's top-left corner and sized to the whole page,
+// so it fills the paper edge to edge without pushing an empty second page
+const coverH = Math.round(A4.height / 1440 * 96);
+const coverW = Math.round(A4.width / 1440 * 96);
 
 const doc = new Document({
   creator: CFG.author || '',
@@ -201,7 +209,10 @@ const doc = new Document({
   sections: [
     ...(cover ? [{ properties: { page: { size: { width: A4.width, height: A4.height }, margin: { top: 0, bottom: 0, left: 0, right: 0, header: 0, footer: 0 } } },
       children: [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 0, after: 0, line: 240, lineRule: LineRuleType.AUTO },
-        children: [new ImageRun({ type: 'png', data: fs.readFileSync(cover), transformation: { width: coverW, height: coverH } })] })] }] : []),
+        children: [new ImageRun({ type: 'png', data: fs.readFileSync(cover), transformation: { width: coverW, height: coverH },
+          floating: { horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 },
+            verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 },
+            behindDocument: true, allowOverlap: true, wrap: { type: TextWrappingType.NONE } } })] })] }] : []),
     { properties: portrait, footers: { default: footer },
       children: [
         ...(CFG.cover_sheet_marker ? [new Paragraph({ children: [new TextRun('@@COVER_SHEET@@')] })] : []),
