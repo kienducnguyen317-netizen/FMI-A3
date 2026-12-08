@@ -17,7 +17,7 @@ Priority: **M** must-have, **S** should-have, **N** nice-to-have. Evidence type:
 
 | ID | Research question | Type | Why | Pri | Scope |
 |---|---|---|---|---|---|
-| S1.Q1 | What did each member's Assessment 2 conclude for the currencies traded (direction, drivers, horizon)? | I | BQ4; rubric 2 needs ASM2 evidence | M | Members' ASM2 drafts; kn's USD/CNY card |
+| S1.Q1 | What did the trading-week forecasts expect for each currency on 2 Dec, and how did the daily forecasts change those views? | I | BQ4, BQ7 (ASM2 forecasts not used, author 8 Dec) | M | `docs/ASM3_pair_outlook_20261202.md`; `trading/daily/*/` forecasts |
 | S1.Q2 | How do exchange-rate models perform against a random walk at horizons of days to weeks, and where do they fail? | T, D | Theory critique in P2 | M | Peer-reviewed, 2016 to 2026 preferred; include evidence that some models do beat a random walk |
 | S1.Q3 | How does the PBoC's daily fixing and band shape the onshore and offshore yuan, and how is the gap to model estimates read? | P, T | CNH purchases and the weakened card | M | Official description of the fixing; research on CNH-CNY linkage |
 | S1.Q4 | What does evidence say about the yen as a funding currency and about official intervention near round-number levels? | T, D | KN-004 sizing; carry critique | S | Recent intervention episodes; carry reversals |
