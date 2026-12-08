@@ -17,7 +17,7 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 
 ## Author to do next
 0. **Download the open PDFs** in `docs/fetch_list_run2.md`, Priority C (C1 to C24) plus A3 (BLS PDF) and A10 (FOMC minutes); upload to `sources/` on `report-build` with the file names given. At least C2, C3, C7 (S2.Q4), C8, C9 (S1.Q2), C15 (S1.Q3), C19 or C21 (S1.Q5) first.
-1. **Locked value:** StockTrak portfolio and positions screenshots taken after 12:00 Tue 8 Dec (confirms the leaderboard value and KN-004's value at the lock).
+1. **Valuation time (ask the lecturer):** the platform does not freeze at 12:00; it keeps revaluing KN-004. 11:51: USD 5,001,689.15 (+0.03%, E35); 13:35: USD 5,002,035.50 (+0.04%, E38); rank 1 both times; cash unchanged. Report the 11:51 value as the closest capture to the close unless the lecturer names a time. A positions screenshot would still give KN-004's own value.
 2. **Team facts** (end of `docs/decisions_log.md`): team name (Han01_Team5: confirm), members and IDs, campus, tutorial lecturer, who writes which section.
 3. **Lecturer questions still useful:** Q17 (fees as cost); valuation time; word count of the Executive Summary (Q2).
 4. Copy the cover page and peer review form from `brief/ASM3_brief_2026C.docx` into `data/cover/`.
