@@ -98,6 +98,21 @@ Sources for this section: `docs/ASM3_pair_outlook_20261202.md` (the dollar side;
 - **Two markets, one currency.** **CNY** is the onshore yuan (mainland China): managed. Each morning at 08:15 ICT the PBoC publishes the central parity rate (the "fixing"), and onshore CNY may trade only within ±2% of it that day. **CNH** is the offshore yuan (mostly Hong Kong): no band, traded freely by banks, funds and firms outside the mainland. StockTrak quotes CNH.
 - **Why CNH cannot drift far from CNY.** (1) **Arbitrage:** firms that settle trade in yuan can convert onshore or offshore; if CNH moves well away from CNY, they use the better rate and pull the two back together. (2) **The PBoC also acts offshore:** it can drain yuan liquidity in Hong Kong (making it expensive to borrow CNH and bet against the yuan), issue central bank bills there, and state banks follow its signal. So CNH floats, but within reach of Beijing. The gap is usually small; we found no dated CNH-CNY spread for this week, so do not quote a number.
 - **Why we watch the fixing when we trade CNH.** It anchors onshore CNY, and CNH follows CNY. More useful is the **gap between the fixing and what models expected:** set stronger than expected means Beijing is pushing the yuan up; set weaker means it is braking. We saw braking all week: about 480 to 500 pips on 30 Nov and 1 Dec, about 410 pips on 7 Dec (6.7073 against an estimate of 6.6663). Our card says "Beijing lets the yuan rise slowly", and the fixing is the daily evidence for or against that, which is why its "wrong if" triggers are fixing-based (above 6.7100 for two sessions; a gap above 550 pips).
+- **"Lower fixing = stronger yuan" and "the PBoC is braking" on the same day.** Both can be true, because they compare the fixing with two different things. The fixing is quoted USD/CNY (yuan per dollar), so a lower number means a stronger yuan.
+  - **Against yesterday's fixing (the direction):** 8 Dec 6.7062 against 7 Dec 6.7073: 11 pips lower, so the official rate was set slightly stronger.
+  - **Against the estimate (the signal):** the estimate is where the usual formula puts the fixing, mainly from the previous market close and overnight dollar moves. 8 Dec: estimate 6.6635 (one secondary source, unverified), fixing 6.7062, so the fixing was about 427 pips *higher*, that is, a weaker yuan than the market implied. That gap is the brake.
+  - **Together:** the PBoC lets the yuan rise a little each day, but much more slowly than the market pushes it, like a car going downhill with the brake on.
+  - **How we read it:** the gap is the signal. A large or widening gap means CNH upside stays slow (our status Weakened); a gap shrinking towards zero means the brake is coming off (upgrade the card); a fixing set *below* the estimate would mean Beijing is pushing the yuan up (not seen this week). The day-on-day change matters only for the trigger "fixing above 6.7100 for two sessions", which would mean the official rate itself turning weaker.
+
+  | 8 Dec 2026 | USD/CNY or USD/CNH | What it shows |
+  |---|---|---|
+  | Market-implied estimate | 6.6635 | Where the market pushes |
+  | Offshore CNH (StockTrak, 09:04 ICT) | 6.6729 | Where it actually trades offshore |
+  | Today's fixing | 6.7062 | Where the PBoC sets it |
+  | Monday's fixing | 6.7073 | Yesterday's official rate |
+
+  CNH traded about 330 pips stronger than the fixing, close to the estimate. The ±2% onshore band (about 6.572 to 6.840) was not binding: the brake works through the signal and offshore liquidity, not the band.
+  - **One line:** "A lower fixing than yesterday means a slightly stronger yuan, but a fixing far weaker than the estimate means the PBoC is slowing the rise. We read the gap, not the daily change."
 - **One line for the interview:** "We traded CNH because that is what the platform quotes, but CNH is tied to onshore CNY by arbitrage and PBoC liquidity, and CNY is set around the PBoC's daily fixing. So the fixing, and how far it is set from expectations, tells us whether Beijing is pushing or braking the yuan."
 - **Source note:** the ±2% band, the arbitrage channels and the offshore liquidity tools are general background, not yet in `sources/`. Fine to say in the interview; the report needs a citable source (for example a PBoC or BIS paper) via `docs/fetch_list.md`.
 
