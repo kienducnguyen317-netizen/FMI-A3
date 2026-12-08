@@ -83,8 +83,14 @@ def panel(src, x0, x1, ax0, ax1, py, px, title, marks, mask_tags=(), mask_line=(
     X = lambda x: (x - x0) * S
     Y = lambda yy: (yy - top) * S
     # release line at 13:30 UTC = 20:30 ICT
-    rx = X(px['13:30'] - px['half'])  # bar open, so the line does not hide the release bar's wick
-    for yy in range(0, Y(985), 24): d.line([(rx, yy), (rx, yy + 12)], fill=NAVY, width=4)
+    # TradingView centres each bar on its open time, so 13:30 UTC (20:30 ICT) is the centre of the release bar,
+    # under the axis label. The line is drawn only on background pixels, so the candle and its wick stay on top.
+    rx = X(px['13:30'])
+    for yy in range(0, Y(985)):
+        if (yy // 12) % 2: continue
+        for xx in range(rx - 2, rx + 2):
+            r, g, b_ = p.getpixel((xx, yy))
+            if r > 225 and g > 225 and b_ > 225: p.putpixel((xx, yy), NAVY)
     d.text((rx + 14, Y(200)), 'Payrolls release', font=font(44, True), fill=NAVY, anchor='lm')
     d.text((rx + 14, Y(220)), '20:30 ICT (13:30 UTC)', font=font(40), fill=NAVY, anchor='lm')
     for kind, val, xs, text, col in marks:
@@ -96,7 +102,10 @@ def panel(src, x0, x1, ax0, ax1, py, px, title, marks, mask_tags=(), mask_line=(
             xx = X(xs)
             d.ellipse([xx - 16, yy - 16, xx + 16, yy + 16], outline=col, width=6)
             ty = Y(py(text[2]))
-            d.line([(xx, yy + 18), (xx, ty - 40)], fill=col, width=4)
+            for ly in range(int(yy + 18), int(ty - 40)):  # leader drawn behind the candles
+                for lx in range(int(xx) - 2, int(xx) + 2):
+                    r, g, b_ = p.getpixel((lx, ly))
+                    if r > 225 and g > 225 and b_ > 225: p.putpixel((lx, ly), col)
             d.text((xx - 10, ty - 10), text[0], font=font(40, True), fill=col, anchor='lm')
             d.text((xx - 10, ty + 42), text[1], font=font(40, True), fill=col, anchor='lm')
     head = Image.new('RGB', (p.width, 110), 'white')
@@ -109,13 +118,13 @@ def panel(src, x0, x1, ax0, ax1, py, px, title, marks, mask_tags=(), mask_line=(
 
 # EUR/USD: 1.08600 at y=236, 1.08000 at y=834; 13:30 UTC at x=650, 15 minutes = 12.2 px
 e_py = lambda v: 236 + (1.08600 - v) / 0.006 * (834 - 236)
-eur = panel('kn_20261208_2153_EURUSD_15m_UTC.webp', 480, 905, 1590, 1655, e_py, {'13:30': 650, 'half': 6},
+eur = panel('kn_20261208_2153_EURUSD_15m_UTC.webp', 480, 905, 1590, 1655, e_py, {'13:30': 650},
             'EUR/USD: the euro jumped, then gave part back',
             [('dot', 1.08411, 650 + 19 / 15 * 12.2, ('KN-006 to KN-008 bought', '20:49 to 20:51 ICT, about 1.0841', 1.0814), (192, 0, 0))],
             mask_tags=[(250, 350)], mask_line=[305])
 # JPY/USD: 0.006230 at y=238, 0.006210 at y=757; 13:30 UTC at x=840
 j_py = lambda v: 238 + (0.006230 - v) / 0.000020 * (757 - 238)
-jpy = panel('kn_20261208_2153_JPYUSD_15m_UTC.webp', 675, 1110, 1585, 1655, j_py, {'13:30': 840, 'half': 6.5},
+jpy = panel('kn_20261208_2153_JPYUSD_15m_UTC.webp', 675, 1110, 1585, 1655, j_py, {'13:30': 841},
             'JPY/USD: the yen jumped and held its gain',
             [('hline', 0.0062181, 0, 'KN-004 bought at 0.0062181 (3 Dec), held through the release', (20, 110, 60))],
             mask_tags=[(485, 525), (695, 717)], mask_line=[497, 705])
