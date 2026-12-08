@@ -4,8 +4,8 @@ One file for the whole drafting history. The detailed records (cite-audits, crit
 
 ## Current state
 
-- **Current version:** v2 (`draft/ASM3_draft_v2.md`), first-draft master revised for a reader new to the strategy, 8 December 2026.
-- **Stage:** cite-audit of v2 done (`draft/ASM3_cite_audit_v2.md`). **Next:** refine Phase A on v2, applying the audit; trimming follows without asking (author, 8 Dec).
+- **Current version:** v3 (`draft/ASM3_draft_v3.md`), refine cycle 1 applied; Phase A closed, 8 December 2026.
+- **Stage:** refine Phase A closed. **Next:** Phase B, trim to 1,000 words (ceiling 1,100), then the compliance check.
 - **Waiting on the author:** team facts; cover and peer review form in `data/cover/`; Figure 2.1 screenshot; dated consensus source; ISM and MoF readout sources; ECB deposit rate source; URLs for H.10 and Ueda; DOIs for Adam et al. and Ca' Zorzi and Rubaszek; decision on Barber and Odean (read or cut).
 
 ---
@@ -75,4 +75,8 @@ As v1, plus: update the glossary and abbreviations at every version (note in the
 
 ### Cite-audit of v2 (8 December 2026)
 Record `draft/ASM3_cite_audit_v2.md`. 18 references: 10 VERIFIED, 7 PARTIAL, 1 entry to format; no NOT FOUND, MISMATCH, CONTRADICTED or ORPHAN. Wrong DOI for Adam et al. (correct 10.1016/j.jbankfin.2015.05.006). The ECB deposit rate can be cited now from the ECB account. Retrievals R1 to R5 (Reuters 4 Dec report first). MoF amounts checked and correct (JPY billion).
+
+## v3: refine cycle 1 (8 December 2026)
+
+Snapshot `draft/ASM3_draft_v3.md`. Record `ASM3_refine_c1_stage2.md` (every critique item and its outcome; cycle 2 critic). Counted words 5,330 (ES 442, not counted). Open items: author retrievals and confirmations listed in the record.
 
