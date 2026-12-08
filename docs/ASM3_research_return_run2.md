@@ -516,4 +516,6 @@ Each item: do not replace with the open working-paper version for a cited claim 
 
 | Dec FOMC fully priced before and after; 98% on 27 Nov (relayed) | CME-FW (as of 8 Dec 05:40 CT) | **Confirmed and sharpened:** any hike 100% on 1, 7 and 8 Dec; +50 bp probability 10.4% (1 Dec) → 6.4% (7 Dec) → 5.1% (8 Dec); 6 Nov: 23.7% hold. The release worked on the size of the hike and the later path, not on whether the Fed hikes |
 
-Still open after this pass: CME FedWatch for the 2027 meetings (A1 part 2), A4 found as a CSV (done), A7 done; consensus figures remain press-sourced (rank 4, labelled); all journal findings remain ABSTRACT ONLY until Priority C is read.
+| The release cooled 2027 hike expectations "slightly" (Reuters) | CME-FW, Jan and Mar 2027 tabs (E47) | **Confirmed, and small:** expected rate −1 bp (Jan) and −1.5 bp (Mar) from 1 to 7 Dec, by trimming the hawkish tail; the window's large repricing (+20 to +28 bp) came from 6 Nov to 1 Dec. Implication for the report: the surprise moved the priced path only a little, which matches the small EUR move (about +0.4%) and the flat yen; the 2-year yield fell more (−7 bp) than the front-end futures path |
+
+Still open after this pass: A4 found as a CSV (done), A7 done; consensus figures remain press-sourced (rank 4, labelled); all journal findings remain ABSTRACT ONLY until Priority C is read.

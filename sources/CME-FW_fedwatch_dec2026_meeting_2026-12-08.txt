@@ -13,3 +13,24 @@ Target (bps)       Now (8 Dec)  1 day (7 Dec)  1 week (1 Dec)  1 month (6 Nov)
 
 Reading (computed here, not CME's words): a hike of at least 25 bp was fully priced before the release (1 Dec: 100%) and after it; the probability of a 50 bp hike fell from 10.4% (1 Dec) to 6.4% (7 Dec) and 5.1% (8 Dec). The columns are 1 Dec and 7 Dec, not the hour of the release, so other news between 1 and 7 Dec (ISM services 3 Dec) is also inside the change.
 Not in this capture: the 2027 meetings (27 Jan, 17 Mar and later tabs).
+
+--- Added 8 Dec 2026: 2027 meetings (data as of 8 Dec 2026 05:50:32 CT) ---
+Files: fetch_pA/A1b_CME-FedWatch_Jan2027-meeting_2026-12-08.pdf; fetch_pA/A1c_CME-FedWatch_Mar2027-meeting_2026-12-08.pdf.
+
+27 Jan 2027 meeting (ZQF7, mid 95.8325):
+Target (bps)   Now   7 Dec   1 Dec   6 Nov
+375-400        0.0    0.0     0.0    18.8
+400-425       29.5   31.3    29.9    65.4
+425-450       67.0   64.5    63.1    15.8
+450-475        3.5    4.3     6.9     0.0
+
+17 Mar 2027 meeting (ZQH7, mid 95.5975):
+Target (bps)   Now   7 Dec   1 Dec   6 Nov
+375-400        0.0    0.0     0.0    11.5
+400-425        8.3    9.4     8.5    47.2
+425-450       40.1   41.3    39.3    35.1
+450-475       49.1   46.3    47.2     6.2
+475-500        2.5    3.0     5.0     0.0
+
+Probability-weighted expected range midpoint (computed here, bps): Jan 2027: 6 Nov 411.8; 1 Dec 431.7; 7 Dec 430.8; 8 Dec 431.0. Mar 2027: 6 Nov 421.5; 1 Dec 449.7; 7 Dec 448.2; 8 Dec 449.0.
+Reading: from 1 Dec to 7 Dec (which spans the release) the expected path fell by about 1 bp (Jan) and 1.5 bp (Mar), mainly by trimming the most hawkish outcomes (Jan 450-475: 6.9% to 4.3%; Mar 475-500: 5.0% to 3.0%). The large repricing came before the window: +20 bp (Jan) and +28 bp (Mar) from 6 Nov to 1 Dec. By 8 Dec, most of the small decline had reversed.
