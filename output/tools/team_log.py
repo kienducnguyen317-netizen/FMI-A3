@@ -91,13 +91,19 @@ def main():
         w.writeheader(); w.writerows(out)
 
     print(f"Team log: {len(out)} platform fills -> {os.path.relpath(path, ROOT)}")
-    tot = {}
+    tot = {}  # buys and sells kept apart (a SELL closes a SPEC position; summing both overstated "bought")
     for r in out:
-        k = (r['symbol'].split('/')[0], r['tag'] or '?')
+        k = (r['symbol'].split('/')[0], r['tag'] or '?', (r.get('side') or 'BUY').upper())
         q, u, f = tot.get(k, (0, 0, 0))
-        tot[k] = (q + float(r['qty']), u + float(r['usd_amount']), f + float(r['fee_usd']))
-    for (c, t), (q, u, f) in sorted(tot.items()):
-        print(f"  {t:7} {c}: {q:,.0f} bought for USD {u:,.2f} + USD {f:,.0f} fees (average {u / q:.7f} USD per {c})")
+        tot[k] = (q + abs(float(r['qty'])), u + abs(float(r['usd_amount'])), f + float(r['fee_usd']))
+    for (c, t, s), (q, u, f) in sorted(tot.items()):
+        verb = 'sold' if s == 'SELL' else 'bought'
+        print(f"  {t:7} {c}: {q:,.0f} {verb} for USD {u:,.2f} + USD {f:,.0f} fees (average {u / q:.7f} USD per {c})")
+    for (c, t) in sorted({(c, t) for c, t, _ in tot}):
+        if (c, t, 'SELL') in tot:
+            qb, ub, _ = tot.get((c, t, 'BUY'), (0, 0, 0)); qs, us, _ = tot[(c, t, 'SELL')]
+            print(f"  {t:7} {c}: net held {qb - qs:,.0f}; realised on closed quantity, before fees: USD {us - ub * (qs / qb if qb else 0):,.2f}" if qb - qs else
+                  f"  {t:7} {c}: all closed; realised before fees USD {us - ub:,.2f}")
     print(f"  Fees in total: USD {sum(v[2] for v in tot.values()):,.0f}")
     print('\n'.join(problems) if problems else 'All platform fills match the member logs (amount, fee, time ICT, price).')
     sys.exit(1 if problems else 0)

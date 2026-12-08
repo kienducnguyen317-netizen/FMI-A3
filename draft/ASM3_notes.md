@@ -5,8 +5,8 @@ One file for the whole drafting history. The detailed records (cite-audits, crit
 ## Current state
 
 - **Current version:** none yet.
-- **Stage:** set up. **Next:** Stage 1, plan.
-- **Waiting on the author:** (list files, decisions or data the author must supply)
+- **Stage:** trading closed 12:00 ICT Tue 8 Dec (results in `STATUS.md` and evidence rows E35 to E37). **Next:** Stage 1, plan (update to case 5 and the results).
+- **Waiting on the author:** the event choice (D5), team facts, lock-time screenshots, export format (see `STATUS.md`).
 
 ---
 
