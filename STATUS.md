@@ -10,7 +10,7 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 | Exports for submission | Latest: `data/exports/TransactionHistory_2026-12-07_1.csv` and `data/exports/TradeNotes_12_6_2026_1.csv` (unchanged on 8 Dec: no trade or note added). **Both are .csv; the brief asks for Excel files:** check whether StockTrak offers .xlsx, or ask the lecturer whether .csv is accepted |
 | Numbers | Evidence log rows E01 to E37 (`docs/ASM3_evidence_log.md`); team results E35 to E37. `team_log.py` now reports SPEC buys and sells separately (realised SPEC EUR −34.00) |
 | Interview prep | `docs/interview_prep_team.md`, final results in section 10; each member adds their own trades and contribution to section 1 |
-| Plan | v1.2, 1 December 2026 (`docs/ASM3_report_plan.md`); still on case 3 wording in places: update to case 5 and the results at Stage 1 |
+| Plan | **v2.0, 8 December 2026** (`docs/ASM3_report_plan.md`): case 5, every basic question answered from the team's records; research map v2 (`docs/ASM3_research_map.md`). Next: exemplar review (R31), then research for S1.Q2 and S2.Q4 |
 | Research | Run 1 (1 Dec) and the pair outlook (2 Dec); sources and `docs/fetch_list.md` parked until after trading: now unparked, for the event and lessons only |
 | Draft | None yet (`draft/ASM3_notes.md`) |
 | Word file | Not built |
@@ -24,4 +24,4 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 6. Copy the cover page and peer review form from `brief/ASM3_brief_2026C.docx` into `data/cover/`.
 
 ## Next session (start here)
-Report pipeline, Stage 1: load `report-instructions`, update the plan to case 5 and the results (pairs, event, key figures with evidence rows), then exemplar review (R31) and first draft (`docs/WORKFLOW.md`). Compute every P&L and cost figure for the report by script from the exports, never by hand.
+Report pipeline, Stage 2: exemplar review (R31) against plan v2.0, then research (research map v2; S1.Q2, S2.Q1, S2.Q4 first) and the first draft (`docs/WORKFLOW.md`). Plan v2.0 is done. Compute every P&L and cost figure for the report by script from the exports, never by hand.
