@@ -41,7 +41,7 @@ Fetch the journal version through the RMIT Library. Where an open working-paper 
 | # | Need | Item | URL or where to find it | Save as | What it settles |
 |---|---|---|---|---|---|
 | B2 | **Now** (S2.Q4) | Gürkaynak RS, Kısacıkoğlu B and Wright JH (2020) 'Missing events in event studies', *American Economic Review*, 110(12):3871-3912 | doi:10.1257/aer.20181470 | `sources/B2_GKW20.pdf` | S2.Q4: non-headline content moves prices (mixed release); check whether FX is covered |
-| B3 | **Now** (S2.Q4, S1.Q2) | Stavrakeva V and Tang J (2024) 'A fundamental connection: exchange rates and macroeconomic expectations', *Review of Economics and Statistics*, in press (volume and pages to be confirmed on retrieval) | doi:10.1162/rest_a_01520 | `sources/B3_STAV24.pdf` | S2.Q4: drift via response to past news; S1.Q2 |
+| B3 | **Use C3 instead** (journal version not retrievable, author 8 Dec; S2.Q4, S1.Q2) | Stavrakeva V and Tang J (2024) 'A fundamental connection: exchange rates and macroeconomic expectations', *Review of Economics and Statistics*, in press (volume and pages to be confirmed on retrieval) | doi:10.1162/rest_a_01520 | `sources/B3_STAV24.pdf` | S2.Q4: drift via response to past news; S1.Q2 |
 | B1 | **Now** (S2.Q4) | Andersen TG, Bollerslev T, Diebold FX and Vega C (2003) 'Micro effects of macro announcements: real-time price discovery in foreign exchange', *American Economic Review*, 93(1):38-62 | doi:10.1257/000282803321455151 | `sources/B1_ABDV03.pdf` | S2.Q4: speed of reaction; bad news larger than good news (EUR, JPY). Age exception: base knowledge, announcement-effect theory |
 | B8 | **Now** (S1.Q2) | Ca' Zorzi M and Rubaszek M (2020) 'Exchange rate forecasting on a napkin', *Journal of International Money and Finance*, 104 (article number and doi to be confirmed on retrieval) | ScienceDirect via RMIT Library | `sources/B8_CAZORZI20.pdf` | S1.Q2: PPP beats random walk only at longer horizons |
 | B9 | **Now** (S1.Q2) | Eichenbaum M, Johannsen BK and Rebelo S (2021) 'Monetary policy and the predictability of nominal exchange rates', *Review of Economic Studies*, 88(1):192-228 | doi:10.1093/restud/rdaa024 | `sources/B9_EICHEN21.pdf` | S1.Q2: predictability only beyond two years, regime-dependent |
@@ -120,4 +120,6 @@ Official pages read in run 2 as stored or live copies (open the original before 
 
 ## Replaced or unreachable
 
-None yet. No source has been replaced by a lower-ranked one.
+| Item | Status | Substitute | Note |
+|---|---|---|---|
+| B3 Stavrakeva and Tang (2024), *Review of Economics and Statistics* | Not retrievable by the author (8 Dec 2026) | C3, the authors' accepted manuscript (LBS Research Online) | Same paper, not a lower-ranked source. Cite the journal article (doi:10.1162/rest_a_01520) with volume, issue and pages confirmed from the publisher page or the DOI landing page; check any quoted wording or page number against the accepted version only, and say so if quoting |
