@@ -496,3 +496,22 @@ Each item: do not replace with the open working-paper version for a cited claim 
 9. Kiplinger and Morningstar preview dates (both give 90,000).
 10. Whether GKW20 reports FX results, and the final volume and pages of STAV24 and article number of CAZORZI20.
 11. Every journal finding above is from the abstract only and must be checked against the full text before it is cited or evaluated in the report.
+
+---
+
+## Verification pass, Priority A (8 December 2026, Claude Code, from the author's uploads in `sources/fetch_pA/`)
+
+| Claim in this return | Primary check | Result |
+|---|---|---|
+| Payrolls −6,000; unemployment 4.0%; AHE +0.2% m/m, +3.0% y/y, USD 38.10; revisions −57,000 and −21,000 (−78,000) | BLS-EMP-NOV26 | **Confirmed** |
+| Labour force −178,000; participation 61.8%; private payrolls +6,000 | BLS-EMP-NOV26, Summary tables A and B | **Confirmed** (claims-not-verified item 4 resolved) |
+| US 2-year −8 bp to 4.781%, 10-year −8 bp to 4.995% on 4 Dec | TREAS-YC | **Corrected:** official closes 2-year 4.86 → 4.79, 10-year 5.08 → 5.01, both **−7 bp** |
+| PBoC fixings 30 Nov to 4 Dec (dates inferred) | CFETS-FIX | **Confirmed**, dates now explicit; adds 7 Dec 6.7073 and 8 Dec 6.7062 |
+| Broad dollar +1.91% 30 Oct to 27 Nov; early-December value pending | FED-H10B | **Extended:** 124.5892 on 4 Dec, +2.40% from 30 Oct; high 124.6154 on 3 Dec; −0.02% on 4 Dec |
+| Fed held 3.75% to 4.00% on 28 Oct, 10-2, Cook and Hammack for a hike | FOMC-OCT26 | **Confirmed**; adds market pricing of a December hike and two more by summer 2027 |
+| Ueda (30 Nov) signalled a hike at the 17 to 18 Dec meeting | BOJ-UEDA26 | **Not supported by the text:** rate "around 1.25 percent"; the Bank "will continue to raise"; decisions "at each MPM, including the next meeting". December is not named. Keep "signal of a December hike" as REPORTED (press reading) |
+| MoF intervention 2026: 30 Apr 6,278.7 bn; 30 Jul 7,975.6; 31 Jul 5,552.3; 3 Aug 1,871.4; Q3 15,399.3 | MOF-FXI | **Confirmed**; adds 4 May 780.2 and 6 May 4,675.9 (Q2 11,734.9 bn) |
+| ECB December meeting date not confirmed | ECB-CAL | **Resolved:** 16 to 17 December 2026, press conference 17 December |
+| ±2% band and fixing method (S1.Q3) | PBOC-2014, PBOC-2015 | **Confirmed** from official text; the band is onshore only. The counter-cyclical factor still needs JWY22 |
+
+Still open after this pass: CME FedWatch history (A1, not uploaded), A4 found as a CSV (done), A7 done; consensus figures remain press-sourced (rank 4, labelled); all journal findings remain ABSTRACT ONLY until Priority C is read.

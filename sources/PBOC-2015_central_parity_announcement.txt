@@ -1,0 +1,8 @@
+KEY: PBOC-2015
+Source: People's Bank of China (2015) The PBC Announcement on Improving Quotation of the Central Parity of RMB against US Dollar, 11 August 2015.
+URL: https://www.pbc.gov.cn/english/130721/2025080815064585842/index.html (printed 8 Dec 2026). File: fetch_pA/The PBC Announcement ... .pdf. Rank: official. Access: open.
+Extract written 8 Dec 2026 by Claude Code from the file the author uploaded to sources/fetch_pA/ (read in full with pdftotext or as data). Figures copied exactly; wording quoted where marked.
+
+Quoted in full (core sentence): "Effective from 11 August 2015, the quotes of central parity that market makers report to the CFETS daily before market opens should refer to the closing rate of the inter-bank foreign exchange market on the previous day, in conjunction with demand and supply condition in the foreign exchange market and exchange rate movement of the major currencies."
+Purpose: "enhancing the market-orientation and benchmark status of central parity".
+Not covered: the counter-cyclical factor (2017); see Jermann, Wei and Yue (2022).

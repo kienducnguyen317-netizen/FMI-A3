@@ -1,0 +1,11 @@
+KEY: MOF-FXI
+Source: Ministry of Finance Japan (2026) Foreign Exchange Intervention Operations, April 1991 to September 2026 (CSV; amounts in 100 million yen).
+File: fetch_pA/foreign_exchange_intervention_operations.csv (Shift-JIS). Rank: official. Access: open.
+Extract written 8 Dec 2026 by Claude Code from the file the author uploaded to sources/fetch_pA/ (read in full with pdftotext or as data). Figures copied exactly; wording quoted where marked.
+
+All recent operations: US dollar sold, yen bought. Amounts converted to JPY billion (100 million yen / 10).
+2022 Q4 total 6,349.9 bn (includes 24 Oct 729.6 bn); 2022 Q3 in earlier rows of the file.
+2024: 29 Apr 5,918.5; 1 May 3,870.0; 11 Jul 3,167.8; 12 Jul 2,367.0 (Q2 9,788.5; Q3 5,534.8).
+2026: 30 Apr 6,278.7; 4 May 780.2; 6 May 4,675.9 (Q2 11,734.9); 30 Jul 7,975.6; 31 Jul 5,552.3; 3 Aug 1,871.4 (Q3 15,399.3).
+No operation is recorded for Q1 2026. Data end September 2026 (Q4 2026 not yet published). The MoF does not publish the exchange rate at which it intervened.
+Confirms the research return's 2026 figures, including the 30 April operation previously sourced from Jiji.

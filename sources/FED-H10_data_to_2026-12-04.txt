@@ -1,0 +1,9 @@
+KEY: FED-H10B
+Source: Board of Governors of the Federal Reserve System (2026) H.10 Foreign Exchange Rates, Data Download Program, data file dated 7 December 2026.
+File: fetch_pA/FRB_H10.zip (H10_data.xml). Rank: official. Access: open.
+Extract written 8 Dec 2026 by Claude Code from the file the author uploaded to sources/fetch_pA/ (read in full with pdftotext or as data). Figures copied exactly; wording quoted where marked.
+
+Nominal Broad Dollar Index (series JRXWTFB_N.B; same values as FRED DTWEXBGS; the XML unit label reads "Index: 1997 Jan 100", FRED states Jan 2006 = 100; check before citing the base):
+28 Oct 121.8491 | 30 Oct 121.6656 | 2 Nov 121.3702 (low) | 6 Nov 121.8803 | 13 Nov 122.6503 | 20 Nov 123.5978 | 25 Nov 124.1034 | 27 Nov 123.9881 | 30 Nov 124.3334 | 1 Dec 124.3031 | 2 Dec 124.4114 | 3 Dec 124.6154 (high) | 4 Dec 124.5892
+Change 30 Oct to 4 Dec: +2.40%; from the 2 Nov low: +2.65% (computed here). The index fell 0.02% on 4 Dec, the release day.
+Bilateral rates (EUR, JPY, CNY) are "ND" (no data) from 24 Nov in this file; last values 23 Nov: EUR 1.0894 USD; JPY 159.28 per USD; CNY 6.6643 per USD.

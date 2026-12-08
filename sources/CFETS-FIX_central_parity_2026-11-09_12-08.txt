@@ -1,0 +1,10 @@
+KEY: CFETS-FIX
+Source: China Foreign Exchange Trade System (2026) Central Parity Historical Data, 9 November to 8 December 2026 (www.chinamoney.com.cn/english/).
+File: fetch_pA/Central_Parity_Historical_Data.xlsx. Rank: official (CFETS publishes the central parity for the PBC). Access: open.
+Extract written 8 Dec 2026 by Claude Code from the file the author uploaded to sources/fetch_pA/ (read in full with pdftotext or as data). Figures copied exactly; wording quoted where marked.
+
+USD/CNY central parity (published 9:15 Beijing time = 08:15 ICT):
+27 Nov 6.7075 | 30 Nov 6.7080 | 1 Dec 6.7069 | 2 Dec 6.7079 | 3 Dec 6.7052 | 4 Dec 6.7050 | 7 Dec 6.7073 | 8 Dec 6.7062
+Earlier: 9 Nov 6.7188; 13 Nov 6.7152; 20 Nov 6.7131. The fixing strengthened by 126 pips from 9 Nov to 8 Dec (computed).
+100JPY/CNY: 4 Dec 4.1600; 8 Dec 4.1698. EUR/CNY: 4 Dec 7.2255; 8 Dec 7.2676.
+Confirms the research return's fixings for 30 Nov to 4 Dec (dates previously inferred) and adds 7 Dec (6.7073) and 8 Dec (6.7062, matching the team's daily forecast). Model estimates are NOT in this source (they come from Reuters surveys via press; REPORTED).

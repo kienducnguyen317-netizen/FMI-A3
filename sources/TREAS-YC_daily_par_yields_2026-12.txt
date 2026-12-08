@@ -1,0 +1,13 @@
+KEY: TREAS-YC
+Source: U.S. Department of the Treasury (2026) Daily Treasury Par Yield Curve Rates, December 2026 (CSV export).
+File: fetch_pA/daily-treasury-rates (1).csv. Rank: official. Access: open.
+Extract written 8 Dec 2026 by Claude Code from the file the author uploaded to sources/fetch_pA/ (read in full with pdftotext or as data). Figures copied exactly; wording quoted where marked.
+
+Close-of-day par yields, percent:
+Date        2 Yr  10 Yr  1 Yr  3 Mo
+01/12/2026  4.84  5.06   4.69  4.32
+02/12/2026  4.86  5.07   4.72  4.33
+03/12/2026  4.86  5.08   4.71  4.34
+04/12/2026  4.79  5.01   4.67  4.34
+07/12/2026  4.79  5.01   4.68  4.37
+Change on 4 Dec (release day) against 3 Dec: 2-year -7 bp; 10-year -7 bp (computed here). The research return's -8 bp to 4.781% / 4.995% (market-news intraday figures) is not the official close; use -7 bp.

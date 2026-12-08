@@ -1,0 +1,7 @@
+KEY: ECB-CAL
+Source: European Central Bank (2026) Schedules for the meetings of the Governing Council and General Council of the ECB and related press conferences (web page printed 8 Dec 2026).
+File: fetch_pA/Schedules for the meetings ... .pdf. Rank: official. Access: open.
+Extract written 8 Dec 2026 by Claude Code from the file the author uploaded to sources/fetch_pA/ (read in full with pdftotext or as data). Figures copied exactly; wording quoted where marked.
+
+Next monetary policy meeting: 16-17 December 2026 (Frankfurt), press conference 17 December 2026. Following: 3-4 February 2027.
+Resolves the open item in the research return (only the projections date of 17 Dec was confirmed).

@@ -16,7 +16,7 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 | Word file | Not built |
 
 ## Author to do next
-0. **Download the open PDFs** in `docs/fetch_list_run2.md`, Priority C (C1 to C24) plus A3 (BLS PDF) and A10 (FOMC minutes); upload to `sources/` on `report-build` with the file names given. At least C2, C3, C7 (S2.Q4), C8, C9 (S1.Q2), C15 (S1.Q3), C19 or C21 (S1.Q5) first.
+0. **Priority A done (8 Dec, except A1 CME FedWatch):** extracts in `sources/`, verification section in the research return, evidence rows E39 to E45. **Next: download the open PDFs** in `docs/fetch_list_run2.md`, Priority C (C1 to C24); upload to `sources/` on `report-build` with the file names given. At least C2, C3, C7 (S2.Q4), C8, C9 (S1.Q2), C15 (S1.Q3), C19 or C21 (S1.Q5) first.
 1. **Reported value (decided 8 Dec):** USD 5,002,035.50 (+0.04%, rank 1 of 8), leaderboard screenshot at 13:35 ICT (E38); the report says "leaderboard screenshot at 13:35 ICT, 8 December 2026". A positions screenshot would still give KN-004's own value (optional).
 2. **Team facts** (end of `docs/decisions_log.md`): team name (Han01_Team5: confirm), members and IDs, campus, tutorial lecturer, who writes which section.
 3. **Lecturer questions still useful:** Q17 (fees as cost); valuation time; word count of the Executive Summary (Q2).

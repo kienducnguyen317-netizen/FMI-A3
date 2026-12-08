@@ -1,0 +1,9 @@
+KEY: PBOC-2014
+Source: People's Bank of China (2014) Notice of the People's Bank of China on Trading Prices in Interbank Foreign Exchange Market and Banks' Exchange Rate Quotations, 14 July 2014.
+URL: https://www.pbc.gov.cn/english/130721/2025080815062373819/index.html (printed 8 Dec 2026). File: fetch_pA/Notice of the People's Bank of China ... .pdf. Rank: official. Access: open.
+Extract written 8 Dec 2026 by Claude Code from the file the author uploaded to sources/fetch_pA/ (read in full with pdftotext or as data). Figures copied exactly; wording quoted where marked.
+
+Fixing release: CFETS releases the central parity of RMB against the US dollar and other currencies "at 9:15am on each business day".
+Method (quoted): "before the opening of the interbank foreign exchange market, the CFETS make inquiries with the market makers for their offered prices, and calculate a weighted average based on the reported prices after removing the highest and lowest prices".
+Band (quoted): "On each business day, the spot trading price of RMB against US dollar on the interbank foreign exchange market may move within a range of 2 percent above and below the RMB's central parity rate against US dollar released by the CFETS on that day." Other majors (EUR, JPY, GBP, AUD, CAD, NZD): 3 percent.
+Note: this notice restates the 2% band; the widening from 1% to 2% took effect in March 2014 (separate announcement, not held). The band applies to onshore interbank CNY, not to offshore CNH.

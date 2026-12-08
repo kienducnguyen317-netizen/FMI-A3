@@ -18,3 +18,18 @@ Created 1 December 2026. Each `.txt` file is a model-processed extract of a web 
 **Not fetched:** Eurostat euro-area HICP (the server redirected to an error page); BLS Employment Situation; Statistics Bureau of Japan; NBS China; the FOMC, ECB and BoJ calendars; every item the research run listed as pending retrieval (fetch list rows 9 to 21); RBA Media Release 2025-02 (the 7 to 8 December meeting date).
 
 See `docs/ASM3_research_return.md`, "Verification pass 1", for the claims these extracts confirm, correct or leave unverified.
+
+## Run 2, Priority A (uploaded by the author 8 Dec 2026; originals in `fetch_pA/`, read in full)
+
+| Key | File | Source | Rank | Gaps |
+|---|---|---|---|---|
+| BLS-EMP-NOV26 | `BLS-EMP-NOV26_employment_situation_2026-12-04.txt` | BLS Employment Situation, November 2026 (USDL-26-1747) | A | Consensus not in source |
+| TREAS-YC | `TREAS-YC_daily_par_yields_2026-12.txt` | US Treasury daily par yields, 1 to 7 Dec 2026 | A | Closes only |
+| CFETS-FIX | `CFETS-FIX_central_parity_2026-11-09_12-08.txt` | CFETS central parity, 9 Nov to 8 Dec 2026 | A | No model estimates |
+| FED-H10B | `FED-H10_data_to_2026-12-04.txt` | Fed H.10 data file of 7 Dec 2026 (broad dollar to 4 Dec) | A | Bilateral rates ND after 23 Nov; base-year label to check |
+| FOMC-OCT26 | `FOMC-MIN_minutes_2026-10-28.txt` | FOMC minutes, 27 to 28 Oct 2026 | A | |
+| BOJ-UEDA26 | `BOJ-UEDA_speech_nagoya_2026-11-30.txt` | Ueda speech, Nagoya, 30 Nov 2026 | A | Does not name December |
+| MOF-FXI | `MOF-FXI_intervention_1991-2026.txt` | MoF intervention operations to Sep 2026 | A | No intervention rates published |
+| ECB-CAL | `ECB-CAL_governing_council_schedule_2026-27.txt` | ECB meeting schedule | A | |
+| PBOC-2014 | `PBOC-2014_notice_interbank_prices_band.txt` | PBC notice, 14 Jul 2014 (2% band, fixing method) | A | March 2014 widening announcement not held |
+| PBOC-2015 | `PBOC-2015_central_parity_announcement.txt` | PBC announcement, 11 Aug 2015 | A | No counter-cyclical factor |

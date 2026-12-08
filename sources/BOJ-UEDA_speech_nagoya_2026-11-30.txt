@@ -1,0 +1,9 @@
+KEY: BOJ-UEDA26
+Source: Ueda, K. (2026) Japan's Economy and Monetary Policy, speech at a meeting with business leaders in Nagoya, 30 November 2026. Bank of Japan (English translation).
+File: fetch_pA/ko261130a1.pdf. Rank: official. Access: open.
+Extract written 8 Dec 2026 by Claude Code from the file the author uploaded to sources/fetch_pA/ (read in full with pdftotext or as data). Figures copied exactly; wording quoted where marked.
+
+Policy rate (quoted): "The policy interest rate is currently around 1.25 percent."
+Path (quoted): "the Bank will continue to raise the policy interest rate and adjust the degree of monetary accommodation, in response to developments in economic activity and prices as well as financial conditions." The Bank "will ... make policy decisions as appropriate at each MPM, including the next meeting."
+Yen (quoted): "the yen has recently depreciated, reflecting the shift in the policy stance of the FRB, among other factors. It is necessary to continue closely monitoring developments in the foreign exchange markets, while taking into account the fact that, compared to the past, exchange rate developments are more likely to affect prices and people's inflation expectations in Japan."
+CAUTION: the speech does not name December or commit to a hike. "Signals a December hike" is the press reading (Dow Jones, REPORTED); the official text supports only "keeps raising; the next meeting is live".
