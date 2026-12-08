@@ -514,4 +514,6 @@ Each item: do not replace with the open working-paper version for a cited claim 
 | ECB December meeting date not confirmed | ECB-CAL | **Resolved:** 16 to 17 December 2026, press conference 17 December |
 | ±2% band and fixing method (S1.Q3) | PBOC-2014, PBOC-2015 | **Confirmed** from official text; the band is onshore only. The counter-cyclical factor still needs JWY22 |
 
-Still open after this pass: CME FedWatch history (A1, not uploaded), A4 found as a CSV (done), A7 done; consensus figures remain press-sourced (rank 4, labelled); all journal findings remain ABSTRACT ONLY until Priority C is read.
+| Dec FOMC fully priced before and after; 98% on 27 Nov (relayed) | CME-FW (as of 8 Dec 05:40 CT) | **Confirmed and sharpened:** any hike 100% on 1, 7 and 8 Dec; +50 bp probability 10.4% (1 Dec) → 6.4% (7 Dec) → 5.1% (8 Dec); 6 Nov: 23.7% hold. The release worked on the size of the hike and the later path, not on whether the Fed hikes |
+
+Still open after this pass: CME FedWatch for the 2027 meetings (A1 part 2), A4 found as a CSV (done), A7 done; consensus figures remain press-sourced (rank 4, labelled); all journal findings remain ABSTRACT ONLY until Priority C is read.

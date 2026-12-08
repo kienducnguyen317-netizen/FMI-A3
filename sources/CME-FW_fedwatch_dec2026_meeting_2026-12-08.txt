@@ -1,0 +1,15 @@
+KEY: CME-FW
+Source: CME Group (2026) CME FedWatch Tool: target rate probabilities for the 9 December 2026 FOMC meeting (QuikStrike), data as of 8 December 2026 05:40:32 CT (18:40 ICT).
+File: fetch_pA/A1_CME-FedWatch_Dec2026-meeting_2026-12-08.pdf (author's capture from iOS, 8 Dec 2026). Rank: primary market data (probabilities implied by 30-day Fed funds futures; CME asks for attribution to "CME FedWatch"). Access: open.
+Extract written 8 Dec 2026 by Claude Code from the PDF text. Figures copied exactly.
+
+Contract ZQZ6 (expires 31 Dec 2026), mid price 95.9288; prior volume 34,547; prior open interest 437,255. Current target rate 375-400 bps.
+
+Target rate probability (%):
+Target (bps)       Now (8 Dec)  1 day (7 Dec)  1 week (1 Dec)  1 month (6 Nov)
+375-400 (hold)        0.0          0.0            0.0             23.7
+400-425 (+25 bp)     94.9         93.6           89.6             76.3
+425-450 (+50 bp)      5.1          6.4           10.4              0.0
+
+Reading (computed here, not CME's words): a hike of at least 25 bp was fully priced before the release (1 Dec: 100%) and after it; the probability of a 50 bp hike fell from 10.4% (1 Dec) to 6.4% (7 Dec) and 5.1% (8 Dec). The columns are 1 Dec and 7 Dec, not the hour of the release, so other news between 1 and 7 Dec (ISM services 3 Dec) is also inside the change.
+Not in this capture: the 2027 meetings (27 Jan, 17 Mar and later tabs).

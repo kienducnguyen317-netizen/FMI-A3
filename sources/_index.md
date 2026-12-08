@@ -32,4 +32,5 @@ See `docs/ASM3_research_return.md`, "Verification pass 1", for the claims these 
 | MOF-FXI | `MOF-FXI_intervention_1991-2026.txt` | MoF intervention operations to Sep 2026 | A | No intervention rates published |
 | ECB-CAL | `ECB-CAL_governing_council_schedule_2026-27.txt` | ECB meeting schedule | A | |
 | PBOC-2014 | `PBOC-2014_notice_interbank_prices_band.txt` | PBC notice, 14 Jul 2014 (2% band, fixing method) | A | March 2014 widening announcement not held |
+| CME-FW | `CME-FW_fedwatch_dec2026_meeting_2026-12-08.txt` | CME FedWatch, 9 Dec 2026 meeting, as of 8 Dec 05:40 CT (now, 1 day, 1 week, 1 month) | A (market data) | 2027 meetings not captured |
 | PBOC-2015 | `PBOC-2015_central_parity_announcement.txt` | PBC announcement, 11 Aug 2015 | A | No counter-cyclical factor |
