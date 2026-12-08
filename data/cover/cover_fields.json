@@ -1,7 +1,8 @@
 {
-  "_note": "Values for the assignment cover page and peer review form. Text in [square brackets] is a placeholder and is highlighted yellow in the built page. Rebuild with: python3 output/tools/make_cover_sheet.py",
+  "_note": "Values for the assignment cover page and peer review form (content from the brief's templates; layout by output/tools/front_pages.js). Text in [square brackets] is a placeholder, highlighted yellow when built.",
   "cover": {
     "Subject Code": "[CONFIRM: BAFI3230 (HN) or BAFI3182 (SGS)]",
+    "Subject Name": "Financial Markets and Institutions",
     "Location & Campus": "[CONFIRM: HN or SGS]",
     "Title of Assignment": "Assessment 3: FX Market Analysis and Trading Strategies Report",
     "Team name": "Han01_Team5",

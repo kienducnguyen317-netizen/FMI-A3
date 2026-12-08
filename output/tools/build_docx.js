@@ -213,11 +213,16 @@ const doc = new Document({
           floating: { horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 },
             verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 },
             behindDocument: true, allowOverlap: true, wrap: { type: TextWrappingType.NONE } } })] })] }] : []),
-    { properties: portrait, footers: { default: footer },
+    // front pages: assignment cover page and peer review form (from cover_fields.json), then the page
+    // reserved for the table of contents (inserted in Word with References > Table of Contents); no page numbers
+    ...(CFG.cover_fields || CFG.blank_toc_page ? [{ properties: portrait,
+      children: [
+        ...(CFG.cover_fields ? require('./front_pages.js')({ fields: JSON.parse(fs.readFileSync(path.join(ROOT, CFG.cover_fields), 'utf8')), FONT, ACCENT, WIDTH: PORTRAIT_W }) : []),
+        ...(CFG.blank_toc_page ? [new Paragraph({ pageBreakBefore: !!CFG.cover_fields, children: [] })] : []),
+      ] }] : []),
+    { properties: { ...portrait, page: { ...portrait.page, pageNumbers: { start: 1 } } }, footers: { default: footer },
       children: [
         ...(CFG.cover_sheet_marker ? [new Paragraph({ children: [new TextRun('@@COVER_SHEET@@')] })] : []),
-        // page reserved for the table of contents (the author inserts it with Word's References > Table of Contents)
-        ...(CFG.blank_toc_page ? [new Paragraph({ pageBreakBefore: true, children: [] })] : []),
         ...render(partMain, PORTRAIT_W),
       ] },
     ...(partLand.length ? [{ properties: landscape, footers: { default: footer }, children: render(partLand, LANDSCAPE_W) }] : []),
