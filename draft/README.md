@@ -30,4 +30,5 @@ Every draft and every refine step is saved here, so each change can be traced, c
 | v2 | 8 Dec 2026 | first-draft revision (author requests: process overview, FA and TA roles, figures, glossary) | 4,723 (ES excluded) | `ASM3_notes.md` v2 section |
 | (audit) | 8 Dec 2026 | cite-audit of v2 | n/a | `ASM3_cite_audit_v2.md` |
 | (critique) | 8 Dec 2026 | refine cycle 1, Stage 1 on v2 | n/a | `ASM3_refine_c1_critique.md` |
-| v3 | 8 Dec 2026 | refine cycle 1, Stage 2 (and cycle 2 critic) | 5,330 (ES excluded) | `ASM3_refine_c1_stage2.md` |
+| v3 | 8 Dec 2026 | refine cycle 1, Stage 2 | 5,339 (ES excluded) | `ASM3_refine_c1_stage2.md` |
+| (critique) | 8 Dec 2026 | refine cycle 2, Stage 1 on v3 | n/a | `ASM3_refine_c2_critique.md` |
