@@ -215,3 +215,4 @@ Re-check: every brief requirement still mapped (section 1); budget unchanged (84
 3. Event recommended (D5); the optional point on activity against discipline is now required (BQ10, risk 1), because the shortfall must be disclosed.
 4. Budget aligned with the locked budget in `CLAUDE.md` (summary 170, strategy 290, evaluation 400, conclusion 100).
 5. Pre-trading decisions replaced by their outcomes (section 9); research map rewritten for the chosen event (`docs/ASM3_research_map.md`).
+- 8 Dec 2026 (refine cycle 1, R1): Assessment 2 evidence enters 1.1 through the view cards (yuan card as the worked example; teammates' ASM2 pairs GBP/USD and USD/JPY; none on EUR/USD). The expectations for the window remain the trading-week forecasts.
