@@ -1,6 +1,6 @@
 # ASM3 report plan
 
-Version 2.1, 8 December 2026 (after trading closed at 12:00 ICT; v2.1 records the author's decisions of 8 Dec: event, count, exports, source of expectations). Replaces version 1.2 of 1 December (recoverable from git history), which was written for Practical case 3 before any trade. Built from the brief, the A3a rubric, Practical case 5, the team's trading records and the report-instructions skill. Change a locked answer only on new evidence and record why in `docs/decisions_log.md`.
+Version 2.2, 8 December 2026 (v2.2 adds the exemplar review (R31, section 8), the verified sources and the scripted tables; v2.1 recorded the author's decisions of 8 Dec: event, count, exports, source of expectations). Replaces version 1.2 of 1 December (recoverable from git history), which was written for Practical case 3 before any trade. Built from the brief, the A3a rubric, Practical case 5, the team's trading records and the report-instructions skill. Change a locked answer only on new evidence and record why in `docs/decisions_log.md`.
 
 ## 0. Status and strength of this plan
 
@@ -146,8 +146,34 @@ At most five outside sources in the counted text. A source that cannot be tied t
 - Generative AI: Claude is cited as a tool in the RMIT Harvard form for AI (RMIT AI referencing guide linked in the brief); the cover page AI statement lists each use from `docs/ai_use_ledger.md`; the author confirms the unit permits each use.
 - Voice: third person ("the team"), no contractions, no em-dashes, plain formal words, comparators named (R34), no reflexive hedging; dense where the limit binds.
 
-## 8. Genre model (R31): to re-run after this plan
-The 1 December review stands as structure guidance: open the Executive Summary with the window, trades, return in per cent and USD and one piece of platform evidence; run the event as consensus against actual, decision, outcome; state one real mistake and its fix; give every price a time; quantify the event's P&L share; avoid the sample's faults (results without numbers, a thesis horizon longer than the window, technical-led strategy, rank D sources, an over-length count). **Next step:** run the exemplar review against this plan (post-trade attribution and market reaction to a data release) and record changes here.
+## 8. Genre model (R31), 8 December 2026
+
+**Genre and real-world counterpart.** A post-trade performance report on a short mandate with one event analysed in depth: the counterpart is a corporate treasury or reserve manager's performance note to a finance head (what was required, what was done, what it cost, what the market did, what changes), combined with a central-bank style event analysis of a data release (surprise against consensus, reaction of prices, channel, alternative explanations).
+
+**Exemplars used.**
+1. Peer sample of the same assessment (`docs/exemplars/A3_sample_sem1-2026_HN.md`; Semester 1 2026, different case and brief, no grade): structure only.
+2. Stavrakeva and Tang (2026, REStat) and Andersen et al. (2003, AER), read in full (`sources/`): academic exemplars of how a release is turned into a measured surprise and a priced reaction, and how much of a currency move news explains.
+3. Professional exemplar sought: Deutsche Bundesbank (2026) Monthly Report, January 2026, "What determines the exchange rate movements of the euro against the US dollar?" (event-study analysis of EUR/USD and US data). **Not reachable from this environment** (publikationen.bundesbank.de blocked); on `docs/fetch_list_run2.md` as "structure only, not evidence". The closest models in `professional-writing-models.md` Sections 1 to 6 stand in until it is read.
+
+**Genre model (adopt).**
+- **Answer first (M1, M3):** the Executive Summary opens with the window, the value with its time, the return in per cent and USD, the rank and the trade count, then the chain and one evaluative sentence.
+- **One yardstick (M13):** the strategy's own rules (card first, zone second, reward to risk at least 1.5, no entry 30 minutes before a release, buy and sell only) are stated once in Section 1 and every decision in Section 2 is judged against them.
+- **Event as a chain (M15, M22):** surprise (actual against a dated consensus, with the consensus range) → policy pricing (CME FedWatch before and after, E46 and E47; Treasury 2-year, E41) → currency move with times and quotes → team decision → USD effect. Every number with its reference point.
+- **Alternative explanation (M18):** name the other drivers in the window (ISM services 3 Dec; the US-Japan finance call 3 Dec; the PBoC fixing) and say why the move is attributed to the release, or where it cannot be.
+- **Limits stated, not hedged (M17):** five sessions give one observation of each decision type; FedWatch columns compare 1 and 7 Dec, not the hour of the release.
+- **Figures and tables (M24 to M26):** a table holds facts only, cites the script or export, and is followed by its interpretation; a figure title states the takeaway.
+
+**Faults not to copy (sample and Section 8 of the models).** Results without numbers or reference points; a thesis horizon (3 to 6 months) longer than the window; technical indicators presented as the strategy; low-rank web sources (Investopedia, Trading Economics, broker pages) carrying analytical claims; "may reflect chance" asserted without evidence; a count over the limit (1,637 against 1,000); first person "we".
+
+**Plan changes from the review.**
+1. Section 2, P2 rebuilt as the chain above: CME FedWatch shows any December hike at 100% on 1, 7 and 8 Dec, the +50 bp probability falling from 10.4% to 6.4%, and the 2027 path lower by about 1 to 1.5 bp; the 2-year Treasury yield fell 7 bp. Lesson 2 is reworded: the release trimmed the most hawkish outcomes rather than repricing the path, so the currency moves were small (reason: verified data, E46, E47, E41).
+2. Section 2, P1 states the surprise with the consensus range (+80,000 to +92,000) and the mixed parts (unemployment 4.0% against 4.1%; earnings +0.2% against +0.3%) (reason: M15; E39, E40).
+3. Section 1, P2 names the research sources and the job each does (shortlist in the research return run 2): Ca' Zorzi and Rubaszek (2020) for the random-walk critique; Jermann, Wei and Yue (2022) for the fixing; Adam, Fernando and Salas (2017) for early buying as selective hedging; Section 2 uses Stavrakeva and Tang (2026) and Gürkaynak, Kısacıkoğlu and Wright (2020) (reason: R32 needs each source evaluated where it is used).
+4. Executive Summary uses the broad dollar to 4 Dec (+2.40% from 30 Oct, E43) and states the Bank of Japan's position as the official text supports it ("will continue to raise", next meeting open, E44), not as a December commitment (reason: verification pass).
+5. Figure 2.1 stays only if a dated price chart around 20:30 ICT 4 Dec can be supplied (TradingView screenshot of EUR/USD and USD/JPY, 15-minute bars, with the team's fill times marked); no intraday data series is held, so the draft carries a figure placeholder (reason: M26, R03).
+6. The reserve tickets' cost is −USD 204.15 by the Friday close (scripted, E49); the team review's figure of about USD 463.50 was a calculation error and the "USD 301.50 at Monday's open" has no source row, so both are dropped (reason: R06).
+
+Re-check: every brief requirement still mapped (section 1); budget unchanged (840 counted words without the Executive Summary, 1,000 with it).
 
 ## 9. Decisions taken during trading (were D1 to D8)
 
@@ -181,6 +207,7 @@ The 1 December review stands as structure guidance: open the Executive Summary w
 6. **Words:** if over, cut the attribution check and the third theory first, never the expectation-against-outcome comparison (R07, R33).
 
 ## 12. Changes from version 1.2
+- (v2.2, 8 Dec) Exemplar review (section 8) and its six plan changes; sources verified in full; tables scripted (`output/tools/report_tables.py`; E48 to E51).
 - (v2.1, 8 Dec, author) Event fixed as the US employment report; all 16 transactions counted as speculative transactions, so the requirement is met and the shortfall lesson is replaced by "no forecast, no trade"; expectations from the trading-week forecasts, not ASM2; .csv exports accepted, practice notes removed, .xlsx copies made.
 0. (8 Dec, author) The decision process (zone app, Claude, human checks) is emphasised in Section 1 as P2b, with BQ5 extended; budget rebalanced (summary 160, strategy 320, conclusion 80).
 1. Case 3 replaced by case 5 throughout (EUR reserve, CNY supplier payment, JPY lease).

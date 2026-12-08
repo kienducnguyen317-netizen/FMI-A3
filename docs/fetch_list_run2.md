@@ -94,6 +94,14 @@ Download these first; Claude reads them and reports which B items are worth retr
 
 ---
 
+## Exemplar (structure only, not evidence)
+
+| # | Item | URL | Save as | Use |
+|---|---|---|---|---|
+| X1 | Deutsche Bundesbank (2026) Monthly Report, January 2026, 'What determines the exchange rate movements of the euro against the US dollar?' | https://publikationen.bundesbank.de/content/972880 | `sources/X1_BBK-MR-2026-01_EURUSD.pdf` | R31 genre model: event-study presentation of EUR/USD reactions to US data (blocked from the cloud session, 8 Dec) |
+
+---
+
 ## Priority D: press items behind paywalls (rank 3, pointer only): TO FETCH if needed
 
 | # | Item | URL | Save as | Use |
