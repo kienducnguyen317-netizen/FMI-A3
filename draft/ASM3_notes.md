@@ -88,3 +88,7 @@ Snapshot `draft/ASM3_draft_v4.md`. Record `ASM3_refine_c2_stage2.md`. Counted wo
 ## v5: image previews (8 December 2026)
 
 Snapshot `draft/ASM3_draft_v5.md`. Text identical to v4; an image line `![](../output/tools/figures/...)` sits under the captions of Figures 1.1 and 1.2 so the figures show in a Markdown viewer. Alt text is left empty so the word counter does not count the caption twice. `extract_content.py` now skips `![` lines; the [Insert] marker in the caption still places the figure in Word. Counted words 5,968 (ES 435). Figure 2.1 still has no image.
+
+## v6: Appendix A trade register (8 December 2026)
+
+Snapshot `draft/ASM3_draft_v6.md`. Adds Appendix A, Table A.1: all 16 tickets by ID (time, purpose, trade and rate, forecast and reason, TA levels, outcome), from the trade logs and the transaction history (E58). Section 1.2 now points to it (+8 counted words, 5,976). Build: `landscape_from_heading` set to "Appendix A", so the register prints on landscape pages with a repeated header row; the extractor now strips the `**` that showed in every table caption in Word (Table 1.1 and 2.1 too). Appendices are outside the word count.

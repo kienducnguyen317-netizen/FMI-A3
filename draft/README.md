@@ -34,3 +34,4 @@ Every draft and every refine step is saved here, so each change can be traced, c
 | (critique) | 8 Dec 2026 | refine cycle 2, Stage 1 on v3 | n/a | `ASM3_refine_c2_critique.md` |
 | v4 | 8 Dec 2026 | refine cycle 2, Stage 2 | 5,968 (ES excluded) | `ASM3_refine_c2_stage2.md` |
 | v5 | 8 Dec 2026 | v4 plus Markdown image previews for Figures 1.1 and 1.2 (no text change) | 5,968 (ES excluded) | n/a |
+| v6 | 8 Dec 2026 | v5 plus Appendix A (trade register, Table A.1) and a pointer to it in 1.2 | 5,976 (ES excluded; appendix not counted) | n/a |

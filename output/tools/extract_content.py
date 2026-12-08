@@ -38,7 +38,7 @@ while i < len(L):
         blocks.append({'type': 'table', 'header': rows[0], 'rows': rows[1:]})
         continue
     elif re.match(r'\*\*(Appendix )?Table ', s):
-        blocks.append({'type': 'caption', 'text': s.strip('*')})
+        blocks.append({'type': 'caption', 'text': s.replace('**', '')})
     elif re.match(r'\*\*(Appendix )?Figure ', s) and '[Insert `' in s:
         m = re.search(r'\[Insert `([^`]+)`\]', s)
         cap = re.sub(r'\s*\[Insert `[^`]+`\]', '', s)

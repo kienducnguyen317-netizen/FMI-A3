@@ -14,6 +14,6 @@
     "References"
   ],
   "new_page_prefix": "Appendix",
-  "landscape_from_heading": null,
+  "landscape_from_heading": "Appendix A",
   "cover_fields": "data/cover/cover_fields.json"
 }
