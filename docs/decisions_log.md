@@ -103,3 +103,4 @@ Numbers refer to `brief/BAFI3182_assignment_expectations.md`. Ask early; record 
 
 ## Team facts to record (author supplies)
 Team name; members (names and IDs); campus (SGS or HN; the course code BAFI3182 is the SGS code); tutorial lecturer; team account lead; who wrote which section (also needed for the peer review form); the team's Week 7 class day and time (decides which scheduled events fall inside the window); the author's ASM2 pair (USD/CNY, stated in the expectations brief).
+| 8 December 2026 | Fetch the seven core journal articles (B1, B2, B3, B7, B8, B9, B13) directly from the RMIT Library, without reading the free working papers first; use accepted versions C10, C12, C13, C20 in place of B12, B14, B17, B18; other B items later | C first, then B; all B now | The author has library access now; the journal version is what is cited, so one round instead of two | Author (kn) |
