@@ -1,6 +1,6 @@
-# Daily forecast review: Tuesday 8 December 2026, DRAFT written 21:15 ICT Mon 7 Dec (final session; trading ends 12:00 ICT)
+# Daily forecast review: Tuesday 8 December 2026, 09:10 ICT (final session; trading ends 12:00 ICT)
 
-**STATUS: DRAFT.** Written the evening before from Monday's records and previews. Complete it after the 08:15 PBoC fixing ("I am kn, begin trading day" with the fixing, Japan's GDP result and fresh StockTrak prices): fill the outcomes into section 2, confirm each status in section 3 and remove this line.
+Drafted 21:15 ICT Mon 7 Dec from Monday's records and previews; completed 09:10 ICT Tue 8 Dec with the PBoC fixing, Japan's GDP result and StockTrak quotes taken 09:03 to 09:04 ICT.
 
 **Reviewer:** kn, for the group (Claude Code). **Previous review:** `trading/daily/07122026/07122026_daily_forecast.md`. **Trading ends:** 12:00 ICT, Tue 8 Dec 2026; the portfolio value is locked at 12:00 and no position has to be sold (decisions log, 7 Dec 16:20 and 16:30). Every section below is kept, in this order, in every review; a review is never edited after it is pushed (a later view is a new file).
 
@@ -23,26 +23,27 @@
 7. Go ahead only on **Enter** (or a required purchase). After the fill: "Log this trade" with the StockTrak confirmation and the trade note. **Last order before 12:00 ICT;** an opening after about 11:30 only if its target is realistic before 12:00, because an open position is valued at the 12:00 price.
 
 ## 2. Inputs used
-- **PBoC fixing and estimate:** to fill after 08:15. Monday 6.7073 (prior 6.7050; estimate 6.6663, gap about 410 pips). CNH trigger: fixing above 6.7100 for two sessions (Monday was below, so one session today cannot invalidate it alone); gap above 550 pips.
-- **Releases (previews; outcomes to fill):**
-  - Japan Q3 GDP, final estimate (06:50): consensus **−0.1% annualised, unchanged from the preliminary** (ten think tanks; Nippon.com/Jiji); preliminary −0.1% annualised against +0.3% expected (investingLive).
+- **PBoC fixing and estimate:** **6.7062** today against 6.7073 Monday (FXStreet; TMGM mirror; REPORTED), a slightly stronger yuan. Estimate **6.6635** (FinScans only; unverified), so the gap is about **427 pips** (Monday about 410). CNH triggers not hit: fixing below 6.7100 (second session in a row); gap below 550 pips.
+- **Releases (Japan GDP out; China trade and RBA still previews):**
+  - Japan Q3 GDP, final estimate (06:50): **actual −0.8% annualised (−0.2% q/q)** against a consensus of −0.1% (unchanged) and a preliminary −0.1% (Xinhua; investingLive; REPORTED). A downside surprise: net exports took about 0.7 points off; business investment revised up. Reports say the BoJ hike to 1.5% next week stays on track, and the yen held firm after the data (FXStreet).
   - China November trade (about 10:00): Reuters poll of 29 economists (7 Dec): **exports +30.5% y/y** (October +35.2%), **imports about +40%** (October +41.6%), **surplus about USD 122bn** (October USD 105.28bn).
   - RBA (10:30): **hold at 4.85% about 97% priced** (ASX 30-day futures); all four major banks expect a hold; one model about 8% for a hike. The November hike was a 6-3 vote; inflation 4.9% y/y to October.
 - **Headlines (7 Dec):** the dollar eased in Europe before Wednesday's expected Fed hike: EUR/USD +0.29% to 1.0858, GBP/USD 1.2999 at 10:30 GMT (Investing.com); ING saw upside risk for the dollar as markets may re-buy it before the Fed. Kyodo (6 Dec): the BoJ has told the government it plans to raise rates to 1.5% at the 17 to 18 Dec meeting. DXY back above 105 in Asia, then 104.65 to 104.73 in Europe (TMGM; TradingView). Cause of the European dollar dip not confirmed by any source.
-- **Prices (StockTrak, Monday; refresh before any order):** EUR/USD 1.08712 (KN-010 fill, 19:28); GBP/USD 1.29960 (about 17:25); AUD/USD 0.66009 (about 17:25); JPY/USD 0.0062370, USD/JPY about 160.33 (positions screen, 17:46); CNH/USD 0.150031 (positions screen, 17:46).
+- **Prices (StockTrak order screens, 09:03 to 09:04 ICT Tue; screenshots `data/screenshots/kn_20261208_090*_StockTrak_*.png`):** EUR/USD **1.08668** (bid 1.08665, ask 1.08671); CNH/USD **0.14986** (USD/CNH about 6.6729); JPY/USD **0.00624** (shown to five decimals only; USD/JPY about 160.26); GBP/USD **1.29874**; AUD/USD **0.65609** (Monday 17:25: 0.66009, −0.6%). The screens label the time "09:03 New York time", which matches the phone's ICT clock, not New York; the time is taken as ICT (label unverified). Monday's reference prices: EUR/USD 1.08712 (KN-010, 19:28); GBP/USD 1.29960 and AUD/USD 0.66009 (about 17:25); CNH/USD 0.150031 (17:46).
+- **Overnight daily closes (05:00):** not supplied. USD/JPY at about 160.26 and EUR/USD at 1.08668 now are far from KN-004's stop (close above 162) and card v2's 1.0834, so neither was hit on the evidence available.
 - **Dollar backdrop (VERIFIED):** Fed broad dollar index 123.99 on 27 Nov, five straight weekly gains, highest since April 2025 (FRED DTWEXBGS; evidence row E34).
 
-## 3. Per-pair review (statuses carried from Monday evening; confirm after the fixing)
+## 3. Per-pair review (confirmed 09:10 ICT after the fixing)
 
 | Pair | Status (Holds / Weakened / Invalidated) | Reason (dated source) | Nearest trigger and distance | Verdict | Team holds |
 |---|---|---|---|---|---|
-| USD/CNH | **Weakened** (carried) | Monday's fixing 6.7073 braked the yuan; CNH/USD 0.150031 at 17:46, still above the buy area (StockTrak) | Fixing above 6.7100 for two sessions (Monday 6.7073); gap above 550 pips (Monday 410); China trade 10:00: a strong surplus supports exporters' conversion | Buy CNH, small, zone only (0.14941 to 0.14947); no entry 09:30 to 10:00 | CNH 1,000,000 PRIMARY |
-| USD/JPY | **Holds** | Kyodo: BoJ hike to 1.5% planned (6 Dec); USD/JPY about 160.3 (StockTrak 17:46) | Close above 162 (about 1.0% away); Japan GDP 06:50 (a big miss could cut BoJ hike odds) | Buy JPY, small: add only at JPY/USD 0.006205 to 0.006210 | JPY 50,000,000 PRIMARY; KN-004 OPEN |
-| EUR/USD | **Card v2 (tactical EUR stronger, to 12:00 Tue)** | 16:00 condition met (1.08575 against 1.0834); KN-009/KN-010 test closed at target (+USD 85.00) | Back to Stay in USD if EUR/USD falls below 1.0834; resistance 1.0872 to 1.0888 just above | Buy EUR small only in a new zone (none at 16:07; unlikely by 12:00) | EUR 250,000 PRIMARY (never sold) |
-| GBP/USD | **Weakened** | Passed its 1.2988 condition by 0.06% only (1.29960), fading; treated as not confirmed | Close above 1.316 (about 1.3%) | Stay in USD | None |
-| AUD/USD | **Weakened** | 0.66009 (StockTrak 17:25); RBA hold about 97% priced (ASX) | RBA hike or tightening bias at 10:30; close above 0.668 (about 1.2%) | Stay in USD until the RBA; buy only on a hawkish surprise (new card line first) | None |
+| USD/CNH | **Weakened** (confirmed) | Fixing 6.7062, about 427 pips weaker than the estimate: the PBoC still brakes the yuan (FXStreet, FinScans, 8 Dec); CNH/USD 0.14986 at 09:04, above the buy area (StockTrak) | Fixing above 6.7100 for two sessions (today 6.7062); gap above 550 pips (today about 427); China trade 10:00 | Wait for zone: buy CNH 100,000 only at 0.14941 to 0.14947; no entry 09:30 to 10:00 | CNH 1,000,000 PRIMARY (now about USD 149,860; −222) |
+| USD/JPY | **Holds** (confirmed) | GDP −0.8% annualised missed, but reports keep the BoJ hike to 1.5% on track and the yen held firm (investingLive, FXStreet, 8 Dec); USD/JPY about 160.26 (StockTrak 09:04) | Close above 162 (about 1.1% away); BoJ sources pointing to January | Wait for zone: add only at JPY/USD 0.006205 to 0.006210 (price 0.00624 above it) | JPY 50,000,000 PRIMARY; KN-004 OPEN, Hold (+USD 164, about +0.5R) |
+| EUR/USD | **Card v2 (tactical EUR stronger, to 12:00 Tue)**, holds | 1.08668 at 09:03, above 1.0834 and just under the resistance band 1.0872 to 1.0888 (StockTrak); KN-009/KN-010 closed (+USD 85.00) | Below 1.0834 (about 0.3% away): back to Stay in USD | Wait: no new zone, and resistance sits about 5 pips above the price (reward to risk fails) | EUR 250,000 PRIMARY (now about USD 271,670; never sold) |
+| GBP/USD | **Weakened** (confirmed) | 1.29874 at 09:03, back below its 1.2988 condition (StockTrak): Monday's pass has faded | Close above 1.316 (about 1.3%) | Stay in USD | None |
+| AUD/USD | **Weakened** (confirmed) | 0.65609 at 09:03, −0.6% since Monday 17:25 (StockTrak; cause not found); RBA hold about 97% priced (ASX) | RBA hike or tightening bias at 10:30; close above 0.668 (about 1.8%) | Stay in USD until the RBA; buy only on a hawkish surprise (new card line first) | None |
 
-**Changes from the previous review:** EUR/USD moved to card v2 at 16:05 Mon (kn's change log); the 11:45 time stop is dropped (value locked at 12:00). If a verdict changes after the fixing, each member adds a dated line to their own card's change log before trading on it.
+**Changes from the draft (21:15 Mon):** none in status; all five confirmed after the fixing. Japan's GDP missed by 0.7 points annualised without changing the JPY card, because the card's driver is the BoJ's planned hike and intervention risk above 160, not growth. Changes from Monday: EUR/USD moved to card v2 at 16:05 Mon (kn's change log); the 11:45 time stop is dropped (value locked at 12:00). If a verdict changes later today, each member adds a dated line to their own card's change log before trading on it.
 
 ## 4. Which option to select in the app (step 4, "What the view card says")
 
@@ -63,7 +64,7 @@ Required purchases do not wait for the app's verdict: **none due** (EUR reserve 
 - Drivers: exporters' year-end conversion; a large November trade surplus expected (about USD 122bn); the PBoC braking the yuan through weaker fixings (Monday about 410 pips weaker than the estimate).
 - Window range to 12:00 Tue: CNH/USD 0.1494 to 0.1505. 3 months: 6.60.
 - Wrong if: the fixing is above 6.7100 for two sessions; the gap to estimates passes about 550 pips; CNH trades above 6.70 (CNH/USD 0.14925); the reserve ratio goes to 8%.
-- Catalysts (ICT): fixing about 08:15; China trade about 10:00 (no entry 09:30 to 10:00).
+- Catalysts (ICT): fixing 6.7062 (about 427 pips weaker than the estimate); China trade about 10:00 (no entry 09:30 to 10:00).
 - Team holds: CNH 1,000,000 PRIMARY; no speculative CNH (buy CNH 100,000 only at CNH/USD 0.14941 to 0.14947; stop on a daily close below 0.14941; target 0.14994).
 
 **USD/JPY: Buy JPY, small** (low to medium confidence; status Holds)
@@ -71,8 +72,8 @@ Required purchases do not wait for the app's verdict: **none due** (EUR reserve 
 - Drivers: USD/JPY above 160 in the intervention zone; BoJ hike to 1.5% planned for 17 to 18 Dec (Kyodo); a Fed hike on 9 Dec keeps carry in USD's favour, so the size stays small.
 - Window range: 159.5 to 161.5. 3 months: 155.
 - Wrong if: USD/JPY holds above 162 for two days with no action; BoJ sources point to January.
-- Catalysts: Japan Q3 GDP final 06:50 (consensus −0.1% annualised); Finance Ministry comments at any time.
-- Team holds: JPY 50,000,000 PRIMARY; SPEC KN-004 JPY 7,500,000 at 0.0062181 (+0.42R at 17:46); stop on a daily close above USD/JPY 162 (order total USD 46,296.30); move stop to entry at USD 46,972.50; target USD 47,250.00; otherwise valued at 12:00. New JPY speculation only at JPY/USD 0.006205 to 0.006210 (10,000,000 in two tickets; stop close above 162; targets 0.006275 and 0.006299).
+- Catalysts: Japan Q3 GDP final 06:50 came in at −0.8% annualised (consensus −0.1%), BoJ hike still expected; Finance Ministry comments at any time.
+- Team holds: JPY 50,000,000 PRIMARY; SPEC KN-004 JPY 7,500,000 at 0.0062181 (about +USD 164, +0.5R at 09:04 on a quote of 0.00624; +0.4R to +0.6R given the rounding); stop on a daily close above USD/JPY 162 (order total USD 46,296.30); move stop to entry at USD 46,972.50; target USD 47,250.00; otherwise valued at 12:00. New JPY speculation only at JPY/USD 0.006205 to 0.006210 (10,000,000 in two tickets; stop close above 162; targets 0.006275 and 0.006299).
 
 **EUR/USD: Card v2, EUR stronger, tactical** (low confidence; status card v2 since 16:05 Mon)
 - Direction: EUR stronger to 12:00 Tue only; the medium-term view (rate gap favours USD) is unchanged.
@@ -106,7 +107,7 @@ Required purchases do not wait for the app's verdict: **none due** (EUR reserve 
 | Tue 8 Dec 01:00 | US 3-year Treasury auction | n/a | USD, JPY |
 | **Tue 8 Dec 05:00** | **Daily close:** KN-004 stop (close above USD/JPY 162); EUR card v2 check (close below 1.0834) | n/a | JPY, EUR |
 | Tue 8 Dec 06:50 | Japan Q3 GDP, final estimate | −0.1% annualised (unchanged) | JPY |
-| Tue 8 Dec about 08:15 | PBoC fixing; then complete this DRAFT | Monday 6.7073 | CNH, AUD |
+| Tue 8 Dec about 08:15 | PBoC fixing (6.7062); this file completed 09:10 | Monday 6.7073 | CNH, AUD |
 | Tue 8 Dec 09:00 to 09:30 | Entries in zones (CNH, JPY) | n/a | CNH, JPY |
 | Tue 8 Dec 09:30 to 10:00 | No CNH or AUD entry (30 minutes before China trade) | n/a | CNH, AUD |
 | **Tue 8 Dec about 10:00** | **China November trade** | Exports +30.5% y/y; imports +40%; surplus USD 122bn | CNH, AUD |
@@ -116,26 +117,32 @@ Required purchases do not wait for the app's verdict: **none due** (EUR reserve 
 | After the window | FOMC (Thu 10 Dec 02:00), US CPI (Thu 10 Dec 20:30), BoE and ECB (17 Dec), BoJ (18 Dec) | Fed 25bp hike expected | All |
 
 **Tuesday checklists:**
-- **A. 05:00 (if awake; otherwise at the first check):** KN-004 order total and USD/JPY close; EUR/USD against 1.0834; note in `trading/analysis/kn_trade_reviews.md`.
-- **B. 08:15 to 08:45:** fixing; "I am kn, begin trading day" with the fixing, GDP and StockTrak prices for all five pairs; this file completed and pushed.
+- **A. 05:00:** closes not supplied; at 09:04 USD/JPY about 160.26 and EUR/USD 1.08668, so neither KN-004's stop nor card v2's 1.0834 is in play (`trading/analysis/kn_trade_reviews.md`, 8 Dec 09:10). Done.
+- **B. 08:15 to 09:10:** fixing 6.7062; GDP −0.8%; StockTrak prices for all five pairs; this file completed and pushed. Done.
 - **C. 09:00 to 11:30:** entries only in a zone with reward to risk of at least 1.5; CNH one ticket (Weakened); JPY add only at 0.006205 to 0.006210; AUD only after a hawkish RBA surprise; no entry in a pair within 30 minutes before its release; a log row and note for every fill.
 - **D. 12:00:** stop trading; screenshots and both exports; "end of trading day 08122026"; then update section 10 of `docs/interview_prep_team.md`.
 
-## 7. Required purchases and trade count (`tradelog_check.py`, 7 Dec 19:35)
+## 7. Required purchases and trade count (`tradelog_check.py`, 8 Dec 09:10: 0 errors, 0 warnings)
 - EUR reserve: **USD 271,151 of 250,000 (met)**; CNY: 1,000,000 of 1,000,000 (met); JPY: 50,000,000 of 50,000,000 (met). Fees to date USD 160 on 16 tickets (USD 10 assumed per ticket).
-- Transactions: **16** (all trades count; case minimum 15 met); SPEC 5 (3 opening, 2 closing). Speculative results before fees: PN-001/KN-005 −119.00 (closed); KN-009/KN-010 +85.00 (closed); KN-004 open. Portfolio USD 5,002,160.37 (+0.04%) at 17:46 Mon, before KN-010.
+- Transactions: **16** (all trades count; case minimum 15 met); SPEC 5 (3 opening, 2 closing). Speculative results before fees: PN-001/KN-005 −119.00 (closed); KN-009/KN-010 +85.00 (closed); KN-004 open. Portfolio USD 5,002,274.55 (+0.05%) at 21:52 Mon, after KN-010 (`07122026_team_review.md`).
 
 ## 8. Team chat summary (five lines)
 1. Last session: trading ends 12:00 today and the portfolio value is locked then; no forced sales; last order before 12:00.
 2. KN-009/KN-010 EUR test closed at its resistance target: +USD 85 before fees (+65 after); 16 transactions, minimum met.
-3. Watch: Japan GDP 06:50 (−0.1% expected), PBoC fixing 08:15, China trade about 10:00 (exports +30.5% expected), RBA 10:30 (hold about 97% priced).
+3. Out: fixing 6.7062 (still braked, gap about 427 pips); Japan GDP −0.8% (miss, BoJ hike still expected). Next: China trade about 10:00 (exports +30.5% expected), RBA 10:30 (hold about 97% priced).
 4. Trades only in zones: CNH 0.14941 to 0.14947 (one ticket), JPY add 0.006205 to 0.006210; AUD only on a hawkish RBA surprise; no entries 30 minutes before a release.
 5. KN-004 stays open unless its stop (close above USD/JPY 162) or target (0.0063) is hit; at 12:00 everyone stops and kn takes the screenshots and exports.
 
 ## 9. Unverified
-Today's fixing, GDP, trade and RBA outcomes (not yet released); the China trade release time (about 10:00, usual schedule); the RBA press conference time (one source says none); the cause of Monday's European dollar dip; Bailey's comments (an undated newsletter item only); StockTrak prices after 19:28 Mon.
+The fixing estimate 6.6635 (one secondary source); the GDP figures (news reports, not the Cabinet Office release); the time label on StockTrak's order screens (reads New York, matches ICT); the overnight daily closes (not supplied); the cause of AUD's 0.6% fall since Monday afternoon; China trade and RBA outcomes (not yet released); the China trade release time (about 10:00) and the RBA press conference time; the cause of Monday's European dollar dip; Bailey's comments (an undated newsletter item only).
 
-## 10. Sources (accessed 7 Dec 2026, about 21:00 ICT)
+## 10. Sources (accessed 7 Dec 2026, about 21:00 ICT, and 8 Dec 2026, 08:20 to 09:10 ICT)
+- [FXStreet: PBOC sets USD/CNY reference rate at 6.7062 vs. 6.7073 previous (8 Dec)](https://www.fxstreet.com/news/pboc-sets-usd-cny-reference-rate-at-67062-vs-67073-previous-202612080115)
+- [TMGM: PBOC sets USD/CNY reference rate at 6.7062 (mirror, 8 Dec)](https://www.tmgm.com/en-in/analysis/market-news/article/pboc-sets-usd-cny-reference-rate-at-67062-vs-67073-previous-202612080115)
+- [FinScans: PBOC sets USD/CNY at 6.7062 (estimate 6.6635; 8 Dec)](https://finscans.com/news/2026/12/08/pboc-sets-usdcny-reference-rate-at-67062-signaling-weaker)
+- [Xinhua: Japan's Q3 real GDP shrinks 0.8 pct in downward revision (8 Dec)](https://english.news.cn/20261208/3345efcdd62445f3b627a8abf1476d1c/c.html)
+- [investingLive: Japan Q3 GDP revised to −0.8% annualised; BoJ hike stays on track (8 Dec)](https://investinglive.com/news/japan-q3-gdp-revised-to-0-8-annualised-as-exports-drag-but-boj-hike-stays-on-track/)
+- [FXStreet: Japanese yen remains stronger despite weaker Q3 GDP data (8 Dec)](https://www.fxstreet.com/news/japanese-yen-remains-stronger-despite-weaker-q3-gdp-data-202612080049)
 - [Nippon.com: Japan 3rd-quarter GDP data seen unchanged from initial figure](https://www.nippon.com/en/articles/-/58421)
 - [investingLive: Japan Q3 GDP shrinks 0.1% annualised vs +0.3% expected](https://investinglive.com/news/japan-q3-gdp-shrinks-0-1-annualised-vs-0-3-expected-as-exports-and-consumers-weigh/)
 - [Reuters via Investing.com: China's exports seen extending solid momentum in November (poll, 7 Dec)](https://www.investing.com/news/economy-news/chinas-exports-seen-extending-solid-momentum-in-november-reuters-poll-5070027)

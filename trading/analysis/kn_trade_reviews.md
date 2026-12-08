@@ -128,3 +128,10 @@ _Correction (10:31): the entry above was written at 10:30 ICT, not 09:45, and th
 
 - **Plan:** pre-registered test (decisions log 7 Dec 17:20 and 17:21): post-payrolls drift against reversal. Sell below 1.0834 (signal fails; about −USD 101) or at 1.0872 (resistance; about +USD 89); otherwise valued at the 12:00 Tue lock. Size EUR 50,000 against EUR 10,000 pre-registered (author's choice at order).
 - **Platform note:** a second note was added because the first (pasted at entry) did not state the size change or why EUR was chosen over GBP and AUD; the latest note stands.
+
+## 2026-12-08 09:10: KN-004 morning review (Hold)
+- **Price:** StockTrak JPY/USD 0.00624 at 09:04 ICT (five decimals only; USD/JPY about 160.26; screenshot `data/screenshots/kn_20261208_0904_StockTrak_JPYUSD.png`).
+- **Progress (DERIVED):** 7,500,000 × 0.00624 = USD 46,800.00 against USD 46,635.68 paid: about +USD 164, +0.48R (stop rate 0.00617284 from the USD 46,296.30 order total); +0.37R to +0.59R across the quote's rounding.
+- **Stop and target:** overnight daily close not supplied; at about 160.26 USD/JPY is about 1.1% below the 162 stop, so the stop is not in play. Target JPY/USD 0.0063 (USD 47,250.00) not reached; below 1R, so the stop stays where it is.
+- **Card:** Holds. Japan Q3 GDP −0.8% annualised against −0.1% expected, but reports keep the BoJ hike to 1.5% on track and the yen held firm (daily forecast 08122026, section 2).
+- **Verdict:** Hold, no add (price above the add zone 0.006205 to 0.006210). Valued at the 12:00 lock unless the stop or target is hit first.
