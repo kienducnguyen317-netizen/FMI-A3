@@ -26,3 +26,4 @@ Every draft and every refine step is saved here, so each change can be traced, c
 
 | Version | Date | Stage | Counted words | Record |
 |---|---|---|---|---|
+| v1 | 8 Dec 2026 | first-draft (master, two critic passes) | 4,268 (ES excluded); 4,651 with ES | `ASM3_notes.md` v1 section |

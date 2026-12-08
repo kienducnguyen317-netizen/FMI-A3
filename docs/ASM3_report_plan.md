@@ -171,7 +171,7 @@ At most five outside sources in the counted text. A source that cannot be tied t
 3. Section 1, P2 names the research sources and the job each does (shortlist in the research return run 2): Ca' Zorzi and Rubaszek (2020) for the random-walk critique; Jermann, Wei and Yue (2022) for the fixing; Adam, Fernando and Salas (2017) for early buying as selective hedging; Section 2 uses Stavrakeva and Tang (2026) and Gürkaynak, Kısacıkoğlu and Wright (2020) (reason: R32 needs each source evaluated where it is used).
 4. Executive Summary uses the broad dollar to 4 Dec (+2.40% from 30 Oct, E43) and states the Bank of Japan's position as the official text supports it ("will continue to raise", next meeting open, E44), not as a December commitment (reason: verification pass).
 5. Figure 2.1 stays only if a dated price chart around 20:30 ICT 4 Dec can be supplied (TradingView screenshot of EUR/USD and USD/JPY, 15-minute bars, with the team's fill times marked); no intraday data series is held, so the draft carries a figure placeholder (reason: M26, R03).
-6. The reserve tickets' cost is −USD 204.15 by the Friday close (scripted, E49); the team review's figure of about USD 463.50 was a calculation error and the "USD 301.50 at Monday's open" has no source row, so both are dropped (reason: R06).
+6. The reserve tickets' cost is −USD 204.00 by the Friday close (from the exact fill amounts, E49; corrected from −204.15 in draft v1 critic pass); the team review's figure of about USD 463.50 was a calculation error and the "USD 301.50 at Monday's open" has no source row, so both are dropped (reason: R06).
 
 Re-check: every brief requirement still mapped (section 1); budget unchanged (840 counted words without the Executive Summary, 1,000 with it).
 

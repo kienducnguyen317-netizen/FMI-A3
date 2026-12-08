@@ -10,9 +10,9 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 | Exports for submission | **Ready in `output/submission/`** (.csv acceptable, author 8 Dec; .xlsx copies): Trade Notes without the 31 practice notes; Transaction History unchanged (16 rows). Originals in `data/exports/` |
 | Numbers | Evidence log rows E01 to E37 (`docs/ASM3_evidence_log.md`); team results E35 to E37. `team_log.py` now reports SPEC buys and sells separately (realised SPEC EUR −34.00) |
 | Interview prep | `docs/interview_prep_team.md`, final results in section 10; each member adds their own trades and contribution to section 1 |
-| Plan | **v2.1, 8 December 2026** (event: US employment report; all 16 transactions speculative; expectations from the trading-week forecasts) (`docs/ASM3_report_plan.md`): case 5, every basic question answered from the team's records; research map v2 (`docs/ASM3_research_map.md`). Next: exemplar review (R31), then research for S1.Q2 and S2.Q4 |
+| Plan | **v2.2, 8 December 2026**: v2.1 plus the genre model (R31, section 8) and six changes; E49 corrected to −USD 204.00 in the v1 critic pass (`docs/ASM3_report_plan.md`) |
 | Research | Run 2 returned 8 Dec (`docs/ASM3_research_return_run2.md`, `docs/fetch_list_run2.md`): event facts match BLS (payrolls −6,000 vs +90,000 Reuters poll; unemployment 4.0%; revisions −78,000); Dec Fed hike fully priced before and after; platform EUR/USD and USD/JPY levels inside Reuters ranges. **Every journal finding is abstract only**: open PDFs (fetch list run 2, Priority C) must be downloaded by the author (this environment blocks nber, bis, ecb, fed, bls: CONNECT 403) and read before citing. PBoC fixings for 7 and 8 Dec not found (team record 8 Dec: 6.7062, REPORTED) |
-| Draft | None yet (`draft/ASM3_notes.md`) |
+| Draft | **v1, 8 December 2026** (`draft/ASM3_draft_v1.md`), first-draft master after two critic passes: 4,268 counted words (ES excluded), 4,651 with ES; Section 1 is the most over budget. Open placeholders listed in `draft/ASM3_notes.md` v1 |
 | Word file | Not built |
 
 ## Author to do next
@@ -25,4 +25,4 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 Report work is on branch `report-build` (author, 8 Dec).
 
 ## Next session (start here)
-Research run 2 is back (see Research row). Author uploads the Priority C PDFs to `sources/`; Claude writes the extracts. Then Stage 2: exemplar review (R31) against plan v2.1, then research gaps (research map v2; S1.Q2, S2.Q1, S2.Q4 first) and the first draft (`docs/WORKFLOW.md`). Plan v2.0 is done. Compute every P&L and cost figure for the report by script from the exports, never by hand.
+Draft v1 is done (`draft/ASM3_draft_v1.md`; notes in `draft/ASM3_notes.md`). Next: cite-audit of v1 (`draft/ASM3_cite_audit_v1.md`), then refine Phase A. The author supplies the v1 open items (team facts, Figure 2.1 screenshot, consensus source, ISM and MoF readout, ECB rate, URLs and DOIs, Barber and Odean or cut). Compute every P&L and cost figure by script from the exports, never by hand.
