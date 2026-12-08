@@ -5,7 +5,7 @@ One file for the whole drafting history. The detailed records (cite-audits, crit
 ## Current state
 
 - **Current version:** v3 (`draft/ASM3_draft_v3.md`), refine cycle 1 applied; Phase A closed, 8 December 2026.
-- **Stage:** refine Phase A closed. **Next:** Phase B, trim to 1,000 words (ceiling 1,100), then the compliance check.
+- **Stage:** refine Phase A closed. **Next:** further refine (Phase A) as the author directs; Phase B (trim) only when the author says the report is ready.
 - **Waiting on the author:** team facts; cover and peer review form in `data/cover/`; Figure 2.1 screenshot; dated consensus source; ISM and MoF readout sources; ECB deposit rate source; URLs for H.10 and Ueda; DOIs for Adam et al. and Ca' Zorzi and Rubaszek; decision on Barber and Odean (read or cut).
 
 ---
