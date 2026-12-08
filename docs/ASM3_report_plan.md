@@ -55,7 +55,7 @@ Values are from the team's records. DERIVED figures are recomputed by script and
 | BQ2 | (Rubric 1) Interlinkages between local, national and global dynamics | "A global driver, the dollar's five-week rise on expected Fed tightening, met three national policy responses that the team weighed above the global trend: Japan's resistance to a yen weaker than 160 per dollar with a BoJ hike in prospect, the PBoC's daily brake on the yuan, and the euro's lower rate path. These set the local outcome, Corporation 5's cost of its EUR, CNY and JPY needs: buy the yen and yuan early, spread the euro, and stay in USD elsewhere." | Executive Summary, sentences 4 to 6 | E34; cards and outlook; daily forecasts |
 | BQ3 | Rationale for the currency pairs | The three primary legs fix EUR/USD, USD/CNH and USD/JPY; speculation stayed in the same currencies (JPY, EUR) because the cards covered them and every trade is against USD; GBP and AUD were analysed but held at Stay in USD because their cards expected the dollar to stay firm | Section 1, P1 | Cards; team outlook (2 Dec) |
 | BQ4 | Brief summary of the initial expectations (not a repeat of ASM2) | One clause per pair: yuan stronger (managed appreciation, exporter conversion; ASM2 USD/CNY), yen stronger but small (intervention above 160, BoJ hike against carry), euro flat to weaker (rate gap favours USD), pound and Australian dollar flat (dollar firm); horizon the five-session window | Section 1, P1 (40 words at most) | `docs/ASM3_pair_outlook_20261202.md`; `cards/` |
-| BQ5 | How expectations shaped strategy, decisions and risk management | Macro card first, technical zone second: the card set direction and size; Fibonacci and support-resistance zones set entry, stop and target; a reward-to-risk floor of 1.5, a USD 10,000 loss cap per thesis and no trade 30 minutes before a release; buy and sell only, so a weaker-currency view meant staying in USD | Section 1, P2 | Team plan 6.5; skill rules; decisions log |
+| BQ5 | How expectations shaped strategy, decisions and risk management | Macro card first, technical zone second: the card set direction and size; Fibonacci and support-resistance zones set entry, stop and target; a reward-to-risk floor of 1.5, a USD 10,000 loss cap per thesis and no trade 30 minutes before a release; buy and sell only, so a weaker-currency view meant staying in USD. Every decision passed three checks with separate roles: the zone app measured the chart, Claude (an AI assistant) tested the card against dated news and the app's output against the rules, and a member confirmed the live chart and the StockTrak quote, then decided and placed the order | Section 1, P2 and P2b | Team plan 6.5; skill rules; decisions log; `trading/analysis/ta_log_*.csv` |
 | BQ6 | (Case 5) Meet the EUR, CNY and JPY requirements at the lowest cost | "The three requirements were met in 11 tickets (EUR 5, CNH 2, JPY 4) for USD 731,082.75 plus USD 110 of fees. The yen and yuan were bought early because their cards expected appreciation; the euro was spread across the window because its card expected weakness. Against the 8 December prices, early buying saved about USD 2,150 on the yen and USD 519 on the euro reserve and cost about USD 222 on the yuan." | Section 1, P3 and Table 1.1 | Exports; team_log.py; DERIVED rows to add; values use 8 Dec 09:04 quotes until the 12:00 positions screen arrives |
 | BQ7 | Significant adjustments and the reasons | Three dated changes: (1) EUR reserve spread brought forward after payrolls (4 Dec 20:49 to 20:51); (2) CNH card weakened on the 7 Dec fixing (about 410 pips weaker than the estimate), so one small ticket and no adds; (3) EUR card v2 on 7 Dec 16:05 (second day of dollar weakness), which led to the pre-registered test KN-009/KN-010; plus one rule change, the 11:45 time stop dropped (value locked at 12:00) | Section 1, P4 | Decisions log 4 to 7 Dec; `cards/kn_EURUSD.md` |
 | BQ8 | Analyse ONE significant event and its impact on the pairs | "The event analysed is the US November employment report (Friday 4 December, 20:30 ICT): payrolls fell by 6,000 against about +90,000 expected, yet unemployment fell to 4.0%. The dollar fell against the euro (EUR/USD about 1.0800 to 1.0843 on StockTrak) but barely moved against the yen (USD/JPY about 160.4 to 160.6), because a Fed hike the following week stayed priced." | Section 2, P1 | E14; BLS release (to read); StockTrak and team review 05122026 |
@@ -79,20 +79,25 @@ Limit 1,000 words; ceiling 1,100. Author's decision (1 Dec): the Executive Summa
 | Section | Words | Rubric | BQs | Tables and figures |
 |---|---|---|---|---|
 | Peer review statement (counted, assumed) | 25 | 4 | | Form |
-| Executive Summary (one paragraph) | 170 | 1, 4 | BQ1, BQ2 | None |
-| 1 Trading Strategy | 290 | 2, 1 | BQ3 to BQ7 | Table 1.1 Primary purchases: tickets, USD cost, fees, value on 8 Dec |
+| Executive Summary (one paragraph) | 160 | 1, 4 | BQ1, BQ2 | None |
+| 1 Trading Strategy | 320 | 2, 1 | BQ3 to BQ7 | Table 1.1 Primary purchases: tickets, USD cost, fees, value on 8 Dec |
 | 2 Trading Performance Evaluation | 400 | 3 | BQ8 to BQ10 | Table 2.1 Speculative positions and results; Figure 2.1 EUR/USD and USD/JPY around 20:30 ICT 4 Dec, team fills marked |
-| 3 Conclusion | 100 | 3, 4 | BQ11 | None |
+| 3 Conclusion | 80 | 3, 4 | BQ11 | None |
 | Headings | 15 | | | |
-| **Total** | 830 without the Executive Summary; 1,000 with it | | | Tables and captions about 80 words, counted both ways |
+| **Total** | 840 without the Executive Summary; 1,000 with it | | | Tables and captions about 80 words, counted both ways |
 
-### Executive Summary (170)
+### Executive Summary (160)
 Return and rank first (BQ1), then the chain (BQ2) with one clause on why national policy outweighed the global dollar trend for the yen and yuan (the perspectives are weighed, not listed), then one sentence of evaluation: hedging discipline produced the gain; speculation stayed small. Written last; the chain must match Section 1.
 
-### 1 Trading Strategy (290)
+### 1 Trading Strategy (320)
 Opens with the answer: macro cards decided direction and size, technical zones decided timing.
 - **P1, pairs and expectations (60):** BQ3, BQ4. Name the ASM2 link (kn's USD/CNY analysis) and the team outlook for the others; no forecast detail.
 - **P2, theory to rules, with critique (100):** BQ5. Theories by name, each with where it helped and where it failed: interest differentials and carry (favoured USD against JPY, so KN-004 was half size); managed float (the PBoC fixing set the speed of the yuan's rise, so CNH was bought early for the payment but not speculated above its zone); expectations and surprise (zones were inert around releases, so no entry 30 minutes before one). Enhancement: the reward-to-risk floor and the pre-registered test. One evaluated research source on short-horizon forecasting against a random walk (R32, S1.Q2).
+- **P2b, decision process: app, Claude and human checks (40; emphasised, author 8 Dec):** BQ5. State the three roles in one or two sentences, then one piece of evidence and one critique.
+  - *Roles.* **The zone app** (`trading/app/`, `trading/fx_ta/fx_ta.py`) measured past prices only: Fibonacci and support-resistance zones, ATR stops, reward to risk, from FRED and Alpha Vantage data; it gives no forecast. **Claude** (Claude Code with the team's `fx-ta-analysis` skill) re-tested each card every morning and after each release against dated sources (Holds, Weakened, Invalidated), applied the risk rules to the app's output, drafted the 300-character trade notes and reconciled every log row to the platform fills; it never placed an order or supplied a price. **Members** redrew the zone on TradingView's live chart, read the StockTrak quote, which decides the fill, made every decision and placed every order.
+  - *Evidence.* Three times on 7 December the human check refused an entry the card allowed: the app's CNH "Enter" at 10:25 rested on a stale price (the live price was already at its stop), and the JPY (15:42) and EUR (16:07) checks found no valid zone (`ta_log_kn.csv`). All 16 fills reconcile to the logs (`team_log.py`). The checks also worked the other way: PN-001 was bought without a card and closed by the card rule (KN-005), and KN-009 was placed at EUR 50,000 against EUR 10,000 pre-registered; both deviations are recorded, not hidden.
+  - *Critique (rubric 2).* The layers caught stale data and kept trades inside the rules, which explains the small losses; they also slowed entries and contributed to the low speculative count (risk 1). Claude's news checks often rested on secondary reports, so official sources had to confirm them before use (evidence status REPORTED).
+  - *Report rule.* Name Claude as a tool, not an author of decisions; cite it in RMIT Harvard form for generative AI and match the cover page AI statement and `docs/ai_use_ledger.md`.
 - **P3, primary task (70):** BQ6, Table 1.1. Hedging against speculation: buy early when the card expects appreciation, spread when it expects depreciation; state the cost measure used and that the USD 10 fee is assumed (Q17).
 - **P4, adjustments (60):** BQ7. Each with date, new information and effect; a change follows information, not a loss.
 - **Link out:** these rules are the yardstick for Section 2.
@@ -130,6 +135,7 @@ At most five outside sources in the counted text. A source that cannot be tied t
 | Dollar backdrop | FRED DTWEXBGS (E34) | Official | Determinants of exchange rates | The global leg of the chain | Broad index is not the DXY; ends 27 Nov |
 | Yuan fixing as a brake | PBoC or CFETS fixings; dated estimates | Official; estimates labelled | Managed float | Why CNH was bought early but not speculated | Estimate from one source on 8 Dec |
 | Yen: intervention line and BoJ path | MoF and BoJ statements; dated reports (Kyodo) | Official first | Intervention, carry | Why KN-004 was small and held | Reports are not decisions |
+| Decision process: app, Claude and human checks | `trading/analysis/ta_log_*.csv`; `trading/analysis/team_log.csv`; decisions log 7 Dec; `docs/ai_use_ledger.md` | Team record | Risk management; information processing | The checks kept trades inside the rules and caught stale data, at the cost of activity | Three refusals are one day's record; the human deviations show the checks advise rather than bind |
 | Short-horizon forecasting against a random walk | Peer-reviewed study (S1.Q2) | 1 | FX forecasting | Critique of using any theory over five sessions | Horizon, currencies, period |
 | Market reaction to macro surprises | Peer-reviewed study (S2.Q4) | 1 | Announcement effects | Why EUR moved and JPY did not | Intraday versus daily data; which currencies |
 
@@ -137,6 +143,7 @@ At most five outside sources in the counted text. A source that cannot be tied t
 - RMIT Harvard (assumed, Q6). Exports and the case are team records, described in the text and listed as appendices, not as published sources. ASM2 is referred to as "Assessment 2".
 - A4; Pattern B report; tables captioned above, figures below; Table 1.1, Table 2.1, Figure 2.1; each referred to and interpreted.
 - Order: cover, contents, abbreviations, peer review statement, Executive Summary, 1 Trading Strategy, 2 Trading Performance Evaluation, 3 Conclusion, References, appendices (trade list, notes).
+- Generative AI: Claude is cited as a tool in the RMIT Harvard form for AI (RMIT AI referencing guide linked in the brief); the cover page AI statement lists each use from `docs/ai_use_ledger.md`; the author confirms the unit permits each use.
 - Voice: third person ("the team"), no contractions, no em-dashes, plain formal words, comparators named (R34), no reflexive hedging; dense where the limit binds.
 
 ## 8. Genre model (R31): to re-run after this plan
@@ -159,7 +166,7 @@ The 1 December review stands as structure guidance: open the Executive Summary w
 | Focus area | Where the report answers it | Each member must say |
 |---|---|---|
 | Contribution | Peer review statement | Own parts and one decision |
-| Strategy and decisions | Section 1 | Card, zone, stop, one adjustment |
+| Strategy and decisions | Section 1 | Card, zone, stop, one adjustment; who did what among the app, Claude and the member, and one time the member overrode the app |
 | Macro and currency factors | Executive Summary, Section 1 | Two drivers per currency |
 | Outcomes | Section 2, Tables 1.1 and 2.1 | Return, rank, best and worst trade, the shortfall in speculative trades |
 | Course concepts | Sections 1 and 2 | Hedging against speculation, managed float, carry, expectations and surprise |
@@ -174,6 +181,7 @@ The 1 December review stands as structure guidance: open the Executive Summary w
 6. **Words:** if over, cut the attribution check and the third theory first, never the expectation-against-outcome comparison or the count disclosure (R07, R33).
 
 ## 12. Changes from version 1.2
+0. (8 Dec, author) The decision process (zone app, Claude, human checks) is emphasised in Section 1 as P2b, with BQ5 extended; budget rebalanced (summary 160, strategy 320, conclusion 80).
 1. Case 3 replaced by case 5 throughout (EUR reserve, CNY supplier payment, JPY lease).
 2. Every basic question answered with values from the team's records.
 3. Event recommended (D5); the optional point on activity against discipline is now required (BQ10, risk 1), because the shortfall must be disclosed.
