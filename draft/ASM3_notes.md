@@ -84,3 +84,7 @@ Snapshot `draft/ASM3_draft_v3.md`. Record `ASM3_refine_c1_stage2.md` (every crit
 ## v4: refine cycle 2 (8 December 2026)
 
 Snapshot `draft/ASM3_draft_v4.md`. Record `ASM3_refine_c2_stage2.md`. Counted words 5,968 (ES 435, not counted). Added: market pricing and the asymmetric payoff for KN-004; risk as a share of the account; minimum tickets and the euro first-fill comparator (USD 204.00 saved, equal by coincidence to the KN-006 to KN-008 paper loss); zone test against the fills; USD benchmark; theory evaluations both ways. Evidence rows E54 to E57. Open: Figure 2.1, retrievals R1, R3, R4, BoJ pricing primary source, Ueda URL, ECB 2.50%, Andersen DOI, Easy Cite form, team facts. Trim only when the author says the report is ready.
+
+## v5: image previews (8 December 2026)
+
+Snapshot `draft/ASM3_draft_v5.md`. Text identical to v4; an image line `![](../output/tools/figures/...)` sits under the captions of Figures 1.1 and 1.2 so the figures show in a Markdown viewer. Alt text is left empty so the word counter does not count the caption twice. `extract_content.py` now skips `![` lines; the [Insert] marker in the caption still places the figure in Word. Counted words 5,968 (ES 435). Figure 2.1 still has no image.

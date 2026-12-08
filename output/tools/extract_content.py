@@ -26,8 +26,8 @@ while i < len(L):
         blocks.append({'type': 'h1', 'text': L[i][3:].strip()})
     elif L[i].startswith('### '):
         blocks.append({'type': 'h2', 'text': L[i][4:].strip()})
-    elif not s:
-        pass
+    elif not s or s.startswith('!['):
+        pass  # blank line, or a Markdown image preview (the figure itself comes from its [Insert] caption)
     elif s.startswith('|'):
         rows = []
         while i < len(L) and L[i].strip().startswith('|'):
