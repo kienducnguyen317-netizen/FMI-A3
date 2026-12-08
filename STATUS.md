@@ -12,7 +12,7 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 | Interview prep | `docs/interview_prep_team.md`, final results in section 10; each member adds their own trades and contribution to section 1 |
 | Plan | **v2.2, 8 December 2026**: v2.1 plus the genre model (R31, section 8) and six changes; E49 corrected to −USD 204.00 in the v1 critic pass (`docs/ASM3_report_plan.md`) |
 | Research | Run 2 returned 8 Dec (`docs/ASM3_research_return_run2.md`, `docs/fetch_list_run2.md`): event facts match BLS (payrolls −6,000 vs +90,000 Reuters poll; unemployment 4.0%; revisions −78,000); Dec Fed hike fully priced before and after; platform EUR/USD and USD/JPY levels inside Reuters ranges. **Every journal finding is abstract only**: open PDFs (fetch list run 2, Priority C) must be downloaded by the author (this environment blocks nber, bis, ecb, fed, bls: CONNECT 403) and read before citing. PBoC fixings for 7 and 8 Dec not found (team record 8 Dec: 6.7062, REPORTED) |
-| Draft | **v1, 8 December 2026** (`draft/ASM3_draft_v1.md`), first-draft master after two critic passes: 4,268 counted words (ES excluded), 4,651 with ES; Section 1 is the most over budget. Open placeholders listed in `draft/ASM3_notes.md` v1 |
+| Draft | **v2, 8 December 2026** (`draft/ASM3_draft_v2.md`): v1 plus the five-stage strategy overview (Figures 1.1 and 1.2), FA and TA roles, glossary and abbreviations; 4,702 counted words (ES excluded). Open placeholders in `draft/ASM3_notes.md` |
 | Word file | Not built. **Front matter ready (8 Dec):** cover image, cover page and peer review form built from the brief's content in the report's own layout (all 100%), blank TOC page (`data/cover/README.md`). Placeholders on the cover: subject code and campus, three members' full names and IDs, lecturer, submission date, parts each member completed, cover-image tool for the AI statement |
 
 ## Author to do next
@@ -25,4 +25,4 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 Report work is on branch `report-build` (author, 8 Dec).
 
 ## Next session (start here)
-Draft v1 is done (`draft/ASM3_draft_v1.md`; notes in `draft/ASM3_notes.md`). Next: cite-audit of v1 (`draft/ASM3_cite_audit_v1.md`), then refine Phase A. The author supplies the v1 open items (team facts, Figure 2.1 screenshot, consensus source, ISM and MoF readout, ECB rate, URLs and DOIs, Barber and Odean or cut). Compute every P&L and cost figure by script from the exports, never by hand.
+Draft v2 is current (`draft/ASM3_draft_v2.md`; notes in `draft/ASM3_notes.md`). Next: cite-audit of v2 (`draft/ASM3_cite_audit_v2.md`), then refine Phase A. The author supplies the v1 open items (team facts, Figure 2.1 screenshot, consensus source, ISM and MoF readout, ECB rate, URLs and DOIs, Barber and Odean or cut). Compute every P&L and cost figure by script from the exports, never by hand.

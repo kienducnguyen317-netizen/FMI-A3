@@ -4,7 +4,7 @@ One file for the whole drafting history. The detailed records (cite-audits, crit
 
 ## Current state
 
-- **Current version:** v1 (`draft/ASM3_draft_v1.md`), first-draft master, 8 December 2026.
+- **Current version:** v2 (`draft/ASM3_draft_v2.md`), first-draft master revised for a reader new to the strategy, 8 December 2026.
 - **Stage:** first-draft done. **Next:** cite-audit of v1, then refine Phase A.
 - **Waiting on the author:** team facts; cover and peer review form in `data/cover/`; Figure 2.1 screenshot; dated consensus source; ISM and MoF readout sources; ECB deposit rate source; URLs for H.10 and Ueda; DOIs for Adam et al. and Ca' Zorzi and Rubaszek; decision on Barber and Odean (read or cut).
 
@@ -55,4 +55,21 @@ Result and rank: ES sentence 1. Requirements met: ES sentence 3, 1.4, Table 1.1.
 
 ### Open items carried forward
 `[TEAM FACTS NEEDED]` (2); `[Citation Needed]` consensus (2.1) and Reuters market report (2.2); `[EVIDENCE NEEDED]` model estimates (1.2), 7 Dec estimate (1.5), ECB rate (ES), ISM and MoF readout (2.2), Barber and Odean (2.4); reference flags (two DOIs, Anthropic form, two URLs); Figure 2.1 screenshot.
+
+## v2: strategy overview, figures, glossary (8 December 2026)
+
+Snapshot `draft/ASM3_draft_v2.md`. Author requests (8 Dec): screenshots of the trading process; a reader who has never seen the strategy must follow it; state that FA forecasts and TA identifies the zones and targets; glossary and table of abbreviations after the table of contents.
+
+### What changed from v1
+- New 1.2 "How a trade was made: five stages" (forecast, view card, zones, checks, order and review) with Figure 1.1 (process diagram) and Figure 1.2 (KN-004 TradingView chart, 09:12 ICT 3 Dec, annotated with the fill and the two Fibonacci targets from the trade log). States plainly: FA made the forecast; TA identified the entry zone, stop and target in that direction; TA never chose the direction. Trade IDs explained once.
+- Old 1.2 becomes 1.3 (risk-rule paragraph moved into 1.2). Old 1.3 becomes 1.4 "The process in practice", opening with what the logs show (E52): TA set targets and refused entries more often than it triggered them. This is the critique for criterion 2 and must be defended at the interview.
+- One sentence on FA and TA added to the Executive Summary.
+- Glossary (22 terms) and Abbreviations (25) added after the table of contents page, with an update note; both are excluded from the word count. The peer review statement section is removed: the peer review form in the front pages replaces it.
+- Figures are drawn by `output/tools/figures/make_report_figures.py` from team records only.
+
+### Word count
+Counted (Trading Strategy to References): 4,702 (v1 4,268); the two figure captions and source notes add 41. Executive Summary 413 (not counted).
+
+### Open items carried forward
+As v1, plus: update the glossary and abbreviations at every version (note in the draft); Figure 2.1 still needs a member's screenshot.
 
