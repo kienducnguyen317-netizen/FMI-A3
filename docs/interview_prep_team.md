@@ -397,13 +397,13 @@ To reach 23.6% the euro had to break through the band first, against a downtrend
 
 Sources: `trading/daily/08122026/08122026_team_review.md` and `07122026_team_review.md`; leaderboard screenshot `data/screenshots/kn_20261208_1151_StockTrak_leaderboard.png` (received 11:51 ICT, no time shown, so it may sit a few minutes before the 12:00 lock; update this section if a later portfolio screenshot differs).
 
-**The result in one line:** "We finished first of the eight teams on the leaderboard, at USD 5,001,689.15, up 0.03% after fees, with 16 transactions, all three required purchases complete and no position sold to act on a view."
+**The result in one line:** "We finished first of the eight teams on the leaderboard, at USD 5,002,035.50, up 0.04% after fees (leaderboard at 13:35 on 8 December), with 16 transactions, all three required purchases complete and no position sold to act on a view."
 
 | Item | Final figure | Status |
 |---|---|---|
-| Portfolio value | USD 5,001,689.15 (+USD 1,689.15, +0.03%) | VERIFIED (leaderboard) |
-| Rank | 1 of the 8 teams shown (next: +0.01%; the other six −0.01% to −0.06%) | VERIFIED (leaderboard) |
-| Cash / positions | USD 4,222,087.57 / USD 779,601.58 | Cash DERIVED; it equals Monday's cash after KN-010 exactly, so no trade on Tuesday |
+| Portfolio value | USD 5,002,035.50 (+USD 2,035.50, +0.04%) at 13:35 ICT 8 Dec; 11:51: USD 5,001,689.15 (+0.03%). The platform keeps repricing the open yen position after 12:00, so the report quotes the 13:35 screenshot and says so | VERIFIED (leaderboard screenshots) |
+| Rank | 1 of the 8 teams shown at 11:51 and 13:35 (next at 13:35: hntut2team7, +0.02%; earlier: +0.01%; the other six −0.01% to −0.06%) | VERIFIED (leaderboard) |
+| Cash / positions | USD 4,222,087.57 / USD 779,947.93 (13:35) | Cash DERIVED; it equals Monday's cash after KN-010 exactly, so no trade on Tuesday |
 | Transactions | 16 (11 PRIMARY, 5 SPEC: 3 opening, 2 closing); minimum 15 met | VERIFIED (`tradelog_check.py`; all 16 fills match the platform) |
 | Fees | USD 160 (USD 10 per ticket, assumed: open question 17) | DERIVED |
 | Required purchases | EUR reserve USD 271,151 of 250,000; CNY 1,000,000; JPY 50,000,000; none sold | VERIFIED |

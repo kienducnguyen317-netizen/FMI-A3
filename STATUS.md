@@ -4,7 +4,7 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 
 | Area | State |
 |---|---|
-| Trading | **Closed 12:00 ICT Tue 8 Dec**; portfolio value locked then. Leaderboard (received 11:51, no time shown): account Han01_Team5, **USD 5,001,689.15, +0.03%, rank 1 of the 8 teams shown**, 16 trades. Daily files in `trading/daily/` (one folder per day; `overall_summary.md`); final review `trading/daily/08122026/08122026_team_review.md` |
+| Trading | **Closed 12:00 ICT Tue 8 Dec**; portfolio value locked then. Leaderboard (received 11:51, no time shown): account Han01_Team5, **USD 5,002,035.50, +0.04%, rank 1 of the 8 teams shown** (leaderboard screenshot 13:35 ICT, used in the report; 11:51 capture +0.03%), 16 trades. Daily files in `trading/daily/` (one folder per day; `overall_summary.md`); final review `trading/daily/08122026/08122026_team_review.md` |
 | Primary task | Complete: EUR reserve USD 271,151 of 250,000 (5 tickets); CNY (CNH) 1,000,000 (2); JPY 50,000,000 (4); none sold |
 | Speculative | 5 SPEC transactions (3 opening, 2 closing); realised −USD 34 before fees (PN-001/KN-005 −119; KN-009/KN-010 +85); KN-004 (JPY 7,500,000) open at the lock, about +0.5R at 09:04 |
 | Exports for submission | **Ready in `output/submission/`** (.csv acceptable, author 8 Dec; .xlsx copies): Trade Notes without the 31 practice notes; Transaction History unchanged (16 rows). Originals in `data/exports/` |
@@ -17,7 +17,7 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 
 ## Author to do next
 0. **Download the open PDFs** in `docs/fetch_list_run2.md`, Priority C (C1 to C24) plus A3 (BLS PDF) and A10 (FOMC minutes); upload to `sources/` on `report-build` with the file names given. At least C2, C3, C7 (S2.Q4), C8, C9 (S1.Q2), C15 (S1.Q3), C19 or C21 (S1.Q5) first.
-1. **Valuation time (ask the lecturer):** the platform does not freeze at 12:00; it keeps revaluing KN-004. 11:51: USD 5,001,689.15 (+0.03%, E35); 13:35: USD 5,002,035.50 (+0.04%, E38); rank 1 both times; cash unchanged. Report the 11:51 value as the closest capture to the close unless the lecturer names a time. A positions screenshot would still give KN-004's own value.
+1. **Reported value (decided 8 Dec):** USD 5,002,035.50 (+0.04%, rank 1 of 8), leaderboard screenshot at 13:35 ICT (E38); the report says "leaderboard screenshot at 13:35 ICT, 8 December 2026". A positions screenshot would still give KN-004's own value (optional).
 2. **Team facts** (end of `docs/decisions_log.md`): team name (Han01_Team5: confirm), members and IDs, campus, tutorial lecturer, who writes which section.
 3. **Lecturer questions still useful:** Q17 (fees as cost); valuation time; word count of the Executive Summary (Q2).
 4. Copy the cover page and peer review form from `brief/ASM3_brief_2026C.docx` into `data/cover/`.

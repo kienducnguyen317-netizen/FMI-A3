@@ -3,7 +3,7 @@
 From kn, for tt, nn and pn. Summary of `docs/decisions_log.md` after trading closed at 12:00 ICT Tue 8 Dec. Please read before the interview and before we start writing. Reply in the team chat with anything you disagree with.
 
 ## 1. Where we finished
-- **Portfolio:** USD 5,001,689.15, **+0.03%**, **rank 1 of the 8 teams** on the leaderboard (screenshot received 11:51, before the 12:00 lock; kn is confirming the 12:00 value).
+- **Portfolio:** USD 5,002,035.50, **+0.04%**, **rank 1 of the 8 teams** on the leaderboard screenshot at 13:35 ICT, 8 Dec (the value the report uses; the report states the screenshot time because the platform keeps repricing the open yen position after 12:00).
 - **Required purchases (case 5): all done**, never sold: EUR reserve USD 271,151 (target at least 250,000); CNY 1,000,000 (bought as CNH); JPY 50,000,000. 11 tickets, USD 731,082.75 plus USD 110 fees.
 - **Transactions:** 16, all counted as speculative transactions (minimum 15 met). Fees USD 160 (USD 10 a ticket, assumed).
 - **Short-term positions (opened and closed on a view):** PN-001/KN-005 −USD 119; KN-009/KN-010 +USD 85; KN-004 (JPY) open at the lock, about +0.5R. Most of the gain came from buying the yen early for the lease, not from speculation.
