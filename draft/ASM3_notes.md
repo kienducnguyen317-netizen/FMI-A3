@@ -92,3 +92,7 @@ Snapshot `draft/ASM3_draft_v5.md`. Text identical to v4; an image line `![](../o
 ## v6: Appendix A trade register (8 December 2026)
 
 Snapshot `draft/ASM3_draft_v6.md`. Adds Appendix A, Table A.1: all 16 tickets by ID (time, purpose, trade and rate, forecast and reason, TA levels, outcome), from the trade logs and the transaction history (E58). Section 1.2 now points to it (+8 counted words, 5,976). Build: `landscape_from_heading` set to "Appendix A", so the register prints on landscape pages with a repeated header row; the extractor now strips the `**` that showed in every table caption in Word (Table 1.1 and 2.1 too). Appendices are outside the word count.
+
+## v7: speed of the FX reaction (8 December 2026)
+
+Snapshot `draft/ASM3_draft_v7.md`. Author's proposed lesson ("FX is very volatile and responsive to news, compared with stocks or bonds") reframed: the cross-market comparison was dropped (bonds also react within minutes, Gürkaynak et al. 2020; major FX pairs are usually less volatile than equity indices; no source held). Kept: the euro's move had largely happened within the 15-minute wait, so KN-006 to KN-008 bought after it; about 37% of the rise (1.0800 to 1.08434) had reversed by the close (1.08275); the later drift (Stavrakeva and Tang 2026) is where KN-009 gained. Lesson 1's fix now completes required purchases before a major release or spreads them over the next session. Counted words 6,082.
