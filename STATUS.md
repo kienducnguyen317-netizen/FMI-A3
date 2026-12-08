@@ -11,11 +11,12 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 | Numbers | Evidence log rows E01 to E37 (`docs/ASM3_evidence_log.md`); team results E35 to E37. `team_log.py` now reports SPEC buys and sells separately (realised SPEC EUR −34.00) |
 | Interview prep | `docs/interview_prep_team.md`, final results in section 10; each member adds their own trades and contribution to section 1 |
 | Plan | **v2.1, 8 December 2026** (event: US employment report; all 16 transactions speculative; expectations from the trading-week forecasts) (`docs/ASM3_report_plan.md`): case 5, every basic question answered from the team's records; research map v2 (`docs/ASM3_research_map.md`). Next: exemplar review (R31), then research for S1.Q2 and S2.Q4 |
-| Research | Run 1 (1 Dec) and the pair outlook (2 Dec); sources and `docs/fetch_list.md` parked until after trading: now unparked, for the event and lessons only |
+| Research | Run 2 returned 8 Dec (`docs/ASM3_research_return_run2.md`, `docs/fetch_list_run2.md`): event facts match BLS (payrolls −6,000 vs +90,000 Reuters poll; unemployment 4.0%; revisions −78,000); Dec Fed hike fully priced before and after; platform EUR/USD and USD/JPY levels inside Reuters ranges. **Every journal finding is abstract only**: open PDFs (fetch list run 2, Priority C) must be downloaded by the author (this environment blocks nber, bis, ecb, fed, bls: CONNECT 403) and read before citing. PBoC fixings for 7 and 8 Dec not found (team record 8 Dec: 6.7062, REPORTED) |
 | Draft | None yet (`draft/ASM3_notes.md`) |
 | Word file | Not built |
 
 ## Author to do next
+0. **Download the open PDFs** in `docs/fetch_list_run2.md`, Priority C (C1 to C24) plus A3 (BLS PDF) and A10 (FOMC minutes); upload to `sources/` on `report-build` with the file names given. At least C2, C3, C7 (S2.Q4), C8, C9 (S1.Q2), C15 (S1.Q3), C19 or C21 (S1.Q5) first.
 1. **Locked value:** StockTrak portfolio and positions screenshots taken after 12:00 Tue 8 Dec (confirms the leaderboard value and KN-004's value at the lock).
 2. **Team facts** (end of `docs/decisions_log.md`): team name (Han01_Team5: confirm), members and IDs, campus, tutorial lecturer, who writes which section.
 3. **Lecturer questions still useful:** Q17 (fees as cost); valuation time; word count of the Executive Summary (Q2).
@@ -24,4 +25,4 @@ As at 8 December 2026, about 12:00 ICT: **trading week closed.** Due Week 8, Fri
 Report work is on branch `report-build` (author, 8 Dec).
 
 ## Next session (start here)
-Research run 2 handed to Claude chat (Research mode): prompt in `docs/handoff_research_20261208.md`; file the return as `docs/ASM3_research_return_run2.md`. Then Stage 2: exemplar review (R31) against plan v2.1, then research gaps (research map v2; S1.Q2, S2.Q1, S2.Q4 first) and the first draft (`docs/WORKFLOW.md`). Plan v2.0 is done. Compute every P&L and cost figure for the report by script from the exports, never by hand.
+Research run 2 is back (see Research row). Author uploads the Priority C PDFs to `sources/`; Claude writes the extracts. Then Stage 2: exemplar review (R31) against plan v2.1, then research gaps (research map v2; S1.Q2, S2.Q1, S2.Q4 first) and the first draft (`docs/WORKFLOW.md`). Plan v2.0 is done. Compute every P&L and cost figure for the report by script from the exports, never by hand.
