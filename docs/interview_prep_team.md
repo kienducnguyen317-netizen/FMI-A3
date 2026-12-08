@@ -1,6 +1,6 @@
 # Interview prep: the team (kn, tt, nn, pn), ASM3 FX trading
 
-Plain-language notes for the Week 7 interview, for every member (no notes allowed in the room, so read this, then practise saying it aloud). Each member must be able to explain their own contribution, the strategy and decisions, the macro and currency factors, the outcomes and the course concepts, and the report must say only what every member can defend. Every figure comes from the team's trade logs, the StockTrak screens or the daily files; the sources are named so a figure can be checked. Written 7 Dec 2026, about 11:00 ICT, before the last trading day ends (12:00 Tue 8 Dec): add the last trades and the final portfolio value afterwards.
+Plain-language notes for the Week 7 interview, for every member (no notes allowed in the room, so read this, then practise saying it aloud). Each member must be able to explain their own contribution, the strategy and decisions, the macro and currency factors, the outcomes and the course concepts, and the report must say only what every member can defend. Every figure comes from the team's trade logs, the StockTrak screens or the daily files; the sources are named so a figure can be checked. Written 7 Dec 2026, about 11:00 ICT; final results added in section 10 after trading ended (12:00 Tue 8 Dec).
 
 ---
 
@@ -393,9 +393,33 @@ To reach 23.6% the euro had to break through the band first, against a downtrend
 
 ---
 
-## 10. To update after trading ends (Tue 8 Dec)
-- KN-004's exit (or its value at 12:00) and its final R.
-- Any CNH or JPY trades on 7 and 8 Dec.
-- China trade and the RBA result (10:00 and 10:30).
-- Final portfolio value and the final transaction count.
-- Each member: your own trades and contribution in section 1.
+## 10. Final results (trading ended 12:00 ICT Tue 8 Dec)
+
+Sources: `trading/daily/08122026/08122026_team_review.md` and `07122026_team_review.md`; leaderboard screenshot `data/screenshots/kn_20261208_1151_StockTrak_leaderboard.png` (received 11:51 ICT, no time shown, so it may sit a few minutes before the 12:00 lock; update this section if a later portfolio screenshot differs).
+
+**The result in one line:** "We finished first of the eight teams on the leaderboard, at USD 5,001,689.15, up 0.03% after fees, with 16 transactions, all three required purchases complete and no position sold to act on a view."
+
+| Item | Final figure | Status |
+|---|---|---|
+| Portfolio value | USD 5,001,689.15 (+USD 1,689.15, +0.03%) | VERIFIED (leaderboard) |
+| Rank | 1 of the 8 teams shown (next: +0.01%; the other six −0.01% to −0.06%) | VERIFIED (leaderboard) |
+| Cash / positions | USD 4,222,087.57 / USD 779,601.58 | Cash DERIVED; it equals Monday's cash after KN-010 exactly, so no trade on Tuesday |
+| Transactions | 16 (11 PRIMARY, 5 SPEC: 3 opening, 2 closing); minimum 15 met | VERIFIED (`tradelog_check.py`; all 16 fills match the platform) |
+| Fees | USD 160 (USD 10 per ticket, assumed: open question 17) | DERIVED |
+| Required purchases | EUR reserve USD 271,151 of 250,000; CNY 1,000,000; JPY 50,000,000; none sold | VERIFIED |
+| Realised speculative P&L | PN-001/KN-005 −USD 119; KN-009/KN-010 +USD 85; together −USD 34 before fees, −USD 84 after | VERIFIED (platform amounts) |
+| KN-004 (JPY 7,500,000, open at the lock) | About +USD 164, +0.5R at 09:04 (JPY/USD 0.00624); stop and target not hit; valued at the 12:00 price | DERIVED; its exact 12:00 value is not recorded (no positions screenshot) |
+
+**Why the portfolio is up while realised speculation is down (the answer to "how did you make money?"):**
+- Most of the gain is on the **required purchases**, not on speculation. Buying the yen early (both the JPY lease purchase and KN-004) gained as the yen firmed against USD on BoJ hike expectations; the EUR reserve gained as the euro recovered after payrolls (worth about +USD 437 to +USD 519 on cost on 7 and 8 Dec); the yuan purchase was slightly down (about −USD 90 to −USD 222), because the PBoC braked the yuan's rise.
+- Be precise: for Corporation 5 these purchases are **hedges of known payments**, not bets. Their gain means buying early cost less in USD than buying at the end would have; that is the case for hedging early when the card expects the currency to strengthen. It is not speculative skill.
+- The speculative side was small and close to break-even by design: one card-rule exit (−119), one pre-registered test that worked (+85) and one event trade still open (KN-004, in profit).
+
+**The last day (8 Dec): no trade, and why.**
+- **08:15 PBoC fixing 6.7062**, slightly stronger than Monday's 6.7073 but about 427 pips weaker than the estimate (estimate from one source): still braking, CNH stayed Weakened; CNH/USD 0.14986 never reached the buy area 0.14941 to 0.14947.
+- **06:50 Japan GDP −0.8%** annualised against −0.1% expected: a miss, but the BoJ hike stayed on track and the yen held, so the JPY card held; the price stayed above the add zone. KN-004 held.
+- **About 10:00 China trade:** exports +30.2% (poll +30.5%), imports +41.8% (+40%), surplus USD 117.5bn (122bn): close to expectations, no surprise, so no trade.
+- **10:30 RBA:** held at 4.85%, unanimous, "restrictive for a time": no hike and no tightening bias, so the AUD buy trigger was not met.
+- **Say it this way:** "On the last morning every release came in close to what was priced, or did not change the driver of our card. No price reached a zone, so we did not trade just to add to the count. The lecturer asked for as many trades as the strategy supports, not trades for their own sake."
+
+**What each member must add before the interview:** your own trades (IDs from section 4) and your contribution (sections of the report, cards, reviews) in section 1, in your own words.
