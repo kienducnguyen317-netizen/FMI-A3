@@ -106,7 +106,7 @@ What each criterion needs to survive at 1,000 words, matched to the plan's budge
 | C3 | Surprise against the consensus; transmission and Figure 2.1; the three decisions with USD effects; reconciliation and benchmark in one sentence; lessons 1 and 2 with evidence | 2.1 to 2.4 (about 400) |
 | C4 | Tables 1.1 and 2.1, Figure 2.1, clean references, one voice | Whole report |
 
-Cut first (lowest rubric value per word): the CME probability detail in 2.2; the Stavrakeva and Tang method detail; the PPP and forecast-horizon paragraph (one sentence remains); the 1.4 process narrative (Appendix A carries it); 1.6 adjustments (one sentence each); the repeated figures listed in `ASM3_refine_c3_stage2.md`.
+Cut first (lowest rubric value per word; FA-to-decision links survive before TA mechanics, author 9 Dec): the TA mechanics in 1.2 stage three and Appendix C length; the CME probability detail in 2.2; the Stavrakeva and Tang method detail; the PPP and forecast-horizon paragraph (one sentence remains); the 1.4 process narrative (Appendix A carries it); 1.6 adjustments (one sentence each); the repeated figures listed in `ASM3_refine_c3_stage2.md`.
 
 ---
 

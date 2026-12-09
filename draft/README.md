@@ -44,3 +44,4 @@ Every draft and every refine step is saved here, so each change can be traced, c
 | v11 | 9 Dec 2026 | consensus cited to FactSet (Butters 2026), replacing the Reuters placeholder | 6,880 (ES 540 excluded) | evidence log E61 |
 | v12 | 9 Dec 2026 | teammates' Assessment 2 forecasts for USD/JPY and GBP/USD added to 1.1 (C2b) | 6,991 (ES 540 excluded) | evidence log E62 |
 | v13 | 9 Dec 2026 | euro's run before the release corrected from "seven sessions" to five days, cited to H.10 | 7,018 (ES 540 excluded) | evidence log E63 |
+| v14 | 9 Dec 2026 | FA framing: 1.4 opener and Figure 1.2 caption lead with the forecast and card | 7,574 (ES 540 included) | none |

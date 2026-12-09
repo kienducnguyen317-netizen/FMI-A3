@@ -155,3 +155,11 @@ Words: 6,869 counted (+362 on v9), ES 540 (+28). Open for the trim: 1.5's "local
 Author-reviewed wording for Phase B (100 to 150 words; the lesson sentence was cut by the author as vague):
 
 > The team's account rose from USD 5,000,000 to USD 5,002,035.50 (0.04%) over 16 transactions, first of the eight teams shown. All three required purchases were completed by 4 December, and buying the yen early saved about USD 2,150, the main source of the gain; the speculative positions lost USD 34 before fees. A stronger global dollar reached each currency through national policy: Japan's intervention record supported the yen and the PBoC's fixing slowed the yuan. Because the parent company needed certain payment costs, the team bought both currencies early, spread the euro and otherwise held dollars. The US employment report showed that a surprise moves currencies within minutes, while national policy decides how much of the move lasts.
+
+## v14 (9 December 2026): fundamental analysis leads in the framing
+
+- Check (author asked whether the report leans to TA): v13's paragraphs are about 70% mainly FA, 6% mainly TA, 25% mixed; FA terms appear 208 times against 74 for TA. The TA impression came from Figure 1.2 (a TA chart), the 1.4 opener and Appendices A and C.
+- 1.4 opener now leads with FA: "the forecasts and events decided when positions opened, while TA was used more to set exits and to refuse entries than to trigger them".
+- Figure 1.2 caption: "The yen card set the direction and TA set the targets for the yen purchase KN-004".
+- Trim rule (Phase B): keep the FA-to-decision links (card or forecast named for each decision; "TA never chose the direction"). Cut TA mechanics first: Fibonacci, ATR and EMA detail in 1.2 stage three, Appendix C length, then the later 1.4 sentence that repeats the new opener ("TA therefore worked as designed ... decided when most positions opened").
+- Words: 7,574 counted from the Executive Summary (ES 540 included; +16 on v13).
