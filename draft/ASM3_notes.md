@@ -149,3 +149,9 @@ Words: 6,869 counted (+362 on v9), ES 540 (+28). Open for the trim: 1.5's "local
 - Network: new personal environment FMI-A3 (allows www.federalreserve.gov and fred.stlouisfed.org); this session switched to it.
 - Retrieval R1 is now fully resolved. One [Citation Needed] remains: ISM and MoF readout (R3, R4) in 2.2.
 - Words: 7,018 counted (+27).
+
+## Executive Summary candidate for the trim (9 December 2026)
+
+Author-reviewed wording for Phase B (100 to 150 words; the lesson sentence was cut by the author as vague):
+
+> The team's account rose from USD 5,000,000 to USD 5,002,035.50 (0.04%) over 16 transactions, first of the eight teams shown. All three required purchases were completed by 4 December, and buying the yen early saved about USD 2,150, the main source of the gain; the speculative positions lost USD 34 before fees. A stronger global dollar reached each currency through national policy: Japan's intervention record supported the yen and the PBoC's fixing slowed the yuan. Because the parent company needed certain payment costs, the team bought both currencies early, spread the euro and otherwise held dollars. The US employment report showed that a surprise moves currencies within minutes, while national policy decides how much of the move lasts.
