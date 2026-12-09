@@ -134,3 +134,10 @@ Words: 6,869 counted (+362 on v9), ES 540 (+28). Open for the trim: 1.5's "local
 - Reference added (Butters J 2026); evidence row E61; source extract `sources/FACTSET-NFP-NOV26_consensus_2026-12-03.txt`; research return updated.
 - Still open in 2.2: "The euro had fallen for seven sessions as the Fed's expected path rose [Citation Needed: Reuters report of 4 December, retrieval R1]". FactSet does not cover it. Options: cite a dated source for the euro's run of losses, or count the sessions from the FRED H.10 series, or cut the clause at the trim.
 - Words: 6,880 counted (+11).
+
+## v12 (9 December 2026): Assessment 2 evidence for the yen and the pound (C2b)
+
+- 1.1: the sentence saying the other members' Assessment 2 forecasts "were not recorded as cards" is replaced by their conclusions, as relayed by kn: USD/JPY slight fall, about 160.7 to about 157 by early March 2027; GBP/USD slight fall, near-term downtrend. Both directions held in the window (yen: Table 1.1; pound: about 1.30 to 1.307 on 1 to 2 Dec to 1.29874 on 8 Dec). The three-month levels are not tested. Three of five pairs now have named Assessment 2 evidence (yuan, yen, pound).
+- Cited as "members' Assessment 2 forecasts, as supplied to the team"; no ASM2 text copied (CLAUDE.md rule). Evidence row E62 (REPORTED).
+- To confirm: the two members agree to be cited this way, and which member wrote which forecast, in case the peer review statement or the interview asks.
+- Words: 6,991 counted (+111).
