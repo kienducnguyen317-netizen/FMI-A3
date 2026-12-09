@@ -74,7 +74,7 @@ Values are from the team's records. DERIVED figures are recomputed by script and
 
 ## 5. Section plan and word budget (R07)
 
-Limit 1,000 words; ceiling 1,100. **Lecturer's answer (9 Dec, relayed by the author; closes Q2):** all text counts except the cover page, table of contents, table of abbreviations, appendices and reference list, so the Executive Summary, peer review statement, headings, and tables and captions in the body count. Executive Summary about 100 words (110 at most). Provisional split: ES 100, Trading Strategy 290, Performance Evaluation 380, Conclusion 70, peer review statement 25 (if counted text), headings 15, body table text and captions 120; the rows below are scaled at the trim. Tables moved to an appendix leave the count.
+Limit 1,000 words; ceiling 1,100. **Lecturer's answer (9 Dec, relayed by the author; closes Q2):** all text counts except the cover page, table of contents, table of abbreviations, appendices and reference list, so the Executive Summary, peer review statement, headings, and tables and captions in the body count. Executive Summary 100 to 150 words (author, 9 Dec; aim about 120 to 130). Provisional split: ES 100 to 150 (every word above 100 comes from the body), Trading Strategy 290, Performance Evaluation 380, Conclusion 70, peer review statement 25 (if counted text), headings 15, body table text and captions 120; the rows below are scaled at the trim. Tables moved to an appendix leave the count.
 
 | Section | Words | Rubric | BQs | Tables and figures |
 |---|---|---|---|---|
