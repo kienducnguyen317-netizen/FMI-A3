@@ -183,3 +183,6 @@ Not final: nothing here is cited in the report until the author or cite-audit ha
 
 ## Base-knowledge exceptions (concept only; recorded per the age rule)
 Meese and Rogoff (1983) on the random-walk benchmark; Andersen, Bollerslev, Diebold and Vega (2003) on announcement surprises; Barber and Odean (2000) on over-trading. None has been opened. Use only after the author retrieves it and only for the concept, with a current source for any claim about present conditions.
+
+### Added 9 December 2026: payrolls consensus (retrieval R1, consensus part)
+- Butters J (2026) 'Total nonfarm payrolls for November 2026 are projected to rise by 90,000', *FactSet Insight*, 3 December, accessed 9 December 2026. https://insight.factset.com/total-nonfarm-payrolls-for-november-2026-are-projected-to-rise-by-90000. Rank C (data provider's survey with stated sample: 25 estimates, median 90,000, range 70,000 to 210,000; unemployment 4.1%, 24 estimates). Replaces the planned Reuters relay, which was never saved and is blocked from the cloud session. Extract: `sources/FACTSET-NFP-NOV26_consensus_2026-12-03.txt`.

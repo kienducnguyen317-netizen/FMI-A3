@@ -1,0 +1,29 @@
+Source: Butters, J. (2026) 'Total nonfarm payrolls for November 2026 are projected to rise by 90,000', FactSet Insight, 3 December 2026.
+URL: https://insight.factset.com/total-nonfarm-payrolls-for-november-2026-are-projected-to-rise-by-90000
+Text pasted by the author (kn) on 9 December 2026 from the live page (charts 01 to 06 not captured). The site was not fetched from the cloud session.
+
+TOTAL NONFARM PAYROLLS FOR NOVEMBER 2026 ARE PROJECTED TO RISE BY 90,000
+ECONOMICS
+By John Butters | December 3, 2026
+
+The median estimate for total nonfarm payroll employment for the month of November 2026 is 90,000.
+
+If 90,000 is the actual increase in nonfarm payrolls, it will mark a decrease relative to the previous month. However, it will be above the trailing 12-month average of 73,800.
+
+October 2026 total nonfarm payroll employment increased by 165,000 compared to the median estimate for an increase of 67,500. Over the past 12 months, the total nonfarm payroll employment number has surpassed the median estimate in 6 months and fallen short of the median estimate in 6 months. Over the past 5 years (60 months), the total nonfarm payroll employment number has surpassed the median estimate 43% of the time, matched the median estimate 2% of the time, and fallen short of the median estimate 55% of the time. The historical actual numbers for this analysis reflect revised numbers, not the original numbers published on the day of the report.
+
+The median estimate of 90,000 is based on 25 estimates collected by FactSet. These estimates range from a low of 70,000 to a high of 210,000, for a spread of 140,000. This spread is larger than the trailing 12-month average spread between the low and high estimate of 84,200.
+
+The median estimate for the unemployment rate for the month of November 2026 is 4.1%.
+
+If 4.1% is the actual unemployment rate, it will match the number from the previous month. It will also be below the trailing 12-month average of 4.3%.
+
+The October 2026 unemployment rate was 4.1% compared to the median estimate of 4.2%. Over the past 12 months, the unemployment rate has surpassed the median estimate in 3 months, matched the median estimate in 3 months, and fallen short of the median estimate in 6 months. Over the past 5 years (60 months), the unemployment rate has surpassed the median estimate 35% of the time, matched the median estimate 27% of the time, and fallen short of the median estimate 38% of the time.
+
+The median estimate of 4.1% is based on 24 estimates collected by FactSet. These estimates range from a low of 4.0% to a high of 4.1%, for a spread of 10 bps. This spread is below the trailing 12-month average spread between the low and high estimate of 110 bps.
+
+Tomorrow (December 4), the U.S. Bureau of Labor Statistics (BLS) will release the total nonfarm payroll employment number and unemployment rate for November.
+
+[Charts 01 to 06 not captured. "*Actuals reflect revised numbers"]
+
+This blog post is for informational purposes only. [...] FactSet does not endorse or recommend any investments [...]

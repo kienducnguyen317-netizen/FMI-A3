@@ -127,3 +127,10 @@ Source: `ASM3_refine_c4_rubric.md` (v9 marked against each criterion's HD descri
 - C4b: 10 generic "(team records)" citations replaced with the specific record (team outlook, yuan view card, daily forecasts, trade log, team review and trade reviews of 7 December, team working rules, leaderboard screenshot); 15 remain where no narrower record applies.
 
 Words: 6,869 counted (+362 on v9), ES 540 (+28). Open for the trim: 1.5's "local constraints, those set for Corporation 5 itself" now repeats the 1.1 definition. Author items unchanged: C2b (teammates' Assessment 2 lines), C3a (retrieval R1).
+
+## v11 (9 December 2026): payrolls consensus sourced
+
+- 2.1: the consensus sentence now cites Butters (2026), FactSet's median of 25 estimates (+90,000, range 70,000 to 210,000; unemployment 4.1%), page text supplied by the author. The unchecked "80,000 to 92,000 across surveys" range and the Reuters mention are removed. New finding: the actual −6,000 fell below the lowest of the 25 estimates.
+- Reference added (Butters J 2026); evidence row E61; source extract `sources/FACTSET-NFP-NOV26_consensus_2026-12-03.txt`; research return updated.
+- Still open in 2.2: "The euro had fallen for seven sessions as the Fed's expected path rose [Citation Needed: Reuters report of 4 December, retrieval R1]". FactSet does not cover it. Options: cite a dated source for the euro's run of losses, or count the sessions from the FRED H.10 series, or cut the clause at the trim.
+- Words: 6,880 counted (+11).
