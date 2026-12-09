@@ -39,3 +39,4 @@ Every draft and every refine step is saved here, so each change can be traced, c
 | v8 | 8 Dec 2026 | v7 plus Figure 2.1 (15-minute bars) and corrections: the yen rose at the release; the team bought after the euro's spike | 6,347 (ES excluded) | n/a |
 | (critique) | 8 Dec 2026 | refine cycle 3, Stage 1 on v8 | n/a | `ASM3_refine_c3_critique.md` |
 | v9 | 8 Dec 2026 | refine cycle 3, Stage 2 | 6,497 (ES 512 excluded) | `ASM3_refine_c3_stage2.md` |
+| (critique) | 9 Dec 2026 | refine cycle 4, Stage 1 on v9: marked against the rubric, criterion by criterion | n/a | `ASM3_refine_c4_rubric.md` |
