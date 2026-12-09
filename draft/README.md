@@ -40,3 +40,4 @@ Every draft and every refine step is saved here, so each change can be traced, c
 | (critique) | 8 Dec 2026 | refine cycle 3, Stage 1 on v8 | n/a | `ASM3_refine_c3_critique.md` |
 | v9 | 8 Dec 2026 | refine cycle 3, Stage 2 | 6,497 (ES 512 excluded) | `ASM3_refine_c3_stage2.md` |
 | (critique) | 9 Dec 2026 | refine cycle 4, Stage 1 on v9: marked against the rubric, criterion by criterion | n/a | `ASM3_refine_c4_rubric.md` |
+| v10 | 9 Dec 2026 | refine cycle 4, Stage 2: rubric fixes C1a to C1c, C2a, C4b | 6,869 (ES 540 excluded) | `ASM3_refine_c4_rubric.md` |

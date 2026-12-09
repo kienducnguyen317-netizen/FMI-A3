@@ -116,3 +116,14 @@ v9 amended in place (author's instruction, 8 Dec): Appendix B added, Figure B.1,
 v9 amended in place (8 Dec): Appendix C, data sources for the zone app (FRED H.10 vs Alpha Vantage FX_DAILY: what, why, five limits), pointer added in 1.2 (+2 counted words, 6,507). Facts from `trading/README.md`, `trading/fx_ta/fx_ta.py` (25 requests a day, 5 a minute, 100 bars), `trading/daily/07122026/07122026_trade_reviews.md` (stale-price override). Alpha Vantage is described as a tool input, not cited as evidence, so it has no reference entry (CLAUDE.md: never cited); the author may want an entry instead (check RMIT Easy Cite).
 
 v9 amended in place (8 Dec): Alpha Vantage cited in Appendix C, "(Alpha Vantage n.d.)", with a reference entry (documentation page; author to confirm the title and the limits; the site is blocked from the cloud session). CLAUDE.md locked fact and decisions log updated. Counted words unchanged (citations are in the appendix).
+
+## v10 (9 December 2026): refine cycle 4, rubric fixes
+
+Source: `ASM3_refine_c4_rubric.md` (v9 marked against each criterion's HD descriptor). Applied:
+- C1a: 1.1 defines the global, national and local levels in one sentence.
+- C1b: new closing paragraph in 1.1 on stakeholder perspectives (Head of Finance's stewardship of the parent's money, the supplier and lessor paid in their own currencies, Chinese exporters, carry traders); facts already in the report or the team outlook.
+- C1c: the ES gives the reason for weighting national policy above the global trend (Japan had intervened; the PBoC controls the fixing) and the priority of cost certainty.
+- C2a: each theory paragraph in 1.3 ends with "The enhanced rule is ..." (carry with an intervention overlay; managed float read for pace; multi-part surprise with a mixed row and a futures-path check); 1.3 opener says so.
+- C4b: 10 generic "(team records)" citations replaced with the specific record (team outlook, yuan view card, daily forecasts, trade log, team review and trade reviews of 7 December, team working rules, leaderboard screenshot); 15 remain where no narrower record applies.
+
+Words: 6,869 counted (+362 on v9), ES 540 (+28). Open for the trim: 1.5's "local constraints, those set for Corporation 5 itself" now repeats the 1.1 definition. Author items unchanged: C2b (teammates' Assessment 2 lines), C3a (retrieval R1).
