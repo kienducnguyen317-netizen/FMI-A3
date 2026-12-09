@@ -19,7 +19,7 @@
 | www.boj.or.jp | Blocked (CONNECT 403) from the setup workspace, 1 Dec 2026; retest | BoJ meeting schedule, FX list, policy statements |
 | www.pbc.gov.cn, www.chinamoney.com.cn | Blocked (CONNECT 403) from the setup workspace, 1 Dec 2026; retest (likely to time out or refuse even when allowed) | PBoC statements, CNY central parity (fixing) |
 | www.bis.org, www.imf.org, www.nber.org | Blocked (CONNECT 403) from the setup workspace, 1 Dec 2026; retest (intergovernmental sites often refuse automated requests) | BIS Triennial Survey, outlooks, Rey (2015) working paper |
-| fred.stlouisfed.org | Blocked from the setup workspace (403), 1 Dec 2026; works from members' laptops (the zone finder app's FRED button) | Daily H.10 exchange rates for the zone tools and the report's rate figures |
+| fred.stlouisfed.org | Works from the personal environment FMI-A3 (created 9 Dec 2026; also allows www.federalreserve.gov); blocked from the Default environment; works from members' laptops (the zone finder app's FRED button) | Daily H.10 exchange rates for the zone tools and the report's rate figures |
 | edu.stocktrak.com | Blocked from the setup workspace; needs a login in any case | RMIT Vietnam Global Financial Markets Platform: the author exports Trade Notes and Transaction history by hand |
 
 Some hosts will still fail inside an allowed environment: many data portals time out for cloud IP addresses, and many publishers and intergovernmental sites refuse automated requests. Those items go on `docs/fetch_list.md` for you to download; they are never replaced by a weaker source.

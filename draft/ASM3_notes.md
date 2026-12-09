@@ -141,3 +141,11 @@ Words: 6,869 counted (+362 on v9), ES 540 (+28). Open for the trim: 1.5's "local
 - Cited as "members' Assessment 2 forecasts, as supplied to the team"; no ASM2 text copied (CLAUDE.md rule). Evidence row E62 (REPORTED).
 - Confirmed (kn, 9 Dec): the lines are copied from the teammates' own responses and both agree to be cited this way (decisions log). Still to record: which member wrote which forecast, for the interview notes.
 - Words: 6,991 counted (+111).
+
+## v13 (9 December 2026): euro's run before the release, from H.10
+
+- 2.2: "The euro had fallen for seven sessions ... [Citation Needed: R1]" was wrong. The 4 December forecast's "seven straight losses" described GBP/USD; the euro line there says "a sixth straight weekly loss". The H.10 noon buying rate shows the euro fell on each of the five trading days before the release, from 1.0979 (25 Nov) to 1.0819 (3 Dec), about 1.5% (E63). Sentence rewritten and cited to Board of Governors of the Federal Reserve System (2026c), new reference entry.
+- Data saved: `data/fetched/H10_hist_dat00_eu_release_20261207.htm` and `data/fetched/FRED_DEXUSEU_20261015_to_20261204.csv` (identical values).
+- Network: new personal environment FMI-A3 (allows www.federalreserve.gov and fred.stlouisfed.org); this session switched to it.
+- Retrieval R1 is now fully resolved. One [Citation Needed] remains: ISM and MoF readout (R3, R4) in 2.2.
+- Words: 7,018 counted (+27).

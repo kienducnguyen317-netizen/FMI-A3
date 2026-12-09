@@ -43,3 +43,4 @@ Every draft and every refine step is saved here, so each change can be traced, c
 | v10 | 9 Dec 2026 | refine cycle 4, Stage 2: rubric fixes C1a to C1c, C2a, C4b | 6,869 (ES 540 excluded) | `ASM3_refine_c4_rubric.md` |
 | v11 | 9 Dec 2026 | consensus cited to FactSet (Butters 2026), replacing the Reuters placeholder | 6,880 (ES 540 excluded) | evidence log E61 |
 | v12 | 9 Dec 2026 | teammates' Assessment 2 forecasts for USD/JPY and GBP/USD added to 1.1 (C2b) | 6,991 (ES 540 excluded) | evidence log E62 |
+| v13 | 9 Dec 2026 | euro's run before the release corrected from "seven sessions" to five days, cited to H.10 | 7,018 (ES 540 excluded) | evidence log E63 |
