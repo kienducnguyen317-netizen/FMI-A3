@@ -139,5 +139,5 @@ Words: 6,869 counted (+362 on v9), ES 540 (+28). Open for the trim: 1.5's "local
 
 - 1.1: the sentence saying the other members' Assessment 2 forecasts "were not recorded as cards" is replaced by their conclusions, as relayed by kn: USD/JPY slight fall, about 160.7 to about 157 by early March 2027; GBP/USD slight fall, near-term downtrend. Both directions held in the window (yen: Table 1.1; pound: about 1.30 to 1.307 on 1 to 2 Dec to 1.29874 on 8 Dec). The three-month levels are not tested. Three of five pairs now have named Assessment 2 evidence (yuan, yen, pound).
 - Cited as "members' Assessment 2 forecasts, as supplied to the team"; no ASM2 text copied (CLAUDE.md rule). Evidence row E62 (REPORTED).
-- To confirm: the two members agree to be cited this way, and which member wrote which forecast, in case the peer review statement or the interview asks.
+- Confirmed (kn, 9 Dec): the lines are copied from the teammates' own responses and both agree to be cited this way (decisions log). Still to record: which member wrote which forecast, for the interview notes.
 - Words: 6,991 counted (+111).
