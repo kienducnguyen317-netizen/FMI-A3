@@ -164,7 +164,7 @@ Author-reviewed wording for Phase B (100 to 150 words; the lesson sentence was c
 - Trim rule (Phase B): keep the FA-to-decision links (card or forecast named for each decision; "TA never chose the direction"). Cut TA mechanics first: Fibonacci, ATR and EMA detail in 1.2 stage three, Appendix C length, then the later 1.4 sentence that repeats the new opener ("TA therefore worked as designed ... decided when most positions opened").
 - Words: 7,574 counted from the Executive Summary (ES 540 included; +16 on v13).
 
-## v15 (10 December 2026): group voice in 1.1
+## v14, continued (10 December 2026): group voice in 1.1
 
-- 1.1: "it carried the author's Assessment 2 forecast" now reads "it carried a member's Assessment 2 forecast" (author: this is group work). No other "author" mention in the counted text. Amended in place (author, 10 Dec): "Two other members forecast USD/JPY and GBP/USD" now reads "Other members forecast ...", because the team has three other members and one view was duplicated. v14 was removed (author); v15 carries all its changes, and v14 stays in git history.
+- 1.1: "it carried the author's Assessment 2 forecast" now reads "it carried a member's Assessment 2 forecast" (author: this is group work). No other "author" mention in the counted text. Amended in place (author, 10 Dec): "Two other members forecast USD/JPY and GBP/USD" now reads "Other members forecast ...", because the team has three other members and one view was duplicated. The earlier v14 and v15 are merged into one file named v14 (author); both earlier states stay in git history.
 - Words: 7,574 (unchanged).
