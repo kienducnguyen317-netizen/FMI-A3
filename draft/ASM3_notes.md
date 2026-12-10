@@ -166,5 +166,5 @@ Author-reviewed wording for Phase B (100 to 150 words; the lesson sentence was c
 
 ## v15 (10 December 2026): group voice in 1.1
 
-- 1.1: "it carried the author's Assessment 2 forecast" now reads "it carried a member's Assessment 2 forecast" (author: this is group work). No other "author" mention in the counted text. The next sentence, "Two other members forecast USD/JPY and GBP/USD", still reads correctly.
+- 1.1: "it carried the author's Assessment 2 forecast" now reads "it carried a member's Assessment 2 forecast" (author: this is group work). No other "author" mention in the counted text. Amended in place (author, 10 Dec): "Two other members forecast USD/JPY and GBP/USD" now reads "Other members forecast ...", because the team has three other members and one view was duplicated. v14 was removed (author); v15 carries all its changes, and v14 stays in git history.
 - Words: 7,574 (unchanged).
