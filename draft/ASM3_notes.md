@@ -169,3 +169,11 @@ Author-reviewed wording for Phase B (100 to 150 words; the lesson sentence was c
 - 1.1: "it carried the author's Assessment 2 forecast" now reads "it carried a member's Assessment 2 forecast" (author: this is group work). No other "author" mention in the counted text. Amended in place (author, 10 Dec): "Two other members forecast USD/JPY and GBP/USD" now reads "Other members forecast ...", because the team has three other members and one view was duplicated. The earlier v14 and v15 are merged into one file named v14 (author); both earlier states stay in git history.
 - Words: 7,574 (unchanged).
 - In place (10 Dec, author): 2.3 now says what the euro test tested (drift against reversal; card signal alone against the zone rule) and that its exit checked the "broken floor becomes a new ceiling" principle (November low near 1.0880; band 1.0872 to 1.0888; KN-010 at 1.08712; 1.08668 next morning). Worded so the pre-registered hypothesis (drift) stays distinct from the exit rationale, which the team recorded as a lesson on 7 December. Evidence E64.
+
+## v15 (10 December 2026): event finding corrected against the prices
+
+- Check (author): did the yen hold and the euro reverse? On the release night, yes, measured from each peak: the euro kept 45% of its rise to 1.0860 by the close, the yen 64% of its rise to 0.006230 (E65). v14's "more than a third reversed" used the 20:45 level, on which the euro kept 62%, so "only the yen kept most" was inconsistent. Over the window neither reversed: by 8 December the euro was 0.61% and the yen 0.52% above their pre-release levels, and the euro passed its release-night high on 7 December.
+- Fed check (author): the 25 bp rise stayed fully priced, so the release trimmed only the path beyond it, which capped the euro's recovery; the Fed path's small fall had mostly reversed by 8 December while the euro kept rising, so Fed pricing does not explain the later rise (drift).
+- Changed: ES sentence; Figure 2.1 caption; 2.2 opening, euro sentence (plus the fully priced Fed clause) and closing paragraph (plus the drift sentences); lesson 2 in 2.4 (three sentences); Conclusion.
+- Trim candidate ES (above): its last sentence should read "...while national policy decides how much of the move lasts within the session."
+- Words: 7,815 counted from the Executive Summary (+133 on v14).
