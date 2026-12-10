@@ -4,7 +4,7 @@ Every draft and every refine step is saved here, so each change can be traced, c
 
 ## How the folder works
 
-- **Snapshots are never edited after they are saved.** A change makes a new version: `ASM3_draft_vN.md`, with a banner line under the title: `**DRAFT vN (what changed). NOT FOR SUBMISSION**`. (If the repository keeps a separate working copy that the build reads, it always equals the latest snapshot minus the banner.)
+- **A new version only for a substantial change** (refine cycle, trim, new or rewritten paragraph, new source, figure or table, changed number or finding; author, 10 December 2026). Small wording changes are made in the current version in place and noted in its section of `ASM3_notes.md`; earlier versions are never edited. A new version is `ASM3_draft_vN.md`, with a banner line under the title: `**DRAFT vN (what changed). NOT FOR SUBMISSION**`. (If the repository keeps a separate working copy that the build reads, it always equals the latest snapshot minus the banner.)
 - **Every refine step leaves a record** that names the version it read and the version it produced.
 - **`ASM3_notes.md` is the running note between versions.** Its "Current state" block stays true; each new version adds a section.
 - **Commit at the end of every stage** with the file names in the message, so `git log draft/` reads as the history.
