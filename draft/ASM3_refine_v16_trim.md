@@ -68,3 +68,15 @@ Vague or inaccurate wording found and fixed: "brought forward after the report" 
   6. Conclusion: repeats the ES numbers; keep the answers only.
 - Placeholders still open: Ueda URL; Alpha Vantage page check; Andersen DOI check; Anthropic Easy Cite form.
 - Glossary and abbreviations: remove entries no longer used (EMA and others) once the text settles.
+
+## Supporting detail restored to appendices (11 December 2026, in place)
+
+Pass 1 deleted some Level 2 detail instead of moving it. It is now restored from v15, word for word where possible, in three appendices excluded from the count; the body still stands without them. Body pointers added 18 counted words (4,251 to 4,269).
+
+| Appendix | Restored detail (v15 source) | Body pointer |
+|---|---|---|
+| E Strategy | ECB 2.50% against Fed 3.75% to 4.00% (v15 ES); fixing 126 pips from 9 Nov to 8 Dec against 17 in the window (v15 1.1); KN-004 stop level 0.006173 and USD 338 at risk; Claude never placed an order or supplied a price (v15 1.2); KN-005 at the market, zone use in required purchases, the three refusals with times (v15 1.4); euro over-conversion USD 21,151 and the first-fill comparator (v15 1.5) | 1.1 "(rates in Appendix E)"; 1.4 "(Appendix E)" |
+| F Sources | PBoC 2014 and 2015, Jermann et al. in full; Ca' Zorzi and Rubaszek (ten currencies, 1975 to 2017); Eichenbaum et al. (China adjusts through inflation); Adam et al. (constrained firms); Gürkaynak et al. (about 40 pages); Andersen et al.; Stavrakeva and Tang | 1.3 "(fuller source evaluations in Appendix F)" |
+| G Event | Labour force down 178,000, participation 61.8%, FXStreet median; October minutes; 25 bp at 100% on 1, 7 and 8 Dec; March 2027 path −1.5 bp after +28 bp, mostly reversed; two-year yield 4.86% to 4.79%; Table G.1 (E65); H.10 euro rates 25 Nov to 3 Dec (E63) | 2.1 "(... detail in Appendix G)"; 2.2 "(Figure 2.1; Table G.1)" |
+
+References restored: European Central Bank (2026) (cited in Appendix E; author to confirm the 2.50% on the page) and People's Bank of China (2015) (Appendix F). Citations checked both ways. Build note: appendices follow the order of first reference (A, C, E, F, B or D order to be set at the build). Pass 2 can now shorten the body's source evaluations (candidate 5) and the 2.2 detail with the full versions held in F and G.

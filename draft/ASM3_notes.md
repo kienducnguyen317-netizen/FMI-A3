@@ -187,3 +187,6 @@ Author-reviewed wording for Phase B (100 to 150 words; the lesson sentence was c
 - ES replaced by the trim candidate (about 120 words).
 - Removed with the cuts: the unsourced ISM and MoF specifics (R3, R4 no longer needed); European Central Bank (2026) and People's Bank of China (2015) references.
 - Next pass candidates are listed in the trim record.
+
+### v16, continued (11 December 2026): Appendices E to G (in place)
+Level 2 detail deleted in pass 1 restored from v15 to Appendices E (strategy detail), F (sources in full) and G (event detail, Table G.1). Five short body pointers; ECB (2026) and PBoC (2015) references restored. Count 4,269 (+18). Record: `draft/ASM3_refine_v16_trim.md`, last section.
