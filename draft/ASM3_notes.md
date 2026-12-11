@@ -178,3 +178,4 @@ Author-reviewed wording for Phase B (100 to 150 words; the lesson sentence was c
 - Trim candidate ES (above): its last sentence should read "...while national policy decides how much of the move lasts within the session."
 - Words: 7,815 counted from the Executive Summary (+133 on v14).
 - In place (11 Dec, author): 2.2 adds that the Fed's actual decision on 9 December (02:00 ICT, 10 December) came after the window closed, so the report's analysis rests only on the almost certain expectation of a rise (author's wording, 11 Dec). Analysis ends at the 12:00 ICT close on 8 December (author, 11 Dec).
+- In place (11 Dec, author): 1.1 pound check now uses the H.10 noon rate (1.3020 on 1 Dec) to the StockTrak quote (1.29874 on 8 Dec), about 0.25%; new reference Board of Governors of the Federal Reserve System (2026d), H.10 pound page; evidence E66.
