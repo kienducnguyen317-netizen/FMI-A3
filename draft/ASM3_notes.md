@@ -179,3 +179,11 @@ Author-reviewed wording for Phase B (100 to 150 words; the lesson sentence was c
 - Words: 7,815 counted from the Executive Summary (+133 on v14).
 - In place (11 Dec, author): 2.2 adds that the Fed's actual decision on 9 December (02:00 ICT, 10 December) came after the window closed, so the report's analysis rests only on the almost certain expectation of a rise (author's wording, 11 Dec). Analysis ends at the 12:00 ICT close on 8 December (author, 11 Dec).
 - In place (11 Dec, author): 1.1 pound check now uses the H.10 noon rate (1.3020 on 1 Dec) to the StockTrak quote (1.29874 on 8 Dec), about 0.25%; new reference Board of Governors of the Federal Reserve System (2026d), H.10 pound page; evidence E66.
+
+## v16 (11 December 2026): Phase B trim, pass 1
+
+- First of several trim passes (author): 7,856 to 4,251 words counted from the Executive Summary (−46%). Record, section table and R33 check in `ASM3_refine_v16_trim.md`.
+- Structure: Trading Strategy now 1.1 to 1.5 (v15 1.4 merged into 1.2; primary task is 1.4, adjustments 1.5). New Appendix D holds the reconciliation; the body keeps the result, valuation time and benchmark.
+- ES replaced by the trim candidate (about 120 words).
+- Removed with the cuts: the unsourced ISM and MoF specifics (R3, R4 no longer needed); European Central Bank (2026) and People's Bank of China (2015) references.
+- Next pass candidates are listed in the trim record.
