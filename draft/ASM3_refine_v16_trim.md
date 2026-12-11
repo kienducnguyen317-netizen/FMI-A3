@@ -80,3 +80,5 @@ Pass 1 deleted some Level 2 detail instead of moving it. It is now restored from
 | G Event | Labour force down 178,000, participation 61.8%, FXStreet median; October minutes; 25 bp at 100% on 1, 7 and 8 Dec; March 2027 path −1.5 bp after +28 bp, mostly reversed; two-year yield 4.86% to 4.79%; Table G.1 (E65); H.10 euro rates 25 Nov to 3 Dec (E63) | 2.1 "(... detail in Appendix G)"; 2.2 "(Figure 2.1; Table G.1)" |
 
 References restored: European Central Bank (2026) (cited in Appendix E; author to confirm the 2.50% on the page) and People's Bank of China (2015) (Appendix F). Citations checked both ways. Build note: appendices follow the order of first reference (A, C, E, F, B or D order to be set at the build). Pass 2 can now shorten the body's source evaluations (candidate 5) and the 2.2 detail with the full versions held in F and G.
+
+Update (same day): the pointers are now item-level in both directions (body to "Appendix E3" and so on; each appendix item to the section it supports). Count 4,291.

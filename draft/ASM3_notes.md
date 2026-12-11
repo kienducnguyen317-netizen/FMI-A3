@@ -190,3 +190,6 @@ Author-reviewed wording for Phase B (100 to 150 words; the lesson sentence was c
 
 ### v16, continued (11 December 2026): Appendices E to G (in place)
 Level 2 detail deleted in pass 1 restored from v15 to Appendices E (strategy detail), F (sources in full) and G (event detail, Table G.1). Five short body pointers; ECB (2026) and PBoC (2015) references restored. Count 4,269 (+18). Record: `draft/ASM3_refine_v16_trim.md`, last section.
+
+### v16, continued (11 December 2026): numbered appendix pointers (in place)
+Appendix items numbered (C1 to C3, D1, E1 to E5, F1 to F6, G1 to G4; Table A.1, Figure B.1, Table G.1). Each body claim points to its item (for example "Appendix F1"), and each item names the section it supports ("supports Section 1.3"). The general pointer in 1.3 was replaced by F1 and F2. Count 4,291 (+22).
