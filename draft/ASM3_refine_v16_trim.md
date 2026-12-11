@@ -82,3 +82,7 @@ Pass 1 deleted some Level 2 detail instead of moving it. It is now restored from
 References restored: European Central Bank (2026) (cited in Appendix E; author to confirm the 2.50% on the page) and People's Bank of China (2015) (Appendix F). Citations checked both ways. Build note: appendices follow the order of first reference (A, C, E, F, B or D order to be set at the build). Pass 2 can now shorten the body's source evaluations (candidate 5) and the 2.2 detail with the full versions held in F and G.
 
 Update (same day): the pointers are now item-level in both directions (body to "Appendix E3" and so on; each appendix item to the section it supports). Count 4,291.
+
+## Pass-2 plan revised by the ASM1 marking lessons (11 December 2026)
+
+See `docs/ASM1_lessons_applied_to_ASM3.md`, Section 4. Candidates 1 (for Figure 2.1 and Table 1.1) and 5 are reversed; candidate 4 becomes "drop lesson 3 as a point". Cut whole points (pound and Australian dollar, second euro comparator, time stop, repeated figures), never the mechanism or a source's evaluation. The audit's fixes (Section 3: one reason back from Appendix D1, terms at first use, three table labels, the Executive Summary's condition) await the author's approval.

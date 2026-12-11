@@ -1,0 +1,94 @@
+Some Rubric
+Criteria	Ratings	Pts
+Deposit Rate Data and Evidence
+view longer description
+15 to >12 pts
+HD
+Table 1 is complete for all three banks and four tenors, accurate against the screenshots, and fully documented (official source, date and time, notes on tenor equivalents). All three screenshots are present and verifiable.
+12 to >10.5 pts
+DI
+Table 1 is complete and accurate with only minor omissions in documentation (e.g., a missing note or imprecise time). All three screenshots are present.
+10.5 to >9 pts
+CR
+Table 1 is largely complete; one or two rates are missing, inconsistent with the screenshots or taken from a non-official source. Screenshots are present but one may lack a visible date or URL.
+9 to >7.5 pts
+PA
+Table 1 is incomplete or contains several inaccuracies; one screenshot is missing or unverifiable; documentation is weak.
+7.5 to >0 pts
+NN
+Table 1 is largely missing, fabricated, inconsistent with the evidence, or not supported by screenshots.
+13 / 15 pts
+Explanation of Deposit Rate Differences
+view longer description
+35 to >28 pts
+HD
+Provides a thorough, insightful explanation of the rate spreads in Table 1, correctly linking them to how each bank funds itself, its need to attract deposits and the risk borne by the depositor. Argument is specific to the three banks and supported by well-chosen evidence.
+28 to >24.5 pts
+DI
+Provides a clear and accurate explanation of the rate spreads using relevant course concepts and at least one piece of bank-specific evidence. Reasoning is sound, with minor gaps in depth or integration.
+24.5 to >21 pts
+CR
+Provides an acceptable explanation that identifies relevant factors but applies them generically or unevenly across the three banks; evidence is limited or loosely connected to the argument.
+21 to >17.5 pts
+PA
+Provides a limited explanation that describes the banks or restates Table 1 with little analysis; factors are asserted rather than explained; evidence is weak or missing.
+17.5 to >0 pts
+NN
+Provides little or no meaningful explanation of the rate differences; discussion is inaccurate, generic, unsupported or unrelated to the data collected.
+22.5 / 35 pts
+Calculation Workbook
+view longer description
+15 to >12 pts
+HD
+Completes the Calculation Workbook accurately. Exchange-rate conversion, future values, interest earned and effective annual rates are correct, formulas are appropriately applied and linked, and the Summary Table is presented clearly.
+12 to >10.5 pts
+DI
+Completes the Calculation Workbook accurately with only minor errors. Calculations are generally correct, formulas are appropriately applied, and results are presented clearly
+10.5 to >9 pts
+CR
+Completes most sections of the Calculation Workbook with generally correct calculations. Some errors or inconsistencies are evident but do not substantially affect the overall results
+9 to >7.5 pts
+PA
+Completes the Calculation Workbook only partially or with several calculation errors. Application of formulas is inconsistent, resulting in inaccurate or incomplete results
+7.5 to >0 pts
+NN
+Fails to complete the Calculation Workbook or demonstrates substantial errors in calculations and application of formulas, resulting in largely inaccurate or missing results.
+11 / 15 pts
+#AoL6 Critically Engaged
+view longer description
+25 to >20 pts
+HD
+Justifies using evidence-based decision making to inform and guide practical solutions to business related problems. The bank selection is convincingly justified against the other two banks. The Fisher estimate is correct, with clearly stated and sourced assumptions, and the choice between the 12-month and the 6+6-month option is comprehensive and well-justified, weighing return against the client's possible need for early access to the funds.
+20 to >17.5 pts
+DI
+Relates evidence-based decision making to inform and guide practical solutions to business related problems. The bank selection is justified and the Fisher estimate is applied appropriately with stated assumptions. The recommended option is supported by comparison against the client's needs, with minor gaps in the weighing of return and liquidity.
+17.5 to >15 pts
+CR
+Outlines evidence to make informed decisions to resolve business related problems. A bank and an option are recommended and generally supported, but the Fisher estimate has minor errors or unstated assumptions, or the comparison relies mainly on the highest rate or highest future value.
+15 to >12.5 pts
+PA
+Identifies evidence to make informed decisions to resolve business related problems. The recommendation is only partially supported; the Fisher estimate is applied partially or incorrectly; the bank justification or the option choice is missing or does not follow from the analysis.
+12.5 to >0 pts
+NN
+Unsuccessfully identifies evidence to make informed decisions to resolve business related problems. The recommendations are unsupported, contradictory or missing; the Fisher Equation is not applied or is applied incorrectly.
+Comments
+Fisher formula is correct. It is better if you explain your selection of 1-2 year mid point inflation rate.
+15.5 / 25 pts
+Academic Writing
+10 to >8 pts
+HD
+Report is professionally written and impeccably structured; language is concise, polished, and fully referenced.
+8 to >7 pts
+DI
+Report is well-organized and clearly written; minor lapses in flow or referencing.
+7 to >6 pts
+CR
+Writing is generally clear and coherent; some errors or inconsistencies in referencing.
+6 to >5 pts
+PA
+Writing is underdeveloped or error-prone; structure and referencing weak.
+5 to >0 pts
+NN
+Report is poorly written, disorganized, or lacks referencing; difficult to follow.
+6.5 / 10 pts
+Total Points: 68.5
