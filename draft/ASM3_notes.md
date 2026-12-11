@@ -177,4 +177,4 @@ Author-reviewed wording for Phase B (100 to 150 words; the lesson sentence was c
 - Changed: ES sentence; Figure 2.1 caption; 2.2 opening, euro sentence (plus the fully priced Fed clause) and closing paragraph (plus the drift sentences); lesson 2 in 2.4 (three sentences); Conclusion.
 - Trim candidate ES (above): its last sentence should read "...while national policy decides how much of the move lasts within the session."
 - Words: 7,815 counted from the Executive Summary (+133 on v14).
-- In place (11 Dec, author): 2.2 adds that the Fed's actual decision on 9 December (02:00 ICT, 10 December) came after the window closed, so the report analyses only the almost certain expectation of a rise; the decision affected neither the trades nor the result. Analysis ends at the 12:00 ICT close on 8 December (author, 11 Dec).
+- In place (11 Dec, author): 2.2 adds that the Fed's actual decision on 9 December (02:00 ICT, 10 December) came after the window closed, so the report's analysis rests only on the almost certain expectation of a rise (author's wording, 11 Dec). Analysis ends at the 12:00 ICT close on 8 December (author, 11 Dec).
