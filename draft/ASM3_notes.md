@@ -193,3 +193,11 @@ Level 2 detail deleted in pass 1 restored from v15 to Appendices E (strategy det
 
 ### v16, continued (11 December 2026): numbered appendix pointers (in place)
 Appendix items numbered (C1 to C3, D1, E1 to E5, F1 to F6, G1 to G4; Table A.1, Figure B.1, Table G.1). Each body claim points to its item (for example "Appendix F1"), and each item names the section it supports ("supports Section 1.3"). The general pointer in 1.3 was replaced by F1 and F2. Count 4,291 (+22).
+
+### v16, continued (12 December 2026): ASM1-lesson fixes folded in (in place)
+- Executive Summary: states the condition (early where a currency was expected to strengthen, spread where expected to weaken); ICT and China's central bank spelled out; 149 words.
+- Terms at first body use: Fed, PBoC and the fixing, ECB, pips, noon buying rate, StockTrak, support and resistance, priced, random walk, basis point, paper loss, ICE and UTC, FedWatch.
+- 2.3 states why the result is given at 13:35 (the platform kept revaluing open positions after 12:00).
+- Fee stated as StockTrak's standard USD 10 commission per transaction (author; E67).
+- Table 1.1 columns: "Cost if bought at the end of the window" and "Saving from buying early, before fees"; note says the end-of-window quotes were recorded at 09:03 to 09:04 ICT, three hours before the close. Table 2.1: "Relation to the release", "Gain or loss (USD)", KN-006 to KN-008 marked on paper and held.
+- Count 4,427 (+136 from 4,291).

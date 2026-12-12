@@ -23,7 +23,7 @@ All seven annotations are on the body pages (6 to 8); none is on the appendices 
 
 ## 3. Audit of draft v16 against these rules (body only)
 
-Findings only; the report is not changed until the author approves (author rule, 10 December 2026).
+Fixes 3.1 to 3.4 and 3.6 were approved and folded into v16 on 12 December 2026 (`draft/ASM3_notes.md`). The fee is StockTrak's standard commission (author). Table 1.1's end-of-window column is the alternative of buying everything at the end of the window. Section 3.5 is left for trim pass 2.
 
 ### 3.1 Reasons that sit only in an appendix
 | Body place | What the body says | Reason that is only in the appendix | Proposed fix |

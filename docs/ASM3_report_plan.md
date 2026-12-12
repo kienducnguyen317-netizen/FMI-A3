@@ -181,7 +181,7 @@ Re-check: every brief requirement still mapped (section 1); budget unchanged (84
 |---|---|---|
 | D1 | Speculative theses | JPY intervention event (KN-004), EUR test (KN-009/KN-010); PN-001 traded without a card and closed by card rule (KN-005) |
 | D2 | Primary-task method | Fewest tickets the limits allow; yen and yuan early, euro spread; tagged PRIMARY; never sold |
-| D3 | Cost measure | USD paid plus fees, average rate, value against later prices; USD 10 fee assumed (Q17) |
+| D3 | Cost measure | USD paid plus fees, average rate, value against later prices; USD 10 per transaction, StockTrak's standard commission (author, 12 December 2026; Q17 resolved) |
 | D4 | Risk rules | Reward to risk at least 1.5; USD 10,000 loss cap per thesis; tighter stops on Weakened cards; no entry 30 minutes before a release |
 | D5 | The one event | **US employment report (payrolls), Fri 4 Dec 20:30 ICT** (author, 8 Dec): the window's largest surprise, with decisions on both sides of it |
 | D6 | Trade notes | 300 characters, add-only, latest stands; every transaction noted |
