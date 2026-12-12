@@ -201,3 +201,5 @@ Appendix items numbered (C1 to C3, D1, E1 to E5, F1 to F6, G1 to G4; Table A.1, 
 - Fee stated as StockTrak's standard USD 10 commission per transaction (author; E67).
 - Table 1.1 columns: "Cost if bought at the end of the window" and "Saving from buying early, before fees"; note says the end-of-window quotes were recorded at 09:03 to 09:04 ICT, three hours before the close. Table 2.1: "Relation to the release", "Gain or loss (USD)", KN-006 to KN-008 marked on paper and held.
 - Count 4,427 (+136 from 4,291).
+- 1.1 (12 Dec): the fixing is quoted in USD/CNY; a lower fixing means a stronger yuan (author request).
+- 1.3 (12 Dec): the fixing's gap to press estimates stated as 400 to 500 pips above them, a weaker yuan than expected.
