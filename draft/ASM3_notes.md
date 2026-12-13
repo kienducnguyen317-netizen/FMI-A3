@@ -223,3 +223,6 @@ Appendix items numbered (C1 to C3, D1, E1 to E5, F1 to F6, G1 to G4; Table A.1, 
 ## v17 (13 December 2026): split from v16
 The in-place edits logged above under "v16, continued" (11 to 13 December) were substantial, so the current text is saved as `draft/ASM3_draft_v17.md` and `draft/ASM3_draft_v16.md` is restored to the trim-pass-1 text (commit 8766313, 4,251 words), which matches `draft/ASM3_refine_v16_trim.md`. v17: 5,135 words. Next: trim pass 2, on the author's confirmation.
 - v17 (13 Dec): Appendix H added: the zone app's EUR/USD chart of 7 Dec 20:13 ICT (the only zone-app screenshot in `data/screenshots/`), with pointers from 1.2 and 2.4. Count 5,149.
+
+### v17, in place (13 December 2026): Appendix H app screenshots
+- Added H2 and Figures H.2 (Chart, FRED plus Alpha Vantage), H.3 (Plan, same run) and H.4 (Chart, Alpha Vantage only), full page, uncropped, made by running `trading/app/app.R` on 13 December 2026 after the window. Captions and H2 state that they are not records from the trading window. Data files saved by the app are logged in `trading/charts/README.md`. Counted words unchanged (5,149).

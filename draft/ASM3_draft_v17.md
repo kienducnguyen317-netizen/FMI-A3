@@ -379,3 +379,23 @@ This appendix gives the fuller reading of each study that the body evaluates in 
 ![](../output/tools/figures/figH_1_zone_app_eurusd.png)
 
 *Source: team zone app (`trading/app/`), screenshot by member KN, 7 December 2026 (`data/screenshots/kn_20261207_2013_EURUSD_appchart.webp`); daily rates from FRED and Alpha Vantage (Appendix C).*
+
+**H2 The two data modes of the zone app, shown after the window** (supports Section 1.2). Figures H.2 to H.4 are full-page screenshots of the same app (`trading/app/app.R`), run on 13 December 2026, after trading had closed, to show what the app does. They are not records from the trading window, and no trade in this report was made from them. The pair is USD/JPY, the card setting is "JPY gets stronger" and the StockTrak view is on, so the chart is drawn as JPY/USD, where a higher line means a stronger yen. In the first mode (Figures H.2 and H.3), the app loads the Federal Reserve's daily noon rates from FRED, which ended on 4 December, and fills the gap to 11 December with five daily bars from Alpha Vantage; the warning list in Figure H.3 names those added bars and their source. The app then finds the latest leg (163.860 to 153.500), marks the buy zone between its 38.2% and 61.8% Fibonacci retracements (157.458 to 159.902), sets the entry at the 50% level, the stop one ATR beyond the 61.8% level, and the target at the end of the leg, and reports a reward-to-risk ratio of 2.90 with the verdict "Wait for zone", because the last close (161.380) lay outside the zone. The Plan tab converts the same levels into StockTrak's JPY/USD quote, prices one ticket of JPY 15,000,000 including the USD 10 fee on each side, and counts how many tickets fit inside the USD 10,000 loss cap. In the second mode (Figure H.4), the app uses only Alpha Vantage's last 100 daily bars, with real open, high, low and close prices drawn as candles. On that shorter history it found no leg in the card's direction and gave the verdict "Wait" with no zone, which shows the rule declining to trade rather than forcing a level.
+
+**Figure H.2** The zone app, Chart tab, FRED rates to 4 December plus Alpha Vantage bars to 11 December 2026: USD/JPY with the card "JPY gets stronger", buy zone, entry, stop and target, run on 13 December 2026
+
+![](../output/tools/figures/figH_2_app_fred_av_chart.png)
+
+*Source: team zone app (`trading/app/`), full-page screenshot made on 13 December 2026 after the trading window; daily rates from FRED (DEXJPUS) and Alpha Vantage FX_DAILY (Appendix C).*
+
+**Figure H.3** The zone app, Plan tab, for the same run: levels, extensions, reward to risk, ticket cost and loss per ticket, the tools that agree and the data warnings
+
+![](../output/tools/figures/figH_3_app_fred_av_plan.png)
+
+*Source: as Figure H.2.*
+
+**Figure H.4** The zone app, Chart tab, Alpha Vantage's last 100 daily bars only (candles), same pair and card: no valid leg in the card's direction, verdict Wait, run on 13 December 2026
+
+![](../output/tools/figures/figH_4_app_av_only_chart.png)
+
+*Source: team zone app (`trading/app/`), full-page screenshot made on 13 December 2026 after the trading window; daily bars from Alpha Vantage FX_DAILY (Appendix C).*
