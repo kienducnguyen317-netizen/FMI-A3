@@ -211,3 +211,10 @@ Appendix items numbered (C1 to C3, D1, E1 to E5, F1 to F6, G1 to G4; Table A.1, 
 - R39: trade IDs, Fibonacci retracements, ATR, reward-to-risk ratio and the release bar explained at first use.
 - R18: Figure 1.2 now has an interpretation sentence (direction from the card; stop 0.006173 and Fibonacci targets from the chart; 1.8 at the second target).
 - Count 4,651 (+136).
+
+### v16, continued (13 December 2026): further fixes (in place, author approved)
+- Executive Summary: adds the risk view (largest speculative position risked under 0.01% of the account); 144 words.
+- 1.1: new Table 1.1 (drivers, expectation, Assessment 2 link, outcome per currency); the required-purchases table is now Table 1.2 (all references renumbered); expectations prose rewritten around the table, carry trade defined there.
+- 2.3: new paragraph justifying the perspectives with the event's evidence (Head of Finance, supplier and lessor, carry traders and the PBoC).
+- Scenario table for 2.1 held for the author: the 4 December plan's strong row read "above about 150K, or unemployment 4.0% or lower", and the weak row "below about 50K with unemployment 4.3% or more". The outcome (payrolls −6,000, unemployment 4.0%) met the strong row's unemployment condition and half the weak row's, so "every row keyed to the payroll headline" (1.3, 2.1, 2.5) is not exact.
+- Count 4,933 (+282). Peer review statement excluded from the count (author).
