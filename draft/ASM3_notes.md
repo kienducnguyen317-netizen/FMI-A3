@@ -226,3 +226,7 @@ The in-place edits logged above under "v16, continued" (11 to 13 December) were 
 
 ### v17, in place (13 December 2026): Appendix H app screenshots
 - Added H2 and Figures H.2 (Chart, FRED plus Alpha Vantage), H.3 (Plan, same run) and H.4 (Chart, Alpha Vantage only), full page, uncropped, made by running `trading/app/app.R` on 13 December 2026 after the window. Captions and H2 state that they are not records from the trading window. Data files saved by the app are logged in `trading/charts/README.md`. Counted words unchanged (5,149).
+
+### v17, in place (13 December 2026): Executive Summary rewritten and locked
+- New summary (150 words by the tool): drops the exact window times, the starting balance, the Appendix B pointer, the risk clause (kept in 1.4) and "completing all three by 4 December"; adds caution (speculative trades needed a forecast and a price zone, two exceptions, PN-001 and KN-009, so only 16 transactions) and the main weakness (release plan with no rule for conflicting signals put the last three euro tickets near the euro's later high). "The gain's main source" because the USD 2,150 yen saving exceeds the USD 2,035.50 net gain.
+- Locked by the author: trim pass 2 leaves it alone. Obvious abbreviations (ICT, currency codes) are not spelled out. Count 5,153.

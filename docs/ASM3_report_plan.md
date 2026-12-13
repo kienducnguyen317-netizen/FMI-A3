@@ -216,3 +216,6 @@ Re-check: every brief requirement still mapped (section 1); budget unchanged (84
 4. Budget aligned with the locked budget in `CLAUDE.md` (summary 170, strategy 290, evaluation 400, conclusion 100).
 5. Pre-trading decisions replaced by their outcomes (section 9); research map rewritten for the chosen event (`docs/ASM3_research_map.md`).
 - 8 Dec 2026 (refine cycle 1, R1): Assessment 2 evidence enters 1.1 through the view cards (yuan card as the worked example; teammates' ASM2 pairs GBP/USD and USD/JPY; none on EUR/USD or AUD/USD). The expectations for the window remain the trading-week forecasts.
+
+
+**Executive Summary locked (13 December 2026, author).** The v17 Executive Summary (150 words by the tool) is final for the trim: it answers BQ1 and BQ2 and adds the caution point (forecast and zone required for speculative trades, two exceptions, so 16 transactions) and the main weakness (no rule for conflicting signals). It changes only if a number or finding it states changes; the BQ1 wording above is superseded by it. Obvious abbreviations (currency codes, US, ICT, UTC) are not spelled out in the body.
