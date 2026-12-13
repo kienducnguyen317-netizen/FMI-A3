@@ -45,7 +45,7 @@ Load the `report-instructions` skill at the start of every report task and apply
 - **Team of four:** one writer per file; pull main before starting; branches and merges as in `docs/TEAM_SYNC.md`. The member who started a session says who they are, and the session touches only that member's files.
 - **Submission rules:** all three files must be uploaded (a missing export costs 20% of the total score). One team account for practice and real trading. Peer review form lists the parts each member completed (omission may mean no marks) and is signed by all members.
 - **AI use:** keep `docs/ai_use_ledger.md` current; the cover page carries a statement naming each AI tool and its purpose. Claude Code is an AI tool used on this assignment, so the statement names it and the purposes it served. The author confirms the unit permits each use. Claude never invents trade data, fills, prices, prompts or screenshots.
-- **Interview (20% of ASM3, Week 7, face to face, no submission):** each member must explain, without notes, their contribution, the strategy and decisions, the macro and currency factors, the outcomes, and the course concepts. Keep an interview-prep note per member in `docs/` once the report is drafted; the draft must say only what every member can defend.
+- **Interview (20% of ASM3, Week 7):** done (author, 13 December 2026); no further interview preparation is needed, and `docs/interview_prep_team.md` is kept as a record only.
 
 ## Build (Word)
 - **Page size: A4.** This overrides the page size in the report-instructions `formatting.md` (US Letter); everything else in `formatting.md` applies unless the brief differs.
