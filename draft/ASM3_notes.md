@@ -219,3 +219,6 @@ Appendix items numbered (C1 to C3, D1, E1 to E5, F1 to F6, G1 to G4; Table A.1, 
 - Scenario table for 2.1 held for the author: the 4 December plan's strong row read "above about 150K, or unemployment 4.0% or lower", and the weak row "below about 50K with unemployment 4.3% or more". The outcome (payrolls −6,000, unemployment 4.0%) met the strong row's unemployment condition and half the weak row's, so "every row keyed to the payroll headline" (1.3, 2.1, 2.5) is not exact.
 - Count 4,933 (+282). Peer review statement excluded from the count (author).
 - Scenario table (13 Dec, approved): new Table 2.1 (plan rows and outcome, from the 4 Dec forecast); decisions table now Table 2.2; 'keyed to the headline' and 'mixed-result row' replaced by 'no rule for conflicting signals' in 1.3, 2.1, 2.4, 2.5. Word count rule confirmed (peer statement excluded). Count 5,135.
+
+## v17 (13 December 2026): split from v16
+The in-place edits logged above under "v16, continued" (11 to 13 December) were substantial, so the current text is saved as `draft/ASM3_draft_v17.md` and `draft/ASM3_draft_v16.md` is restored to the trim-pass-1 text (commit 8766313, 4,251 words), which matches `draft/ASM3_refine_v16_trim.md`. v17: 5,135 words. Next: trim pass 2, on the author's confirmation.
