@@ -110,3 +110,21 @@ v1.9.1 changes only R36: when the limit binds, cut optional extras first (extra 
 | Precision items in 3.5 (exact figures and minutes) | Wording | Compress after the extras are cut |
 
 Order for pass 2: extras and secondary sources, then repetition, then merges, then wording. No candidate on the list removes a basic question or an HD element, so the plan stands with the order and the three guards above (lesson 3, perspectives, 1.5).
+
+## 4b. Trim plan revised for report-instructions v1.9.2 (13 December 2026)
+
+v1.9.2 replaces "cut optional extras" with "move them whole to an appendix": each moved extra keeps its own reasoning, is named in one line of the body, and is deleted only if it adds nothing even as supporting material (R07, R36, gate item 30, `formatting.md` appendices). In a trading analysis every required analytical step stays in the body. Section 4a's verdicts change as follows:
+
+| Candidate | Verdict under v1.9.2 | Where it goes |
+|---|---|---|
+| Pound and Australian dollar (1.1) | Move whole | New appendix item beside the view cards (Appendix C or E), one body line in 1.1 naming it |
+| Weakly used second source (Eichenbaum et al.; Andersen et al.) | Move whole with its evaluation, or delete if it only repeats the kept source | Appendix item under the theory critique; the kept source's evaluation stays in 1.3 (C2) |
+| Second euro comparator (1.4) | Move whole | Appendix D, beside the Table 1.2 workings |
+| Time-stop sentence (1.5) | Move whole | Risk-rule appendix item, one body line |
+| Figures 1.1 and 1.2 | Move if 1.2 states the process in prose | Appendix, named in 1.2; Figure 2.1 and Table 1.2 stay (C3, C4) |
+| Repeated USD figures in the Conclusion; overlap of 1.2 and 2.3 | Delete: repetition adds nothing even as support | None |
+| Lesson 3, perspectives paragraph, folding 1.5 | Unchanged from 4a: merge only, the C1, C3 and basic-question content stays in the body | Body |
+| KN-009 rule breaches | One sentence in the body (C2); the full detail may move | Appendix F or G |
+| Precision items in 3.5 | Wording, after the moves | Body |
+
+Each move costs a short naming line in the body (about 8 to 15 words), so the net saving per move is smaller than a deletion. Pass 2 should therefore move the larger extras and delete only repetition. Appendices already run A to H, so new items join existing appendices where the topic fits, and the build relabels them in order of first citation.

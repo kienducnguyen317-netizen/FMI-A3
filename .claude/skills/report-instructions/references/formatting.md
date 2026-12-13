@@ -81,7 +81,7 @@ Include a glossary or abbreviation list when the audience is mixed or terms are 
 New page; heading "References" as Heading 1; each entry a separate paragraph; flush left with no hanging or first-line indent; justified; body paragraph spacing; alphabetical by author surname; no numbering or bullets; URLs not hyperlinked. Entry format: `referencing.md`.
 
 ### 9.11 Appendices
-After the reference list; each on a new page; labelled "Appendix A: Title" as Heading 1; every appendix referred to in the body. Appendices hold supporting detail only: raw data, screenshots, full tables and calculation workings. Evidence a main claim depends on, and every reason, mechanism and assumption rationale, stays in the body (R16, R36). In market or trading analyses nothing analytical goes to an appendix.
+After the reference list; each on a new page; labelled "Appendix A: Title" as Heading 1; every appendix referred to in the body. Appendices hold supporting detail only: raw data, screenshots, full tables, calculation workings and whole optional points (each complete with its reasoning and named in the body). Evidence a main claim depends on, and every reason, mechanism and assumption rationale, stays in the body (R16, R36). In market or trading analyses every required analytical step stays in the body; only supplementary extras may move.
 
 ### 9.12 Page numbers, block quotes
 - Page numbers at the bottom, right-aligned or centred (consistent), Times New Roman 12pt; numbering starts from the cover sheet unless the brief says otherwise. Some briefs require page numbers explicitly.
