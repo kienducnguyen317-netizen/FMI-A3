@@ -127,7 +127,7 @@ Interest-rate differentials and the carry trade favoured the dollar, because the
 
 The managed float governs the yuan: the PBoC sets a daily fixing, and onshore trading may move only 2% either side of it (People's Bank of China 2014). Jermann, Wei and Yue (2022) show that the fixing follows the previous close and a currency basket, plus a countercyclical factor that lets the PBoC lean against the market; their daily data for 2015 to 2020 explain about three quarters of its changes (adjusted R² 0.77; Appendix F1). The evidence is strong, although the sample ends in 2020 and the factor is not published. In the window the fixing sat 400 to 500 pips above press estimates, setting a weaker yuan than the market expected (daily forecasts, 2 to 7 December), which this report reads as the same lever used against appreciation, an inference beyond the paper. The theory pointed to a stronger yuan, which justified buying the required CNH early, but also to a slow pace, which proved right: the fixing moved 17 pips and the early purchase cost USD 222 (Table 1.2). The enhanced rule is that a required yuan amount is bought early only when the fixing's recent pace points to a meaningful move within the window, and is otherwise spread, as the euro was.
 
-Expectations theory holds that currencies move on the unexpected part of a release. The team applied it as a rule to trade neither just before nor just after a major release, and to compare each result with a dated consensus. It also checked what prices assumed. When KN-004 was bought on 3 December, futures prices implied a probability of about 99% for a Fed rise on 9 December (CME Group 2026), and press reports put a Bank of Japan rise in December at 59% to 93% (team outlook, 2 December), so both were already in prices (priced); Japanese intervention was not. The payoff was therefore asymmetric: a loss capped by the stop at USD 338 if nothing happened, and about USD 614 at the second target, 1.8 times the risk, or more if Japan intervened (trade log). The theory helped twice, keeping the team out of the euro's spike on 4 December and giving KN-004 its basis, and failed once, because the release plan keyed every row to the payroll headline and the report was mixed (Section 2.1). The enhanced rule is that a plan measures the surprise across the headline, revisions, unemployment and wages, includes a row for a mixed result, and checks the futures-implied policy path before acting.
+Expectations theory holds that currencies move on the unexpected part of a release. The team applied it as a rule to trade neither just before nor just after a major release, and to compare each result with a dated consensus. It also checked what prices assumed. When KN-004 was bought on 3 December, futures prices implied a probability of about 99% for a Fed rise on 9 December (CME Group 2026), and press reports put a Bank of Japan rise in December at 59% to 93% (team outlook, 2 December), so both were already in prices (priced); Japanese intervention was not. The payoff was therefore asymmetric: a loss capped by the stop at USD 338 if nothing happened, and about USD 614 at the second target, 1.8 times the risk, or more if Japan intervened (trade log). The theory helped twice, keeping the team out of the euro's spike on 4 December and giving KN-004 its basis, and failed once, because the parts of the release could meet two rows of the plan at once and the plan had no rule for which signal should decide (Section 2.1). The enhanced rule is that a plan measures the surprise across the headline, revisions, unemployment and wages, states which signal decides when they conflict, and checks the futures-implied policy path before acting.
 
 ### 1.4 Risk management
 
@@ -158,7 +158,18 @@ The strategy changed three times, each time on new information rather than a los
 
 ### 2.1 The event: the US employment report of 4 December 2026
 
-The event analysed is the US employment report for November, released at 20:30 ICT on Friday 4 December 2026, the window's main scheduled US release and the one around which the team made decisions both before and after. Payrolls fell by 6,000 (Bureau of Labor Statistics 2026) against a consensus rise of 90,000, the median of 25 estimates collected by FactSet, which ranged from 70,000 to 210,000 (Butters 2026): a miss of about 96,000 jobs, below every estimate. The rest of the report was mixed. Unemployment fell to 4.0% against 4.1% expected, but with a smaller labour force (down 178,000); earnings rose 0.2% against 0.3%; and September and October payrolls were revised down by 78,000 (Bureau of Labor Statistics 2026). Three of the four main measures were weak and one was strong. The team's plan, written that morning, had strong, in-line and weak rows keyed to the headline, but no row for a mixed result (4 December forecast; Appendix G1).
+The event analysed is the US employment report for November, released at 20:30 ICT on Friday 4 December 2026, the window's main scheduled US release and the one around which the team made decisions both before and after. Payrolls fell by 6,000 (Bureau of Labor Statistics 2026) against a consensus rise of 90,000, the median of 25 estimates collected by FactSet, which ranged from 70,000 to 210,000 (Butters 2026): a miss of about 96,000 jobs, below every estimate. The rest of the report was mixed. Unemployment fell to 4.0% against 4.1% expected, but with a smaller labour force (down 178,000); earnings rose 0.2% against 0.3%; and September and October payrolls were revised down by 78,000 (Bureau of Labor Statistics 2026). Three of the four main measures were weak and one was strong. The team's plan, written that morning, had strong, in-line and weak rows (Table 2.1; Appendix G1). The strong row was met by unemployment of 4.0% or lower, while the weak row required both payrolls below about 50,000 and unemployment of 4.3% or more. The outcome therefore met part of each row and neither in full, and the plan did not say which signal should decide.
+
+**Table 2.1** The team's release plan and the outcome, 4 December 2026
+
+| Row | Condition (against +90,000 jobs and 4.1% unemployment) | Euro reserve (three tickets left) | Yen position KN-004 |
+|---|---|---|---|
+| Strong | Payrolls above about 150,000, or unemployment 4.0% or lower | Two tickets that evening, the last on Monday | Close on a daily close at the stop |
+| In line | Payrolls about 60,000 to 150,000 and unemployment 4.1% to 4.2% | Two tickets that evening, the last on Monday | Hold |
+| Weak | Payrolls below about 50,000 and unemployment 4.3% or more | All three tickets that evening | Move the stop to entry; sell at the target |
+| Outcome | Payrolls −6,000 and unemployment 4.0%: part of the strong and part of the weak condition | All three tickets at 20:49 to 20:51 (weak row followed) | Held |
+
+*Source: team daily forecast, 4 December 2026 (team records); Bureau of Labor Statistics (2026); StockTrak transaction history.*
 
 ### 2.2 How the surprise reached the currencies
 
@@ -184,9 +195,9 @@ The event also tested the perspectives that shaped the strategy (Section 1.1). T
 
 ### 2.4 The team's decisions and their effect in US dollars
 
-The release drove two decisions: completing the euro reserve that evening and holding KN-004. Table 2.1 lists them with the later euro test and PN-001, a position closed before the release that serves as a comparison.
+The release drove two decisions: completing the euro reserve that evening and holding KN-004. Table 2.2 lists them with the later euro test and PN-001, a position closed before the release that serves as a comparison.
 
-**Table 2.1** Decisions around the event and speculative results (before fees)
+**Table 2.2** Decisions around the event and speculative results (before fees)
 
 | ID | Relation to the release | Date and time (ICT) | Trade | Rate | Gain or loss (USD) |
 |---|---|---|---|---|---|
@@ -197,7 +208,7 @@ The release drove two decisions: completing the euro reserve that evening and ho
 
 Source: StockTrak transaction history and positions screens, computed with `output/tools/report_tables.py`.
 
-The costly decision was buying the last three reserve tickets 19 to 21 minutes after the release, after the euro's spike had partly reversed but near the top of its later range (Figure 2.1). By the close they showed a paper loss, a loss on a position still held, of USD 204.00, 0.13% of the USD 162,616.50 paid. The rules allowed the purchase, but with no mixed-result row the team chose the weak row from the euro's price rather than from the full report (5 December review); the in-line row, two tickets that evening and one on Monday, would have avoided buying all three after the spike. The waiting rule still helped: buying at the spike's high of about 1.0860 would have cost about USD 284 more than the fills.
+The costly decision was buying the last three reserve tickets 19 to 21 minutes after the release, after the euro's spike had partly reversed but near the top of its later range (Figure 2.1). By the close they showed a paper loss, a loss on a position still held, of USD 204.00, 0.13% of the USD 162,616.50 paid. The rules allowed the purchase, but with no rule for conflicting signals the team chose the weak row from the euro's price rather than from the full report (5 December review); the strong or in-line row, two tickets that evening and one on Monday, would have avoided buying all three after the spike. The waiting rule still helped: buying at the spike's high of about 1.0860 would have cost about USD 284 more than the fills.
 
 Holding KN-004 followed the rules. The release moved it from a paper loss of about USD 76 to a gain of about USD 30 (TradingView prices), the card's conditions held, and the stop was not reached; by 09:04 ICT on 8 December it was up USD 164.32, about half of the USD 338 at risk.
 
@@ -207,7 +218,7 @@ The closed speculative positions lost USD 34 before fees, all from PN-001, which
 
 ### 2.5 Lessons learned
 
-The first lesson is that a release needs a plan for a mixed result, and required purchases belong before a major release or in the next session, never in the first minutes after it. Gürkaynak, Kısacıkoğlu and Wright (2020) show why a headline is not enough: when the unsurveyed parts of a US employment report are modelled as one hidden factor, news explains nearly all the movement in US yields around releases. The study uses high-frequency data in a leading journal but covers yields, not currencies, so its application to EUR/USD is this report's inference (Appendix F4).
+The first lesson is that a release plan needs a rule for which signal decides when the parts of a release conflict, and required purchases belong before a major release or in the next session, never in the first minutes after it. Gürkaynak, Kısacıkoğlu and Wright (2020) show why a headline is not enough: when the unsurveyed parts of a US employment report are modelled as one hidden factor, news explains nearly all the movement in US yields around releases. The study uses high-frequency data in a leading journal but covers yields, not currencies, so its application to EUR/USD is this report's inference (Appendix F4).
 
 The second lesson is that the market prices a release faster than a trader can react to its headline. Both currencies reached their highs within 15 minutes, inside the team's waiting period, so every order placed after the wait bought after the move. Andersen et al. (2003), using five-minute data from 1992 to 1998, find that exchange rates jump quickly on announcement surprises, and more on bad news; the study is foundational but predates the euro, so it supports the mechanism, not the size of the effect (Appendix F5). A view can still pay in the slower drift that Stavrakeva and Tang (2026) document and that KN-009 captured. The action that follows is to check the change in the futures-implied path, which CME Group's FedWatch tool, converting futures prices into rate probabilities, shows within minutes, and to size any reaction to that change rather than to the headline. The lesson rests on one release.
 
@@ -285,7 +296,7 @@ US Department of the Treasury (2026) *Daily Treasury par yield curve rates*, US 
 | KN-009 | 7 Dec, 17:21 | Speculative test | Buy EUR 50,000 at 1.08542 (EUR 10,000 registered in advance) | Card KN-EURUSD-v2 (7 Dec, 16:05): a second day of dollar weakness after the payrolls report; test registered in advance | No valid zone (reward-to-risk 0.87); stop 1.0834; target 1.0872 (resistance 1.0872 to 1.0888) | Closed by KN-010 |
 | KN-010 | 7 Dec, 19:28 | Speculative exit | Sell EUR 50,000 at 1.08712 | Exit registered in advance at the target | At the resistance zone, just under 1.0872 | Closes KN-009: +85.00 |
 
-*Source: members' trade logs and StockTrak transaction history (team records). Times converted from New York time (+12 hours). IDs are the member's initials and a sequence number. Required purchases are held to the corporation's payment dates and were not sold; the losses shown for KN-006 to KN-008 are paper losses against the 4 December close of 1.08275 (total −204.00, Table 2.1).*
+*Source: members' trade logs and StockTrak transaction history (team records). Times converted from New York time (+12 hours). IDs are the member's initials and a sequence number. Required purchases are held to the corporation's payment dates and were not sold; the losses shown for KN-006 to KN-008 are paper losses against the 4 December close of 1.08275 (total −204.00, Table 2.2).*
 
 ## Appendix B: Platform leaderboard
 
@@ -305,7 +316,7 @@ US Department of the Treasury (2026) *Daily Treasury par yield curve rates*, US 
 
 ## Appendix D: Reconciliation of the result
 
-**D1 Cash and holdings** (supports Section 2.4 and the Executive Summary). The account's components reconcile with the reported result. Cash at the close was USD 4,222,087.57: the starting USD 5,000,000 less USD 731,082.75 of required purchases (Table 1.2), USD 46,635.68 for KN-004, USD 160 of fees and the USD 34 speculative loss. The holdings were valued at USD 779,947.93 in the 13:35 ICT screenshot, which gives USD 5,002,035.50 (Appendix B). At the 09:04 ICT quotes used in Tables 1.1 and 2.1 the holdings were worth USD 780,330.00, so USD 382.07 of the gain shown in those tables was lost to repricing between 09:04 and 13:35 ICT. The result therefore depends on the valuation time, which is why the report states it.
+**D1 Cash and holdings** (supports Section 2.4 and the Executive Summary). The account's components reconcile with the reported result. Cash at the close was USD 4,222,087.57: the starting USD 5,000,000 less USD 731,082.75 of required purchases (Table 1.2), USD 46,635.68 for KN-004, USD 160 of fees and the USD 34 speculative loss. The holdings were valued at USD 779,947.93 in the 13:35 ICT screenshot, which gives USD 5,002,035.50 (Appendix B). At the 09:04 ICT quotes used in Tables 1.2 and 2.2 the holdings were worth USD 780,330.00, so USD 382.07 of the gain shown in those tables was lost to repricing between 09:04 and 13:35 ICT. The result therefore depends on the valuation time, which is why the report states it.
 
 *Source: StockTrak transaction history, positions screen and rankings page, 8 December 2026; computed with `output/tools/report_tables.py`.*
 
