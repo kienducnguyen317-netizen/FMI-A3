@@ -4,7 +4,7 @@ Nguyen Duc Kien's own report skills, copied from his claude.ai account so that e
 
 | Skill | Use in ASM3 |
 |---|---|
-| report-instructions | Load at every report stage: writing method, RMIT layout, RMIT Harvard, source ranking and fetch list (v1.9, copied 13 December 2026: R36 to R39 from the ASM1 marking) |
+| report-instructions | Load at every report stage: writing method, RMIT layout, RMIT Harvard, source ranking and fetch list (v1.9.1, copied 13 December 2026: R36 to R39 from the ASM1 marking; v1.9.1 narrows R36 cuts to optional extras) |
 | report-planner | Stage 1: requirement checklist, answer sheet, outline, word budget (done; see `docs/ASM3_report_plan.md`) |
 | first-draft | Stage 3: full draft from the plan |
 | cite-audit | Stage 4: check every source and citation (verifies only; fixes go to refine) |

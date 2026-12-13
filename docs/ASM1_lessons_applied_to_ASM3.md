@@ -89,3 +89,24 @@ Budget check against the course's suggested split (Executive Summary 170, Strate
 - Bank-specific, official evidence, which in ASM3 means the platform exports, H.10, CFETS, the Ministry of Finance and CME.
 
 ASM1 also lost 4 marks on its workbook with no comment. The ASM3 counterpart is the two exports (20% each if missing). Questions on these are already on the lecturer list (Q15 to Q22). Ask them before submission.
+
+## 4a. Trim plan checked against report-instructions v1.9.1 (13 December 2026)
+
+v1.9.1 changes only R36: when the limit binds, cut optional extras first (extra scenarios, figures, side checks and variants, secondary sources making the same point), then compress wording, and never cut a basic question (R28), an element of the HD descriptor (R37) or the reason behind either. "Cut whole points" in Section 4 now means whole optional points only. Each pass-2 candidate against the new rule:
+
+| Candidate | Type under v1.9.1 | Verdict |
+|---|---|---|
+| Pound and Australian dollar (1.1) | Optional extra: no required purchase and no trade | Cut first |
+| Weakly used second source (Eichenbaum et al. beside Ca' Zorzi and Rubaszek; Andersen et al. beside Gürkaynak et al.) | Secondary source making the same point | Cut first; keep the evaluation of the source that stays (C2) |
+| Second euro comparator (1.4) | Side check | Cut first |
+| Time-stop sentence (1.5) | Side check | Cut first |
+| Figures 1.1 and 1.2 | Optional figures, if 1.2 states the process in prose | May move; Figure 2.1 and Table 1.2 stay (C3, C4) |
+| Repeated USD figures in the Conclusion | Repetition | Cut |
+| Overlap of 1.2 and 2.3 | Repetition | Cut the repeat; 2.3 keeps the interlinkages (C1) |
+| Lesson 3 as a separate point (2.5) | Lessons learned is a C3 element, but the lessons are its points | Merge, do not drop: the lessons that stay keep their evidence and mechanism |
+| Perspectives paragraph merged into 1.1's three levels | Local, national and global interlinkages are C1 | Merge only; all three levels and their mechanism stay |
+| Folding 1.5 into other sections | The primary task is a basic question (R28) | Allowed only if Table 1.2 and the direct answer (what was bought, when, why, at what cost against the comparator) stay in one place |
+| KN-009 rule breaches (2.4) | Risk management is a C2 element | Keep one sentence naming both breaches |
+| Precision items in 3.5 (exact figures and minutes) | Wording | Compress after the extras are cut |
+
+Order for pass 2: extras and secondary sources, then repetition, then merges, then wording. No candidate on the list removes a basic question or an HD element, so the plan stands with the order and the three guards above (lesson 3, perspectives, 1.5).
