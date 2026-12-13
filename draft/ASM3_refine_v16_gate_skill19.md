@@ -35,3 +35,5 @@ v16 is mid-trim (4,515 counted words), so this check covers what the trim cannot
 - **Now (about 70 words):** the three R36 reasons; the five R39 explanations; one interpretation sentence for Figure 1.2; rubric-worded headings in 1.1, 1.3 and the new risk-management and interlinkage headings.
 - **Trim pass 2 (saves words):** a drivers table in 1.1 and a scenario table in 2.1 (R37), replacing prose.
 - **Build:** figure captions below figures; appendices relabelled in order of first reference.
+
+**Applied 13 December 2026** (author approved): the R36 reasons, the R39 terms, the Figure 1.2 sentence and the rubric-worded headings (new 1.4 Risk management and 2.3 Local, national and global interlinkages; sections renumbered). Count 4,651. The tables wait for trim pass 2 and the caption and appendix order wait for the build.

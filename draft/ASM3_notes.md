@@ -204,3 +204,10 @@ Appendix items numbered (C1 to C3, D1, E1 to E5, F1 to F6, G1 to G4; Table A.1, 
 - 1.1 (12 Dec): the fixing is quoted in USD/CNY; a lower fixing means a stronger yuan (author request).
 - 1.3 (12 Dec): the fixing's gap to press estimates stated as 400 to 500 pips above them, a weaker yuan than expected.
 - Quote direction (12 Dec, author approved): 1.1 states the platform's convention (USD per unit; a rise is a stronger currency; USD/JPY and USD/CNY the reverse); 1.1 fixing "fell by only 17 pips, a slightly stronger yuan"; 1.5 "410 pips above press estimates, a weaker yuan than expected"; 2.2 fixing "fell by only two pips". Count 4,515.
+
+### v16, continued (13 December 2026): skill v1.9 gate fixes (in place, author approved)
+- Headings in the rubric's words: 1.1 "Currency pairs, market expectations and Assessment 2 evidence"; 1.3 "FX theories: critique and enhancement"; new 1.4 "Risk management" (the former last paragraph of 1.3); new 2.3 "Local, national and global interlinkages" (the former close of 2.2). Old 1.4 and 1.5 are now 1.5 and 1.6; old 2.3 and 2.4 are now 2.4 and 2.5; all cross-references and appendix back-pointers renumbered.
+- R36: reasons added for the no-fee extra euro ticket (1.5), the strength of Ca' Zorzi and Rubaszek and Eichenbaum et al. (1.4), and why PN-001 was closed (2.4).
+- R39: trade IDs, Fibonacci retracements, ATR, reward-to-risk ratio and the release bar explained at first use.
+- R18: Figure 1.2 now has an interpretation sentence (direction from the card; stop 0.006173 and Fibonacci targets from the chart; 1.8 at the second target).
+- Count 4,651 (+136).
