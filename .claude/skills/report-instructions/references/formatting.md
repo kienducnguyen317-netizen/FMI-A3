@@ -75,13 +75,13 @@ Tables and figures share **one counter**, built from the section they sit in.
 - In-text references use the exact caption label ("as shown in Table 1.1.2"). If a heading is renumbered, renumber every item under it and every reference to it (R06).
 
 ### 9.9 Glossary and abbreviations
-Include a glossary or abbreviation list when the audience is mixed or terms are technical; define terms at first use in the text as well (R13).
+Include a glossary or abbreviation list when the audience is mixed or terms are technical; define terms at first use in the text as well (R13, R39); the list does not replace spelling a term out in the body.
 
 ### 9.10 Reference list layout
 New page; heading "References" as Heading 1; each entry a separate paragraph; flush left with no hanging or first-line indent; justified; body paragraph spacing; alphabetical by author surname; no numbering or bullets; URLs not hyperlinked. Entry format: `referencing.md`.
 
 ### 9.11 Appendices
-After the reference list; each on a new page; labelled "Appendix A: Title" as Heading 1; every appendix referred to in the body. Appendices hold supporting detail only; evidence a main claim depends on stays in the body (R16).
+After the reference list; each on a new page; labelled "Appendix A: Title" as Heading 1; every appendix referred to in the body. Appendices hold supporting detail only: raw data, screenshots, full tables and calculation workings. Evidence a main claim depends on, and every reason, mechanism and assumption rationale, stays in the body (R16, R36). In market or trading analyses nothing analytical goes to an appendix.
 
 ### 9.12 Page numbers, block quotes
 - Page numbers at the bottom, right-aligned or centred (consistent), Times New Roman 12pt; numbering starts from the cover sheet unless the brief says otherwise. Some briefs require page numbers explicitly.
