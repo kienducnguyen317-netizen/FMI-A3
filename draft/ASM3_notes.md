@@ -237,3 +237,5 @@ The in-place edits logged above under "v16, continued" (11 to 13 December) were 
 - Alpha Vantage (n.d.): page title "API Documentation | Alpha Vantage" and FX_DAILY's latest-100-bars rule confirmed; accessed date changed to 14 December 2026; marker removed. The page states no request limit, so Appendix C3's "25 requests a day and five a minute" is not supported by it (proposal to the author).
 - Still open: Anthropic Easy Cite form; Andersen et al. marker.
 - PDFs saved in `sources/fetch_pA/`; extracts `sources/AV-DOC_api_documentation_2026-12-14.txt` and `sources/BOJ-HOME_2026-12-14.txt`.
+- Andersen et al. (2003): checked against the AER citation the author supplied (vol 93, issue 1, pp. 38-62, doi 10.1257/000282803321455151); entry already matched, marker removed.
+- Anthropic (2026) dropped (author): reference entry and the in-text citation in 1.2 removed ("Claude, an AI assistant, re-tested ..."). The cover page AI-use statement still names Claude Code and its purposes. Count 5,151.
