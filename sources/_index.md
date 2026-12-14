@@ -29,7 +29,8 @@ See `docs/ASM3_research_return.md`, "Verification pass 1", for the claims these 
 | FED-H10B | `FED-H10_data_to_2026-12-04.txt` | Fed H.10 data file of 7 Dec 2026 (broad dollar to 4 Dec) | A | Bilateral rates ND after 23 Nov; base-year label to check |
 | FOMC-OCT26 | `FOMC-MIN_minutes_2026-10-28.txt` | FOMC minutes, 27 to 28 Oct 2026 | A | |
 | BOJ-UEDA26 | `BOJ-UEDA_speech_nagoya_2026-11-30.txt` | Ueda speech, Nagoya, 30 Nov 2026 | A | Does not name December |
-| AV-DOC | `AV-DOC_api_documentation_2026-12-14.txt` | Alpha Vantage API documentation (FX_DAILY, latest 100 bars) | provider | No request limits on the page |
+| AV-DOC | `AV-DOC_api_documentation_2026-12-14.txt` | Alpha Vantage API documentation (FX_DAILY, latest 100 bars); cited n.d.-a | provider | No request limits on the page |
+| AV-SUP | `AV-SUP_customer_support_2026-12-14.txt` | Alpha Vantage customer support (free tier 25 requests a day); cited n.d.-b | provider | No per-minute limit |
 | BOJ-HOME | `BOJ-HOME_2026-12-14.txt` | Bank of Japan home page, 14 Dec 2026 (speech record) | A | Confirms the Ueda speech listing only |
 | MOF-FXI | `MOF-FXI_intervention_1991-2026.txt` | MoF intervention operations to Sep 2026 | A | No intervention rates published |
 | ECB-CAL | `ECB-CAL_governing_council_schedule_2026-27.txt` | ECB meeting schedule | A | |

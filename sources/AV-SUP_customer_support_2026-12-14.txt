@@ -1,0 +1,7 @@
+KEY: AV-SUP
+Source: Alpha Vantage (n.d.) Customer support, Alpha Vantage website, printed by the author 14 December 2026 11:47. https://www.alphavantage.co/support/
+File: fetch_pA/AlphaVantage_customer_support_2026-12-14.pdf (5 pages). Rank: provider documentation. Access: open.
+Extract written 14 Dec 2026 by Claude Code (pdftotext). Wording quoted.
+
+Q "Are there usage/frequency limits for the API service?" A (quoted): "We are pleased to provide free stock API service covering the majority of our datasets for 25 API requests per day and unlimited API requests for verified open-source or educational projects. If you would like to target a larger API call volume, please visit premium membership."
+NOT ON THIS PAGE: a per-minute limit (no "5 per minute" wording); dropped from the report.
