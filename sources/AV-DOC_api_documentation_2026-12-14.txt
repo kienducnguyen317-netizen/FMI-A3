@@ -1,0 +1,11 @@
+KEY: AV-DOC
+Source: Alpha Vantage (n.d.) API documentation, Alpha Vantage website, printed by the author 14 December 2026 11:42. https://www.alphavantage.co/documentation/
+File: fetch_pA/AlphaVantage_API_documentation_2026-12-14.pdf (146 pages). Rank: provider documentation (commercial data service; describes the tool, never evidence of prices). Access: open.
+Extract written 14 Dec 2026 by Claude Code from the author's PDF (pdftotext). Wording quoted where marked.
+
+Page title (browser header): "API Documentation | Alpha Vantage".
+FX_DAILY (p. 53-54, quoted): "This API returns the daily time series (timestamp, open, high, low, close) of the FX currency pair specified, updated realtime."
+Output size (FX_DAILY, quoted): "By default, outputsize=compact ... compact returns only the latest 100 data points in the daily time series; full returns the full-length daily time series."
+Free key: the page invites users to "Claim your free API key" (support page link).
+NOT ON THIS PAGE: any daily or per-minute request limit for free keys (no "25 requests per day" or "5 per minute" wording found in the 146 pages). A request-limit claim needs another source (the support or premium page) or must be dropped.
+NOT ON THIS PAGE: USD/CNH named explicitly; currencies come from the physical currency list linked on the page.

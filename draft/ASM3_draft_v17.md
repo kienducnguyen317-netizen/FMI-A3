@@ -232,7 +232,7 @@ The trading-week forecasts, built on Assessment 2 through the view cards, shaped
 
 Adam TR, Fernando CS and Salas JM (2017) 'Why do firms engage in selective hedging? Evidence from the gold mining industry', *Journal of Banking and Finance*, 77:269–282, doi:10.1016/j.jbankfin.2015.05.006.
 
-Alpha Vantage (n.d.) *API documentation*, Alpha Vantage website, accessed 8 December 2026. https://www.alphavantage.co/documentation/ [author to confirm the page title and the free-tier limits on the page; the site is blocked from the cloud session]
+Alpha Vantage (n.d.) *API documentation*, Alpha Vantage website, accessed 14 December 2026. https://www.alphavantage.co/documentation/
 
 Andersen TG, Bollerslev T, Diebold FX and Vega C (2003) 'Micro effects of macro announcements: real-time price discovery in foreign exchange', *American Economic Review*, 93(1):38–62, doi:10.1257/000282803321455151 [confirm on the AER page; JSTOR stable 3132161].
 
@@ -258,7 +258,7 @@ CME Group (2026) *CME FedWatch tool*, CME Group website, accessed 8 December 202
 
 Eichenbaum MS, Johannsen BK and Rebelo ST (2021) 'Monetary policy and the predictability of nominal exchange rates', *Review of Economic Studies*, 88(1):192–228, doi:10.1093/restud/rdaa024.
 
-European Central Bank (2026) *Account of the monetary policy meeting of 28–29 October 2026*, European Central Bank website, accessed 8 December 2026. https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html [author to confirm the 2.50% deposit rate on the page]
+European Central Bank (2026) *Account of the monetary policy meeting of 28–29 October 2026*, European Central Bank website, accessed 8 December 2026. https://www.ecb.europa.eu/press/accounts/2026/html/ecb.mg261126~ccf28c8071.en.html
 
 Gürkaynak RS, Kısacıkoğlu B and Wright JH (2020) 'Missing events in event studies: identifying the effects of partially measured news surprises', *American Economic Review*, 110(12):3871–3912, doi:10.1257/aer.20181470.
 
@@ -272,7 +272,7 @@ People's Bank of China (2015) *The PBC announcement on improving quotation of th
 
 Stavrakeva V and Tang J (2026) 'A fundamental connection: exchange rates and macroeconomic expectations', *Review of Economics and Statistics*, 108(5):1332–1348, doi:10.1162/rest_a_01520.
 
-Ueda K (2026) *Japan's economy and monetary policy* [speech], Bank of Japan, Nagoya, 30 November, accessed 8 December 2026. [URL NEEDED: boj.or.jp speech page]
+Ueda K (2026) *Japan's economy and monetary policy* [speech], Bank of Japan, Nagoya, 30 November, accessed 8 December 2026. https://www.boj.or.jp/en/about/press/koen_2026/ko261130a.htm
 
 US Department of the Treasury (2026) *Daily Treasury par yield curve rates*, US Department of the Treasury website, accessed 8 December 2026. https://home.treasury.gov/resource-center/data-chart-center/interest-rates
 

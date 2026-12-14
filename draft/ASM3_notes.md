@@ -230,3 +230,10 @@ The in-place edits logged above under "v16, continued" (11 to 13 December) were 
 ### v17, in place (13 December 2026): Executive Summary rewritten and locked
 - New summary (150 words by the tool): drops the exact window times, the starting balance, the Appendix B pointer, the risk clause (kept in 1.4) and "completing all three by 4 December"; adds caution (speculative trades needed a forecast and a price zone, two exceptions, PN-001 and KN-009, so only 16 transactions) and the main weakness (release plan with no rule for conflicting signals put the last three euro tickets near the euro's later high). "The gain's main source" because the USD 2,150 yen saving exceeds the USD 2,035.50 net gain.
 - Locked by the author: trim pass 2 leaves it alone. Obvious abbreviations (ICT, currency codes) are not spelled out. Count 5,153.
+
+### v17, in place (14 December 2026): source markers confirmed
+- ECB (2026): the author's PDF of the account (published 26 November 2026) confirms the deposit facility rate at 2.50% and the decision to keep the three key rates unchanged; URL matches; marker removed.
+- Ueda (2026): URL supplied by the author (ko261130a.htm); the Bank of Japan home page (printed 14 December) lists "Speech by Governor UEDA in Nagoya" on 30 November; the speech text was read in full on 8 December; marker removed. www.boj.or.jp is blocked from the session.
+- Alpha Vantage (n.d.): page title "API Documentation | Alpha Vantage" and FX_DAILY's latest-100-bars rule confirmed; accessed date changed to 14 December 2026; marker removed. The page states no request limit, so Appendix C3's "25 requests a day and five a minute" is not supported by it (proposal to the author).
+- Still open: Anthropic Easy Cite form; Andersen et al. marker.
+- PDFs saved in `sources/fetch_pA/`; extracts `sources/AV-DOC_api_documentation_2026-12-14.txt` and `sources/BOJ-HOME_2026-12-14.txt`.

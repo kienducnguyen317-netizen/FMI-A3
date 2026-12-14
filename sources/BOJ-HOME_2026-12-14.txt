@@ -1,0 +1,6 @@
+KEY: BOJ-HOME
+Source: Bank of Japan (2026) Home page, printed by the author 14 December 2026 11:43. https://www.boj.or.jp/en
+File: fetch_pA/BOJ_home_2026-12-14.pdf (3 pages). Used only to confirm the record of the Ueda speech (BOJ-UEDA26).
+Highlights (Nov. 30, 2026): "Speech by Governor UEDA in Nagoya".
+Also shown: uncollateralized overnight call rate guideline "around 1.25 percent"; complementary deposit facility rate 1.25% since 24 September 2026; next Monetary Policy Meeting 17 and 18 December 2026.
+Speech page URL supplied by the author: https://www.boj.or.jp/en/about/press/koen_2026/ko261130a.htm (www.boj.or.jp is blocked from the cloud session; the speech PDF ko261130a1.pdf was read in full on 8 December, see BOJ-UEDA_speech_nagoya_2026-11-30.txt).
