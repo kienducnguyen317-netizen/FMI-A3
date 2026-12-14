@@ -29,3 +29,4 @@ report-instructions v1.9 installed (13 Dec); v16 checked against it and fixes ap
 
 - 13 Dec 2026: Appendix H extended with Figures H.2 to H.4, full-page screenshots of the R zone app run on 13 Dec (FRED to 4 Dec plus Alpha Vantage to 11 Dec; and Alpha Vantage only). Shown as a showcase after the window, not trading records. Counted words unchanged at 5,149 (appendix excluded).
 - 13 Dec 2026: Executive Summary rewritten and locked (150 words by the tool); v17 now 5,153 words. Trim pass 2 waits for the author.
+- 14 Dec 2026: v18 is current (Table 2.2 rebuilt around exposure to the release), 5,224 words. Trim pass 2 waits for the author.

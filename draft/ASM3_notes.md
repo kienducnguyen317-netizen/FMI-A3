@@ -240,3 +240,10 @@ The in-place edits logged above under "v16, continued" (11 to 13 December) were 
 - Andersen et al. (2003): checked against the AER citation the author supplied (vol 93, issue 1, pp. 38-62, doi 10.1257/000282803321455151); entry already matched, marker removed.
 - Anthropic (2026) dropped (author): reference entry and the in-text citation in 1.2 removed ("Claude, an AI assistant, re-tested ..."). The cover page AI-use statement still names Claude Code and its purposes. Count 5,151.
 - Alpha Vantage limits (author's support-page PDF, 14 December): 25 requests a day confirmed; "five a minute" is on neither page and was dropped from Appendix C3. Two references now: n.d.-a (API documentation, 100 daily bars) and n.d.-b (customer support, 25 a day). C2's USD/CNH now reads as the team's use, since the documentation does not name the pair. No marker remains open in the references.
+
+## v18 (14 December 2026): Table 2.2 rebuilt around exposure to the release
+- Author's point: the old Table 2.2 listed three euro tickets and one yen position, so it did not show the effect of the buying decisions. The new table lists every holding exposed to the payrolls release, grouped as required bought before, required bought after, and speculative (held through, closed before, opened after), with the change in value from just before the release to the 4 December close.
+- Finding now in the body (2.4 intro): the required currencies bought on 2 December rose by about USD 1,045 that night (yen about 700, yuan about 80, first two euro tickets about 265), against the USD 204 paper loss on the tickets bought after it.
+- 2.3: "neither purchase was exposed to it" changed to "their cost was fixed before it" (the holdings did change value).
+- Yuan levels from the author's TradingView CNHUSD 15-minute screenshot (E68). The yuan's close is taken from the same chart, not StockTrak's 0.149941, because the two feeds differ by about 0.2% for the yuan and mixing them would overstate the move. Before-release levels are chart readings, so the table says "about".
+- Count 5,224 (+73: table +15, prose +58). Trim pass 2 waits for the author.
