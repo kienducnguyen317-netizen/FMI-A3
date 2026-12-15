@@ -1,2 +1,2 @@
 
-- 15 Dec (author): the process diagram moved back to the body as Figure 1.1 in 1.2 (caption "The team's trading process"); the KN-004 chart is now Figure H.5. FA restored to the abbreviations because the figure uses it. Count 1,753 (caption and source line count; the diagram's own text, about 80 words, is not counted by the tool).
+- 15 Dec (author): the daily forecast restored in 1.1 (outlook of 2 December and a written forecast each morning) and 1.2 (what the morning forecast tested), as in v19.
