@@ -259,7 +259,7 @@ The in-place edits logged above under "v16, continued" (11 to 13 December) were 
 - Not applied (still open): #18 meeting dates (needs an ECB calendar reference), #69 expected-return benchmark (no target recorded).
 - Count 4,860 (−403 from v18). Trim pass 2 waits for the author.
 
-## v20 (15 December 2026): decided comments #18 and #69
+### v19, in place (15 December 2026): decided comments #18 and #69 (author: into v19, not a new version; v20 withdrawn)
 - #18 (author: add): 1.1 now reads "sooner, on 9 December against 17 December for the European Central Bank (ECB) (European Central Bank 2026b; Appendix E1)". New reference: the ECB meeting calendar (`sources/ECB-CAL_...`, decision and press conference 17 December). The October account is relabelled European Central Bank (2026a). "ECB rise already priced" not added (no source).
 - #69 (author: option A): no target return was recorded; the author's view is that an exact FX target is hard to set and would weaken the report. 2.4 now names the buy-at-the-end comparator as the measure of the strategy (USD 2,447 before fees, Table 1.2).
 - Count 4,901 (+41). Trim pass 2 waits for the author.

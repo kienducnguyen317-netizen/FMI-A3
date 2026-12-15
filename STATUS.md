@@ -31,4 +31,4 @@ report-instructions v1.9 installed (13 Dec); v16 checked against it and fixes ap
 - 13 Dec 2026: Executive Summary rewritten and locked (150 words by the tool); v17 now 5,153 words. Trim pass 2 waits for the author.
 - 14 Dec 2026: v18 is current (Table 2.2 rebuilt around exposure to the release), 5,224 words. Trim pass 2 waits for the author.
 - 15 Dec 2026: v19 is current (team comments on v17 applied), 4,860 words. Open: #18 meeting dates, #69 benchmark. Trim pass 2 waits for the author.
-- 15 Dec 2026: v20 is current (#18 dates, #69 comparator), 4,901 words. All v17 comments resolved. Trim pass 2 waits for the author.
+- 15 Dec 2026: #18 dates and #69 comparator added to v19 in place (v20 withdrawn); v19 is current at 4,901 words. All v17 comments resolved. Trim pass 2 waits for the author.
