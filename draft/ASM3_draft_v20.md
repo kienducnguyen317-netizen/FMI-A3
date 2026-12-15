@@ -50,6 +50,7 @@ Team: [TEAM FACTS NEEDED: team name (Han01_Team5?), members and student IDs, cam
 | ECB | European Central Bank |
 | EMA | Exponential moving average |
 | EUR | Euro |
+| FA | Fundamental analysis |
 | Fed | US Federal Reserve |
 | FX | Foreign exchange |
 | GBP | British pound |
@@ -74,7 +75,13 @@ The case fixed EUR/USD, USD/CNH (the platform's offshore yuan, standing for CNY)
 
 ### 1.2 How a trade was made
 
-Fundamental analysis set the direction: a purchase needed a dated view card expecting the currency to strengthen, because the platform allows no short selling. Technical analysis then set levels in that direction: entry between the 38.2% and 61.8% Fibonacci retracements of the latest move (levels at set fractions of that move), a stop beyond 61.8% by part of the average true range (ATR, the typical daily range), and a target where the move ended (Appendix H3; Figures H.5 and H.6). Each trade needed a reward of 1.5 times its risk, a loss cap of USD 10,000 and no order from 30 minutes before to 15 minutes after a major release. Claude, an AI assistant, re-tested the cards and drafted notes; members placed every order (Appendix E3).
+Fundamental analysis set the direction: a purchase needed a dated view card expecting the currency to strengthen, because the platform allows no short selling. Technical analysis then set levels in that direction: entry between the 38.2% and 61.8% Fibonacci retracements of the latest move (levels at set fractions of that move), a stop beyond 61.8% by part of the average true range (ATR, the typical daily range), and a target where the move ended (Figure 1.1; Appendix H3 and Figure H.5). Each trade needed a reward of 1.5 times its risk, a loss cap of USD 10,000 and no order from 30 minutes before to 15 minutes after a major release. Claude, an AI assistant, re-tested the cards and drafted notes; members placed every order (Appendix E3).
+
+**Figure 1.1** The team's trading process
+
+![](../output/tools/figures/fig1_1_process.png)
+
+*Source: team trading plan and trade logs.*
 
 ### 1.3 FX theories: critique and enhancement
 
@@ -277,7 +284,7 @@ The window tested the direction of each Assessment 2 forecast, not its three-mon
 
 **E8 Expectations theory and KN-004** (supports Section 1.3). Expectations theory holds that currencies move on the unexpected part of a release. The team applied it as a rule to trade neither just before nor just after a major release, and to compare each result with a dated consensus. It also checked what prices assumed. When KN-004 was bought on 3 December, futures prices implied a probability of about 99% for a Fed rise on 9 December (CME Group 2026), and press reports put a Bank of Japan rise in December at 59% to 93% (team outlook, 2 December), so both were already in prices (priced); Japanese intervention was not. The payoff was therefore asymmetric: a loss capped by the stop if nothing happened, and a gain of 1.8 times the risk at the second target, or more if Japan intervened (trade log). The theory helped twice, keeping the team out of the euro's spike on 4 December and giving KN-004 its basis, and failed once, because the parts of the release could meet two rows of the plan at once and the plan had no rule for which signal should decide (Section 2.1). The enhanced rule is that a plan measures the surprise across the headline, revisions, unemployment and wages, states which signal decides when they conflict, and checks the futures-implied policy path before acting.
 
-**E9 The trading process in practice** (supports Section 1.2). Figure H.6 shows how the two analyses combined in one trade: the yen card gave the direction, and the chart supplied the stop at JPY/USD 0.006173 and the Fibonacci targets above the entry, which gave a reward-to-risk ratio of 1.8 at the second target. In practice, the forecasts and events decided when positions opened, and TA set exits and refused entries more often than it triggered them. KN-004 and KN-009 were event entries, recorded as exceptions to the zone rule, whose targets came from TA. On 7 December the checks refused three entries: a yuan entry resting on a stale price, and yen and euro entries with no valid zone (team review, 7 December; Appendix E4). The cost of the checks was speed, so fewer speculative positions were opened, and Claude's news checks, often drawn from secondary reports, needed official confirmation before use. The process is shown in Figure H.5 and the KN-004 levels in Figure H.6 (Appendix H4).
+**E9 The trading process in practice** (supports Section 1.2). Figure H.5 shows how the two analyses combined in one trade: the yen card gave the direction, and the chart supplied the stop at JPY/USD 0.006173 and the Fibonacci targets above the entry, which gave a reward-to-risk ratio of 1.8 at the second target. In practice, the forecasts and events decided when positions opened, and TA set exits and refused entries more often than it triggered them. KN-004 and KN-009 were event entries, recorded as exceptions to the zone rule, whose targets came from TA. On 7 December the checks refused three entries: a yuan entry resting on a stale price, and yen and euro entries with no valid zone (team review, 7 December; Appendix E4). The cost of the checks was speed, so fewer speculative positions were opened, and Claude's news checks, often drawn from secondary reports, needed official confirmation before use. The process is shown in Figure 1.1 and the KN-004 levels in Figure H.5 (Appendix H4).
 
 ## Appendix F: Sources used in the strategy and the lessons
 
@@ -383,15 +390,9 @@ The later gain came from the euro test KN-009 and KN-010, registered in advance 
 
 The app describes past prices and gives no forecast; the member checked its levels on the live TradingView chart and StockTrak's quote before any order (Section 1.2).
 
-**H4 The trading process and an example trade** (supports Section 1.2). Figure H.5 shows the five stages of the trading process, and Figure H.6 the levels for the yen purchase KN-004 (Appendix E9).
+**H4 An example trade** (supports Section 1.2). Figure H.5 shows the levels for the yen purchase KN-004, following the process in Figure 1.1 (Appendix E9).
 
-**Figure H.5** The team's trading process: fundamental analysis sets the direction, technical analysis sets the price levels [Insert `output/tools/figures/fig1_1_process.png`]
-
-![](../output/tools/figures/fig1_1_process.png)
-
-*Source: team trading plan and trade logs.*
-
-**Figure H.6** The yen card set the direction and TA set the targets for the yen purchase KN-004 (JPY/USD, daily bars, TradingView, 09:12 ICT 3 December 2026) [Insert `output/tools/figures/fig1_2_kn004_zone.png`]
+**Figure H.5** The yen card set the direction and TA set the targets for the yen purchase KN-004 (JPY/USD, daily bars, TradingView, 09:12 ICT 3 December 2026) [Insert `output/tools/figures/fig1_2_kn004_zone.png`]
 
 ![](../output/tools/figures/fig1_2_kn004_zone.png)
 
