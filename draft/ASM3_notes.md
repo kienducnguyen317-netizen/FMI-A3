@@ -266,3 +266,6 @@ The in-place edits logged above under "v16, continued" (11 to 13 December) were 
 
 ### v19, trimming guide (15 December 2026)
 - `docs/ASM3_trimming_guide.md` ranks 42 points of v19 for trim pass 2: ranks 1 to 28 stay in the body (about 1,085 words with the locked ES); Table 1.1, Table 2.2, Figures 1.1 and 1.2 and the side checks (ranks 29 to 42) move to appendices or are deleted as repetition. No teammate comments since the v17 set.
+
+## v20 (15 December 2026): trim pass 2 checkpoint
+Snapshot `draft/ASM3_draft_v20.md`, 1,586 words (ES 150 still locked text). Record: `draft/ASM3_refine_v20_trim.md` (guide check, R33 check, numbers and citations, proposed 100-word ES, what the final cut needs). Open: author's choice of route to 1,100 (cut coverage, very dense, or about 1,200); approve the proposed ES; restore four points flagged by R33 (why this event, perspectives test, 16 transactions, Fibonacci definition).
