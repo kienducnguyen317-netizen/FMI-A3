@@ -7,7 +7,8 @@ The analysis, discussions, evidence and points worth keeping when the draft is c
 - Rank by what the brief and rubric reward, then by how much the thesis or recommendation depends on the point.
 - When the word count cannot hold everything, higher-ranked points stay in the body. Compress, move or cut from the bottom of the list up.
 - A high-ranked point is never moved to an appendix or cut to save a lower-ranked one. It may be tightened, as long as its reasoning and evidence stay clear.
-- An appendix takes supporting facts and tables only; reasoning stays in the body.
+- Appendices hold raw data, screenshots, full tables, calculation workings and whole optional points (report-instructions R36). The reason behind every point kept in the body stays in the body; an appendix pointer never stands in for it.
+- When moving, move optional extras first (extra scenarios, figures, side checks and variants, secondary sources making the same point): each goes whole, complete with its own reasoning, and is named in one line of the body that is complete without the appendix. Delete an extra only if it adds nothing even as supporting material; delete repetition. Never move or cut a basic question, an element of the HD descriptor or the reason behind either. In a market or trading analysis every required analytical step stays in the body.
 
 ## Ranked points
 
