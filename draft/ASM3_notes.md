@@ -1,2 +1,15 @@
 
-- 15 Dec (author): the daily forecast restored in 1.1 (outlook of 2 December and a written forecast each morning) and 1.2 (what the morning forecast tested), as in v19.
+- 15 Dec (author's list):
+  - **Wording:** "short selling" now refers to the assignment's rule, not the platform; "re-tested"; "deal limit" becomes "ticket limit" throughout, defined in the glossary with the per-currency limits.
+  - **1.5:** why the euro was spread rather than bought at the end (card KN-EURUSD-v1: medium confidence, weak payrolls named as the main risk; the euro rose, so buying all at the end would have cost USD 519 more).
+  - **Head of Finance:** identified at first use in 1.1.
+  - **Pointers:** added in 1.6 (new Appendix B6) and 2.5.
+  - **Appendices sorted by topic:**
+    - A trades;
+    - B expectations and strategy;
+    - C process, risk rules and zone app;
+    - D required purchases;
+    - E the employment report;
+    - F decisions, results and reconciliation;
+    - G studies.
+  - **Relabelled:** every item, table and figure, with every pointer updated.
