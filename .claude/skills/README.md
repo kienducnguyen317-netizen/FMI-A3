@@ -12,7 +12,7 @@ Nguyen Duc Kien's own report skills, copied from his claude.ai account so that e
 | report-to-presentation | Only if a presentation is needed |
 | fx-ta-analysis | Trading: card check, zones from FRED and TradingView, trade plan and risk check, position review (master copy in `trading/skill/`) |
 | humanize | Only when asked by name; never chained automatically |
-| assignment-repo-package | How this repository was built (scaffold, tools) |
+| assignment-repo-package | How this repository was built (scaffold, tools); version of 15 Dec 2026 adds the ranked trimming guide (`docs/ASM3_trimming_guide.md`) |
 | course-notebook | How `brief/BAFI3182_notebook` and the expectations brief were built |
 | assignment-audit | How the personal writing method was derived |
 

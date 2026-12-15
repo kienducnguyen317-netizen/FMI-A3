@@ -18,6 +18,7 @@ Every draft and every refine step is saved here, so each change can be traced, c
 | `ASM3_cite_audit_vN.md` | Cite-audit of draft vN: one verdict per citation, retrieval list, handoff to refine | cite-audit |
 | `ASM3_refine_cN_critique.md` | Refine Phase A, cycle N, Stage 1: critique with item IDs | refine critic |
 | `ASM3_refine_cN_stage2.md` | Stage 2 record for cycle N: each critique item and its outcome (applied, declined, deferred), with the version produced | refine refiner |
+| `../docs/ASM3_trimming_guide.md` | Ranked list of the points that must survive the trim to the word limit (kept in `docs/`, author 15 Dec 2026) | updated at every version; read by the word-count optimiser |
 | `ASM3_refine_vN_trim.md` | Phase B trim record: words before and after by section, what was cut or moved to an appendix, the R33 compression check | word-count optimiser |
 | `ASM3_refine_phaseB_stage3_4.md` | Phase B compliance check before the Word build | refine Stage 4 |
 | `ASM3_humanize_vN.md` | Voice pass on vN, only if the author asks for it by name | humanize |

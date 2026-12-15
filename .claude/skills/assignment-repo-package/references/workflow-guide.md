@@ -9,7 +9,7 @@ Each stage runs in its own session where possible. A fresh session re-reads CLAU
 | 2 | Research | report-instructions (source rules) | `docs/<A>_research_return.md`, `sources/*.txt`, `docs/fetch_list.md` | Every source in the plan is read or on the fetch list; nothing cited unread |
 | 3 | Exemplar review | report-instructions (R31) | Genre model and plan revisions (in the plan) | Plan still meets the brief and the budget |
 | 4 | Numbers | xlsx, or data scripts | Filled workbook in `output/` (formulas only), and/or `docs/<A>_evidence_log.md` with a row per number | 0 formula errors; every number has a source row or cell |
-| 5 | First draft | first-draft | `draft/<A>_draft_v1.md`; `draft/<A>_notes.md` started; version log row | Every basic answer stated; word count reported |
+| 5 | First draft | first-draft | `draft/<A>_draft_v1.md`; `draft/<A>_notes.md` and `draft/<A>_trimming_guide.md` started; version log row | Every basic answer stated; word count reported |
 | 6 | Cite audit | cite-audit | `draft/<A>_cite_audit_vN.md` | Every citation has a verdict; list and text match both ways. The audit does not change the draft |
 | 7 | Refine, Phase A | refine (Stages 1 and 2) | Critique per cycle (stop for the author), then the next version with a Stage 2 record; no trimming | A critique finds no rubric, logic or evidence issue, or the author ends the loop |
 | 8 | Refine, Phase B | refine (Stages 3 and 4) | Trim record with the R33 compression check; compliance checklist | Within the word limit; no argument lost or blurred; checklist passed |
@@ -28,6 +28,7 @@ Each stage runs in its own session where possible. A fresh session re-reads CLAU
 ## Rules that save time
 
 - Report the word count, counted the brief's way, after every edit; aim a little under the ceiling because Word's count runs slightly higher than a script's.
+- Rank the points worth keeping while drafting, when their value is clearest; the trim then cuts from the bottom of the trimming guide.
 - After any cut or compression, compare with the previous version for lost arguments and blurred wording before reporting the count.
 - When a figure changes, update its source (workbook or evidence log) first, then every place the figure appears (body, tables, appendices, CLAUDE.md locked facts, plan).
 - Keep the AI use statement accurate: name every tool (including Claude Code) and every purpose it served.

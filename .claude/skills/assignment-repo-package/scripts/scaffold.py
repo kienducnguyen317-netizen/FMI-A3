@@ -111,6 +111,7 @@ def main():
         'docs/evidence_log.md': f'docs/{A}_evidence_log.md',
         'draft/README.md': 'draft/README.md',
         'draft/notes.md': f'draft/{A}_notes.md',
+        'draft/trimming_guide.md': f'draft/{A}_trimming_guide.md',
         'output/submission_checklist.md': 'output/submission_checklist.md',
     }
     if ai:

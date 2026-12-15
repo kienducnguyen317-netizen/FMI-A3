@@ -55,7 +55,7 @@ Layout created (see `references/layout.md` for what goes where and why):
   sources/           one plain-text extract per source (.txt), PDF beside it
   data/              raw data, templates, screenshots/, fetched/, cover/ (read-only once added)
   draft/             README.md (naming + version log), <A>_notes.md (running note), <A>_draft_vN.md,
-                     cite-audits, refine critiques, Stage 2 records, trim records
+                     <A>_trimming_guide.md (ranked points to keep), cite-audits, refine critiques, Stage 2 records, trim records
   ai-evidence/       only if AI_REQUIRED: prompts/, transcripts/, screenshots/, comparison, validation log,
                      reflection notes (the author's own)
   output/            filled workbook, built .docx, tools/, submission/, submission_checklist.md
@@ -67,7 +67,7 @@ Then copy the user's supplied files into `brief/` and `data/` with clear names, 
 
 ## 3. Tailor CLAUDE.md, and keep it short
 
-The template holds the rules that proved their worth: sources of truth in priority order, never inventing a source or figure, one value per key number, drafts kept as numbered versions that are never edited, a word count after every edit counted the brief's way, workbook cells as formulas only, never overwriting `brief/` or `data/`, patching (not rebuilding) a .docx the author has edited, and commit and push at the end of every stage. Keep those; add the assignment-specific parts:
+The template holds the rules that proved their worth: sources of truth in priority order, never inventing a source or figure, one value per key number, a new numbered draft only for big changes (small edits go into the latest one), a ranked trimming guide kept while drafting, a word count after every edit counted the brief's way, workbook cells as formulas only, never overwriting `brief/` or `data/`, patching (not rebuilding) a .docx the author has edited, and commit and push at the end of every stage. Keep those; add the assignment-specific parts:
 
 - **Locked facts**: leave the section with its heading and the instruction; it fills up as the plan locks answers (client, data dates, key figures with their source row or cell, the recommendation, citation keys, numbering).
 - **Constraints**: the word rule exactly as the brief states it, deliverables, file types, referencing style, scope exclusions.

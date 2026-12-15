@@ -32,3 +32,4 @@ report-instructions v1.9 installed (13 Dec); v16 checked against it and fixes ap
 - 14 Dec 2026: v18 is current (Table 2.2 rebuilt around exposure to the release), 5,224 words. Trim pass 2 waits for the author.
 - 15 Dec 2026: v19 is current (team comments on v17 applied), 4,860 words. Open: #18 meeting dates, #69 benchmark. Trim pass 2 waits for the author.
 - 15 Dec 2026: #18 dates and #69 comparator added to v19 in place (v20 withdrawn); v19 is current at 4,901 words. All v17 comments resolved. Trim pass 2 waits for the author.
+- 15 Dec 2026: trimming guide written (`docs/ASM3_trimming_guide.md`, 42 ranked points on v19, target about 1,085 words); assignment-repo-package skill updated. Trim pass 2 waits for the author.

@@ -46,7 +46,8 @@ Formal academic register, third person, no contractions, plain formal vocabulary
 Direct and concise. No preamble.
 
 ## Working rules
-- **Drafts:** write in Markdown as `draft/{{ASSIGNMENT}}_draft_vN.md`. A saved version is never edited: a change makes the next version. File names for audits, critiques, Stage 2 records and trims are in `draft/README.md`; add each new version to its version log and a section to `draft/{{ASSIGNMENT}}_notes.md`.
+- **Drafts:** write in Markdown as `draft/{{ASSIGNMENT}}_draft_vN.md`. **Create a new version only for a big change:** the first draft, a trim, applying a critique, a major restructure of the body or appendices, or a change of similar scale. Small wording changes, typos and single-figure or citation fixes are edited into the latest version, noted in one line in `draft/{{ASSIGNMENT}}_notes.md` and committed. Earlier versions are never edited. File names for audits, critiques, Stage 2 records and trims are in `draft/README.md`; add each new version to its version log and a section to the notes.
+- **Trimming guide:** while drafting and refining, record in `draft/{{ASSIGNMENT}}_trimming_guide.md` every important analysis, discussion, piece of evidence and point that should survive the trim to the word limit, ranked (1 = most important). Keep it current with each new version. When the word count cannot hold everything, higher-ranked points stay in the body and lower-ranked points are compressed, moved or cut first. Read it before any trim.
 - **State:** after every stage or decision, update `STATUS.md` (current state) and record decisions in `docs/decisions_log.md`. Do not add dated state entries to this file.
 - Never overwrite files in `brief/` or `data/`; write edited copies alongside or in `output/`.
 - Cloud session: at the end of every stage, commit with a clear message and push to the session branch. Merge to `main` only when the author asks.

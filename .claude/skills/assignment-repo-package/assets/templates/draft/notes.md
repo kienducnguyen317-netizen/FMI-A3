@@ -14,11 +14,12 @@ One file for the whole drafting history. The detailed records (cite-audits, crit
 
 ## vN: <stage> (<date>)
 
-Snapshot `draft/{{ASSIGNMENT}}_draft_vN.md`. Records: <cite-audit / critique / stage 2 / trim files>.
+Draft `draft/{{ASSIGNMENT}}_draft_vN.md`. Records: <cite-audit / critique / stage 2 / trim files>.
 
 ### What changed from v(N-1)
 ### Word count by section (the brief's method) against the plan budget
 ### Locked answers: where each sits
 ### Corrections and decisions
 ### Open items carried forward
+### Minor edits made in this version (one line per round)
 -->
