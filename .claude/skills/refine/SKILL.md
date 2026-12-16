@@ -42,7 +42,7 @@ This phase runs first and repeats until the argument is sound. Phase B does not 
 
 **Stage 1 always stops.** Run the critic, output the full critique, and wait. The user will accept, reject, or modify individual findings. Do not proceed to Stage 2 until the user responds — the critique is a checklist the user owns, not an internal step to skip past.
 
-**Stage 2 never stops.** Once the user has responded to the critique, apply the agreed fixes surgically, then immediately run Stage 1 again without pausing. Do not present a Stage 2 output and wait — go straight back into the critic. Keep cycling — Stage 1 output → user response → Stage 2 fixes → Stage 1 output → user response → Stage 2 fixes — until a full Stage 1 pass finds nothing worth fixing, or the user explicitly ends the loop.
+**Stage 2 never stops.** Once the user has responded to the critique, apply the agreed fixes surgically, then immediately run Stage 1 again without pausing. Do not present a Stage 2 output and wait — go straight back into the critic. Keep cycling — Stage 1 output → user response → Stage 2 fixes → Stage 1 output → user response → Stage 2 fixes — until the draft is clean, or the user explicitly ends the loop. A draft is clean only when every strategy (S1 to S9) has run at least once on the current version with no open findings; a single pass that finds nothing does not make it clean.
 
 **Do not compress, shorten, or cut for word count during Phase A.** Length is irrelevant here. Stage 2 may add content to close rubric gaps; that is correct behaviour. Word count does not get touched until Phase B.
 
@@ -463,7 +463,7 @@ The same applies to anything Stage 1 flagged as rubric-critical: say so explicit
 
 ## Post-Stage-3 check
 
-After Stage 3 completes, run an abbreviated critic check over the trimmed draft focused on what compression is most likely to have broken:
+After Stage 3 completes, run a multi-strategy critic pass (Stage 1) of S5 Basic questions, S7 Precision and accuracy and S8 Marker's-eye over the trimmed draft, focused on what compression is most likely to have broken:
 
 - reasoning steps removed along with the words that carried them,
 - rubric criteria adequately covered before trimming and now thin,
@@ -561,7 +561,7 @@ Save the submission document to `/mnt/user-data/outputs/<name>-final.docx` and p
 
 A successful refinement pipeline run should produce a final draft that:
 
-- has no unresolved Stage 1 critique items (or explicitly documents why any remain),
+- has no unresolved Stage 1 critique items, with every strategy (S1 to S9) run on the final version (or explicitly documents why any remain),
 - contains no surviving placeholders, unverified references, or orphaned reference-list entries,
 - satisfies PA → CR → DI → HD criteria in order, with the targeted band fully met after trimming, not merely before it,
 - reads as a coherent, well-evidenced argument with no unsupported claims,
