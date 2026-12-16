@@ -2,3 +2,4 @@
 - 15 Dec 2026: author's wording fixes, euro-spread rationale, Head of Finance, pointers, and appendices sorted by topic (A to G) applied to v20; v20 now 1,870 words.
 - 15 Dec 2026: Head of Finance moved to the glossary; v20 now 1861 words.
 - 16 Dec 2026: second exemplar pass on the peer sample (docs/exemplars/A3_sample_review_voice_and_flow.md); T1 to T4 folded into the trimming guide; P1 to P3 await the author. Final cut to 1,100 still waits for the author's go-ahead.
+- 16 Dec 2026: v21 (v20 + sample techniques, 1,881), v22 (1,437 cut) and v23 (1,117 cut, renamed from the first v21) saved; v22 and v23 unchecked; the author picks the base for the final cut.

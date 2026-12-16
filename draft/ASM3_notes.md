@@ -1,2 +1,9 @@
 
 - 15 Dec (author): Head of Finance defined in the glossary instead of in 1.1.
+
+## v21, v22 and v23 (16 December 2026)
+
+- **v21 (1,881):** v20 with the peer-sample techniques applied and nothing cut: 1.1 opens with the three-level chain; 1.3 opens "Each theory helped once and failed once", with the limits as clauses; 2.1 and 2.2 open with their claims; 2.3 opens "National policy decided how much of a global surprise lasted"; 2.4 opens with the costly decision; 2.5's first lesson is mistake, cause, fix; 1.6 merged into 1.2 (heading "How trades were made and adjusted"; B6 now supports Section 1.2). P2 and P3 not applied (no saving).
+- **v22 (1,437):** second pass of the cut from v20; Table 2.1 without the in-line row (teammate comment #53 kept the table); Table 1.1 without the tickets column. Unchecked.
+- **v23 (1,117):** sixth pass of the cut, stopped by the author; first saved as v21, renamed. Table 2.1 cut to the strong and weak rows; quote convention, pound line, zone verdict, USD 1,045 line, cash benchmark, persistence, PBoC 2014 and Ueda removed from the body. Unchecked.
+- Open: the author picks the base for the final cut; R33, citation, number and pointer checks run on that version only.
