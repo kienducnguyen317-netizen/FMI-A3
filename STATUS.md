@@ -6,3 +6,4 @@
 - 16 Dec 2026: refine check on v22 and v23 (draft/ASM3_refine_v22_v23_check.md): v22 keeps all basic questions with 5 wording errors; v23 fails BQ3 and BQ7 and has 13 compression errors (4 inaccurate).
 - 16 Dec 2026: team target about 1,500 words (kn); v24 = v22 repaired, 1,606 words; penalty flagged (about 20% at 1,500).
 - 16 Dec 2026: renamed: v24 → v23 (current, 1,606 words); old v23 (1,117) → ASM3_draft_1k1.md.
+- 16 Dec 2026: v23 appendix pointers completed; v23 now 1,663 words.
