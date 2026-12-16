@@ -8,7 +8,7 @@
 - **v23 (1,117):** sixth pass of the cut, stopped by the author; first saved as v21, renamed. Table 2.1 cut to the strong and weak rows; quote convention, pound line, zone verdict, USD 1,045 line, cash benchmark, persistence, PBoC 2014 and Ueda removed from the body. Unchecked.
 - Open: the author picks the base for the final cut; R33, citation, number and pointer checks run on that version only.
 
-## v24 (16 December 2026)
+## v23 (16 December 2026; saved as v24, renamed v23; the earlier v23 is now `ASM3_draft_1k1.md`)
 
 - Built from v22 (author: fix v22 first; the team plans to cut to about 1,500 words, not 1,000, to keep its content). Every v22 item in `ASM3_refine_v22_v23_check.md` sections 3 to 5 fixed or restored; zone verdict added to Appendix C2 so it has a home in every version. Wording then compressed without removing points: 1,623 → 1,606.
-- Penalty at the team's target (brief: 5% of the assessed mark for every 100 words beyond 1,100): 1,101 to 1,200 = 5%, to 1,300 = 10%, to 1,400 = 15%, to 1,500 = 20%, to 1,600 = 25%, to 1,700 = 30%. v24 at 1,606 sits in the 30% band if bands are counted per started 100 words, 25% if per completed 100.
+- Penalty at the team's target (brief: 5% of the assessed mark for every 100 words beyond 1,100): 1,101 to 1,200 = 5%, to 1,300 = 10%, to 1,400 = 15%, to 1,500 = 20%, to 1,600 = 25%, to 1,700 = 30%. v23 at 1,606 sits in the 30% band if bands are counted per started 100 words, 25% if per completed 100.
