@@ -82,6 +82,22 @@ Section numbers refer to v19. "Body" words are the target after the trim.
 
 The C1 check (`draft/ASM3_v20_rubric_check_C1_C4.md`) raised the perspectives point from rank 15 to rank 5, because Criterion 1 is 20 marks and the HD wording asks the report to justify the perspectives. Ranks 5 to 14 moved down one. Ranks below 15 keep their numbers. Rank numbers quoted inside the rows and in the comment table below are the old ones, except for #22 and #60. Table numbers in the rows are v19's: v19's Table 1.2 is now Table 1.1, and v19's Table 1.1 is now Table E.1.
 
+## Exemplar techniques for the trim (16 December 2026)
+
+From the second exemplar pass on the peer sample (`docs/exemplars/A3_sample_review_voice_and_flow.md`). These change how a point is written, not its rank; apply them during compression and check each with R33.
+
+| ID | Technique | Where it applies in v20 | Expected effect | Status |
+|---|---|---|---|---|
+| T1 | Claim-first opener: each subsection opens with its claim in one sentence | All subsections; 2.5 opens with evidence ("both currencies peaked ...") and becomes claim first | Cuts warm-up clauses; marker finds the answer in the first sentence (R02) | Adopted (author) |
+| T2 | Counter-weight inside the paragraph: a limitation is a "however" or "though" clause beside its claim | 1.3 (already for expectations theory), 1.4, 2.4, 2.5 | Replaces separate limitation sentences; about 10 to 20 words | Adopted (author) |
+| T3 | One plain chance-versus-skill line in the Conclusion; the five-session limit is not repeated elsewhere | Conclusion (kept: "Five sessions illustrate the strategy rather than test it"); remove any restatement in 1.4 or 2.5 | Avoids repetition (R36) | Adopted (author) |
+| T4 | Lesson as mistake, cause, fix | 2.5 first lesson: the last euro tickets near the top of the range, because the plan had no rule for conflicting signals, so name the deciding signal and buy before the release or in the next session | Clearer lesson (Criterion 3 "insightful lessons") at the same length | Adopted (author) |
+| P1 | Fewer headings: merge 1.4 into 1.2 and 1.6 into 1.5; 2.3 stays (Criterion 1 must be visible) | Section 1 headings | About 10 to 15 words | Proposed, awaiting the author |
+| P2 | Required purchases as a share of the account (USD 731,082.75 is 14.6% of USD 5,000,000) | 1.5 | Plus about 8 words; needs a DERIVED evidence-log row | Proposed, awaiting the author |
+| P3 | Levels on the chart: Figure C.1 back in the body with entry, stop and targets marked; prose keeps the method only | 1.2 and 1.3 | About 20 to 30 words net | Proposed, awaiting the author |
+
+Guardrails from the sample's faults: no theory named without saying where it helped and failed; no allocation or size without its reason; event reasoning keeps surprise against consensus, priced path, move and what was kept (ranks 3 and 4); the Conclusion answers the questions, not an outlook.
+
 ## Teammate comments that bind the trim
 
 The 75 comments on v17 (`v17_comments.docx`, 15 December 2026) were resolved and applied in v19; kn's response file is kept locally and not pushed. The decisions that constrain the trim are:

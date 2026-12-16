@@ -1,2 +1,3 @@
 
 | 15 December 2026 | Process diagram back in the body as Figure 1.1 (the author treats text inside a figure as outside the count; caption and source line are counted) | Keep it in Appendix H | kn |
+| 16 December 2026 | Second exemplar pass on the peer sample (voice, terms, paragraphs, flow) recorded in `docs/exemplars/A3_sample_review_voice_and_flow.md`; techniques T1 to T4 (claim-first openers, counter-weight inside the paragraph, one chance-versus-skill line, lesson as mistake-cause-fix) folded into the trimming guide; P1 to P3 (fewer headings, purchases as a share of the account, levels on the chart) await the author | Use the sample for structure only (8 Dec pass) | kn |
