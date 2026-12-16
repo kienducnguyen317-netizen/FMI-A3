@@ -94,3 +94,60 @@ Word effect if all are applied: about +60 to +80 words (findings 1 to 3 and 6 to
 Findings 1 to 24 applied in place; 25 (pointer load) is information only and was not changed. Evidence row E70 added for the 410 pips (finding 13). New figures in the body all have rows: 100% (E46), JPY 15.4 trillion (E45), 6.64 and 157 (Table B.1), 16 transactions and USD 160 (E38, E53). Word count 1,663 → 1,908 (+245; the critique's estimate of +60 to +80 was too low: the C1 justification, the Assessment 2 levels, the reversal of the costly decision and the benchmark and luck sentence carry most of it). Mechanical checks pass (no em-dashes, contractions or first person; all pointers resolve; no orphaned references).
 
 Strategies to re-run on v23 after these fixes: S5, S7 and S8 (changed passages), and S3 (depth balance after +245 words).
+
+# Critic pass 2: strategy S8, Marker's-eye / body only (version v23, 1,908 words)
+
+Date: 16 December 2026. The body is read alone, as a newcomer would read it (ASM1 lessons, R36 to R39). Diagnosis only; v23 is not edited. Checked against the plan's wording in `trading/daily/04122026/04122026_daily_forecast.md` (release table, lines 122 to 124) and Appendix C7.
+
+### 2.1, 2.4 and Table 2.1: a marker reading the table will see the strong row met (rubric-critical, C3)
+- **Finding:** Table 2.1's strong row reads "Payrolls above 150,000 **or** unemployment 4.0% or lower", and the outcome row shows unemployment 4.0%. By the plan's own wording the strong row applied: two tickets that evening, one on Monday. The weak row needs payrolls below 50,000 **and** unemployment 4.3% or more, so it was not met. The body says instead that the outcome "met parts of two plan rows and the plan did not say which decided" (2.1) and that the team "lacked a rule for conflicting signals" (2.4). → A marker who reads the table will conclude that the team departed from its own plan, and that the report describes the departure as a gap in the plan. That costs credibility on C3's "analysis of trading decisions". → Fix: "By its wording the strong row applied, because unemployment fell to 4.0%, but the payrolls headline lay far inside the weak range, and the plan had not considered the two parts pointing in opposite directions; the team followed the weak row because the euro was rising" (2.1 and 2.4). Lesson 1 stands, since a plan should name the deciding signal.
+
+### Executive Summary
+- **"certain costs"** (also in 1.1) can be read as "some costs". → "costs fixed in advance".
+- **"its reserve, supplier and lease"** does not say which currencies. → "its euro reserve, Chinese supplier and Japanese lease".
+- **"spread the euro"** and **"the last euro tickets"**: "ticket" is jargon at first sight, and "spread" lacks its object. → "spread its euro purchases over the window"; "the last euro purchases".
+
+### 1.1
+- **The Assessment 2 levels contradict the stated quote convention.** The paragraph says "a rise means a stronger currency", then gives "a slow fall in USD/CNY to 6.64 and USD/JPY at about 157", where a fall means a stronger currency. → Add "(a stronger yuan)" and "(a stronger yen)", or convert to the convention.
+- **"the PBoC sets the yuan's daily level"** can be read as a fixed rate. It also comes before "the fixing" is defined two sentences later. → "the PBoC sets a daily reference rate for the yuan (the fixing)" at that first use, with the later sentence shortened to "a lower fixing".
+- **"view cards"** is used throughout the body but never explained in it. → "dated view cards (one-page statements of a member's expected direction and its driver)".
+
+### 1.2
+- **"the stop beyond 61.8% by part of the average true range"**: "part of" is vague. Appendix C7 says half an ATR, or a full ATR on close-only data. → "by half to one ATR".
+- **"a revised euro card led to the test KN-009"**: "the test" is unexplained until 2.4. → "led to a test trade, KN-009".
+
+### 1.3
+- **"half a maximum ticket of yen"**: first body use of "ticket", with the limit not stated. → "half the maximum transaction (ticket) of JPY 15,000,000".
+
+### Table 1.1
+- **The sign of "Saving" is not explained.** A newcomer cannot tell whether −222 is good or bad. → Caption or header: "Saving (positive = buying early was cheaper)".
+
+### 2.2
+- **"the surprise moved only the later path"**: path of what. → "only the expected path of rates after December".
+
+### 2.4
+- **"near the top of the later range"**: range of what, over when. → "near the top of the euro's range over the following days".
+
+### 2.5
+- **"inside the waiting period"**: 1.4 sets the 15-minute wait but never names it. → "inside the 15-minute wait after a release (Section 1.4)".
+- **"the same checks left only three short-term views"**: the referent of "checks" is unclear. → "the card and zone checks".
+
+### Ranked list (S8)
+1. Table 2.1 and 2.1/2.4: the strong row was met by the plan's own wording, but the body calls it a gap in the plan (rubric-critical, C3).
+2. 1.1: the Assessment 2 levels read against the stated quote convention.
+3. 1.1: "the PBoC sets the yuan's daily level" (misreadable; the fixing is defined later).
+4. Table 1.1: the sign of the saving is unexplained.
+5. ES and 1.1: "certain costs" is ambiguous.
+6. 1.1: "view cards" is not explained in the body.
+7. 1.3: "ticket" and its limit are not explained at first use.
+8. ES: "spread the euro", "tickets", and the reserve and lease currencies.
+9. 1.2: "part of" an ATR.
+10. 1.2: "the test" before it is introduced.
+11. 2.2: "the later path".
+12. 2.4: "the later range".
+13. 2.5: "waiting period".
+14. 2.5: "the same checks".
+
+Word effect if all are applied: about +40 to +55 words (finding 1 about +20).
+
+## Strategies run on v23 so far: S1 to S9 (pass 1, before the fixes); S8 (pass 2, after the fixes). Still to re-run after the fixes: S5, S7, S3.
