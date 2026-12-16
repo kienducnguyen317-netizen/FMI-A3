@@ -58,23 +58,47 @@ Phase B begins only when the user signals the report is ready. Run in order: Wor
 
 ---
 
-## Stage 1 — Critic
+## Stage 1 — Critic (multi-strategy)
 
-**Goal:** diagnose the draft. Do not fix anything yet — just identify problems precisely and comprehensively.
+**Goal:** diagnose the draft through one named lens at a time. Each lens catches problems the others miss. Fix nothing in this stage.
 
-Read **adversarially**: not as the author checking their own work, but as a marker looking for reasons to withhold marks. The default failure of this stage is self-flattery — a critique generous enough that Stage 2 has little to do. Assume issues exist and go looking for them.
+### Critic strategies
 
-**A critic pass that finds nothing is a failed critic pass, not a clean draft.** This stage sets the checklist that Stages 2 and 3 are bound to; a lenient critique caps the quality of everything downstream. If a pass returns few or no issues, re-read with specific attention to the weakest section, the least-evidenced claim, and the criterion the rubric weights most heavily.
+| ID | Strategy | Reads for | Typical findings |
+|---|---|---|---|
+| S1 | Argument | Each claim has its reason, evidence and mechanism | Claims stated without support, missing "because", over-claiming |
+| S2 | Logic and rationale | Premise → step → conclusion chains; decisions justified | Missing reasoning steps, conclusions that don't follow, unexplained choices (why this event, why spread the euro) |
+| S3 | Structure and flow | Section order, opener and close, links between sections, depth balance | Sections that don't answer their own question, repetition across sections, a thin high-weight section |
+| S4 | Rubric | Each criterion's HD wording read beside the text | Elements present but not shown, verbs one band down ("describes" where HD asks "explains") |
+| S5 | Basic questions | The answer sheet (BQ list), each answered plainly where expected | Basic questions missing, buried or answered only by an appendix pointer |
+| S6 | Evidence and sources (R32, R35) | Each number has an evidence-log row; each source is connected and evaluated | Unevaluated sources, numbers without a source, claims stronger than the source |
+| S7 | Precision and accuracy (R33, R34) | Comparators, referents, units, hedges | "More" without "than", a share stated as an amount, a dropped "before fees" |
+| S8 | Marker's-eye / body only (ASM1 lessons, R36–R39) | Body read alone, as a newcomer | Undefined terms, reasons that only exist in an appendix, tables a newcomer could misread |
+| S9 | Voice and C4 | Register, report-voice rules, readability | First person, em-dashes, hedging, dense or dry sentences |
 
-Read the draft section by section against the assignment brief and rubric. For each section, and then for the report as a whole, identify:
+### Run modes
 
-### Rubric issues
+- **Single-strategy run (default during Phase A):** one strategy per cycle. Name it at the top of the critique ("Critic pass 3, S2 Logic and rationale"). The user can pick the strategy. If they don't, take the next one in rotation: S5 → S4 → S1 → S2 → S3 → S6 → S7 → S8 → S9.
+- **Multi-strategy run (finalising):** run all strategies, or the subset the user names, in one pass. Use this before Phase B, after any trim (where S5, S7 and S8 are mandatory), and before the build. Group findings by strategy, then merge them into one ranked list and remove duplicates.
+
+### Rules for every run
+
+- Read adversarially. A pass that finds nothing has failed: re-run the same lens on the weakest section and the highest-weight criterion.
+- Quote or locate every finding (section and sentence).
+- Rank findings: rubric-critical first, then logic and evidence, then polish. Nothing is dropped for being minor.
+- Record which strategies have run on which version in the refine record (for example `draft/ASM3_refine_vN_*.md`). A strategy must be re-run after any change it could affect. For example, a trim invalidates S5, S7 and S8.
+
+### Detailed checks by strategy
+
+The lists below give the detailed questions behind the lenses named beside each heading.
+
+#### Rubric issues (S4, S5)
 - Which PA / CR / DI / HD criteria are **not yet met**, partially met, or fully met.
 - Criteria that are addressed but too thin to earn marks at the intended band.
 - Any required structural elements (sections, frameworks, theories, datasets) that are missing or misapplied.
 - Places where content exists but doesn't clearly demonstrate the skill/criterion a marker is looking for (i.e., it's there but not "shown").
 
-### Logical gaps
+#### Logical gaps (S1, S2)
 - Claims made without supporting evidence or reasoning.
 - Conclusions that don't actually follow from the analysis presented.
 - Contradictions between sections.
@@ -82,7 +106,7 @@ Read the draft section by section against the assignment brief and rubric. For e
 - Unlabelled or unjustified assumptions.
 - Places where a counterargument or alternative explanation is ignored and should be addressed.
 
-### Weaknesses in argument and evidence
+#### Weaknesses in argument and evidence (S1, S3, S6)
 - Vague or unsupported statements (flag anything that reads like an assertion rather than an argument).
 - Weak or misapplied evidence (wrong citation, outdated source, evidence that doesn't actually support the claim).
 - Repetition or redundancy that dilutes rather than reinforces an argument.
@@ -91,27 +115,15 @@ Read the draft section by section against the assignment brief and rubric. For e
 
 ### Output format for Stage 1
 
-Produce a structured critique, organized by section, e.g.:
-
 ```
-## [Section Name]
-
-**Rubric gaps:**
-- ...
-
-**Logical/argument issues:**
-- ...
-
-**Evidence issues:**
-- ...
-
-**Other weaknesses:**
-- ...
+## Critic pass N: strategy S#, <name> (version vX)
+### Section ...
+- Finding (location) → why it costs marks → proposed fix
+## Ranked list (all findings)
+## Strategies run on vX so far: S5, S4, ...
 ```
 
-Follow with a short overall summary that lists **every** issue identified across the whole draft — not just the top few — ranked by severity (rubric-critical issues first, then logic/evidence, then polish-level issues). Nothing gets dropped from this list for being minor; severity determines the order it's fixed in, not whether it's fixed at all.
-
-Be specific and quote or point to the exact passage where possible — "the claim in paragraph 3 of the Analysis section that X causes Y has no supporting evidence" rather than "some claims lack evidence."
+The Stage 1 stop rule is unchanged: output the critique and wait for the user's response before Stage 2.
 
 ---
 
