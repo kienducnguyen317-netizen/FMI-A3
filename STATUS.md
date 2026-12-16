@@ -8,3 +8,4 @@
 - 16 Dec 2026: renamed: v24 → v23 (current, 1,606 words); old v23 (1,117) → ASM3_draft_1k1.md.
 - 16 Dec 2026: v23 appendix pointers completed; v23 now 1,663 words.
 - 16 Dec 2026: multi-strategy critic (S1 to S9) on v23: 25 findings, draft/ASM3_refine_v23_critic_multi.md; waiting for the author's response.
+- 16 Dec 2026: critic fixes applied to v23; v23 now 1,908 words; S5, S7, S8 and S3 to re-run.

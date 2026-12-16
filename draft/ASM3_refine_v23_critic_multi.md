@@ -88,3 +88,9 @@ Date: 16 December 2026. Refine skill Stage 1 (multi-strategy). Diagnosis only: v
 Word effect if all are applied: about +60 to +80 words (findings 1 to 3 and 6 to 9 add text; 12, 22 and 23 are neutral).
 
 ## Strategies run on v23 so far: S1, S2, S3, S4, S5, S6, S7, S8, S9 (pass 1, multi-strategy)
+
+## Stage 2: fixes applied in v23 (16 December 2026, author: "apply all, in v23")
+
+Findings 1 to 24 applied in place; 25 (pointer load) is information only and was not changed. Evidence row E70 added for the 410 pips (finding 13). New figures in the body all have rows: 100% (E46), JPY 15.4 trillion (E45), 6.64 and 157 (Table B.1), 16 transactions and USD 160 (E38, E53). Word count 1,663 → 1,908 (+245; the critique's estimate of +60 to +80 was too low: the C1 justification, the Assessment 2 levels, the reversal of the costly decision and the benchmark and luck sentence carry most of it). Mechanical checks pass (no em-dashes, contractions or first person; all pointers resolve; no orphaned references).
+
+Strategies to re-run on v23 after these fixes: S5, S7 and S8 (changed passages), and S3 (depth balance after +245 words).

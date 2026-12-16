@@ -14,3 +14,4 @@
 - Penalty at the team's target (brief: 5% of the assessed mark for every 100 words beyond 1,100): 1,101 to 1,200 = 5%, to 1,300 = 10%, to 1,400 = 15%, to 1,500 = 20%, to 1,600 = 25%, to 1,700 = 30%. v23 at 1,606 sits in the 30% band if bands are counted per started 100 words, 25% if per completed 100.
 - v23 in place (16 Dec 2026): repository paths removed from the appendices (C7, C8 and C9 sources, Table F.1 and F2 sources); the two [Insert path] markers for Figures C.1 and F.1 replaced by image embeds. Word count unchanged (1,606).
 - v23 in place (16 Dec 2026): appendix pointers added so every appendix item (B2 to G6) and Tables A.1, B.1, E.1, F.1 is named from the body; 2.2 restores v20's persistence clause (euro and yen higher still on 8 December, Appendix G6) so G6 has a body claim. 1,606 → 1,663 words.
+- v23 in place (16 Dec 2026): all 24 findings from the multi-strategy critic applied (ASM3_refine_v23_critic_multi.md); E70 added. 1,663 → 1,908 words.
