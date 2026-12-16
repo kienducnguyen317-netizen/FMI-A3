@@ -10,3 +10,5 @@
 - 16 Dec 2026: multi-strategy critic (S1 to S9) on v23: 25 findings, draft/ASM3_refine_v23_critic_multi.md; waiting for the author's response.
 - 16 Dec 2026: critic fixes applied to v23; v23 now 1,908 words; S5, S7, S8 and S3 to re-run.
 - 16 Dec 2026: S8 fixes applied to v23 (1,884 words); body no longer defines glossary or abbreviation terms (author).
+
+- 16 Dec 2026: v23 at 1,735 after wording-only compression; target about 1,500 needs kn to approve moving or cutting points. Post-trim critic (S5, S7, S8) not yet run.

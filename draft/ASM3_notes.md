@@ -16,3 +16,5 @@
 - v23 in place (16 Dec 2026): appendix pointers added so every appendix item (B2 to G6) and Tables A.1, B.1, E.1, F.1 is named from the body; 2.2 restores v20's persistence clause (euro and yen higher still on 8 December, Appendix G6) so G6 has a body claim. 1,606 → 1,663 words.
 - v23 in place (16 Dec 2026): all 24 findings from the multi-strategy critic applied (ASM3_refine_v23_critic_multi.md); E70 added. 1,663 → 1,908 words.
 - v23 in place (16 Dec 2026): S8 fixes applied; glossary and abbreviation terms no longer defined in the body (author). 1,908 → 1,884 words.
+
+- 16 December 2026: v23 compressed by wording only, 1,884 to 1,735 (prose 1,595, tables 101, captions 39). Every number, citation, appendix pointer and point kept (checked against the pre-trim copy). Two duplicates merged rather than cut: the morning re-test now sits in 1.2 only, and the Ueda (2026) carry reading in 2.3 only. Wording-only floor reached; 1,500 needs points moved or cut (awaiting kn).
