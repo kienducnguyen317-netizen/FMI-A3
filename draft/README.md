@@ -55,3 +55,4 @@ Every draft and every refine step is saved here, so each change can be traced, c
 | v21 | 16 Dec 2026 | v20 plus the peer-sample techniques (T1 claim-first openers, T2 limitations as clauses, T3 one five-sessions line, T4 lesson as mistake-cause-fix); 1.6 merged into 1.2; no content cut | 1,881 | `docs/exemplars/A3_sample_review_voice_and_flow.md` |
 | v22 | 16 Dec 2026 | Intermediate trim from v20 (second pass of the cut) | 1,437 | `ASM3_refine_v22_v23_check.md` |
 | v23 | 16 Dec 2026 | Deeper trim from v20 (sixth pass), stopped by the author; first saved as v21 and renamed | 1,117 | `ASM3_refine_v22_v23_check.md` |
+| v24 | 16 Dec 2026 | v22 repaired after the refine check (accuracy fixes; restored forecast drivers, all three adjustments, source limits, Table 2.1 in-line row, weak-row reason, zone verdict also in Appendix C2); wording compressed; team target about 1,500 | 1,606 | `ASM3_refine_v22_v23_check.md` |

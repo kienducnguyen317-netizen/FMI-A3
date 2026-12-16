@@ -4,3 +4,4 @@
 - 16 Dec 2026: second exemplar pass on the peer sample (docs/exemplars/A3_sample_review_voice_and_flow.md); T1 to T4 folded into the trimming guide; P1 to P3 await the author. Final cut to 1,100 still waits for the author's go-ahead.
 - 16 Dec 2026: v21 (v20 + sample techniques, 1,881), v22 (1,437 cut) and v23 (1,117 cut, renamed from the first v21) saved; v22 and v23 unchecked; the author picks the base for the final cut.
 - 16 Dec 2026: refine check on v22 and v23 (draft/ASM3_refine_v22_v23_check.md): v22 keeps all basic questions with 5 wording errors; v23 fails BQ3 and BQ7 and has 13 compression errors (4 inaccurate).
+- 16 Dec 2026: team target about 1,500 words (kn); v24 = v22 repaired, 1,606 words; penalty flagged (about 20% at 1,500).
