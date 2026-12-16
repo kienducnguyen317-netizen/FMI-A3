@@ -151,3 +151,11 @@ Date: 16 December 2026. The body is read alone, as a newcomer would read it (ASM
 Word effect if all are applied: about +40 to +55 words (finding 1 about +20).
 
 ## Strategies run on v23 so far: S1 to S9 (pass 1, before the fixes); S8 (pass 2, after the fixes). Still to re-run after the fixes: S5, S7, S3.
+
+## Stage 2 after pass 2 (S8), applied in v23 (16 December 2026)
+
+Author's decision: a term in the glossary, or an abbreviation in the abbreviations table, need not be defined in the body. Applied:
+- S8 fixes: 1 (Table 2.1: the strong row applied by its wording; 2.1, 2.4 and the ES reworded), 2 (stronger yuan and yen beside the Assessment 2 levels), 3 (the fixing named at first use), 4 (the sign of the saving in Table 1.1's source line), 5 ("known costs"), 8 (the euro reserve, Chinese supplier and Japanese lease; "spread the euro purchases"), 9 ("half to one ATR"), 10 ("a test trade, KN-009"), 11 ("the expected rate path after December"), 12 ("the euro's later range"), 13 ("the 15-minute wait"), 14 ("the card and zone checks").
+- Not applied, because the terms are in the glossary: 6 (view cards) and 7 (ticket).
+- Definitions removed from the body because the glossary or abbreviations table holds them: Fibonacci ("levels at set fractions of it"); ATR ("the typical daily range", and the spelled-out form); carry traders ("who borrow yen to buy higher-yielding currencies"); trade IDs; selective hedging ("timing a hedge on a market view"); "offshore yuan" beside CNH; and the spelled-out forms of the Fed, PBoC, BoJ, ECB and PPP.
+- Word count 1,908 → 1,884.

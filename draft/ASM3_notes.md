@@ -15,3 +15,4 @@
 - v23 in place (16 Dec 2026): repository paths removed from the appendices (C7, C8 and C9 sources, Table F.1 and F2 sources); the two [Insert path] markers for Figures C.1 and F.1 replaced by image embeds. Word count unchanged (1,606).
 - v23 in place (16 Dec 2026): appendix pointers added so every appendix item (B2 to G6) and Tables A.1, B.1, E.1, F.1 is named from the body; 2.2 restores v20's persistence clause (euro and yen higher still on 8 December, Appendix G6) so G6 has a body claim. 1,606 → 1,663 words.
 - v23 in place (16 Dec 2026): all 24 findings from the multi-strategy critic applied (ASM3_refine_v23_critic_multi.md); E70 added. 1,663 → 1,908 words.
+- v23 in place (16 Dec 2026): S8 fixes applied; glossary and abbreviation terms no longer defined in the body (author). 1,908 → 1,884 words.
