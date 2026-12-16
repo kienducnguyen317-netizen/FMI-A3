@@ -260,7 +260,9 @@ The window tested the direction of each Assessment 2 forecast, not its three-mon
 
 **C3 An example trade: KN-004** (supports Section 1.2). Figure C.1 shows how the two analyses combined in one trade: the yen card gave the direction, and the chart supplied the stop at JPY/USD 0.006173 and the Fibonacci targets above the entry, which gave a reward-to-risk ratio of 1.8 at the second target. In practice, the forecasts and events decided when positions opened, and TA set exits and refused entries more often than it triggered them. KN-004 and KN-009 were event entries, recorded as exceptions to the zone rule, whose targets came from TA. On 7 December the checks refused three entries: a yuan entry resting on a stale price, and yen and euro entries with no valid zone (team review, 7 December; Appendix C2). The cost of the checks was speed, so fewer speculative positions were opened, and Claude's news checks, often drawn from secondary reports, needed official confirmation before use.
 
-**Figure C.1** The yen card set the direction and TA set the targets for the yen purchase KN-004 (JPY/USD, daily bars, TradingView, 09:12 ICT 3 December 2026) [Insert `output/tools/figures/fig1_2_kn004_zone.png`]
+**Figure C.1** The yen card set the direction and TA set the targets for the yen purchase KN-004 (JPY/USD, daily bars, TradingView, 09:12 ICT 3 December 2026)
+
+![](../output/tools/figures/fig1_2_kn004_zone.png)
 
 ![](../output/tools/figures/fig1_2_kn004_zone.png)
 
@@ -272,7 +274,7 @@ The window tested the direction of each Assessment 2 forecast, not its three-mon
 
 **C6 Limits of the data** (supports Section 1.2). The source has five limits, and the team's rules were built around them. First, the free service allows 25 requests a day (Alpha Vantage n.d.-b) and returns only the last 100 daily bars (Alpha Vantage n.d.-a); the team pooled five members' keys and saved each day's download, and a swing that began more than 100 trading days earlier could be measured only on the FRED series. Second, its prices come from a commercial feed, not an official fixing, and could not be checked against an official source, so the report uses them only to draw zones and never as evidence for a level or a result. Third, the bars are daily: they show no movement within a day, so the app's price could be out of date when a member checked it. On 7 December the app's yuan entry rested on such a price, and the member's check against the live chart refused it (team records). Fourth, the joined series mixes two sources with different closing times and, for the yuan, two markets (onshore and offshore), so a zone built across the join can be a few pips out. Fifth, none of the free sources is the platform's own price, which decides the fill. For these reasons every zone was redrawn on the live TradingView chart, and every order was checked against the StockTrak quote before it was placed (Section 1.2).
 
-**C7 How the zone app computed the zone, stop and target** (supports Section 1.2). The app (`trading/app/ta_core.R`, with the same rules in `trading/fx_ta/fx_ta.py`) works on daily bars and always in the direction of the view card. It reads every pair so that a rise means the foreign currency strengthened (the report's convention in Section 1.1); for USD/JPY and USD/CNY, where a stronger yen or yuan shows as a fall, it applies each step below in mirror image, so that a high becomes a low. The steps are as follows.
+**C7 How the zone app computed the zone, stop and target** (supports Section 1.2). The app works on daily bars and always in the direction of the view card. It reads every pair so that a rise means the foreign currency strengthened (the report's convention in Section 1.1); for USD/JPY and USD/CNY, where a stronger yen or yuan shows as a fall, it applies each step below in mirror image, so that a high becomes a low. The steps are as follows.
 
 1. *Average true range (ATR).* For each day the true range is the largest of the day's high minus its low, the high minus the previous close, and the previous close minus the low. The ATR is the 14-day average of the true range, smoothed so that each new day carries one fourteenth of the weight. It measures a normal day's move and sets every distance in the steps below. On FRED's close-only series the true range is the change from one close to the next.
 2. *Swing highs and lows.* A swing high is a day whose high is above the highs of the three trading days before it and the three after it, so it is the single highest point in a seven-day window; a swing low is the mirror case. A swing is therefore confirmed only three trading days after it forms.
@@ -293,15 +295,15 @@ The app describes past prices and gives no forecast; the member checked its leve
 
 ![](../output/tools/figures/figH_1_zone_app_eurusd.png)
 
-*Source: team zone app (`trading/app/`), screenshot by member KN, 7 December 2026 (`data/screenshots/kn_20261207_2013_EURUSD_appchart.webp`); daily rates from FRED and Alpha Vantage (Appendix C4 to C6).*
+*Source: team zone app, screenshot by member KN, 7 December 2026; daily rates from FRED and Alpha Vantage (Appendix C4 to C6).*
 
-**C9 The two data modes of the zone app, shown after the window** (supports Section 1.2). Figures C.3 to C.5 are full-page screenshots of the same app (`trading/app/app.R`), run on 13 December 2026, after trading had closed, to show what the app does. They are not records from the trading window, and no trade in this report was made from them. The pair is USD/JPY, the card setting is "JPY gets stronger" and the StockTrak view is on, so the chart is drawn as JPY/USD, where a higher line means a stronger yen. In the first mode (Figures C.3 and C.4), the app loads the Federal Reserve's daily noon rates from FRED, which ended on 4 December, and fills the gap to 11 December with five daily bars from Alpha Vantage; the warning list in Figure C.4 names those added bars and their source. The app then finds the latest leg (163.860 to 153.500), marks the buy zone between its 38.2% and 61.8% Fibonacci retracements (157.458 to 159.902), sets the entry at the 50% level, the stop one ATR beyond the 61.8% level, and the target at the end of the leg, and reports a reward-to-risk ratio of 2.90 with the verdict "Wait for zone", because the last close (161.380) lay outside the zone. The Plan tab converts the same levels into StockTrak's JPY/USD quote, prices one ticket of JPY 15,000,000 including the USD 10 fee on each side, and counts how many tickets fit inside the USD 10,000 loss cap. In the second mode (Figure C.5), the app uses only Alpha Vantage's last 100 daily bars, with real open, high, low and close prices drawn as candles. On that shorter history it found no leg in the card's direction and gave the verdict "Wait" with no zone, which shows the rule declining to trade rather than forcing a level.
+**C9 The two data modes of the zone app, shown after the window** (supports Section 1.2). Figures C.3 to C.5 are full-page screenshots of the same app, run on 13 December 2026, after trading had closed, to show what the app does. They are not records from the trading window, and no trade in this report was made from them. The pair is USD/JPY, the card setting is "JPY gets stronger" and the StockTrak view is on, so the chart is drawn as JPY/USD, where a higher line means a stronger yen. In the first mode (Figures C.3 and C.4), the app loads the Federal Reserve's daily noon rates from FRED, which ended on 4 December, and fills the gap to 11 December with five daily bars from Alpha Vantage; the warning list in Figure C.4 names those added bars and their source. The app then finds the latest leg (163.860 to 153.500), marks the buy zone between its 38.2% and 61.8% Fibonacci retracements (157.458 to 159.902), sets the entry at the 50% level, the stop one ATR beyond the 61.8% level, and the target at the end of the leg, and reports a reward-to-risk ratio of 2.90 with the verdict "Wait for zone", because the last close (161.380) lay outside the zone. The Plan tab converts the same levels into StockTrak's JPY/USD quote, prices one ticket of JPY 15,000,000 including the USD 10 fee on each side, and counts how many tickets fit inside the USD 10,000 loss cap. In the second mode (Figure C.5), the app uses only Alpha Vantage's last 100 daily bars, with real open, high, low and close prices drawn as candles. On that shorter history it found no leg in the card's direction and gave the verdict "Wait" with no zone, which shows the rule declining to trade rather than forcing a level.
 
 **Figure C.3** The zone app, Chart tab, FRED rates to 4 December plus Alpha Vantage bars to 11 December 2026: USD/JPY with the card "JPY gets stronger", buy zone, entry, stop and target, run on 13 December 2026
 
 ![](../output/tools/figures/figH_2_app_fred_av_chart.png)
 
-*Source: team zone app (`trading/app/`), full-page screenshot made on 13 December 2026 after the trading window; daily rates from FRED (DEXJPUS) and Alpha Vantage FX_DAILY (Appendix C4 to C6).*
+*Source: team zone app, full-page screenshot made on 13 December 2026 after the trading window; daily rates from FRED (DEXJPUS) and Alpha Vantage FX_DAILY (Appendix C4 to C6).*
 
 **Figure C.4** The zone app, Plan tab, for the same run: levels, extensions, reward to risk, ticket cost and loss per ticket, the tools that agree and the data warnings
 
@@ -313,7 +315,7 @@ The app describes past prices and gives no forecast; the member checked its leve
 
 ![](../output/tools/figures/figH_4_app_av_only_chart.png)
 
-*Source: team zone app (`trading/app/`), full-page screenshot made on 13 December 2026 after the trading window; daily bars from Alpha Vantage FX_DAILY (Appendix C4 to C6).*
+*Source: team zone app, full-page screenshot made on 13 December 2026 after the trading window; daily bars from Alpha Vantage FX_DAILY (Appendix C4 to C6).*
 
 ## Appendix D: The required purchases
 
@@ -358,7 +360,7 @@ The app describes past prices and gives no forecast; the member checked its leve
 | Speculative, closed before | PN-001 / KN-005 | EUR 50,000 | 1.08376 / 1.08138 (3 Dec) | −119.00 |
 | Speculative, opened after (test registered in advance) | KN-009 / KN-010 | EUR 50,000 | 1.08542 / 1.08712 (7 Dec) | +85.00 |
 
-Source: StockTrak transaction history and positions screens, computed with `output/tools/report_tables.py`; rates before the release read from TradingView 15-minute charts (indicative prices, a different feed from StockTrak), and the yuan's 4 December close from the same chart.
+Source: StockTrak transaction history and positions screens; rates before the release read from TradingView 15-minute charts (indicative prices, a different feed from StockTrak), and the yuan's 4 December close from the same chart.
 
 The rules allowed the purchase, but with no rule for conflicting signals the team chose the weak row from the euro's price rather than from the full report (5 December review); the strong or in-line row, two tickets that evening and one on Monday, would have avoided buying all three after the spike. The waiting rule still helped: buying at the spike's high of about 1.0860 would have cost about USD 284 more than the fills.
 
@@ -368,11 +370,13 @@ The later gain came from the euro test KN-009 and KN-010, registered in advance 
 
 **F2 Cash and holdings** (supports Section 2.4 and the Executive Summary). The account's components reconcile with the reported result. Cash at the close was USD 4,222,087.57: the starting USD 5,000,000 less USD 731,082.75 of required purchases (Table 1.1), USD 46,635.68 for KN-004, USD 160 of fees and the USD 34 speculative loss. The holdings were valued at USD 779,947.93 in the 13:35 ICT screenshot, which gives USD 5,002,035.50 (Appendix F3). At the 09:04 ICT quotes used in Tables 1.2 and 2.2 the holdings were worth USD 780,330.00, so USD 382.07 of the gain shown in those tables was lost to repricing between 09:04 and 13:35 ICT. The result therefore depends on the valuation time, which is why the report states it.
 
-*Source: StockTrak transaction history, positions screen and rankings page, 8 December 2026; computed with `output/tools/report_tables.py`.*
+*Source: StockTrak transaction history, positions screen and rankings page, 8 December 2026.*
 
 **F3 Platform leaderboard** (supports the Executive Summary and Section 2.4).
 
-**Figure F.1** StockTrak leaderboard at 13:35 ICT, 8 December 2026: the team (Han01_Team5) ranked first of the eight teams shown [Insert `output/tools/figures/figB_1_leaderboard.png`]
+**Figure F.1** StockTrak leaderboard at 13:35 ICT, 8 December 2026: the team (Han01_Team5) ranked first of the eight teams shown
+
+![](../output/tools/figures/figB_1_leaderboard.png)
 
 ![](../output/tools/figures/figB_1_leaderboard.png)
 

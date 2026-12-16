@@ -12,3 +12,4 @@
 
 - Built from v22 (author: fix v22 first; the team plans to cut to about 1,500 words, not 1,000, to keep its content). Every v22 item in `ASM3_refine_v22_v23_check.md` sections 3 to 5 fixed or restored; zone verdict added to Appendix C2 so it has a home in every version. Wording then compressed without removing points: 1,623 → 1,606.
 - Penalty at the team's target (brief: 5% of the assessed mark for every 100 words beyond 1,100): 1,101 to 1,200 = 5%, to 1,300 = 10%, to 1,400 = 15%, to 1,500 = 20%, to 1,600 = 25%, to 1,700 = 30%. v23 at 1,606 sits in the 30% band if bands are counted per started 100 words, 25% if per completed 100.
+- v23 in place (16 Dec 2026): repository paths removed from the appendices (C7, C8 and C9 sources, Table F.1 and F2 sources); the two [Insert path] markers for Figures C.1 and F.1 replaced by image embeds. Word count unchanged (1,606).
