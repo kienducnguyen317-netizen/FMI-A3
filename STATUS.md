@@ -11,4 +11,4 @@
 - 16 Dec 2026: critic fixes applied to v23; v23 now 1,908 words; S5, S7, S8 and S3 to re-run.
 - 16 Dec 2026: S8 fixes applied to v23 (1,884 words); body no longer defines glossary or abbreviation terms (author).
 
-- 17 Dec 2026: v24 (v23 kept at 1,746) after critic passes 1 and 2 (all nine strategies run, fixes applied): 2,027 all text; 1,458 without tables, figures, captions and notes (exclusion awaits lecturer confirmation). Next: re-check pass on the fixed text. E70 fixings verified on CFETS (17 Dec); the 410-pip gap rests on the reported Reuters estimate. Build: Table 1.2 landscape.
+- 17 Dec 2026: v24 (v23 kept at 1,746) after critic passes 1 and 2 (all nine strategies run, fixes applied): 2,041 all text; 1,472 without tables, figures, captions and notes (exclusion awaits lecturer confirmation). Next: re-check pass on the fixed text. E70 fixings verified on CFETS (17 Dec); the 410-pip gap rests on the reported Reuters estimate. Build: Table 1.2 landscape.
