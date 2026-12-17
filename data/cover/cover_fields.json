@@ -1,23 +1,23 @@
 {
   "_note": "Values for the assignment cover page and peer review form (content from the brief's templates; layout by output/tools/front_pages.js). Text in [square brackets] is a placeholder, highlighted yellow when built.",
   "cover": {
-    "Subject Code": "[CONFIRM: BAFI3230 (HN) or BAFI3182 (SGS)]",
+    "Subject Code": "BAFI3230 (HN)",
     "Subject Name": "Financial Markets and Institutions",
-    "Location & Campus": "[CONFIRM: HN or SGS]",
+    "Location & Campus": "HAN",
     "Title of Assignment": "Assessment 3: FX Market Analysis and Trading Strategies Report",
     "Team name": "Han01_Team5",
     "Team members": [
       "Nguyen Duc Kien (S4144679)",
-      "[Tung: full name (student ID)]",
-      "[Nam: full name (student ID)]",
-      "[Phuong: full name (student ID)]"
+      "Tran Dinh Tung (S4186353)",
+      "Nguyen Khanh Nam (S4223172)",
+      "Nguyen Ha Phuong (S4215487)"
     ],
-    "Teachers Name": "[CONFIRM: tutorial lecturer]",
+    "Teachers Name": "Hanh Le",
     "Assignment due date": "Friday 18 December 2026",
-    "Date of Submission": "[date of submission]",
+    "Date of Submission": "Friday 18 December 2026",
     "Number of pages": "[filled after the final build]",
     "Word Count": "[filled after the final build]",
-    "AI use statement": "Claude Code (Anthropic): record keeping, trading-tool code, forecast checks against dated sources, results computed by script from the platform exports, source search and summaries, and drafting and editing. The team checked every figure and claim and revised the text. [CONFIRM: tool used for the cover image]"
+    "AI use statement": "Claude Code (Anthropic): record keeping, trading-tool code, forecast checks against dated sources, results computed by script from the platform exports, source search and summaries, and drafting and editing. The team checked every figure and claim and revised the text. (confirmed)"
   },
   "peer_review": {
     "members": [
@@ -27,11 +27,17 @@
       "Phuong"
     ],
     "parts": [
-      "Kien: [parts completed]",
-      "Tung: [parts completed]",
-      "Nam: [parts completed]",
-      "Phuong: [parts completed]"
+      "Kien: Review EUR/JPY/GBP+AUD; Report: 1.1 and 1.2",
+      "Tung: Review EUR/JPY/GBP+AUD; Report: 2.1, 2.2 and Executive Summary",
+      "Nam: Review EUR/CNY/GBP+AUD; Report: 1.3, 2.3 and Conclusion",
+      "Phuong: Review EUR/CNY/GBP+AUD; Report: 1.4, 2.4 and 2.5"
     ],
-    "contribution": 100
+    "contribution": 100,
+    "signatures": [
+      "KIEN",
+      "TUNG",
+      "NAM",
+      "PHUONG"
+    ]
   }
 }

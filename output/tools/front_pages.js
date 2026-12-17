@@ -72,7 +72,7 @@ module.exports = function frontPages({ fields, FONT, ACCENT, WIDTH }) {
     ...names.map(() => cell(`${pct}%`, CW, { bold: true, align: AlignmentType.CENTER })) ] });
   const sign = new TableRow({ height: { value: 900, rule: 'atLeast' }, children: [
     cell('Signature', FW, { bold: true, fill: TINT, color: '1F2A44' }),
-    ...names.map(() => cell('', CW)) ] });
+    ...names.map((_, j) => cell((P.signatures || [])[j] || '', CW, { align: AlignmentType.CENTER })) ] });
   const peerTable = new Table({ width: { size: FW + CW * n, type: WidthType.DXA }, columnWidths: [FW, ...names.map(() => CW)],
     layout: TableLayoutType.FIXED, borders, rows: [head, ...body, avg, sign] });
 
