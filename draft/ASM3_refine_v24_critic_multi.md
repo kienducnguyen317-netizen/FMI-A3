@@ -47,3 +47,26 @@ All findings were applied except S8-4, which kn kept as is (grouped pointers).
 **Count:** 1,922 rose to 1,978 with all text, and 1,351 rose to 1,411 without body tables, figures, captions and notes. The prose grew by about 60 words, more than the 40 estimated.
 
 Six strategies have not yet run on v24: S1, S2, S3, S4, S6 and S9.
+
+# Critic pass 2 on v24 (17 December 2026): S1, S2, S3, S4, S6, S9
+
+This pass covers the six strategies not yet run on v24. Once it is done, all nine have run on v24. The body was read only, with the rubric's High Distinction wording beside it. Nothing is applied; this is waiting for kn.
+
+| ID | Strategy | Severity | Finding | Fix |
+|---|---|---|---|---|
+| 1 | S1 Argument | High | 1.1 ends "The yen and yuan moved as expected; the euro did not." Table 1.1 shows the yuan *weakened* over the window: bought at 0.150082, worth 0.14986 at the end (−USD 222). It held still and then turned on 7 December. 1.3 and Table 1.2 already say the managed float missed that turn, so 1.1 contradicts them. | "The yen moved as expected; the yuan held still and then weakened after 7 December, and the euro rose." (+8 words) |
+| 2 | S2 Logic | High | 1.2 says fundamentals predict little over five sessions, "therefore" fundamental analysis set the direction. A marker will ask why fundamentals were trusted for direction at all. The missing step: the card's direction was a view expected to hold beyond the window, and the window only decided when to act on it. | "Fundamental analysis therefore set only the direction, a view meant to hold beyond the window, and technical analysis the entry, stop and target." (+8) |
+| 3 | S2 Logic | Medium | 2.5's second lesson says a surprise moves a currency "only through the rate path it changes". 2.3 shows national policy (the intervention threat, the BoJ, the fixing) decided how much of the move lasted, so "only" contradicts the report's own Criterion 1 finding. | "Second, a surprise moves a currency through the rate path it changes, and national policy decides how much of the move lasts, so reactions should be sized to the path priced in futures." (+9) |
+| 4 | S6 Evidence (R32) | Medium | Selective hedging: Adam, Fernando and Salas (2017) find timing is *no more common* where firms have an information advantage. That suggests views give hedgers no edge, which counts against the team's view-based timing. The report cites the study as support (1.4) and only notes the sample limit. An HD marker expects the source to be evaluated against the use made of it. | 1.4: "This selective hedging (Adam, Fernando and Salas 2017), which that study finds gives firms no informational edge, saved USD 2,447 …", and Table 1.2 "Where it failed": "Finds no informational edge; gold-mining sample; the euro card was wrong". (+10) |
+| 5 | S6 Evidence | Low | "about 410 pips weaker than expected" (1.2) rests on E70, which is REPORTED from rank D sources (TMGM, investingLive) and not yet confirmed on PBoC or CFETS. | Confirm on CFETS or the PBoC before submission, or write "about 410 pips weaker than the market estimate". |
+| 6 | S6 Evidence | Low | "Japan bought about JPY 15.4 trillion of yen in early August": E45 dates the operation 30 July to 3 August. | "between 30 July and 3 August" (+2) |
+| 7 | S1 Argument | Low | The Conclusion says early buying "produced the 0.04% return". The before-fees saving (USD 2,447) is larger than the after-fees gain (USD 2,035.50) and is measured differently, so "produced" over-claims. | "produced most of the 0.04% return" (+2) |
+| 8 | S3 Structure | Low | "Deciding signal" appears five times: in 1.3, in Table 1.2, twice in 2.5 and in the Conclusion. This goes against the one-place rule. The 1.3 mention is the enhancement Criterion 2 needs, and the Conclusion's is the lesson Criterion 3 needs. | In 2.5, cut "and the plan named no deciding signal" from the first sentence; the second sentence keeps the rule. (−7) |
+| 9 | S9 Voice | Low | "Third, no forecast, no trade" reads as a slogan fragment, which the report voice rules out. | "Third, no trade should open without a forecast, although …" (+3) |
+| 10 | S9 Voice | Low | 1.1's expectations sentence runs to about 60 words with three clauses and a citation. | Split after the yuan clause: "… and a lower fixing. The yen was expected to gain …; the euro to weaken …" (+4) |
+
+**S4 Rubric:** no new findings. Criteria 1 to 4 each have their HD element in the body. Finding 1 is also a Criterion 2 risk: it misreports how the Assessment 2 view held up for the yuan.
+
+**Net effect if all are applied:** about +40 counted words, giving about 1,450 without tables, figures, captions and notes, and about 2,020 with all text.
+
+## Strategies run on v24 so far: S5, S7, S8 (fixed); S1, S2, S3, S4, S6, S9 (this pass)
