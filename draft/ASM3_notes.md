@@ -32,3 +32,8 @@
 - 17 December 2026: v25 re-check fixes applied ("Exchange rates" in 2.5; Table 1.1 note order). v25 is clean: 1,098 without tables, figures, captions and notes; 2,150 all text.
 - 17 December 2026: front matter built on its own for the team to fill in: `output/ASM3_front_matter.docx` (cover image, assignment cover page, peer review form, blank table-of-contents page, glossary and abbreviations from v25; no report body). Placeholders highlighted yellow: subject code, campus, three members' names and IDs, lecturer, submission date, pages, word count, cover-image AI tool, parts completed by each member, signatures.
 - 17 December 2026: team filled the front matter (kept as `output/ASM3_front_matter_filled.docx`); entries copied into `data/cover/cover_fields.json` so the final build reproduces them (signatures now rendered from the file). Still open: page count and word count (final build); the glossary UPDATE NOTE; "(confirmed)" at the end of the AI use statement.
+
+### v25 docx build (17 December 2026)
+- Built `output/ASM3_report_v25.docx` (A4, 34 pages; body pages 4 to 10 in the footer numbering) from a build copy of v25 (figures converted to the extractor's [Insert] format; the glossary update note removed in the build copy only).
+- Counts (Markdown, Executive Summary to References): 1,098 without body tables, figures, captions and notes; 2,150 all text.
+- Open: Table 1.3 renders portrait; cover page count and word count left as placeholders until the lecturer rules on tables; Word TOC to be inserted in Word; glossary and abbreviations check against v25; v25 draft file still holds the glossary update note.
