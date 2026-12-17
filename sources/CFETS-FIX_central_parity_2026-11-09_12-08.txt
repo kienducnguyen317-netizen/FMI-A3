@@ -8,3 +8,5 @@ USD/CNY central parity (published 9:15 Beijing time = 08:15 ICT):
 Earlier: 9 Nov 6.7188; 13 Nov 6.7152; 20 Nov 6.7131. The fixing strengthened by 126 pips from 9 Nov to 8 Dec (computed).
 100JPY/CNY: 4 Dec 4.1600; 8 Dec 4.1698. EUR/CNY: 4 Dec 7.2255; 8 Dec 7.2676.
 Confirms the research return's fixings for 30 Nov to 4 Dec (dates previously inferred) and adds 7 Dec (6.7073) and 8 Dec (6.7062, matching the team's daily forecast). Model estimates are NOT in this source (they come from Reuters surveys via press; REPORTED).
+
+17 Dec 2026: kn copied the CFETS announcement for 7 December 2026 from the CFETS site. It confirms the USD/CNY figure above: "On December 7, 2026, the central parity rates of the RMB in the interbank foreign exchange market were 1 USD to 6.7073 RMB, 1 Euro to 7.2364 RMB, 100 JPY to 4.1609 RMB".
