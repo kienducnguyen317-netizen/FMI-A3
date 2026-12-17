@@ -41,3 +41,34 @@ Findings 1 to 7 were applied as worded, except that finding 3 is a separate sent
 - Conclusion: "built on members' Assessment 2 conclusions".
 
 **Count:** 1,099 without body tables, figures, captions and notes; 2,137 counting everything. The checks pass: citations both ways, pointers, section labels, no em-dashes, contractions or first person.
+
+# Critic pass 2 on v25 (17 December 2026): S1, S2, S3, S4, S6, S9
+
+This pass covers the six strategies not yet run on v25, so all nine have now run on v25 (1,099 words without tables, figures, captions and notes). The prose was read only, with the rubric's High Distinction wording beside it. Nothing is applied; this is waiting for kn.
+
+| ID | Strategy | Severity | Finding | Fix | Words |
+|---|---|---|---|---|---|
+| 1 | S2 Logic | High | 2.4 opens "The costly decision was …", then says the USD 204 loss reversed by 8 December. With no judgement in between, the paragraph contradicts itself: the decision did not end up costly. | Add the judgement back: "…reversed by 8 December (Table 2.1), so the error lay in the timing rule, not the cost." | +9 |
+| 2 | S4 (C1) / S1 | Medium | The mechanism in 2.3 is thin: "the yen kept more on the intervention threat". The offsets removed the BoJ path and carry traders from the prose, and Criterion 1's HD wording asks the report to explain the interlinkage. | "…the yen kept more because the intervention threat and an expected BoJ rise limited yen selling, while…" | +8 |
+| 3 | S4 (C2) | Medium | Risk management is one clause of prose ("Views stayed small so no trade could threaten the corporation"). The loss cap, stops and reward rule sit only in Table 1.2, and Criterion 2's HD wording names "sound risk management". | 1.2: "Views stayed small, each capped at a USD 10,000 loss and stopped at a set level, so no trade could threaten the corporation…" | +10 |
+| 4 | S4 (C1) / S9 | Medium | The local level in the Executive Summary reads "locally, the firm needed known costs". "The firm" is vague, and the Executive Summary is the Criterion 1 link. | "locally, Corporation 5 needed known costs for its payments" | +4 |
+| 5 | S6 (R32) | Low | 1.4 cites Adam, Fernando and Salas (2017) as support with no evaluation in the prose. The limit (gold-mining sample, no more common among better-informed firms) sits only in Table 1.3. | Accept, since Table 1.3 is in the body, or add "(Adam, Fernando and Salas 2017; limits in Table 1.3)" | 0 or +4 |
+| 6 | S7 / S1 | Low | "PN-001 … caused the whole USD 34 loss": PN-001 lost USD 119, and the net USD 34 is after KN-009's +85. | "PN-001, bought without a card, lost USD 119, turning the speculative result into a USD 34 loss before fees" | +5 |
+| 7 | S9 | Low | 2.5's "though these checks left only three short-term views": "these checks" has no antecedent since the card and zone checks were cut. | "though card and zone checks left only three short-term views" | +1 |
+| 8 | S9 | Low | 1.4's "the euro saved money": the purchases saved money, not the euro. | "the spread euro purchases saved money" | +2 |
+| 9 | S9 | Low | 1.3's "so carry should yield to unpriced intervention risk": "carry" alone is unclear. | "so a carry signal should yield …" | +2 |
+| 10 | S3 Structure | Low | In 1.1 the sentence on the pairs the case fixed comes after the reason national policy came first, which breaks the run from the three levels to that reason. | Move it to the start of the paragraph's second half, before "Members' Assessment 2 conclusions" (it is already there); no change needed | 0 |
+
+**S6 note:** Ueda (2026) is now cited only in the appendices. It stays in the reference list because the appendices are part of the submitted document.
+
+**Net effect if findings 1 to 4 and 6 to 9 are applied:** about +41 words, giving about 1,140.
+
+**Offsets to stay at 1,100, least harm first:**
+- 2.5: "Exchange rates jump quickly on surprises (Andersen et al. 2003, pre-euro data) and unsurveyed parts of a report matter (…)" becomes "Rates jump within minutes on surprises (Andersen et al. 2003) and unsurveyed parts of a report matter (Gürkaynak, Kısacıkoğlu and Wright 2020)". This saves 6 words but drops the source limits, against R32.
+- 2.1: "is the event because team decisions fell on both sides of it" becomes "was chosen because decisions fell on both sides" (−5).
+- 1.2: "euro purchases moved forward after the employment report" goes, since 2.4 covers it (−7).
+- 1.1: "The case fixed the euro, the yuan (CNH on the platform) and the yen" moves into the Table 1.1 note (−14). This re-opens the BQ3 finding (pass 1, finding 1).
+- Conclusion: "built on members' Assessment 2 conclusions" becomes "built on Assessment 2" (−3).
+- If more is needed, skip the low findings 6 to 9 (−10).
+
+## Strategies run on v25 so far: S5, S7, S8 (fixed); S1, S2, S3, S4, S6, S9 (this pass)
