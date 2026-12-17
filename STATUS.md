@@ -11,4 +11,4 @@
 - 16 Dec 2026: critic fixes applied to v23; v23 now 1,908 words; S5, S7, S8 and S3 to re-run.
 - 16 Dec 2026: S8 fixes applied to v23 (1,884 words); body no longer defines glossary or abbreviation terms (author).
 
-- 17 Dec 2026: v23 at 1,746 (1.2 horizon sentence added); target about 1,500 needs kn to approve moving or cutting points (options 1 to 7). Post-trim critic (S5, S7, S8) not yet run.
+- 17 Dec 2026: v23 proposal applied: 1,922 all text; 1,351 without body tables, figures, captions and notes (kn decision, awaits lecturer confirmation; report both counts). Next: post-trim critic (S5, S7, S8).

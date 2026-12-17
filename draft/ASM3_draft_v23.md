@@ -1,6 +1,6 @@
 # FX Market Analysis and Trading Strategies: Corporation 5 trading report
 
-**DRAFT v23 (renamed from v24 on 16 December 2026; v22 repaired after the refine check `ASM3_refine_v22_v23_check.md`: accuracy fixes (before fees, Jermann, Wei and Yue, the lesson's conditions, timing of the 99%, comparators), restored the morning forecast's drivers, all three adjustments, the source limits (Adam; Andersen), the yuan driver, the Fed and ECB dates, KN-004's risk, Table 2.1's in-line row (comment #53), the reason for the weak row and the zone verdict (also added to Appendix C2). Team target about 1,500 words (16 December 2026). NOT FOR SUBMISSION**
+**DRAFT v23 (renamed from v24 on 16 December 2026; v22 repaired after the refine check `ASM3_refine_v22_v23_check.md`: accuracy fixes (before fees, Jermann, Wei and Yue, the lesson's conditions, timing of the 99%, comparators), restored the morning forecast's drivers, all three adjustments, the source limits (Adam; Andersen), the yuan driver, the Fed and ECB dates, KN-004's risk, Table 2.1's in-line row (comment #53), the reason for the weak row and the zone verdict (also added to Appendix C2). Team target about 1,500 words (16 December 2026). 17 December 2026: proposal applied (repetitions stated once, grouped appendix pointers, Claude sentence to C1, quote convention to table notes, 1.4 merged into 1.2, theory Table 1.2, fuller Tables 1.1 and 2.1); count 1,922 with all text, 1,351 without body tables, figures, captions and notes (exclusion awaits lecturer confirmation). NOT FOR SUBMISSION**
 
 Team: [TEAM FACTS NEEDED: team name (Han01_Team5?), members and student IDs, campus, lecturer]. Word count: [to be stated on the cover page after trimming; counted both ways until the lecturer answers open question 2].
 
@@ -72,11 +72,11 @@ From 2 to 8 December 2026 the account rose 0.04% to USD 5,002,035.50 after 16 tr
 
 ### 1.1 Pairs, expectations and Assessment 2 evidence
 
-The strategy linked three levels. Globally, the Fed rate cycle set the dollar's direction (Appendix B2); nationally, Japan's Ministry of Finance and the PBoC decided how much reached the yen and yuan; locally, Corporation 5 bears the currency risk of its supplier and lease payments, so its Head of Finance needed known costs first. National policy outranked the dollar trend because Japan bought about JPY 15.4 trillion of yen in early August (Ministry of Finance Japan 2026) and the PBoC sets the yuan's daily fixing. The case fixed EUR/USD, USD/CNH (for CNY) and USD/JPY; the pound and Australian dollar, expected to weaken, stayed in dollars, since only buying could express a view (Appendix B4). The platform quotes currencies in dollars (JPY/USD), so a rise means a stronger currency. Members' Assessment 2 conclusions sat on dated view cards, such as USD/CNY at 6.64 and USD/JPY near 157 (a stronger yuan and yen) by March 2027 (Appendix B1, Table B.1). The yuan was expected to firm slowly on exporters' year-end dollar sales and a lower fixing (Appendix B3); the yen to gain on the threat of renewed intervention near 160 per dollar and an expected BoJ rise prompting carry traders to buy it back; the euro to weaken, as the Fed would raise rates on 9 December, before the ECB on 17 December (European Central Bank 2026b). The yen and yuan moved as expected; the euro did not.
+The strategy linked three levels. Globally, the Fed rate cycle set the dollar's direction; nationally, Japan's Ministry of Finance and the PBoC decided how much reached the yen and yuan; locally, Corporation 5 bears the currency risk of its supplier and lease payments, so its Head of Finance needed known costs first. National policy outranked the dollar trend because Japan bought about JPY 15.4 trillion of yen in early August (Ministry of Finance Japan 2026) and the PBoC sets the yuan's daily fixing. The case fixed EUR/USD, USD/CNH (for CNY) and USD/JPY; the pound and Australian dollar, expected to weaken, stayed in dollars, since only buying could express a view. Members' Assessment 2 conclusions sat on dated view cards, such as USD/CNY at 6.64 and USD/JPY near 157 (a stronger yuan and yen) by March 2027 (Table B.1). The yuan was expected to firm slowly on exporters' year-end dollar sales and a lower fixing; the yen to gain on the threat of renewed intervention near 160 per dollar and an expected BoJ rise prompting carry traders to buy it back; the euro to weaken, as the Fed would raise rates on 9 December, before the ECB on 17 December (European Central Bank 2026b). The yen and yuan moved as expected; the euro did not (Appendix B).
 
-### 1.2 Trading process and adjustments
+### 1.2 Trading process and risk management
 
-Fundamentals predict little over five sessions, so fundamental analysis set only the direction and technical analysis the entry, stop and target. A purchase needed a dated view card expecting strength, as the assignment bars short selling, and each morning's forecast re-tested its drivers (central bank decisions, rate expectations, data and intervention) against dated sources. The buy zone lay between the 38.2% and 61.8% Fibonacci retracements of the latest move, the stop half to one ATR beyond 61.8%, and the target where the move ended (Figure 1.1; Appendices C3 to C9). Claude, an AI assistant, re-tested cards and drafted notes; members placed every order (Appendix C1). Views changed on information, not losses: euro purchases moved forward after the employment report, the yuan card weakened after a 7 December fixing about 410 pips weaker than expected, and a revised euro card led to a test trade, KN-009 (Appendix B6).
+Fundamentals predict little over five sessions: even PPP, which beats a no-change forecast, expects only a tenth of its adjustment within six months (Ca' Zorzi and Rubaszek 2020). Fundamental analysis therefore set only the direction, and technical analysis the entry, stop and target. A purchase needed a dated view card expecting strength, as the assignment bars short selling, and each morning's forecast re-tested its drivers (central bank decisions, rate expectations, data and intervention) against dated sources. The buy zone lay between the 38.2% and 61.8% Fibonacci retracements of the latest move, the stop half to one ATR beyond 61.8%, and the target where the move ended (Figure 1.1). Views were sized small: each trade needed a reward of 1.5 times its risk and no order from 30 minutes before to 15 minutes after a major release, and each view had a USD 10,000 loss cap (0.2% of the account), so KN-004 risked USD 338, too little to threaten the corporation. Views changed on information, not losses: euro purchases moved forward after the employment report, the yuan card weakened after a 7 December fixing about 410 pips weaker than expected, and a revised euro card led to a test trade, KN-009 (Appendices B and C).
 
 **Figure 1.1** The team's trading process
 
@@ -86,69 +86,78 @@ Fundamentals predict little over five sessions, so fundamental analysis set only
 
 ### 1.3 FX theories: critique and enhancement
 
-Each theory proved useful once and misled once. Interest-rate differentials favoured the dollar, so the team held no speculative euro and bought only half a maximum yen ticket (KN-004), but intervention risk offset the rate gap: a carry signal should yield to credible, unpriced intervention risk. Expectations theory, that currencies move on surprises, explains buying the yen despite the gap: futures had priced a Fed rise at 100% since 1 December (CME Group 2026) but nothing priced intervention, so KN-004's stop capped the loss while its target paid 1.8 times the risk. It gave no rule, however, for a mixed release (Appendix B5). Under the managed float the PBoC sets the fixing and onshore trading stays within 2% of it (People's Bank of China 2014); Jermann, Wei and Yue (2022) explain about three quarters of daily fixing changes (data to 2020) by the previous close, a currency basket and an unpublished adjustment (Appendix G1). This implied a slow yuan but missed the 7 December turn, the first weaker fixing since 2 December, so required yuan is worth buying early only when the fixing's pace promises a meaningful move.
+Each theory proved useful once and misled once (Table 1.2). Interest-rate differentials and expectations theory together sized the yen trade: the rate gap favoured the dollar, but an unpriced intervention threat justified half a maximum ticket with a stop. The managed float correctly implied a slow yuan yet missed the 7 December turn, and no theory gave a rule for a mixed release, the gap the employment report exposed.
 
-### 1.4 Risk management
+**Table 1.2** FX theories: prediction, use and enhancement
 
-Views were sized small because even PPP, which beats a no-change forecast, expects only a tenth of its adjustment within six months (Ca' Zorzi and Rubaszek 2020; Appendix G2), so a five-session view deserved little weight. Each trade needed a reward of 1.5 times its risk and no order from 30 minutes before to 15 minutes after a major release, and each view a USD 10,000 loss cap (0.2% of the account); KN-004 risked USD 338, too little to threaten the corporation.
+| Theory (source) | Prediction | Where it helped | Where it failed | Enhancement |
+|---|---|---|---|---|
+| Interest-rate differentials (carry) | Higher US rates favour the dollar | No speculative euro; the yen ticket was halved (KN-004) | Intervention risk offset the rate gap | A carry signal yields to credible, unpriced intervention risk |
+| Expectations: only surprises move rates (CME Group 2026) | A Fed rise priced at 100% since 1 December adds little; unpriced intervention could | KN-004 bought the unpriced yen risk; its stop capped the loss and its target paid 1.8 times the risk | No rule for a mixed release (Appendix B5) | Name the deciding signal before a release |
+| Managed float (People's Bank of China 2014; Jermann, Wei and Yue 2022) | Onshore trading stays within 2% of the fixing; the previous close, a currency basket and an unpublished adjustment explain about three quarters of daily fixing changes (data to 2020): a slow yuan | Supported buying the required yuan early at a known cost | Missed the 7 December turn, the first weaker fixing since 2 December | Buy required yuan early only when the fixing's pace promises a meaningful move |
+| PPP (Ca' Zorzi and Rubaszek 2020) | Beats a no-change forecast but closes only a tenth of a gap within six months | Kept each view small (USD 10,000 loss cap) | Gives no signal over five sessions | Treat a five-session gain as unproven skill |
+| Selective hedging (Adam, Fernando and Salas 2017) | Firms time hedges on their own views; the timing is no more common where firms have an information advantage | Early yen and yuan purchases saved money; the euro was spread on a medium-confidence card | Gold-mining sample: supports the principle only; the euro card was wrong | Spread required purchases when a card has medium confidence |
 
-### 1.5 The primary task
+*Source: team view cards and trade notes; the studies are summarised in Appendix G.*
 
-Buying early fixes today's price; waiting is a forecast. The yen and yuan were bought on 2 December, as their cards expected strength. The euro, expected to weaken, was spread because its card (KN-EURUSD-v1) had medium confidence and named weak payrolls as the main risk: later tickets would be cheaper if it fell, and the cost capped if it rose. Early buying is selective hedging (Adam, Fernando and Salas 2017, whose gold-miner sample supports only the principle; Appendix G3). It saved USD 2,447 before fees, most of the account's gain: the yen card was right, the fixing held the yuan back, and the euro purchases saved USD 519 despite a wrong card. Eleven tickets, the minimum the limits allowed, cost USD 110.
+### 1.4 The primary task
+
+Buying early fixes today's price; waiting is a forecast. The yen and yuan were bought on 2 December, as their cards expected strength. The euro, expected to weaken, was spread because its card (KN-EURUSD-v1) had medium confidence and named weak payrolls as the main risk: later tickets would be cheaper if it fell, and the cost capped if it rose. This selective hedging (Adam, Fernando and Salas 2017) saved USD 2,447 before fees, most of the account's gain: the yen card was right, the fixing held the yuan back, and the euro purchases saved money despite a wrong card (Table 1.1). Eleven tickets, the minimum the limits allowed, cost USD 110.
 
 **Table 1.1** Required purchases against buying at the end of the window (USD)
 
-| Currency | Amount | Cost | Cost at end | Saving |
-|---|---|---|---|---|
-| EUR | 250,000 | 271,151.00 | 271,670.00 | +519.00 |
-| CNH | 1,000,000 | 150,082.00 | 149,860.00 | −222.00 |
-| JPY | 50,000,000 | 309,849.75 | 312,000.00 | +2,150.25 |
-| Total | | 731,082.75 | 733,530.00 | +2,447.25 |
+| Currency | Amount | Tickets, date bought | Average rate (USD per unit) | Cost | Cost at end | Saving |
+|---|---|---|---|---|---|---|
+| EUR | 250,000 | 5: two on 2 Dec, three on 4 Dec | 1.08460 | 271,151.00 | 271,670.00 | +519.00 |
+| CNH | 1,000,000 | 2: both on 2 Dec | 0.150082 | 150,082.00 | 149,860.00 | −222.00 |
+| JPY | 50,000,000 | 4: all on 2 Dec | 0.0061970 | 309,849.75 | 312,000.00 | +2,150.25 |
+| Total | | 11 tickets, USD 110 of fees | | 731,082.75 | 733,530.00 | +2,447.25 |
 
-*Source: StockTrak; end quotes 09:03 to 09:04 ICT, 8 December; before fees; positive means buying early was cheaper (Appendices D1 and D2).*
+*Source: StockTrak; end quotes 09:03 to 09:04 ICT, 8 December; savings before fees; positive means buying early was cheaper. The platform quotes each currency in dollars (JPY/USD), so a higher rate means a stronger currency (Appendix D).*
 
 ## 2 Trading Performance Evaluation
 
 ### 2.1 The event: US employment report
 
-The November employment report (20:30 ICT, 4 December) is the event because team decisions fell on both sides of it. Payrolls fell by 6,000 (Bureau of Labor Statistics 2026) against a consensus rise of 90,000 (Butters 2026; Appendix E1), yet unemployment fell to 4.0% against 4.1%: the rate met the plan's strong row, but payrolls lay deep in the weak range, a split the plan had not foreseen (Table 2.1).
+The November employment report (20:30 ICT, 4 December) is the event because team decisions fell on both sides of it. Payrolls fell by 6,000 (Bureau of Labor Statistics 2026) against a consensus rise of 90,000 (Butters 2026), yet unemployment fell to 4.0% against 4.1%: the rate met the plan's strong row, but payrolls lay deep in the weak range, a split the plan had not foreseen (Table 2.1).
 
-**Table 2.1** The team's release plan and the outcome
+**Table 2.1** The team's release plan, the consensus and the outcome
 
 | Row | Condition | Euro reserve (three tickets left) | Yen position KN-004 |
 |---|---|---|---|
 | Strong | Payrolls over 150,000 or unemployment at most 4.0% | Two that evening, one later | Close at the stop |
 | In line | Payrolls 60,000 to 150,000 and unemployment 4.1% to 4.2% | Two that evening, one later | Hold |
 | Weak | Payrolls under 50,000 and unemployment at least 4.3% | All three that evening | Stop to entry; sell at target |
-| Outcome | Payrolls −6,000, unemployment 4.0% | All three, 20:49 to 20:51 | Held |
+| Consensus | Payrolls +90,000, unemployment 4.1% | | |
+| Outcome | Payrolls −6,000, unemployment 4.0% | All three, 20:49 to 20:51 ICT; USD −204 at the 4 December close, reversed by 8 December | Held |
 
-*Source: team forecast, 4 December; StockTrak.*
+*Source: team forecast, 4 December; Bureau of Labor Statistics (2026); Butters (2026); StockTrak (Appendix E).*
 
 ### 2.2 Transmission to the currencies
 
-The December Fed rise stayed fully priced (CME Group 2026), so the surprise moved only the later rate path: the two-year Treasury yield fell 7 basis points (US Department of the Treasury 2026; Appendix E2). Within 15 minutes the euro rose about 0.5% and the yen 0.35% (Figure 2.1; Appendices E3 and E4, Table E.1); by the close the euro kept under half its rise and the yen about two thirds, and both stood higher by 8 December (Appendix G6).
+The December Fed rise stayed fully priced (CME Group 2026), so the surprise moved only the later rate path: the two-year Treasury yield fell 7 basis points (US Department of the Treasury 2026). Within 15 minutes the euro rose about 0.5% and the yen 0.35% (Figure 2.1); by the close the euro kept under half its rise and the yen about two thirds, and both stood higher by 8 December (Appendices E and G).
 
 **Figure 2.1** EUR/USD and JPY/USD, 15-minute bars, 4 December 2026 (UTC)
 
 ![](../output/tools/figures/fig2_1_payrolls_15m.png)
 
-*Source: TradingView; StockTrak fills (Appendix E3).*
+*Source: TradingView; StockTrak fills (Appendix E). A rise means a stronger euro or yen.*
 
 ### 2.3 Local, national and global interlinkages
 
-National policy decided how much of a global surprise lasted. Globally, the lower Fed path reached the euro and yen within minutes; nationally, the yen kept more, consistent with the intervention threat and carry traders facing the BoJ's stated rise (Ueda 2026), while the fixing held the yuan almost still. Locally, early yen and yuan purchases had fixed their cost while the euro bought afterwards carried the move, so for the Head of Finance the timing of required purchases mattered more than any speculative view (Appendix E5).
+National policy decided how much of a global surprise lasted. Globally, the lower Fed path reached the euro and yen within minutes; nationally, the yen kept more, consistent with the intervention threat and carry traders facing the BoJ's stated rise (Ueda 2026), while the fixing held the yuan almost still. Locally, early yen and yuan purchases had fixed their cost while the euro bought afterwards carried the move, so for the Head of Finance the timing of required purchases mattered more than any speculative view (Appendix E).
 
 ### 2.4 Decisions and their effect
 
-The costly decision was buying the last three euro tickets 20 minutes after the release, near the top of the euro's later range (Table F.1). The team followed the weak row because the euro was rising, not because the report was weak, though the strong row applied by its wording and would have deferred one ticket. The tickets showed a USD 204 paper loss at Friday's close, reversed by 8 December as the euro rose further (Table 1.1), so the cost lay in the timing, not the outcome. Holding KN-004 followed the rules; the test KN-009, registered in advance, gained USD 85 but broke its size and reward-to-risk rules, which the gain does not excuse (Appendices C8 and F1). Closed speculative positions lost USD 34 before fees, all from PN-001, bought without a card (Table A.1). Three entries cannot judge the buy zones, whose measurable value lay in the exit levels (Appendix C2). Against holding USD 5,000,000 in cash, the account gained USD 2,035.50 after fees, mainly from one view over a horizon where fundamentals predict little (Ca' Zorzi and Rubaszek 2020): the view worked, but skill is unproven.
+The costly decision was buying the last three euro tickets 20 minutes after the release, near the top of the euro's later range. The team followed the weak row because the euro was rising, not because the report was weak, although the strong row would have deferred one ticket. The tickets showed a USD 204 paper loss at Friday's close, reversed by 8 December as the euro rose further (Table 1.1). Holding KN-004 followed the rules; the test KN-009, registered in advance, gained USD 85 but broke its size and reward-to-risk rules, which the gain does not excuse. Closed speculative positions lost USD 34 before fees, all from PN-001, bought without a card. Three entries cannot judge the buy zones, whose measurable value lay in the exit levels. Against holding USD 5,000,000 in cash, the account gained USD 2,035.50 after fees, mainly from one view over five sessions, where fundamentals predict little (Ca' Zorzi and Rubaszek 2020): the view worked, but skill is unproven (Appendices A, C and F).
 
 ### 2.5 Lessons learned
 
-The main mistake was leaving the timing to the price: both currencies peaked within 15 minutes, inside the plan's wait, and the plan named no deciding signal. Exchange rates jump quickly on surprises (Andersen et al. 2003, pre-euro data) and a report's unsurveyed parts matter (Gürkaynak, Kısacıkoğlu and Wright 2020, for yields; Appendices G4 and G5), so a plan should name its deciding signal, buy required currencies before a release or in the next session, and size reactions to the rate path priced in futures. Second, no forecast, no trade: PN-001 lost while KN-009 gained (Appendix F1), though card and zone checks left only three short-term views.
+The main mistake was leaving the timing to the price: both currencies peaked within 15 minutes, inside the plan's wait, and the plan named no deciding signal. Exchange rates jump quickly on surprises (Andersen et al. 2003, pre-euro data) and a report's unsurveyed parts matter (Gürkaynak, Kısacıkoğlu and Wright 2020, for yields), so a plan should name its deciding signal, buy required currencies before a release or in the next session, and size reactions to the rate path priced in futures. Second, no forecast, no trade, although card and zone checks left only three short-term views (Appendices F and G).
 
 ## 3 Conclusion
 
-The view cards, carrying members' Assessment 2 conclusions, decided what to buy early, spread or leave in dollars. Early buying, itself a view, produced the 0.04% return (Appendices F2 and F3), while closed speculative positions lost little. The employment report showed national policy deciding how much of a global surprise lasted; its lesson is to name the deciding signal before a release. Five sessions illustrate the strategy rather than test it.
+The view cards, carrying members' Assessment 2 conclusions, decided what to buy early, spread or leave in dollars. Early buying, itself a view, produced the 0.04% return, while closed speculative positions lost little. The employment report showed national policy deciding how much of a global surprise lasted; its lesson is to name the deciding signal before a release. Five sessions illustrate the strategy rather than test it (Appendix F).
 
 ## References
 
@@ -254,7 +263,7 @@ The window tested the direction of each Assessment 2 forecast, not its three-mon
 
 ## Appendix C: Trading process, risk rules and the zone app
 
-**C1 Risk rules and the role of the AI assistant** (supports Sections 1.2 and 1.4). KN-004's stop was a daily close below JPY/USD 0.006173, about 162 yen per dollar, which put USD 338 at risk. The zone app supplied levels and gave no forecast. Claude re-tested each card against dated sources each morning and after each major release, applied the rules to the app's levels and drafted the trade notes; it never placed an order or supplied a price. The member read the StockTrak quote, which decides the fill, and placed every order. Claude's news checks often relied on secondary reports, so official sources had to confirm them before they were used. On 7 December the team dropped its own time stop, so open positions were valued at the close (decisions log, 7 December).
+**C1 Risk rules and the role of the AI assistant** (supports Section 1.2). KN-004's stop was a daily close below JPY/USD 0.006173, about 162 yen per dollar, which put USD 338 at risk. The zone app supplied levels and gave no forecast. Claude re-tested each card against dated sources each morning and after each major release, applied the rules to the app's levels and drafted the trade notes; it never placed an order or supplied a price. The member read the StockTrak quote, which decides the fill, and placed every order. Claude's news checks often relied on secondary reports, so official sources had to confirm them before they were used. On 7 December the team dropped its own time stop, so open positions were valued at the close (decisions log, 7 December).
 
 **C2 Exits, required purchases and refused entries** (supports Section 1.2). KN-005 sold at the market because the exit zone was about 2% away. Of the required purchases, only the first two euro tickets were bought inside a zone, because the rule for required purchases did not wait for one. On 7 December the member's check refused the app's yuan entry at 10:25 ICT, because it rested on a stale price and the live price was already at its stop, and the yen and euro checks at 15:42 and 16:07 ICT found no valid zone (team review and trade reviews, 7 December). Of the three speculative entries, the only one made inside a zone (PN-001) lost, while both exception entries (KN-004 and KN-009) gained; three entries are too few to judge the zones, so their measurable contribution was the exit levels.
 
@@ -319,9 +328,9 @@ The app describes past prices and gives no forecast; the member checked its leve
 
 ## Appendix D: The required purchases
 
-**D1 Cost of the required purchases at the end of the window** (supports Section 1.5 and Table 1.1). The end-of-window cost uses StockTrak quotes recorded at 09:03 to 09:04 ICT on 8 December, three hours before the close: EUR/USD 1.08668, CNH/USD 0.14986 and JPY/USD 0.00624. The yen quote has five decimal places, so the yen value carries a rounding margin of about USD 250. The measure uses one end price and cannot show costs on the actual payment dates, which the case does not give. Against that measure the saving was USD 2,447 before fees and USD 2,337 after the USD 110 of fees; the ticket limits forced at least 11 tickets (five for the euro, two for the yuan and four for the yen), so USD 110, at StockTrak's standard commission of USD 10 per transaction, was the minimum.
+**D1 Cost of the required purchases at the end of the window** (supports Section 1.4 and Table 1.1). The end-of-window cost uses StockTrak quotes recorded at 09:03 to 09:04 ICT on 8 December, three hours before the close: EUR/USD 1.08668, CNH/USD 0.14986 and JPY/USD 0.00624. The yen quote has five decimal places, so the yen value carries a rounding margin of about USD 250. The measure uses one end price and cannot show costs on the actual payment dates, which the case does not give. Against that measure the saving was USD 2,447 before fees and USD 2,337 after the USD 110 of fees; the ticket limits forced at least 11 tickets (five for the euro, two for the yuan and four for the yen), so USD 110, at StockTrak's standard commission of USD 10 per transaction, was the minimum.
 
-**D2 Euro reserve size** (supports Section 1.5). The minimum reserve was USD 250,000; the team converted USD 271,151, about USD 21,151 more than required, because the last ticket was EUR 50,000 instead of the planned EUR 35,000. The larger ticket added no fee, because five tickets were needed either way, but it raised the amount exposed to the euro's move; the euro rose, so the extra purchase happened to lower the cost rather than raise it. Buying the whole reserve at the first fill on 2 December (EUR/USD 1.08542) would have cost USD 271,355.00 against the USD 271,151.00 paid.
+**D2 Euro reserve size** (supports Section 1.4). The minimum reserve was USD 250,000; the team converted USD 271,151, about USD 21,151 more than required, because the last ticket was EUR 50,000 instead of the planned EUR 35,000. The larger ticket added no fee, because five tickets were needed either way, but it raised the amount exposed to the euro's move; the euro rose, so the extra purchase happened to lower the cost rather than raise it. Buying the whole reserve at the first fill on 2 December (EUR/USD 1.08542) would have cost USD 271,355.00 against the USD 271,151.00 paid.
 
 ## Appendix E: The US employment report
 
@@ -390,7 +399,7 @@ This appendix gives the fuller reading of each study that the body evaluates in 
 
 **G2 Forecast horizon** (supports Section 1.3). Ca' Zorzi and Rubaszek (2020) find that a model based on purchasing power parity beats a random-walk forecast for ten advanced-economy currencies against the US dollar, including the euro and the yen, using monthly data from 1975 to 2017; their calibrated model expects only one tenth of the adjustment towards PPP within six months, so over a week the predicted move is close to zero. Eichenbaum, Johannsen and Rebelo (2021) find that in inflation-targeting countries the real exchange rate predicts the nominal rate at horizons longer than two years, while shorter horizons show little predictability, and that under China's quasi-fixed regime the adjustment comes through inflation, not the exchange rate. Both studies are peer-reviewed and use long samples, but neither tests horizons as short as the trading window.
 
-**G3 Selective hedging** (supports Section 1.5). Adam, Fernando and Salas (2017) study a ten-year sample of North American gold-mining firms. They find that selective hedging is no more common among firms believed to have an information advantage, and more common among financially constrained firms. The study directly addresses the timing question but concerns commodity hedging, not currency payments.
+**G3 Selective hedging** (supports Section 1.4). Adam, Fernando and Salas (2017) study a ten-year sample of North American gold-mining firms. They find that selective hedging is no more common among firms believed to have an information advantage, and more common among financially constrained firms. The study directly addresses the timing question but concerns commodity hedging, not currency payments.
 
 **G4 Partly measured news** (supports Section 2.5, first lesson). Gürkaynak, Kısacıkoğlu and Wright (2020) note that a US employment report contains payrolls, unemployment, earnings and about 40 pages of other data. When the unsurveyed parts are modelled as a single hidden factor, news explains nearly all the movement in US yields in the minutes around releases. The study uses high-frequency data but covers interest rates only.
 
