@@ -26,3 +26,18 @@
 - Shorten 2.2's last clause to "(Appendices E and G)" (−8). This removes the persistence point.
 
 ## Strategies run on v25 so far: S5, S7, S8
+
+## Stage 2 applied (17 December 2026, kn: "Apply with offsets")
+
+Findings 1 to 7 were applied as worded, except that finding 3 is a separate sentence: "The minimum 11 tickets cost USD 110." Finding 8 was not applied, and finding 9 waits for the lecturer.
+
+**Offsets applied:**
+- Executive Summary: dropped "(minimum 15)", and "Corporation 5 needed known payment costs" became "the firm needed known costs".
+- 1.4: dropped "Buying early fixes today's price; waiting is a forecast."
+- 1.3: the opener became "Each theory helped once and fell short once"; "a carry signal should yield to credible, unpriced intervention risk" became "carry should yield to unpriced intervention risk"; "gave a rule for" became "covered".
+- 2.2: dropped the persistence clause ("both rose further by 8 December"). Appendix G still holds it.
+- 2.3: dropped the Ueda (2026) clause, keeping "the yen kept more on the intervention threat". Ueda (2026) is still cited in the appendices and the reference list.
+- 1.2: the PPP clause is shortened (its "beats a no-change forecast" stays in Table 1.3), "Views stayed small so no trade could threaten the corporation", and "the test KN-009".
+- Conclusion: "built on members' Assessment 2 conclusions".
+
+**Count:** 1,099 without body tables, figures, captions and notes; 2,137 counting everything. The checks pass: citations both ways, pointers, section labels, no em-dashes, contractions or first person.

@@ -11,4 +11,4 @@
 - 16 Dec 2026: critic fixes applied to v23; v23 now 1,908 words; S5, S7, S8 and S3 to re-run.
 - 16 Dec 2026: S8 fixes applied to v23 (1,884 words); body no longer defines glossary or abbreviation terms (author).
 
-- 17 Dec 2026: v25 (from v24): 1,098 without body tables, figures, captions and notes; 2,127 all text (table exclusion awaits the lecturer). v24 kept (1,472 / 2,041). Next: critic on v25 (S5, S7, S8 after a trim). Build: Table 1.3 (theories) landscape.
+- 17 Dec 2026: v25 (from v24): 1,099 without body tables, figures, captions and notes; 2,137 all text, after the S5, S7 and S8 fixes (table exclusion awaits the lecturer). v24 kept (1,472 / 2,041). Next: remaining strategies on v25 (S1 to S4, S6, S9). Build: Table 1.3 (theories) landscape.
