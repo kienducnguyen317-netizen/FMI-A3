@@ -72,3 +72,21 @@ This pass covers the six strategies not yet run on v25, so all nine have now run
 - If more is needed, skip the low findings 6 to 9 (−10).
 
 ## Strategies run on v25 so far: S5, S7, S8 (fixed); S1, S2, S3, S4, S6, S9 (this pass)
+
+## Stage 2 applied for pass 2 (17 December 2026, kn: "Apply with offsets")
+
+**Findings applied:**
+- Findings 1 to 4 and 6 to 9, as worded. Findings 3 and 6 then got shorter wording: "each capped at a USD 10,000 loss with a stop" and "lost USD 119, leaving a USD 34 net loss before fees".
+- Finding 5 was accepted with no change, and finding 10 needed none.
+
+**Offsets applied:**
+- 2.5: the source sentence is compressed. Andersen et al. (2003) and Gürkaynak, Kısacıkoğlu and Wright (2020) lose their limits in the prose ("pre-euro data", "for yields"). Appendix G keeps the limits.
+- 2.1: the opener became "was chosen because decisions fell on both sides of it".
+- 1.2: the euro adjustment was dropped from the adjustments list; 2.4 covers it.
+- Conclusion: "built on Assessment 2", and the C1 recap became "The employment report's lesson is to name the deciding signal before a release."
+- 2.4: the opener no longer says "20 minutes after the release"; Table 1.2 keeps 19 to 21 minutes.
+- 1.1: the pairs sentence ("The case fixed the euro, the yuan (CNH on the platform) and the yen") moved into the Table 1.1 note, which reopens the BQ3 point in the prose.
+
+**Count:** 1,097 without body tables, figures, captions and notes; 2,149 counting everything. The exclusion counter now treats every italic note line as a note. The checks pass: citations both ways, pointers, section labels, no em-dashes, contractions or first person.
+
+**Status:** all nine strategies have run on v25. The fixes changed the text, so the refine loop needs one more pass before v25 counts as clean.
