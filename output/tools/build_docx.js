@@ -1,6 +1,6 @@
 // Builds the report .docx from scratch with docx-js (native Word tables).
 // Content: report_content.json beside this script (from extract_content.py). No Markdown is read here.
-// Settings: build_config.json beside this script (page size, cover image, page breaks, landscape table).
+// Settings: build_config.json beside this script (page size, cover image, page breaks, landscape appendix and body tables).
 // Usage: node output/tools/build_docx.js <out.docx>
 // If cover_sheet_marker is true, run insert_cover_sheet.py afterwards to place the institution cover sheet.
 const fs = require('fs');
@@ -148,12 +148,26 @@ function render(list, width) {
   return out;
 }
 
-// split the content: portrait (to References), landscape (Appendix A heading + Table A.1 + note), portrait (rest)
+// split the content into portrait and landscape segments: the Appendix A heading to its first note
+// (landscape_from_heading), and each body table named in landscape_tables, from its caption to its note
+const landRanges = [];
 const iA = LAND ? blocks.findIndex(b => b.type === 'h1' && b.text.startsWith(LAND)) : -1;
-const iANote = iA >= 0 ? blocks.findIndex((b, k) => k > iA && b.type === 'note') : -1;
-const partMain = iA >= 0 ? blocks.slice(0, iA) : blocks;
-const partLand = iA >= 0 ? blocks.slice(iA, iANote + 1) : [];
-const partRest = iA >= 0 ? blocks.slice(iANote + 1) : [];
+if (iA >= 0) landRanges.push([iA, blocks.findIndex((b, k) => k > iA && b.type === 'note')]);
+for (const lab of (CFG.landscape_tables || [])) {
+  const c = blocks.findIndex(b => b.type === 'caption' && b.text.startsWith(lab + ' '));
+  if (c < 0) { console.warn('landscape table not found:', lab); continue; }
+  const t = blocks.findIndex((b, k) => k > c && b.type === 'table');
+  let e = t; while (e + 1 < blocks.length && blocks[e + 1].type === 'note') e++;
+  landRanges.push([c, e]);
+}
+landRanges.sort((a, b) => a[0] - b[0]);
+const segments = []; let pos = 0;
+for (const [a, b] of landRanges) {
+  if (a > pos) segments.push({ land: false, list: blocks.slice(pos, a) });
+  segments.push({ land: true, list: blocks.slice(a, b + 1) });
+  pos = b + 1;
+}
+if (pos < blocks.length) segments.push({ land: false, list: blocks.slice(pos) });
 
 // ---------- styles ----------
 const styles = {
@@ -220,13 +234,13 @@ const doc = new Document({
         ...(CFG.cover_fields ? require('./front_pages.js')({ fields: JSON.parse(fs.readFileSync(path.join(ROOT, CFG.cover_fields), 'utf8')), FONT, ACCENT, WIDTH: PORTRAIT_W }) : []),
         ...(CFG.blank_toc_page ? [new Paragraph({ pageBreakBefore: !!CFG.cover_fields, children: [] })] : []),
       ] }] : []),
-    { properties: { ...portrait, page: { ...portrait.page, pageNumbers: { start: 1 } } }, footers: { default: footer },
+    ...segments.map((seg, k) => ({
+      properties: k === 0 ? { ...portrait, page: { ...portrait.page, pageNumbers: { start: 1 } } } : (seg.land ? landscape : portrait),
+      footers: { default: footer },
       children: [
-        ...(CFG.cover_sheet_marker ? [new Paragraph({ children: [new TextRun('@@COVER_SHEET@@')] })] : []),
-        ...render(partMain, PORTRAIT_W),
-      ] },
-    ...(partLand.length ? [{ properties: landscape, footers: { default: footer }, children: render(partLand, LANDSCAPE_W) }] : []),
-    ...(partRest.length ? [{ properties: portrait, footers: { default: footer }, children: render(partRest, PORTRAIT_W) }] : []),
+        ...(k === 0 && CFG.cover_sheet_marker ? [new Paragraph({ children: [new TextRun('@@COVER_SHEET@@')] })] : []),
+        ...render(seg.list, seg.land ? LANDSCAPE_W : PORTRAIT_W),
+      ] })),
   ],
 });
 

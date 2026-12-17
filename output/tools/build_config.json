@@ -15,5 +15,8 @@
   ],
   "new_page_prefix": "Appendix",
   "landscape_from_heading": "Appendix A",
-  "cover_fields": "data/cover/cover_fields.json"
+  "cover_fields": "data/cover/cover_fields.json",
+  "landscape_tables": [
+    "Table 1.3"
+  ]
 }

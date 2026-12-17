@@ -11,4 +11,4 @@
 - 16 Dec 2026: critic fixes applied to v23; v23 now 1,908 words; S5, S7, S8 and S3 to re-run.
 - 16 Dec 2026: S8 fixes applied to v23 (1,884 words); body no longer defines glossary or abbreviation terms (author).
 
-- **Current:** v25 clean (1,098 without tables, figures, captions and notes; 2,150 all text) and built to `output/ASM3_report_v25.docx` (34 pages, A4). Submit v25 only if the lecturer confirms tables are excluded; otherwise v24 (1,472 / 2,041). Next: Table 1.3 landscape (build change), cover page and word count fields, Word TOC, glossary and abbreviations check.
+- **Current:** v25 clean (1,098 without tables, figures, captions and notes; 2,150 all text) and built to `output/ASM3_report_v25.docx` (35 pages, A4; Table 1.3 landscape). Submit v25 only if the lecturer confirms tables are excluded; otherwise v24 (1,472 / 2,041). Next: cover page and word count fields, Word TOC, glossary and abbreviations check.

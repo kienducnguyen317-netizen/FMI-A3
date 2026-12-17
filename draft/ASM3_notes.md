@@ -36,4 +36,5 @@
 ### v25 docx build (17 December 2026)
 - Built `output/ASM3_report_v25.docx` (A4, 34 pages; body pages 4 to 10 in the footer numbering) from a build copy of v25 (figures converted to the extractor's [Insert] format; the glossary update note removed in the build copy only).
 - Counts (Markdown, Executive Summary to References): 1,098 without body tables, figures, captions and notes; 2,150 all text.
-- Open: Table 1.3 renders portrait; cover page count and word count left as placeholders until the lecturer rules on tables; Word TOC to be inserted in Word; glossary and abbreviations check against v25; v25 draft file still holds the glossary update note.
+- Rebuilt with Table 1.3 on its own landscape page (page 7): new `landscape_tables` setting in `build_config.json`, read by `build_docx.js`; 35 pages, body pages 4 to 11.
+- Open: cover page count and word count left as placeholders until the lecturer rules on tables; Word TOC to be inserted in Word; glossary and abbreviations check against v25; v25 draft file still holds the glossary update note.
