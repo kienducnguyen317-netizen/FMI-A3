@@ -74,7 +74,7 @@ Values are from the team's records. DERIVED figures are recomputed by script and
 
 ## 5. Section plan and word budget (R07)
 
-**Amendment, 17 December 2026 (author):** sections are now 1.1 Pairs and expectations, 1.2 Trading process and risk management (old 1.4 merged), 1.3 FX theories with Table 1.2, 1.4 The primary task. Body tables, figures, captions and notes are excluded from the team count pending the lecturer's written confirmation; both counts are reported (v23: 1,922 all text; 1,351 without them).
+**Amendment, 17 December 2026 (author):** sections are now 1.1 Pairs and expectations, 1.2 Trading process and risk management (old 1.4 merged), 1.3 FX theories with Table 1.2, 1.4 The primary task. Body tables, figures, captions and notes are excluded from the team count pending the lecturer's written confirmation; both counts are reported (v24: 1,922 all text; 1,351 without them; v23 keeps the earlier sections).
 
 Limit 1,000 words; ceiling 1,100. **Lecturer's answer (9 Dec, relayed by the author; closes Q2):** all text counts except the cover page, table of contents, table of abbreviations, appendices and reference list, so the Executive Summary, peer review statement, headings, and tables and captions in the body count. Executive Summary 100 to 150 words (author, 9 Dec; aim about 120 to 130). Provisional split: ES 100 to 150 (every word above 100 comes from the body), Trading Strategy 290, Performance Evaluation 380, Conclusion 70, peer review statement 25 (if counted text), headings 15, body table text and captions 120; the rows below are scaled at the trim. Tables moved to an appendix leave the count.
 

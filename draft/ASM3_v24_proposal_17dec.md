@@ -1,4 +1,4 @@
-# Proposal for v23 (17 December 2026), nothing applied
+# Proposal applied as v24 (17 December 2026; v23 kept unchanged)
 
 The full proposed text is in `v23_proposal.md` in this folder. The repository is untouched.
 
