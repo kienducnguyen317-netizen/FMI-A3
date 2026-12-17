@@ -42,4 +42,4 @@
 ### kn's edited Word file (17 December 2026)
 - kn edited the v25 build by hand: inserted the Word table of contents (37 pages in the render) and changed the AI use statement's last purpose from "and drafting and editing" to "refining and trim the report". Saved unchanged as `output/ASM3_report_v25_kn.docx`.
 - From now on the build is not rerun for v25: later text changes go into this file with `patch_docx.py` (CLAUDE.md, Build).
-- Flagged to kn: the AI statement no longer names drafting, although Claude drafted the report text (first-draft and refine stages); "trim" should read "trimming"; the AI use ledger has no row for the drafting and refine stages.
+- Flagged to kn (kn kept the wording, decisions log 17 Dec): the AI statement no longer names drafting, although Claude drafted the report text (first-draft and refine stages); "trim" should read "trimming"; the AI use ledger has no row for the drafting and refine stages.
