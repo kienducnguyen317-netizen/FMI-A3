@@ -11,4 +11,4 @@
 - 16 Dec 2026: critic fixes applied to v23; v23 now 1,908 words; S5, S7, S8 and S3 to re-run.
 - 16 Dec 2026: S8 fixes applied to v23 (1,884 words); body no longer defines glossary or abbreviation terms (author).
 
-- 17 Dec 2026: proposal applied as v24 (v23 restored at 1,746): 1,922 all text; 1,351 without body tables, figures, captions and notes (kn decision, awaits lecturer confirmation; report both counts). Post-trim critic on v24 done (S5, S7, S8; 10 findings, awaiting kn).
+- 17 Dec 2026: proposal applied as v24 (v23 restored at 1,746): 1,922 all text; 1,351 without body tables, figures, captions and notes (kn decision, awaits lecturer confirmation; report both counts). v24 critic fixes applied: 1,978 all text; 1,411 without tables, figures, captions and notes. Still to run on v24: S1, S2, S3, S4, S6, S9. Build: Table 1.2 landscape.

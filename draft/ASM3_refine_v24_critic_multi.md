@@ -33,3 +33,17 @@ All numbers match v23 and the evidence log (E71 for the average rates). Citation
 | S8-2 | Medium | Table 1.2 has five columns and long cells (281 words). On A4 portrait it will be cramped and hard to read, which affects Criterion 4. | Set Table 1.2 on a landscape page, or shorten the "Prediction" cells to one clause each. |
 | S8-3 | Low | Cutting the timing clause left 2.4's USD 204 sentence as a bare fact. A marker may ask whether the decision was wrong; the judgement only arrives at the start of 2.5. | Add "so the error lay in the timing rule, not the cost" (+9 words), or accept, since 2.5 follows at once. |
 | S8-4 | Low | 2.4's grouped pointer "(Appendices A, C and F)" sits at the end of a 174-word paragraph, far from the KN-009 rule-break claim it supports. | No change; this follows kn's choice of one grouped pointer per paragraph. |
+
+## Stage 2 applied (17 December 2026, kn: "Apply fixes to v24")
+
+All findings were applied except S8-4, which kn kept as is (grouped pointers).
+
+- **S5-1:** the 2.5 lessons are now numbered First, Second and Third. The rate-path lesson stands on its own as the second.
+- **S7-1 to S7-5:** applied as worded above. S7-5's new rule, "Size the share bought early to the card's confidence", is the report's own analysis, not team practice.
+- **S8-1:** the 1.3 summary now states each improvement: the carry signal yields to intervention risk, the yuan is bought early only when the fixing moves fast, and a plan names its deciding signal.
+- **S8-2:** the Prediction cells are shorter. Table 1.2 still goes on a landscape page at the build.
+- **S8-3:** 2.4 now says "so the error lay in the timing rule, not the cost".
+
+**Count:** 1,922 rose to 1,978 with all text, and 1,351 rose to 1,411 without body tables, figures, captions and notes. The prose grew by about 60 words, more than the 40 estimated.
+
+Six strategies have not yet run on v24: S1, S2, S3, S4, S6 and S9.
