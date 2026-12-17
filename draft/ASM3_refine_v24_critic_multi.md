@@ -70,3 +70,14 @@ This pass covers the six strategies not yet run on v24. Once it is done, all nin
 **Net effect if all are applied:** about +40 counted words, giving about 1,450 without tables, figures, captions and notes, and about 2,020 with all text.
 
 ## Strategies run on v24 so far: S5, S7, S8 (fixed); S1, S2, S3, S4, S6, S9 (this pass)
+
+## Stage 2 applied for pass 2 (17 December 2026, kn: "Apply pass 2 fixes")
+
+All 10 findings were applied as worded above, with two changes:
+
+- **Finding 4:** the proposed wording "gives firms no informational edge" said more than Appendix G3 supports. The study finds selective hedging is no more common among firms believed to have an information advantage. The body and Table 1.2 now say "no more common among better-informed firms".
+- **Finding 5:** applied as "about 410 pips weaker than the market estimate". The PBoC or CFETS confirmation is still open (E70).
+
+**Count:** 1,978 rose to 2,019 with all text, and 1,411 rose to 1,450 without body tables, figures, captions and notes.
+
+All nine strategies have run on v24. The fixes changed the text, so under the refine loop the next critic pass runs on the fixed version before v24 can be called clean.
