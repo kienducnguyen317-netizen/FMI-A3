@@ -38,3 +38,8 @@
 - Counts (Markdown, Executive Summary to References): 1,098 without body tables, figures, captions and notes; 2,150 all text.
 - Rebuilt with Table 1.3 on its own landscape page (page 7): new `landscape_tables` setting in `build_config.json`, read by `build_docx.js`; 35 pages, body pages 4 to 11.
 - Open: cover page count and word count left as placeholders until the lecturer rules on tables; Word TOC to be inserted in Word; glossary and abbreviations check against v25; v25 draft file still holds the glossary update note.
+
+### kn's edited Word file (17 December 2026)
+- kn edited the v25 build by hand: inserted the Word table of contents (37 pages in the render) and changed the AI use statement's last purpose from "and drafting and editing" to "refining and trim the report". Saved unchanged as `output/ASM3_report_v25_kn.docx`.
+- From now on the build is not rerun for v25: later text changes go into this file with `patch_docx.py` (CLAUDE.md, Build).
+- Flagged to kn: the AI statement no longer names drafting, although Claude drafted the report text (first-draft and refine stages); "trim" should read "trimming"; the AI use ledger has no row for the drafting and refine stages.
