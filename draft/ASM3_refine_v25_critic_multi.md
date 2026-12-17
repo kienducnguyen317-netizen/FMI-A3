@@ -90,3 +90,23 @@ This pass covers the six strategies not yet run on v25, so all nine have now run
 **Count:** 1,097 without body tables, figures, captions and notes; 2,149 counting everything. The exclusion counter now treats every italic note line as a note. The checks pass: citations both ways, pointers, section labels, no em-dashes, contractions or first person.
 
 **Status:** all nine strategies have run on v25. The fixes changed the text, so the refine loop needs one more pass before v25 counts as clean.
+
+# Critic pass 3 on v25, re-check (17 December 2026): S5, S7, S8
+
+This pass re-reads the text changed by pass 2 and its offsets (1,097 words without tables, figures, captions and notes). There are no high or medium findings. Nothing is applied; this is waiting for kn.
+
+| ID | Strategy | Severity | Finding | Fix | Words |
+|---|---|---|---|---|---|
+| 1 | S7 / S9 | Low | In 2.5, "Rates jump within minutes on surprises" is ambiguous: interest rates or exchange rates. Andersen et al. (2003) study exchange rates. | "Exchange rates jump within minutes on surprises" | +1 |
+| 2 | S9 / C4 | Low | The Table 1.1 note opens with the pairs sentence before "Source:", which is not the order of the other notes. | "*Source: …; China Foreign Exchange Trade System (Appendix B). The case fixed the euro, the yuan (CNH on the platform) and the yen. USD/CNY and USD/JPY fall …*" | 0 (note) |
+
+**Trade-offs kn accepted with the offsets, recorded so they are not mistaken for new findings:**
+- BQ3: the pair rationale is only in the Table 1.1 note.
+- BQ7: the prose names two of the three adjustments; 2.4 covers the euro one.
+- R32: the source limits for Andersen et al. (2003) and Gürkaynak, Kısacıkoğlu and Wright (2020) are in Appendix G only.
+- The Executive Summary no longer says the 16 transactions exceed the minimum of 15.
+- The Conclusion has no Criterion 1 recap; 2.3 and the Executive Summary carry it.
+
+**Status:** if findings 1 and 2 are applied (+1 word, giving 1,098), every strategy will have run on v25 with no open findings, so v25 is clean under the refine loop. The only remaining risk is the lecturer's ruling on tables (pass 1, finding 9).
+
+## Strategies run on v25 so far: S1 to S9 (passes 1 and 2); S5, S7, S8 re-check (pass 3)
