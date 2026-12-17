@@ -110,3 +110,7 @@ This pass re-reads the text changed by pass 2 and its offsets (1,097 words witho
 **Status:** if findings 1 and 2 are applied (+1 word, giving 1,098), every strategy will have run on v25 with no open findings, so v25 is clean under the refine loop. The only remaining risk is the lecturer's ruling on tables (pass 1, finding 9).
 
 ## Strategies run on v25 so far: S1 to S9 (passes 1 and 2); S5, S7, S8 re-check (pass 3)
+
+## Stage 2 applied for pass 3 (17 December 2026, kn: "Apply two fixes")
+
+Both findings were applied. v25 is now 1,098 words without body tables, figures, captions and notes, and 2,150 counting everything. Every strategy (S1 to S9) has run on v25 and no finding is open, so v25 is clean under the refine loop. The table rule is still outstanding: it needs the lecturer's written confirmation.

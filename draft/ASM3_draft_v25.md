@@ -1,6 +1,6 @@
 # FX Market Analysis and Trading Strategies: Corporation 5 trading report
 
-**DRAFT v25 (17 December 2026): v24 trimmed to about 1,100 words without body tables, figures, captions and notes (kn): facts moved into new Tables 1.1 (expectations), 1.2 (trading and risk rules) and 2.2 (speculative positions); reasons kept in counted prose; theory table now Table 1.3 and required purchases Table 1.4. Count stated in `draft/README.md`; the exclusion of tables awaits the lecturer's written confirmation. NOT FOR SUBMISSION**
+**DRAFT v25 (17 December 2026): v24 trimmed to about 1,100 words without body tables, figures, captions and notes (kn): facts moved into new Tables 1.1 (expectations), 1.2 (trading and risk rules) and 2.2 (speculative positions); reasons kept in counted prose; theory table now Table 1.3 and required purchases Table 1.4. Clean after the refine loop (17 December 2026): 1,098 without body tables, figures, captions and notes; 2,150 all text; the exclusion of tables awaits the lecturer's written confirmation. NOT FOR SUBMISSION**
 
 Team: [TEAM FACTS NEEDED: team name (Han01_Team5?), members and student IDs, campus, lecturer]. Word count: [to be stated on the cover page after trimming; counted both ways until the lecturer answers open question 2].
 
@@ -84,7 +84,7 @@ The strategy linked three levels. Globally, the Fed rate cycle set the dollar's 
 | Pound | Firm dollar | Weaker | Slight fall in GBP/USD | About 0.25% weaker; stayed in dollars, as only buying was allowed |
 | Australian dollar | Firm dollar | Weaker | None (team outlook only) | Stayed in dollars, as only buying was allowed |
 
-*The case fixed the euro, the yuan (CNH on the platform) and the yen. Source: team outlook of 2 December, view cards and daily forecasts; StockTrak; China Foreign Exchange Trade System (Appendix B). USD/CNY and USD/JPY fall when the yuan and yen strengthen.*
+*Source: team outlook of 2 December, view cards and daily forecasts; StockTrak; China Foreign Exchange Trade System (Appendix B). The case fixed the euro, the yuan (CNH on the platform) and the yen. USD/CNY and USD/JPY fall when the yuan and yen strengthen.*
 
 ### 1.2 Trading process and risk management
 
@@ -191,7 +191,7 @@ The costly decision was buying the last three euro tickets near the top of the e
 
 ### 2.5 Lessons learned
 
-First, the main mistake was leaving the timing to the price: both currencies peaked within 15 minutes, inside the plan's wait. Rates jump within minutes on surprises (Andersen et al. 2003) and unsurveyed parts of a report matter (Gürkaynak, Kısacıkoğlu and Wright 2020), so a plan should name its deciding signal and buy required currencies before a release or in the next session. Second, a surprise moves a currency through the rate path it changes, and national policy decides how much of the move lasts, so reactions should be sized to the path priced in futures. Third, every trade needs a forecast, though card and zone checks left only three short-term views (Appendices F and G).
+First, the main mistake was leaving the timing to the price: both currencies peaked within 15 minutes, inside the plan's wait. Exchange rates jump within minutes on surprises (Andersen et al. 2003) and unsurveyed parts of a report matter (Gürkaynak, Kısacıkoğlu and Wright 2020), so a plan should name its deciding signal and buy required currencies before a release or in the next session. Second, a surprise moves a currency through the rate path it changes, and national policy decides how much of the move lasts, so reactions should be sized to the path priced in futures. Third, every trade needs a forecast, though card and zone checks left only three short-term views (Appendices F and G).
 
 ## 3 Conclusion
 
