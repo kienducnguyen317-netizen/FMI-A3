@@ -66,7 +66,7 @@ Team: [TEAM FACTS NEEDED: team name (Han01_Team5?), members and student IDs, cam
 
 ## Executive Summary
 
-From 2 to 8 December 2026 the account rose 0.04% to USD 5,002,035.50 after 16 transactions and USD 160 of fees, first of eight teams. Globally, an expected Fed rise kept the dollar firm; nationally, Japan's intervention threat supported the yen and China's fixing slowed the yuan; locally, Corporation 5 needed known costs for its payments. Ranking national policy first, the team bought yen and yuan early, saving USD 2,150 on the yen, and spread the euro; closed speculative positions lost USD 34 before fees. After the US employment report, it broke its plan by buying the last euro tickets at once.
+From 2 to 8 December 2026 the account rose 0.04% to USD 5,002,035.50 after 16 cautious transactions, limited by loss caps and zone checks, and USD 160 of fees, first of eight teams. Globally, an expected Fed rise kept the dollar firm; nationally, Japan's intervention threat supported the yen and China's fixing slowed the yuan; locally, Corporation 5 needed known costs for its payments. Ranking national policy first, the team bought yen and yuan early, saving USD 2,150 on the yen, and spread the euro; closed speculative positions lost USD 34 before fees. After the US employment report, it broke its plan by buying the last euro tickets at once.
 
 ## 1 Trading Strategy
 
@@ -113,7 +113,7 @@ Fundamentals predict little over five sessions: even PPP closes only a tenth of 
 
 ### 1.3 FX theories: critique and enhancement
 
-Each theory helped once and fell short once (Table 1.3). Interest-rate differentials and expectations theory together sized the yen trade: the rate gap favoured the dollar, but an unpriced intervention threat justified half a maximum ticket with a stop, so a carry signal should yield to unpriced intervention risk. The managed float correctly implied a slow yuan yet missed the 7 December turn, so required yuan is worth buying early only when the fixing moves fast. No theory covered a mixed release, the gap the employment report exposed, so a plan should name its deciding signal.
+Each theory helped once and fell short once (Table 1.3). Interest-rate differentials and expectations theory together sized the yen trade: the rate gap favoured the dollar, but an unpriced intervention threat justified half a maximum ticket with a stop, so a carry signal should yield to unpriced intervention risk. The managed float correctly implied a slow yuan yet missed the 7 December turn, so required yuan is worth buying early only when the fixing moves fast. No theory covered a mixed release, the gap the employment report exposed.
 
 **Table 1.3** FX theories: prediction, use and enhancement
 
