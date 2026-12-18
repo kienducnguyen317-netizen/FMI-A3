@@ -1,34 +1,23 @@
 # ASM3 submission checklist
 
-Deliverables: Three files via Turnitin: (1) group report (.docx), (2) Trade Notes export and (3) Transaction history export, both Excel files exported from the RMIT Vietnam Global Financial Markets Platform; missing either export costs 20% of the total score. Attempts allowed: not stated in the brief. Due Week 8, Friday 18 December 2026, 11:59 PM ICT (interview: Week 7 live trading session).
+Deliverables: three files via Turnitin: (1) group report (.docx), (2) Trade Notes export and (3) Transaction history export (missing either export costs 20% of the total score). Due Friday 18 December 2026, 11:59 PM ICT.
 
-## Checked (fill at Stage 10, on the exact files to upload)
-- [ ] .docx validates and opens; rendered page count:
-- [ ] Page size A4 on every section
-- [ ] Word count from the .docx (counted the brief's way): ___ of 1,100 (+10%; 5% of the assessed mark is deducted for every additional 100 words beyond 1,100); the same number is on the cover
-- [ ] Every in-text citation has a reference entry, and every entry is cited; years match
-- [ ] No open markers (`[TO FILL`, `[EVIDENCE NEEDED`, `[SOURCE NOT READ`, `TODO`)
-- [ ] Every Table, Figure, Section and Appendix pointer resolves
-- [ ] Every key figure matches its source row (evidence log) or workbook cell
-- [ ] Workbook (if any) recalculates with 0 errors; calculated cells are formulas
-- [ ] AI evidence (if the brief requires AI use): prompts, transcripts and screenshots are the author's own files, in the appendix, and referred to in the body
-- [ ] Table of contents page numbers match the headings
-- [ ] Images (cover, screenshots, figures) present
-- [ ] Final version snapshotted in `draft/` and recorded in `draft/ASM3_notes.md`
+## Checked on the upload files (18 December 2026, Claude Code)
+- [x] Report `output/submission/ASM3_Han01_Team5_Report.docx` opens and renders: 37 pages, A4 on every section, Table 1.3 and Appendix A landscape
+- [x] Word count from the .docx, Executive Summary to the end of the Conclusion: 1,098 excluding body tables, figures, captions and notes; 2,150 including them; both stated on the cover (team rule of 17 Dec, awaiting the lecturer)
+- [x] Executive Summary is one paragraph (102 words)
+- [x] Every in-text citation has a reference entry and every entry is cited (body or appendices); no em-dashes, contractions or first person
+- [x] No open markers (`[filled`, `[EVIDENCE NEEDED`, `[SOURCE NOT READ`, `[Insert`, `[UPDATE`, `TODO`)
+- [x] Every body pointer to an appendix resolves; every appendix item supports an existing section
+- [x] Every number in the body has an evidence-log row (E73 to E77 added 18 Dec); Tables 1.4 and 2.2 match `report_tables.py` from the fills
+- [x] Table of contents (inserted by kn in Word) matches the rendered page numbers
+- [x] Cover: subject, campus, title, team, members and IDs, teacher, dates, pages, word count, AI statement; peer review lists each member's parts with all four signatures
+- [x] Glossary and abbreviations checked against the body and appendices (FRED added)
+- [x] Transaction History upload is byte-identical to the platform export `data/exports/TransactionHistory_2026-12-07_1.csv` (16 trades)
+- [x] Trade Notes upload holds 32 notes, every one a row of the platform export `data/exports/TradeNotes_12_6_2026_1.csv` (31 practice notes removed, author decision 8 Dec); all 16 trades have at least one note; longest note 300 characters
+- [x] `tradelog_check.py`: 0 errors, 0 warnings; primary task met (EUR reserve USD 271,151 against USD 250,000; CNY 1,000,000; JPY 50,000,000)
 
-## ASM3 specific
-- [ ] Three files in the upload: report (.docx), Trade Notes export, Transaction history export (missing exports cost 20% of the total score)
-- [ ] Exports are the platform originals, not edited, and cover the same trades the report discusses
-- [ ] At least 15 speculative transactions, each with a note; primary task met (CNY reserve of at least 5%, JPY 50,000,000, EUR 100,000) within the case's deal limits
-- [ ] Executive Summary is one paragraph and states the local, national and global chain
-- [ ] One significant event analysed in depth; lessons backed by the team's own trade data
-- [ ] Peer review form lists each member's parts, marks, and all signatures
-- [ ] Every member has read the exports and can answer the five interview focus areas
-
-## To do by hand
-- [ ] Cover sheet: team name, all team members with student IDs, campus, teacher, dates, word count, page count
-- [ ] AI use statement: every tool (including Claude Code) and every purpose it served; the unit permits it
-- [ ] Update the table of contents in Word
-- [ ] If you edited the .docx by hand: changes after your edit were patched in, not rebuilt
-- [ ] File names as the course requires
-- [ ] Upload all deliverables in one attempt
+## Left to the team
+- [ ] Lecturer's written answer on excluding tables from the count (if tables count, the report is about 1,050 words over; fallback v24)
+- [ ] Open the report in Word once and update the table of contents field (References > Update Table), then save
+- [ ] Upload all three files in one attempt

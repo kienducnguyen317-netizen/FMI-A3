@@ -43,3 +43,7 @@
 - kn edited the v25 build by hand: inserted the Word table of contents (37 pages in the render) and changed the AI use statement's last purpose from "and drafting and editing" to "refining and trim the report". Saved unchanged as `output/ASM3_report_v25_kn.docx`.
 - From now on the build is not rerun for v25: later text changes go into this file with `patch_docx.py` (CLAUDE.md, Build).
 - Flagged to kn (kn kept the wording, decisions log 17 Dec): the AI statement no longer names drafting, although Claude drafted the report text (first-draft and refine stages); "trim" should read "trimming"; the AI use ledger has no row for the drafting and refine stages.
+
+### Final check and submission package (18 December 2026)
+- Full check run on kn's edited file and the exports (results in `output/submission_checklist.md`). Final report `output/submission/ASM3_Han01_Team5_Report.docx`: kn's file plus the cover page count (37) and word count (both counts) and FRED in the abbreviations table. No text in the body changed.
+- Evidence log rows E73 to E77 added for five body numbers that had no row (15.4 trillion yen, KN-009 ratio 0.87, 6.64 card forecast, the plan's 60,000 to 150,000 band, the 733,530.00 total); all values matched their sources.

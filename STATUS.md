@@ -11,4 +11,4 @@
 - 16 Dec 2026: critic fixes applied to v23; v23 now 1,908 words; S5, S7, S8 and S3 to re-run.
 - 16 Dec 2026: S8 fixes applied to v23 (1,884 words); body no longer defines glossary or abbreviation terms (author).
 
-- **Current:** v25 clean (1,098 without tables, figures, captions and notes; 2,150 all text) and built to `output/ASM3_report_v25.docx` (35 pages, A4; Table 1.3 landscape). Submit v25 only if the lecturer confirms tables are excluded; otherwise v24 (1,472 / 2,041). Next: cover page and word count fields, Word TOC, glossary and abbreviations check. **kn edited the Word file by hand (TOC, AI statement): `output/ASM3_report_v25_kn.docx` is now the working file; patch it, do not rebuild.**
+- **Current (18 Dec 2026): submission package final** in `output/submission/`: `ASM3_Han01_Team5_Report.docx` (kn's edited v25 build; cover pages 37 and word count 1,098 excluding tables, figures, captions and notes, 2,150 all text; FRED added to abbreviations), `TradeNotes_final_20261208.xlsx`, `TransactionHistory_final_20261208.xlsx`. Checks in `output/submission_checklist.md`. Open: the lecturer's ruling on tables (fallback v24); upload all three in one attempt.
