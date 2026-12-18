@@ -47,3 +47,7 @@
 ### Final check and submission package (18 December 2026)
 - Full check run on kn's edited file and the exports (results in `output/submission_checklist.md`). Final report `output/submission/ASM3_Han01_Team5_Report.docx`: kn's file plus the cover page count (37) and word count (both counts) and FRED in the abbreviations table. No text in the body changed.
 - Evidence log rows E73 to E77 added for five body numbers that had no row (15.4 trillion yen, KN-009 ratio 0.87, 6.64 card forecast, the plan's 60,000 to 150,000 band, the 733,530.00 total); all values matched their sources.
+
+### Caution wording (18 December 2026, kn)
+- 2.5 Third lesson now says the card and zone checks kept trading cautious (16 transactions, three short-term views, too few to show skill; Appendices C and F); 2.4 drops the repeated "it worked, but skill is unproven". Applied in place to v25 and patched into `output/submission/ASM3_Han01_Team5_Report.docx` with `patch_docx.py` (two paragraphs). Count 1,100 excluding body tables, figures, captions and notes; 2,152 all text; cover updated; still 37 pages.
+- Proposed, not applied: "16 cautious transactions, limited by loss caps and zone checks," in the Executive Summary, offset by cutting the repeated deciding-signal clause in 1.3.

@@ -4,7 +4,7 @@ Deliverables: three files via Turnitin: (1) group report (.docx), (2) Trade Note
 
 ## Checked on the upload files (18 December 2026, Claude Code)
 - [x] Report `output/submission/ASM3_Han01_Team5_Report.docx` opens and renders: 37 pages, A4 on every section, Table 1.3 and Appendix A landscape
-- [x] Word count from the .docx, Executive Summary to the end of the Conclusion: 1,098 excluding body tables, figures, captions and notes; 2,150 including them; both stated on the cover (team rule of 17 Dec, awaiting the lecturer)
+- [x] Word count from the .docx, Executive Summary to the end of the Conclusion: 1,100 excluding body tables, figures, captions and notes; 2,152 including them (caution wording patched into 2.4 and 2.5, 18 Dec); both stated on the cover (team rule of 17 Dec, awaiting the lecturer)
 - [x] Executive Summary is one paragraph (102 words)
 - [x] Every in-text citation has a reference entry and every entry is cited (body or appendices); no em-dashes, contractions or first person
 - [x] No open markers (`[filled`, `[EVIDENCE NEEDED`, `[SOURCE NOT READ`, `[Insert`, `[UPDATE`, `TODO`)

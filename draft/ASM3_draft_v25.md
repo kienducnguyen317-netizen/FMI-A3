@@ -176,7 +176,7 @@ National policy decided how much of a global surprise lasted. Globally, the lowe
 
 ### 2.4 Decisions and their effect
 
-The costly decision was buying the last three euro tickets near the top of the euro's post-release range. The plan's strong row applied, so one ticket should have waited, but the team bought all three because the euro was rising. The USD 204 paper loss at Friday's close reversed by 8 December (Table 2.1), so the error lay in the timing rule, not the cost. PN-001, bought without a card, lost USD 119, leaving a USD 34 net loss before fees; the test KN-009 gained but broke its rules, which the gain does not excuse (Table 2.2). Three entries cannot judge the buy zones, whose measurable value lay in the exit levels. Against holding cash, the USD 2,035.50 gain after fees came mainly from one view over five sessions: it worked, but skill is unproven (Appendices A, C and F).
+The costly decision was buying the last three euro tickets near the top of the euro's post-release range. The plan's strong row applied, so one ticket should have waited, but the team bought all three because the euro was rising. The USD 204 paper loss at Friday's close reversed by 8 December (Table 2.1), so the error lay in the timing rule, not the cost. PN-001, bought without a card, lost USD 119, leaving a USD 34 net loss before fees; the test KN-009 gained but broke its rules, which the gain does not excuse (Table 2.2). Three entries cannot judge the buy zones, whose measurable value lay in the exit levels. Against holding cash, the USD 2,035.50 gain after fees came mainly from one view over five sessions (Appendices A, C and F).
 
 **Table 2.2** Speculative positions
 
@@ -191,7 +191,7 @@ The costly decision was buying the last three euro tickets near the top of the e
 
 ### 2.5 Lessons learned
 
-First, the main mistake was leaving the timing to the price: both currencies peaked within 15 minutes, inside the plan's wait. Exchange rates jump within minutes on surprises (Andersen et al. 2003) and unsurveyed parts of a report matter (Gürkaynak, Kısacıkoğlu and Wright 2020), so a plan should name its deciding signal and buy required currencies before a release or in the next session. Second, a surprise moves a currency through the rate path it changes, and national policy decides how much of the move lasts, so reactions should be sized to the path priced in futures. Third, every trade needs a forecast, though card and zone checks left only three short-term views (Appendices F and G).
+First, the main mistake was leaving the timing to the price: both currencies peaked within 15 minutes, inside the plan's wait. Exchange rates jump within minutes on surprises (Andersen et al. 2003) and unsurveyed parts of a report matter (Gürkaynak, Kısacıkoğlu and Wright 2020), so a plan should name its deciding signal and buy required currencies before a release or in the next session. Second, a surprise moves a currency through the rate path it changes, and national policy decides how much of the move lasts, so reactions should be sized to the path priced in futures. Third, every trade needs a forecast: card and zone checks kept trading cautious, 16 transactions with three short-term views, too few to show skill (Appendices C and F).
 
 ## 3 Conclusion
 
